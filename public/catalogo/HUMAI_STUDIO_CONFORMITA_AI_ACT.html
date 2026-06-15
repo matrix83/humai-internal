@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Conformità AI Act · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 620px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  .recitabile { background: #fff; padding: 40px 48px; border: 1px solid #d8d2c4; margin: 24px 0; max-width: 900px; }
+  .recitabile p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.65; max-width: 100%; }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  /* RISK CARDS */
+  .risk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .risk-card { padding: 26px 28px; border-left: 6px solid var(--ink); background: #fff; }
+  .risk-card.proibite { border-left-color: var(--terracotta); background: var(--ink); color: var(--latte); }
+  .risk-card.proibite h4, .risk-card.proibite .meta { color: var(--latte); }
+  .risk-card.proibite .meta strong { color: var(--terracotta); }
+  .risk-card.alto { border-left-color: var(--ink); }
+  .risk-card.limitato { border-left-color: var(--giallo); background: var(--crema); }
+  .risk-card.minimo { border-left-color: var(--verde); }
+  .risk-card h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; margin: 0 0 6px; font-weight: 700; }
+  .risk-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 14px; }
+  .risk-card p { font-size: 14.5px; line-height: 1.55; margin-bottom: 8px; max-width: none; }
+  .risk-card .sanzione { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 12px; background: rgba(0,0,0,0.05); margin: 10px 0; }
+  .risk-card.proibite .sanzione { background: rgba(255,255,255,0.08); }
+
+  /* ANNEX CARDS */
+  .annex-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .annex-card.focus { background: var(--crema); border-left-color: var(--ink); border-left-width: 6px; }
+  .annex-card h3 { margin: 0 0 4px; }
+  .annex-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .annex-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .annex-card .mapping { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin-top: 10px; }
+  .annex-card.focus .mapping { background: var(--terracotta); }
+
+  /* DIALOGUE */
+  .dialogo { background: #fff; padding: 28px 32px; margin: 18px 0; border-left: 4px solid var(--terracotta); max-width: 920px; }
+  .dialogo .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 10px; }
+  .dialogo .battuta { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 8px 0; }
+  .dialogo .battuta + .battuta { border-top: 1px solid #ebe3d4; margin-top: 10px; padding-top: 14px; }
+  .dialogo .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: #888; padding-top: 4px; }
+  .dialogo .speaker.studio { color: var(--terracotta); }
+  .dialogo .testo { font-family: 'Source Serif Pro', serif; font-size: 15.5px; line-height: 1.55; }
+  .dialogo .battuta.cliente .testo { font-style: italic; color: #2a2a2a; }
+  .dialogo .battuta.studio .testo { font-style: normal; color: var(--ink); }
+
+  /* COMPETITOR GRID */
+  .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; max-width: 1000px; }
+  .comp-card { background: #fff; padding: 18px 22px; border-left: 4px solid var(--blu); }
+  .comp-card.diretto { border-left-color: var(--terracotta); }
+  .comp-card.indiretto { border-left-color: var(--blu); }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; margin: 0 0 4px; }
+  .comp-card .role { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 8px; }
+  .comp-card p { font-size: 13px; line-height: 1.5; margin: 0 0 6px; max-width: none; }
+  .comp-card .minaccia { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 3px; margin-top: 4px; }
+  .comp-card .minaccia.alta { background: var(--terracotta); color: var(--latte); }
+  .comp-card .minaccia.media { background: var(--giallo); color: var(--ink); }
+  .comp-card .minaccia.bassa { background: var(--verde); color: var(--latte); }
+
+  /* DELIVERABLE CARDS */
+  .del-card { background: #fff; padding: 22px 28px; margin-bottom: 12px; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .del-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .del-card h4 { margin: 0 0 8px; font-size: 18px; }
+  .del-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 6px; }
+  .del-card .meta-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding-top: 12px; border-top: 1px solid #ebe3d4; }
+  .del-card .meta-row span { color: #555; }
+  .del-card .meta-row b { color: var(--ink); display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 4px; }
+
+  /* PRICING TIER */
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 28px; border: 1px solid #d8d2c4; }
+  .tier-card.early { border-top: 6px solid var(--terracotta); }
+  .tier-card.standard { border-top: 6px solid var(--ink); }
+  .tier-card.plus { border-top: 6px solid var(--giallo); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .tier-card ul { margin: 10px 0 0; padding-left: 18px; }
+  .tier-card li { font-size: 13px; margin-bottom: 4px; line-height: 1.5; }
+
+  /* OPPORTUNITA */
+  .opp-card { background: var(--crema); padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--verde); max-width: 1000px; }
+  .opp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--verde); margin-bottom: 4px; letter-spacing: 0.15em; }
+  .opp-card h4 { margin: 0 0 8px; }
+  .opp-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 6px; }
+
+  /* AUTORITA */
+  .auth-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; max-width: 1000px; }
+  .auth-card { background: #fff; padding: 20px 24px; border-left: 4px solid var(--blu); }
+  .auth-card h4 { margin: 0 0 4px; font-size: 16px; }
+  .auth-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 10px; }
+  .auth-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  /* DIFFERENZIATORI */
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0; max-width: none; }
+
+  /* FONTI CARDS */
+  .fonti-cat { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .fonti-cat h3 { margin: 0 0 6px; }
+  .fonti-cat .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 12px; }
+  .fonti-cat ul { padding-left: 20px; margin: 6px 0; }
+  .fonti-cat li { font-size: 13.5px; line-height: 1.5; margin-bottom: 3px; }
+  .stars { color: var(--terracotta); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+  /* OPEN ITEMS */
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  /* FONTI LINK · sezione 09 */
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+  .fonte-link::after {
+    content: " \2197";
+    font-size: 0.78em;
+    opacity: 0.55;
+    margin-left: 1px;
+  }
+
+  /* ARTICOLO LINK · AI Act */
+  .articolo-link {
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--terracotta);
+    transition: all 0.18s ease;
+    font-weight: 600;
+    padding-bottom: 1px;
+  }
+  .articolo-link:hover {
+    color: var(--latte);
+    background: var(--terracotta);
+    border-bottom-color: var(--terracotta);
+    text-decoration: none;
+    padding: 1px 4px;
+  }
+  .articolo-link::after {
+    content: " \2197";
+    font-size: 0.72em;
+    opacity: 0.65;
+    margin-left: 2px;
+  }
+
+  /* UVP BLOCK · sezione 11 */
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block {
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-left: 6px solid var(--terracotta);
+    padding: 36px 42px;
+    margin-bottom: 16px;
+  }
+  .uvp-block .label {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .uvp-block .label .sub {
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+  .uvp-block .promessa {
+    font-family: 'Source Serif Pro', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 6px;
+    max-width: none;
+  }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+  .uvp-block ol { padding-left: 22px; margin: 8px 0; }
+  .uvp-block ol li {
+    font-family: 'Source Serif Pro', serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .uvp-block ol li em { color: var(--terracotta); font-style: italic; font-weight: 600; }
+  .uvp-block ul.bare { list-style: none; padding-left: 0; margin: 8px 0; }
+  .uvp-block ul.bare li {
+    font-family: 'Source Serif Pro', serif;
+    font-size: 16px;
+    padding: 6px 0 6px 22px;
+    position: relative;
+    border-bottom: 1px solid #ebe3d4;
+  }
+  .uvp-block ul.bare li:last-child { border-bottom: none; }
+  .uvp-block ul.bare li::before {
+    content: "·";
+    color: var(--terracotta);
+    font-weight: 900;
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    font-size: 20px;
+  }
+  .uvp-block ul.bare li em { color: var(--terracotta); font-style: italic; font-weight: 600; }
+  .uvp-final {
+    background: var(--ink);
+    color: var(--latte);
+    padding: 32px 42px;
+    border-left: 6px solid var(--terracotta);
+    margin-top: 18px;
+  }
+  .uvp-final .label { color: var(--giallo); }
+  .uvp-final .promessa { color: var(--latte); font-size: 24px; }
+
+  /* SaaS · sezione 15 */
+  .saas-table { width: 100%; max-width: 1000px; margin: 16px 0; border-collapse: collapse; font-family: 'Inter', sans-serif; }
+  .saas-table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 12px 14px; }
+  .saas-table td { padding: 12px 14px; font-size: 13.5px; line-height: 1.5; border-bottom: 1px solid #d8d2c4; vertical-align: top; background: #fff; }
+  .saas-table tr:nth-child(odd) td { background: var(--crema); }
+  .saas-table td:first-child { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: var(--terracotta); }
+  .saas-table td:nth-child(3) { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); font-weight: 700; }
+
+  .tool-list { background: #fff; padding: 22px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .tool-list h4 { margin: 0 0 10px; font-size: 15px; font-family: 'Bricolage Grotesque', sans-serif; color: var(--terracotta); text-transform: uppercase; letter-spacing: 0.1em; }
+  .tool-list ul { padding-left: 20px; margin: 6px 0; }
+  .tool-list li { font-size: 14px; line-height: 1.55; margin-bottom: 6px; }
+
+  .opt-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0; max-width: 1000px; }
+  .opt-card { background: #fff; padding: 22px 28px; border-left: 4px solid var(--blu); }
+  .opt-card .nn { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .opt-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .opt-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0 0 6px; }
+  .opt-card.opt-a { border-left-color: var(--terracotta); }
+  .opt-card.opt-b { border-left-color: var(--giallo); }
+  .opt-card.opt-c { border-left-color: var(--verde); }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .risk-grid, .comp-grid, .auth-grid, .tier-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .dialogo .battuta { grid-template-columns: 1fr; gap: 4px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Conformità AI Act</div>
+      <div class="version">v1.0 · 07/06/2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Cornice</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa</button>
+      <button class="nav-item" data-page="legge"><span class="num">02</span>Cosa dice la legge</button>
+      <button class="nav-item" data-page="date"><span class="num">03</span>Le date critiche</button>
+      <div class="nav-section">Categorie</div>
+      <button class="nav-item" data-page="rischi"><span class="num">04</span>Quattro categorie di rischio</button>
+      <button class="nav-item" data-page="annex"><span class="num">05</span>Annex III · otto ambiti</button>
+      <div class="nav-section">Quadro</div>
+      <button class="nav-item" data-page="autorita"><span class="num">06</span>Autorità + provvedimenti</button>
+      <button class="nav-item" data-page="bozza"><span class="num">07</span>Bozza UE 19 maggio 2026</button>
+      <button class="nav-item" data-page="opportunita"><span class="num">08</span>Opportunità per le imprese</button>
+      <div class="nav-section">Studio</div>
+      <button class="nav-item" data-page="fonti"><span class="num">09</span>Le 60 fonti da studiare</button>
+      <button class="nav-item" data-page="mercato"><span class="num">10</span>Mercato · 12 competitor</button>
+      <button class="nav-item" data-page="posto"><span class="num">11</span>Il posto di Humai Studio</button>
+      <div class="nav-section">Offerta</div>
+      <button class="nav-item" data-page="offerta"><span class="num">12</span>Otto deliverable Sprint</button>
+      <button class="nav-item" data-page="dialogo"><span class="num">13</span>Il dialogo · cliente e noi</button>
+      <div class="nav-section">Frontiere</div>
+      <button class="nav-item" data-page="saas"><span class="num">14</span>Opportunità SaaS · Diagnostic</button>
+      <button class="nav-item" data-page="aperto"><span class="num">15</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio · progetto di studio · v1.0 · giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Conformità <span class="accent">AI Act</span></div>
+      <div class="sub">Cosa dice la legge, dove sono le opportunità, cosa possiamo offrire — e perché.</div>
+      <div class="hint">Naviga le 16 sezioni dal menu a sinistra · 00 → 15</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 · Cornice</div>
+      <h1>Premessa</h1>
+      <p class="lead">Questo non è un compendio normativo. È un percorso di studio, di dialogo, di progettazione del nostro prodotto.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Una macchina di predizione statistica si applica ma non sa cosa fa. La decisione resta umana — o non c'è."</div>
+        <div class="attr">Massimo Chiriatti · Incoscienza Artificiale</div>
+      </div>
+
+      <p>Esistono già, in italiano, decine di guide all'AI Act. Sono utili. Spiegano gli articoli, riepilogano le date, traducono il diritto in checklist. Questo documento fa una cosa diversa: <strong>tiene insieme la legge, il mercato, le autorità, le opportunità e l'offerta di Humai Studio</strong> nello stesso quadro, perché è dentro quel quadro che si decide se ci muoviamo bene o male nei prossimi diciotto mesi.</p>
+
+      <p>Il Regolamento (UE) 2024/1689 è in vigore dal primo agosto 2024. Le parti che ci interessano davvero — gli obblighi sui sistemi ad alto rischio dell'Annex III, la trasparenza dell'Art. 50, le sanzioni piene dell'Art. 99 — entrano in applicazione tra il 2 agosto 2026 e il 2 dicembre 2027. <strong>Dodici-quattordici mesi di finestra</strong> tra oggi e il momento in cui il mercato si renderà conto della cosa. Quello che facciamo in questa finestra è la nostra posizione.</p>
+
+      <p>Il documento si legge nell'ordine — dalla legge al mercato all'offerta — oppure si naviga per sezione. La sezione tredici, <em>il dialogo</em>, è la più operativa: dieci scenette tra un cliente e Humai Studio, scritte come si parlerebbe davvero a un imprenditore italiano che sa fare il proprio mestiere e sospetta delle promesse facili.</p>
+
+      <p>Il lessico è quello di Humai Studio: italiano colto asciutto, niente grida, parole come <em>Comunità</em>, <em>mestiere</em>, <em>custodire</em>, <em>Sprint</em>, <em>Pathway</em> usate per quello che significano. Quando la legge usa termini tecnici (<em>deployer, provider, FRIA, DPIA</em>), li teniamo. Quando il mercato usa termini vuoti (<em>trasformazione digitale, AI etica, ecosistema</em>), non li teniamo.</p>
+    </section>
+
+    <!-- 02 LEGGE -->
+    <section class="page" id="legge">
+      <div class="page-num">02 · Cornice</div>
+      <h1>Cosa dice la <span class="accent">legge</span></h1>
+      <p class="lead">Il Regolamento (UE) 2024/1689 in essenza. Cento articoli, tredici allegati, una sola idea organizzativa: classificare per rischio.</p>
+
+      <h2>L'AI Act in tre paragrafi</h2>
+      <p>Il <strong>Regolamento (UE) 2024/1689</strong> — pubblicato in Gazzetta Ufficiale dell'Unione il 12 luglio 2024, in vigore dal 1° agosto 2024 — è il primo quadro normativo orizzontale al mondo sull'intelligenza artificiale. Si applica a chiunque immetta sul mercato dell'Unione, metta in servizio o utilizzi sistemi di AI, indipendentemente da dove abbia sede legale. È un regolamento, non una direttiva: si applica direttamente, senza recepimento nazionale.</p>
+
+      <p>La sua logica è semplice: <strong>i sistemi di AI non sono tutti uguali e non vanno regolati tutti allo stesso modo</strong>. Alcuni sono vietati perché incompatibili con i diritti fondamentali. Alcuni sono ad alto rischio e richiedono presidi forti. Alcuni hanno rischio limitato e richiedono solo trasparenza. Tutti gli altri restano liberi. La maggior parte delle aziende italiane lavorerà con sistemi a rischio limitato o minimo. Ma <em>quasi tutte</em> ne avranno almeno uno ad alto rischio nei processi HR o nei servizi essenziali, e questo cambia il quadro.</p>
+
+      <p>L'AI Act è composto da <strong>113 articoli organizzati in 13 capi</strong> e da <strong>13 allegati</strong>. Gli articoli definiscono i soggetti, le pratiche vietate, gli obblighi per i sistemi ad alto rischio, gli obblighi di trasparenza, la governance dei modelli di AI generale, le sanzioni. Gli allegati elencano: i settori già regolati a cui si applica anche l'AI Act (Annex I), gli otto ambiti di alto rischio per uso finale (Annex III), i requisiti tecnici di conformità, la documentazione richiesta, la dichiarazione UE di conformità.</p>
+
+      <h2>Macro-aree del regolamento</h2>
+      <table>
+        <tr><th>Capo</th><th>Articoli</th><th>Cosa contiene</th></tr>
+        <tr><td>I · Disposizioni generali</td><td>Art. 1–<a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_4" target="_blank" rel="noopener" class="articolo-link">Art. 4 — Alfabetizzazione in materia di IA</a></td><td>Oggetto, ambito, definizioni, alfabetizzazione AI</td></tr>
+        <tr><td>II · Pratiche vietate</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_5" target="_blank" rel="noopener" class="articolo-link">Art. 5 — Pratiche di IA vietate</a></td><td>Otto pratiche di AI vietate sul territorio UE</td></tr>
+        <tr><td>III · Sistemi ad alto rischio</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_6" target="_blank" rel="noopener" class="articolo-link">Art. 6 — Regole di classificazione per i sistemi di IA ad alto rischio</a>–49</td><td>Classificazione, requisiti tecnici, obblighi per provider/deployer</td></tr>
+        <tr><td>IV · Obblighi di trasparenza</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link">Art. 50 — Obblighi di trasparenza per fornitori e deployer di determinati sistemi di IA</a></td><td>Chatbot, deepfake, contenuti generati, riconoscimento emozioni</td></tr>
+        <tr><td>V · AI di uso generale (GPAI)</td><td>Art. 51–56</td><td>Obblighi sui modelli fondazionali</td></tr>
+        <tr><td>VI · Misure a sostegno innovazione</td><td>Art. 57–63</td><td>Sandbox regolatori, test in condizioni reali</td></tr>
+        <tr><td>VII · Governance</td><td>Art. 64–70</td><td>AI Office, AI Board, autorità nazionali</td></tr>
+        <tr><td>VIII · Banca dati UE</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_71" target="_blank" rel="noopener" class="articolo-link">Art. 71 — Banca dati dell'UE per i sistemi di IA ad alto rischio</a></td><td>Registrazione sistemi alto rischio</td></tr>
+        <tr><td>IX · Monitoraggio post-mercato</td><td>Art. 72–73</td><td>Segnalazione incidenti gravi</td></tr>
+        <tr><td>X · Codici di condotta</td><td>Art. 74–82</td><td>Vigilanza del mercato</td></tr>
+        <tr><td>XII · Sanzioni</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_99" target="_blank" rel="noopener" class="articolo-link">Art. 99 — Sanzioni</a></td><td>Fino a 35M€ o 7% del fatturato mondiale</td></tr>
+      </table>
+
+      <h2>Articoli da conoscere a memoria</h2>
+      <ul>
+        <li><strong>Art. 3</strong> · Definizioni — 68 definizioni che fissano il vocabolario operativo del Regolamento. La definizione di <em>sistema di AI</em> al punto 1 è la porta d'ingresso di tutto il resto.</li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_4" target="_blank" rel="noopener" class="articolo-link">Art. 4 — Alfabetizzazione in materia di IA</a> — obbligo per fornitori e deployer di assicurare competenze adeguate del personale. <strong>In vigore dal 2 febbraio 2025</strong>. Pochi se ne sono accorti.</li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_5" target="_blank" rel="noopener" class="articolo-link">Art. 5 — Pratiche di IA vietate</a> — otto categorie chiuse. Sanzione massima fino a 35M€ o 7% del fatturato mondiale.</li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_6" target="_blank" rel="noopener" class="articolo-link">Art. 6 — Regole di classificazione per i sistemi di IA ad alto rischio</a> — è qui che si decide se un sistema ricade nell'<a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_III" target="_blank" rel="noopener" class="articolo-link">Allegato III — Sistemi di IA ad alto rischio</a>. Il par. 3, introdotto in fase emendamenti, è la <em>deroga PMI</em>.</li>
+        <li><strong>Art. 9–15</strong> · Requisiti tecnici — <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_9" target="_blank" rel="noopener" class="articolo-link">Art. 9 — Sistema di gestione dei rischi</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_10" target="_blank" rel="noopener" class="articolo-link">Art. 10 — Dati e governance dei dati</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_11" target="_blank" rel="noopener" class="articolo-link">Art. 11 — Documentazione tecnica</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_12" target="_blank" rel="noopener" class="articolo-link">Art. 12 — Conservazione delle registrazioni</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_13" target="_blank" rel="noopener" class="articolo-link">Art. 13 — Trasparenza e fornitura di informazioni ai deployer</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_14" target="_blank" rel="noopener" class="articolo-link">Art. 14 — Sorveglianza umana</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_15" target="_blank" rel="noopener" class="articolo-link">Art. 15 — Accuratezza, robustezza e cibersicurezza</a>.</li>
+        <li><strong>Art. 26–27</strong> · Obblighi del deployer — chi mette in servizio o utilizza un sistema ad alto rischio nell'UE. L'<a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_27" target="_blank" rel="noopener" class="articolo-link">Art. 27 — Valutazione dell'impatto sui diritti fondamentali (FRIA)</a> introduce la FRIA per certe categorie di deployer.</li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link">Art. 50 — Obblighi di trasparenza per fornitori e deployer di determinati sistemi di IA</a> — per sistemi a rischio limitato. <strong>In vigore dal 2 agosto 2026.</strong></li>
+        <li><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_99" target="_blank" rel="noopener" class="articolo-link">Art. 99 — Sanzioni</a> — tre fasce: 35M€/7% (pratiche vietate), 15M€/3% (obblighi alto rischio e GPAI), 7,5M€/1% (informazioni inesatte alle autorità).</li>
+      </ul>
+      <p style="font-size:14px; color:#555; margin-top:14px;">Riferimenti anche a: <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_17" target="_blank" rel="noopener" class="articolo-link">Art. 17 — Sistema di gestione della qualità</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_43" target="_blank" rel="noopener" class="articolo-link">Art. 43 — Valutazione della conformità</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_I" target="_blank" rel="noopener" class="articolo-link">Allegato I — Elenco della normativa di armonizzazione dell'Unione</a>, <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_IV" target="_blank" rel="noopener" class="articolo-link">Allegato IV — Documentazione tecnica</a>.</p>
+
+      <h2>A chi si applica · i quattro soggetti</h2>
+      <p>L'AI Act distingue quattro ruoli, ognuno con obblighi specifici. Quasi tutti i clienti che incontreremo sono <em>deployer</em>: usano sistemi AI sviluppati da terzi nei propri processi interni. Questo cambia molto.</p>
+      <table>
+        <tr><th>Soggetto</th><th>Definizione</th><th>Esempio tipico PMI</th></tr>
+        <tr><td><strong>Fornitore</strong> (<em>provider</em>)</td><td>Chi sviluppa o fa sviluppare un sistema AI e lo immette sul mercato con il proprio nome o marchio</td><td>SaaS italiana che vende uno screening CV proprio</td></tr>
+        <tr><td><strong>Importatore</strong></td><td>Chi immette sul mercato UE un sistema AI prodotto fuori UE</td><td>Distributore IT che porta in Italia un tool USA</td></tr>
+        <tr><td><strong>Distributore</strong></td><td>Chi mette a disposizione un sistema AI senza modificarne le caratteristiche essenziali</td><td>Rivenditore di licenze software AI</td></tr>
+        <tr><td class="hi"><strong>Deployer</strong> (<em>utilizzatore</em>)</td><td class="hi">Persona fisica o giuridica che usa un sistema AI sotto la propria responsabilità nel corso di un'attività professionale</td><td class="hi">PMI che usa Workday/HiBob per HR, ChatGPT per il marketing, Salesforce Einstein nel CRM</td></tr>
+      </table>
+
+      <div class="info-banner">
+        <p><strong>Implicazione operativa</strong>: la maggior parte delle imprese italiane è <em>deployer</em>. Non sviluppa AI, la usa. Ma l'Art. 26 elenca otto obblighi specifici per il deployer di sistemi ad alto rischio, e l'Art. 27 aggiunge la FRIA. La <em>compliance del deployer</em> è il mercato in cui ci muoviamo.</p>
+      </div>
+    </section>
+
+    <!-- 03 DATE -->
+    <section class="page" id="date">
+      <div class="page-num">03 · Cornice</div>
+      <h1>Le date <span class="accent">critiche</span></h1>
+      <p class="lead">Timeline post Digital Omnibus del 7 maggio 2026. Cosa scade quando, cosa è cambiato, cosa significa per noi.</p>
+
+      <div class="info-banner">
+        <p><strong>Il Digital Omnibus del 7 maggio 2026 ha cambiato lo schema.</strong> La Commissione ha proposto un differimento delle scadenze più impegnative — Art. 50 trasparenza, Annex III alto rischio, sistemi pre-esistenti — di sei-dodici mesi rispetto al calendario originario, per dare al mercato il tempo di prepararsi. La proposta è in adozione: nei nostri materiali la trattiamo come <em>schema operativo</em>, segnalando dove resta provvisoria.</p>
+      </div>
+
+      <h2>Timeline integrale</h2>
+      <table>
+        <tr><th>Data</th><th>Cosa entra in applicazione</th><th>Rilevanza per PMI deployer</th></tr>
+        <tr><td>1 ago 2024</td><td>Entrata in vigore del Regolamento</td><td>nessuna immediata</td></tr>
+        <tr><td>2 feb 2025</td><td><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_4" target="_blank" rel="noopener" class="articolo-link">Art. 4 — Alfabetizzazione in materia di IA</a> · obbligo formazione personale<br><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_5" target="_blank" rel="noopener" class="articolo-link">Art. 5 — Pratiche di IA vietate</a> · otto pratiche bandite</td><td>già in vigore — pochi se ne sono accorti</td></tr>
+        <tr><td>2 ago 2025</td><td>Art. 51–56 · obblighi GPAI provider · governance, AI Office, sanzioni</td><td>solo provider di modelli fondazionali</td></tr>
+        <tr><td class="hi">2 ago 2026</td><td class="hi"><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link">Art. 50 — Obblighi di trasparenza per fornitori e deployer di determinati sistemi di IA</a> (chatbot, deepfake, contenuti AI, riconoscimento emozioni)<br><strong>Art. 26 · obblighi deployer alto rischio</strong> per i nuovi sistemi messi in servizio dopo questa data</td><td class="hi">★ data più rilevante per la nostra prima ondata di clienti</td></tr>
+        <tr><td>2 ago 2027</td><td>Provider GPAI · scadenza migrazione per modelli già sul mercato all'ago 2025</td><td>indiretta — i nostri clienti useranno questi modelli</td></tr>
+        <tr><td class="hi">2 dic 2027</td><td class="hi"><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_III" target="_blank" rel="noopener" class="articolo-link">Allegato III — Sistemi di IA ad alto rischio</a> per uso finale · piena applicazione (post Digital Omnibus, era 2 ago 2026)</td><td class="hi">★ la finestra principale della nostra offerta Sprint</td></tr>
+        <tr><td class="hi">2 ago 2028</td><td class="hi"><a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_I" target="_blank" rel="noopener" class="articolo-link">Allegato I — Elenco della normativa di armonizzazione dell'Unione</a> · sistemi ad alto rischio settoriali · piena applicazione</td><td class="hi">★ rilevante per dispositivi medici, automotive, macchinari</td></tr>
+        <tr><td>2 ago 2029</td><td>Sistemi alto rischio già in uso da autorità pubbliche prima dell'agosto 2026 · obbligo di adeguamento</td><td>pubblica amministrazione, sanità pubblica</td></tr>
+        <tr><td>2 ago 2030</td><td>Sistemi alto rischio già in uso da soggetti privati prima dell'agosto 2026 · obbligo di adeguamento (post Digital Omnibus)</td><td>la coda lunga del legacy privato</td></tr>
+      </table>
+
+      <h2>Le tre date che decidono la finestra</h2>
+
+      <div class="annex-card focus">
+        <div class="num">2 agosto 2026 · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link" style="color:var(--terracotta);">Art. 50 — Obblighi di trasparenza</a></div>
+        <h3>La prima scadenza visibile al cliente medio</h3>
+        <p>Chatbot, sistemi generativi, deepfake, riconoscimento emozioni, categorizzazione biometrica. Tutte le PMI italiane che hanno un chatbot sul sito o usano un sistema generativo nel marketing devono dichiarare che l'interazione è con un'AI. È la scadenza più semplice da spiegare e quella che muove più clienti a chiamare per la prima volta.</p>
+        <div class="mapping">D1 · Mappa dei Sistemi AI + D8 · Manuale Trasparenza per chiunque abbia chatbot o deepfake nei processi</div>
+      </div>
+
+      <div class="annex-card focus">
+        <div class="num">2 dicembre 2027 · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_III" target="_blank" rel="noopener" class="articolo-link" style="color:var(--terracotta);">Allegato III — alto rischio uso finale</a></div>
+        <h3>La scadenza dove sta il valore della consulenza</h3>
+        <p>HR screening, scoring credito, servizi essenziali, istruzione, biometria, infrastrutture critiche, forze dell'ordine, migrazione-asilo. Otto ambiti, sedici mesi di finestra da oggi. <strong>Quasi tutte le PMI italiane sopra i cinquanta dipendenti</strong> hanno almeno un sistema HR nell'Annex III punto 4. La compliance qui non è una checkbox: è progettazione di processo.</p>
+        <div class="mapping">D2 → D8 · l'intero Sprint AI Act Compliance vive su questa data</div>
+      </div>
+
+      <div class="annex-card focus">
+        <div class="num">2 agosto 2028 · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_I" target="_blank" rel="noopener" class="articolo-link" style="color:var(--terracotta);">Allegato I — alto rischio settoriale</a></div>
+        <h3>La scadenza dei comparti regolati</h3>
+        <p>Dispositivi medici, macchinari industriali, automotive, navale, aviazione, giocattoli. Qui l'AI Act si sovrappone alle normative settoriali esistenti (MDR, regolamento macchine, omologazione veicoli). La compliance richiede integrazione con organismi notificati e marcatura CE. Mercato distinto dal nostro core, ma intercettabile via partnership con OdC.</p>
+        <div class="mapping">Mercato secondario · partnership con CSQA, RINA, Bureau Veritas</div>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>Cosa cambia per noi · panic window vs vantaggio competitivo</strong><br>Senza Digital Omnibus, la panic window si sarebbe addensata sul 2 agosto 2026 — quattordici mesi da oggi, troppo pochi per costruire posizione. Con Digital Omnibus, la finestra principale si sposta al <em>2 dicembre 2027</em>: <strong>diciotto mesi pieni di costruzione, pilot, riferimenti, prima dell'ondata</strong>. La finestra Art. 50 di agosto 2026 resta come <em>porta di ingresso</em> a basso impegno (chatbot, generativi) per acquisire i primi clienti.</p>
+      </div>
+    </section>
+
+    <!-- 04 RISCHI -->
+    <section class="page" id="rischi">
+      <div class="page-num">04 · Categorie</div>
+      <h1>Le quattro categorie di <span class="accent">rischio</span></h1>
+      <p class="lead">Il principio cardine dell'AI Act è uno solo: classificare per rischio. Quattro categorie, quattro regimi, quattro sanzioni diverse.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card proibite">
+          <h4>Proibite · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_5" target="_blank" rel="noopener" class="articolo-link" style="color:var(--latte); border-bottom-color:var(--latte);">Art. 5 — Pratiche di IA vietate</a></h4>
+          <div class="meta">RISCHIO INACCETTABILE · <strong>VIETATE SUL TERRITORIO UE</strong></div>
+          <p>Otto pratiche di AI vietate per la loro incompatibilità con i diritti fondamentali. Manipolazione subliminale, social scoring, sfruttamento di vulnerabilità, polizia predittiva basata solo su profili, riconoscimento emozioni in lavoro e istruzione, scraping massivo di volti, identificazione biometrica remota in tempo reale in spazi pubblici (salvo eccezioni), categorizzazione biometrica per dedurre orientamento, fede, opinioni.</p>
+          <div class="sanzione">SANZIONE · fino a 35M€ o 7% del fatturato mondiale annuo</div>
+          <p style="color:#ddd;">Cosa dobbiamo sapere · le pratiche vietate sembrano lontane dalla PMI italiana. Non lo sono. Esempi reali: un retailer che usa riconoscimento emozioni nei camerini, una HR che applica scoring di affidabilità ai dipendenti, un fornitore di software per scuole che inferisce stati emotivi degli studenti. <strong>Il primo deliverable D1 della Mappa dei Sistemi serve proprio a far emergere queste pratiche prima che lo faccia un'autorità.</strong></p>
+        </div>
+
+        <div class="risk-card alto">
+          <h4>Alto rischio · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_6" target="_blank" rel="noopener" class="articolo-link">Art. 6</a> + <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_I" target="_blank" rel="noopener" class="articolo-link">Allegato I</a> + <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_III" target="_blank" rel="noopener" class="articolo-link">Allegato III</a></h4>
+          <div class="meta">CONFORMITÀ DOCUMENTATA · OBBLIGHI TECNICI E DI GOVERNANCE</div>
+          <p>Sistemi che possono incidere significativamente su salute, sicurezza, diritti fondamentali. Due categorie: <strong>Annex I</strong> (sistemi che sono già componenti di sicurezza di prodotti regolati — dispositivi medici, macchine, veicoli) e <strong>Annex III</strong> (otto ambiti di uso finale, dalla biometria alla migrazione). I requisiti tecnici sono fissati negli articoli 9-15: gestione del rischio, qualità dei dati, documentazione, log, trasparenza, sorveglianza umana, accuratezza-robustezza-sicurezza informatica.</p>
+          <div class="sanzione">SANZIONE · fino a 15M€ o 3% del fatturato mondiale annuo</div>
+          <p>Cosa dobbiamo sapere · <strong>è il nostro mercato principale</strong>. La PMI italiana sopra i cinquanta dipendenti ha quasi certamente un sistema HR o di scoring nel perimetro Annex III. La compliance richiede inventario, classificazione, sistema di gestione del rischio, documentazione tecnica, FRIA dove dovuta, sorveglianza umana progettata, accordi con i provider.</p>
+        </div>
+
+        <div class="risk-card limitato">
+          <h4>Rischio limitato · <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link">Art. 50 — Obblighi di trasparenza</a></h4>
+          <div class="meta">OBBLIGHI DI TRASPARENZA · INFORMAZIONE ALL'UTENTE</div>
+          <p>Sistemi che interagiscono con persone fisiche, generano o manipolano contenuti, riconoscono emozioni, categorizzano biometricamente. Non sono pericolosi in sé — diventano problematici se l'utente non sa di interagire con un'AI o di vedere un contenuto generato. Quattro obblighi: dichiarare l'interazione con AI, marcare contenuti generati, informare di sistemi di riconoscimento emozioni, dichiarare deepfake.</p>
+          <div class="sanzione">SANZIONE · indiretta · violazione Art. 50 è violazione obblighi alto rischio se il sistema lo è</div>
+          <p>Cosa dobbiamo sapere · è la <strong>porta di ingresso più semplice</strong>. Quasi ogni PMI italiana ha già un chatbot sul sito, usa contenuti generati nel marketing, ha applicazioni vocali. <strong>Lo Sprint Trasparenza è il nostro prodotto entry-level da €5k-€7k</strong>: 5 giorni di lavoro, deliverable concreto, conformità messa nero su bianco entro il 2 agosto 2026.</p>
+        </div>
+
+        <div class="risk-card minimo">
+          <h4>Rischio minimo · libero</h4>
+          <div class="meta">NESSUN OBBLIGO · ADESIONE VOLONTARIA A CODICI DI CONDOTTA</div>
+          <p>Tutti i sistemi AI che non rientrano nelle tre categorie precedenti. Spam filter, traduttori automatici, sistemi di raccomandazione di prodotti consumer, AI nei videogiochi, ottimizzatori logistici. <strong>Probabilmente il 90% dei sistemi AI in uso oggi nel mondo.</strong></p>
+          <div class="sanzione">SANZIONE · nessuna · l'Art. 95 invita all'adesione volontaria a codici</div>
+          <p>Cosa dobbiamo sapere · una parte sostanziale dei sistemi AI usati dalle PMI italiane resta libera. <strong>Non vogliamo creare angoscia su sistemi che la legge ignora</strong>. La nostra Mappa dei Sistemi distingue chiaramente cosa è rilevante e cosa no — e questa onestà è parte del nostro posizionamento.</p>
+        </div>
+      </div>
+
+      <h2>Una nota sulla distinzione Annex I / Annex III</h2>
+      <p>I sistemi <strong>Annex I</strong> sono componenti di sicurezza di prodotti già regolati da normative settoriali UE (regolamento dispositivi medici, regolamento macchine, omologazione veicoli). Per loro l'AI Act si integra con la normativa esistente: la valutazione di conformità passa per gli organismi notificati di settore. Mercato distinto, partnership necessarie (CSQA, RINA, Bureau Veritas).</p>
+      <p>I sistemi <strong>Annex III</strong> sono <em>standalone</em>: otto ambiti di uso finale (biometria, infrastrutture critiche, istruzione, occupazione, servizi essenziali, forze dell'ordine, migrazione, giustizia). La conformità si fa con valutazione interna salvo eccezioni. <strong>È il perimetro dove la PMI italiana ha più probabilità di trovarsi — soprattutto sui punti 4 (occupazione) e 5 (servizi essenziali).</strong></p>
+    </section>
+
+    <!-- 05 ANNEX III -->
+    <section class="page" id="annex">
+      <div class="page-num">05 · Categorie</div>
+      <h1>Annex III · gli otto <span class="accent">ambiti</span></h1>
+      <p class="lead">Otto categorie di sistemi AI ad alto rischio per uso finale. Mappate sui nostri otto deliverable D1-D8 dello Sprint AI Act Compliance.</p>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 1</div>
+        <h3>Biometria</h3>
+        <p><strong>Definizione</strong> · sistemi di identificazione biometrica remota (non vietata dall'Art. 5), sistemi di categorizzazione biometrica per inferire attributi sensibili autorizzati, sistemi di riconoscimento emozioni in contesti non vietati.</p>
+        <p><strong>Sistemi tipici</strong> · riconoscimento facciale per controllo accessi, biometria comportamentale per autenticazione, analisi vocale per call center, riconoscimento emozioni in medicina e ricerca.</p>
+        <p><strong>Esempi PMI italiane</strong> · industrie con controllo accessi biometrico avanzato, call center che analizzano tono di voce per scoring soddisfazione, cliniche private con riconoscimento facciale all'ingresso.</p>
+        <div class="mapping">D1 (Mappa) → D2 (Classificazione) → D7 (FRIA quando deployer pubblico)</div>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 2</div>
+        <h3>Infrastrutture critiche</h3>
+        <p><strong>Definizione</strong> · sistemi AI usati come componenti di sicurezza nella gestione e nel funzionamento di infrastrutture digitali critiche, traffico stradale, fornitura di acqua, gas, riscaldamento, elettricità.</p>
+        <p><strong>Sistemi tipici</strong> · monitoraggio reti elettriche, ottimizzazione carichi acqua e gas, gestione traffico, sicurezza data center critici.</p>
+        <p><strong>Esempi PMI italiane</strong> · utility locali (acqua, gas, elettricità), gestori di mobilità urbana, data center regionali.</p>
+        <div class="mapping">Mercato ridotto per PMI · alta concentrazione di soggetti pubblici / partecipati</div>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 3</div>
+        <h3>Istruzione e formazione professionale</h3>
+        <p><strong>Definizione</strong> · sistemi AI per ammissioni, valutazioni, monitoraggio dei comportamenti durante test, rilevazione di proibite (cheating). Include la formazione professionale.</p>
+        <p><strong>Sistemi tipici</strong> · piattaforme adaptive learning, sistemi anti-cheating per esami online, scoring per ammissioni a percorsi formativi, AI tutor.</p>
+        <p><strong>Esempi PMI italiane</strong> · scuole private, business school, enti di formazione professionale regionale, ITS, accademie aziendali, piattaforme di e-learning B2B.</p>
+        <div class="mapping">D1 → D2 → D5 (Documentazione tecnica)</div>
+      </div>
+
+      <div class="annex-card focus">
+        <div class="num">Annex III · 4 ★</div>
+        <h3>Occupazione e gestione lavoratori</h3>
+        <p><strong>Definizione</strong> · sistemi AI per recruiting, selezione, scoring candidati, decisioni su promozione e cessazione, allocazione di compiti, monitoraggio delle prestazioni.</p>
+        <p><strong>Sistemi tipici</strong> · screening automatico CV, video-interview con scoring algoritmico, performance management automatizzato, allocazione turni e task, surveillance produttività.</p>
+        <p><strong>Esempi PMI italiane</strong> · qualsiasi impresa sopra i cinquanta dipendenti che usa Workday, HiBob, Personio, Factorial, BambooHR per HR; piattaforme di video-interview (HireVue, Modern Hire); software performance management; software gestione turni con scoring.</p>
+        <div class="mapping">★ MERCATO PRINCIPALE · D1 → D2 → D3 (Policy) → D7 (FRIA quando carattere pubblico) → D8 (Manuale)</div>
+      </div>
+
+      <div class="annex-card focus">
+        <div class="num">Annex III · 5 ★</div>
+        <h3>Servizi essenziali pubblici e privati</h3>
+        <p><strong>Definizione</strong> · sistemi AI usati da autorità pubbliche o per loro conto nella valutazione di idoneità a benefici essenziali; sistemi di scoring credito e affidabilità creditizia (privati); sistemi di valutazione rischio e tariffazione in assicurazioni vita e salute; sistemi di triage emergenze pubbliche.</p>
+        <p><strong>Sistemi tipici</strong> · credit scoring algoritmico, antifrode bancaria con decisione automatica, tariffazione assicurativa AI-driven, scoring per benefit welfare.</p>
+        <p><strong>Esempi PMI italiane</strong> · banche regionali, BCC, finanziarie, intermediari assicurativi medi, broker che usano scoring per pricing, fintech italiane di lending.</p>
+        <div class="mapping">★ MERCATO PRINCIPALE · D1 → D2 → D3 → D5 → D6 (Sorveglianza umana) → D7 → D8</div>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 6</div>
+        <h3>Forze dell'ordine</h3>
+        <p><strong>Definizione</strong> · sistemi AI usati da autorità per la valutazione del rischio di reato individuale, analisi di prove, profilazione di persone fisiche nell'investigazione, identificazione biometrica in contesti di indagine.</p>
+        <p><strong>Esempi PMI italiane</strong> · mercato secondario · fornitori di tecnologie per forze di polizia (raro), servizi di sicurezza privata con tecnologia avanzata.</p>
+        <div class="mapping">Mercato marginale per Humai Studio · vincoli di clientela pubblica</div>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 7</div>
+        <h3>Migrazione, asilo, controllo frontiere</h3>
+        <p><strong>Definizione</strong> · sistemi AI usati da autorità competenti per la valutazione di richieste di asilo, visti, permessi di soggiorno; identificazione e categorizzazione di persone fisiche nei contesti di migrazione.</p>
+        <p><strong>Esempi PMI italiane</strong> · mercato di nicchia · ONG che operano nei flussi migratori con tecnologia di matching, consulenze immigrazione che usano AI.</p>
+        <div class="mapping">Mercato marginale</div>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Annex III · 8</div>
+        <h3>Amministrazione della giustizia e processi democratici</h3>
+        <p><strong>Definizione</strong> · sistemi AI usati nell'interpretazione di fatti o nell'applicazione del diritto a casi concreti; sistemi AI usati per influenzare l'esito di elezioni o il comportamento di voto.</p>
+        <p><strong>Esempi PMI italiane</strong> · studi legali medi che usano legal AI (Lexis+, Wolters Kluwer Genie), software per micro-targeting elettorale.</p>
+        <div class="mapping">Mercato secondario · partnership con studi legali strategici</div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Il nostro mercato in due righe</strong> · gli ambiti <strong>4 (occupazione)</strong> e <strong>5 (servizi essenziali)</strong> coprono la quasi totalità delle PMI italiane sopra i cinquanta dipendenti. Su questi due punti costruiamo lo Sprint AI Act Compliance standard. Gli altri sei ambiti vengono affrontati su misura quando si presenta il caso.</p>
+      </div>
+    </section>
+
+    <!-- 06 AUTORITA -->
+    <section class="page" id="autorita">
+      <div class="page-num">06 · Quadro</div>
+      <h1>Le autorità + i <span class="accent">provvedimenti recenti</span></h1>
+      <p class="lead">Chi controlla. Chi multa. Chi pubblica le linee guida. Stato dell'arte a giugno 2026.</p>
+
+      <h2>Le sei autorità da conoscere</h2>
+
+      <div class="auth-grid">
+        <div class="auth-card">
+          <h4>EU AI Office</h4>
+          <div class="meta">COMMISSIONE EUROPEA · DG CNECT · BRUXELLES</div>
+          <p>Istituito a febbraio 2024 dentro la DG CNECT. Vigila sui modelli GPAI, pubblica le linee guida orizzontali, coordina le autorità nazionali tramite l'AI Board. Pubblicato il <em>Code of Practice</em> per GPAI a luglio 2025 e la bozza di linee guida Art. 6 par. 3 il 19 maggio 2026 (vedi sezione 07).</p>
+        </div>
+        <div class="auth-card">
+          <h4>European AI Board</h4>
+          <div class="meta">RAPPRESENTANZE NAZIONALI · ORGANO DI COORDINAMENTO</div>
+          <p>Composto dai rappresentanti delle autorità nazionali (una per Stato membro). Funzione consultiva e di coordinamento. Pubblica pareri vincolanti su questioni di interpretazione del Regolamento.</p>
+        </div>
+        <div class="auth-card">
+          <h4>AgID — Agenzia per l'Italia Digitale</h4>
+          <div class="meta">ROMA · AUTORITÀ NAZIONALE DESIGNATA IT (BOZZA DDL)</div>
+          <p>Probabile autorità nazionale di vigilanza ai sensi dell'AI Act per l'Italia (DDL AI in itinere). Ha pubblicato le <em>Linee guida sull'integrazione DPIA e FRIA</em> (febbraio 2026) — primo documento di riferimento per le PMI italiane sulla valutazione di impatto integrata.</p>
+        </div>
+        <div class="auth-card">
+          <h4>ACN — Agenzia per la Cibersicurezza Nazionale</h4>
+          <div class="meta">ROMA · CIBERSICUREZZA SISTEMI AI</div>
+          <p>Competenza sulla sicurezza informatica dei sistemi AI ad alto rischio (Art. 15 del Regolamento). Lavora in coordinamento con AgID. Provvedimenti attesi nel secondo semestre 2026 sulla certificazione sicurezza dei sistemi alto rischio italiani.</p>
+        </div>
+        <div class="auth-card">
+          <h4>Garante Privacy</h4>
+          <div class="meta">ROMA · DATI PERSONALI NEI SISTEMI AI</div>
+          <p>Conserva la competenza generale sui trattamenti di dati personali nei sistemi AI ai sensi del GDPR. Ha pubblicato due provvedimenti decisivi nel 2026: linee guida AI (17 aprile 2026, docweb 10241537) e provvedimento deepfake (6 maggio 2026, docweb 10246345).</p>
+        </div>
+        <div class="auth-card">
+          <h4>Organismi notificati</h4>
+          <div class="meta">CSQA · RINA · BUREAU VERITAS · DNV · TÜV ITALIA</div>
+          <p>Soggetti accreditati per la valutazione di conformità dei sistemi Annex I (componenti di sicurezza di prodotti regolati). Per i sistemi Annex III standalone la valutazione è di norma <em>interna</em>, ma OdC come CSQA e RINA stanno aprendo schemi di certificazione volontaria ISO/IEC 42001 da abbinare alla conformità AI Act.</p>
+        </div>
+      </div>
+
+      <h2>Provvedimenti del 2026 da leggere a memoria</h2>
+
+      <div class="annex-card focus">
+        <div class="num">Garante Privacy · 17 aprile 2026 · docweb 10241537</div>
+        <h3>Linee guida sui trattamenti dati con sistemi AI</h3>
+        <p>Il Garante chiarisce come si applica il GDPR quando un trattamento di dati personali avviene tramite un sistema AI. Tre punti chiave: <strong>la base giuridica del trattamento deve coprire anche l'addestramento e il riuso degli output</strong>; il principio di minimizzazione (Art. 5 GDPR) si applica anche all'output generato; la valutazione DPIA deve includere, per sistemi alto rischio, una sezione equivalente alla FRIA dell'AI Act.</p>
+        <p><strong>Implicazione operativa</strong> · ogni nostro deliverable D4 (DPIA + FRIA integrate) deve seguire lo schema di questa linea guida. È un riferimento, non un suggerimento.</p>
+      </div>
+
+      <div class="annex-card focus">
+        <div class="num">Garante Privacy · 6 maggio 2026 · docweb 10246345</div>
+        <h3>Provvedimento sui deepfake e contenuti generati</h3>
+        <p>Il Garante interviene su un caso di deepfake politico e fissa principi che si applicano in modo orizzontale. Tre criteri: <strong>obbligo di marcatura visibile</strong> dei contenuti generati o manipolati che rappresentino persone reali; <strong>obbligo di base giuridica specifica</strong> per l'uso dell'immagine altrui in contenuti generativi; <strong>responsabilità solidale del provider del modello e del deployer</strong> che lo usa.</p>
+        <p><strong>Implicazione operativa</strong> · è il provvedimento che giustifica lo Sprint Trasparenza come prodotto autonomo. Tutte le aziende che usano contenuti generativi nel marketing devono adeguarsi entro il 2 agosto 2026.</p>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">AgID · febbraio 2026</div>
+        <h3>Linee guida integrazione DPIA e FRIA</h3>
+        <p>Prima della linea guida UE attesa per il 2027, AgID ha pubblicato uno schema operativo per integrare la valutazione d'impatto sulla protezione dei dati (DPIA, Art. 35 GDPR) con la valutazione d'impatto sui diritti fondamentali (FRIA, Art. 27 AI Act). Lo schema è in cinque sezioni e copre il caso più comune del deployer privato di sistemi Annex III.</p>
+        <p><strong>Implicazione operativa</strong> · è il template di base del nostro D4 (DPIA + FRIA integrate). Lo adottiamo come standard e lo dichiariamo apertamente nei materiali del cliente.</p>
+      </div>
+    </section>
+
+    <!-- 07 BOZZA UE -->
+    <section class="page" id="bozza">
+      <div class="page-num">07 · Quadro</div>
+      <h1>Bozza linee guida <span class="accent">Commissione UE</span> · 19 maggio 2026</h1>
+      <p class="lead">La Commissione ha pubblicato il 19 maggio 2026 la bozza delle linee guida sull'Art. 6 par. 3 e sulla classificazione dei sistemi alto rischio. Consultazione aperta fino al 23 giugno 2026 alle 22:00 CET.</p>
+
+      <h2>Cosa propone la bozza</h2>
+      <p>L'Art. 6 par. 3 — introdotto nella fase finale di trilogo — è la <strong>deroga PMI</strong>: un sistema che ricadrebbe in Annex III può <em>non</em> essere classificato come alto rischio se: (a) è destinato a svolgere un compito procedurale ristretto; (b) è destinato a migliorare il risultato di un'attività umana già completata; (c) è destinato a individuare schemi decisionali senza sostituire o influenzare la valutazione umana; (d) è destinato a svolgere un compito preparatorio per una valutazione rilevante.</p>
+
+      <p>La bozza del 19 maggio fornisce <strong>tre criteri interpretativi</strong> per applicare la deroga. <strong>Primo</strong>: il compito deve essere <em>tecnicamente</em> ristretto, non solo <em>commercialmente</em>. Un CV screener che filtra per parole chiave è ristretto; un CV screener che assegna uno score complessivo non lo è. <strong>Secondo</strong>: la differenza tra <em>supportare</em> e <em>sostituire</em> una decisione si misura sulla possibilità concreta che l'umano deviari dall'output del sistema. Se l'umano firma sempre il risultato senza poterlo cambiare, l'AI sostituisce. <strong>Terzo</strong>: la deroga si applica al sistema, non al deployer. Un sistema in deroga resta in deroga anche se usato da soggetti diversi.</p>
+
+      <h2>I tre scenari PMI italiana analizzati nella bozza</h2>
+
+      <div class="annex-card">
+        <div class="num">Scenario 1 · HR screening con scoring</div>
+        <h3>PMI di 180 dipendenti che usa Workday per pre-screening CV</h3>
+        <p>Il sistema assegna uno score di compatibilità da 0 a 100 per ogni candidato. L'HR vede lo score e decide chi convocare. La bozza considera questo caso <strong>non in deroga</strong>: lo score è influenzante anche se l'HR ha l'ultima parola — la valutazione umana è viziata dall'ancoraggio statistico. Resta sistema alto rischio Annex III · 4. Obbligo FRIA, sorveglianza umana progettata, formazione HR.</p>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Scenario 2 · Scoring credito di banca regionale</div>
+        <h3>BCC di territorio usa modello AI per pre-classificazione affidabilità credito</h3>
+        <p>Il sistema produce una classe di rischio (A, B, C, D) per ogni richiedente. La decisione finale è del comitato fidi. La bozza considera <strong>non in deroga</strong>: la classe di rischio è influenzante e il sistema sostituisce, di fatto, parte della valutazione di affidabilità. Resta alto rischio Annex III · 5. Obbligo FRIA, log delle decisioni, sorveglianza umana effettiva (non formale).</p>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">Scenario 3 · CRM marketing con segmentazione</div>
+        <h3>PMI moda usa Salesforce Einstein per segmentazione clienti e suggerimento campagne</h3>
+        <p>Il sistema segmenta i clienti per propensione di acquisto e suggerisce le campagne di re-engagement. Non incide su benefit, lavoro, credito o servizi essenziali. La bozza considera questo caso <strong>fuori Annex III</strong> in radice: non è una questione di deroga, è proprio un sistema di rischio limitato/minimo. Obblighi solo di trasparenza ex Art. 50 se include comunicazioni generative.</p>
+      </div>
+
+      <h2>La consultazione</h2>
+      <p>La consultazione pubblica è aperta sul portale <em>Have Your Say</em> della Commissione fino al <strong>23 giugno 2026 alle 22:00 CET</strong>. Possono partecipare cittadini, imprese, associazioni di categoria, studi legali, autorità nazionali. Ogni contributo è pubblicato (salvo richiesta di riservatezza) e citato nel rapporto finale.</p>
+
+      <div class="info-banner">
+        <p><strong>Possiamo (e dobbiamo) partecipare alla consultazione.</strong> Le nostre <em>sette osservazioni di posizionamento</em> sono pronte (vedi <code>04_POSIZIONAMENTO/01_osservazioni_consultazione_UE_23giu2026.md</code>). Sono in italiano, sobrie, con riferimenti alla letteratura. Partecipare significa: (a) firma Humai Studio sul rapporto finale UE — uno dei rarissimi soggetti italiani di consulenza AI a comparire; (b) tracciabilità di posizione presso AgID, ACN, Garante; (c) base di legittimità per i materiali di comunicazione successivi.</p>
+      </div>
+
+      <h2>Le sette osservazioni in sintesi</h2>
+      <ul>
+        <li><strong>1 · Sul criterio "tecnicamente ristretto"</strong> · chiediamo una definizione più operativa che distingua tra compiti procedurali e compiti valutativi.</li>
+        <li><strong>2 · Sull'ancoraggio statistico</strong> · sosteniamo il criterio della bozza: se lo score ancora la decisione umana, il sistema non è in deroga.</li>
+        <li><strong>3 · Sui sistemi multipli</strong> · chiediamo chiarezza su come si applica la deroga quando il sistema è composto di moduli, alcuni in deroga altri no.</li>
+        <li><strong>4 · Sulla formazione del personale</strong> · proponiamo una soglia minima di ore di formazione AI literacy proporzionata alla dimensione del deployer.</li>
+        <li><strong>5 · Sulla FRIA</strong> · proponiamo lo schema integrato DPIA + FRIA di AgID come template europeo di riferimento per PMI.</li>
+        <li><strong>6 · Sul sandbox regolatorio</strong> · chiediamo che AgID istituisca al più presto un sandbox nazionale Art. 57.</li>
+        <li><strong>7 · Sul codice di condotta volontario</strong> · ci dichiariamo disponibili a contribuire alla redazione di un codice italiano per la consulenza AI compliance.</li>
+      </ul>
+    </section>
+
+    <!-- 08 OPPORTUNITA -->
+    <section class="page" id="opportunita">
+      <div class="page-num">08 · Quadro</div>
+      <h1>Le opportunità per le <span class="accent">imprese</span></h1>
+      <p class="lead">Non solo la paura della sanzione. Cinque opportunità reali — e tre leve commerciali nuove emerse dopo il Digital Omnibus.</p>
+
+      <div class="opp-card">
+        <div class="num">OPPORTUNITÀ 01</div>
+        <h4>Voucher MIMIT 2026 · fino a 40.000 € a fondo perduto</h4>
+        <p>Il bando MIMIT 2026 per la transizione digitale delle PMI include una linea dedicata <strong>AI &amp; compliance</strong>: voucher fino a 40.000 € a fondo perduto (copertura tipica 50-70% delle spese ammissibili) per consulenza, formazione, software e adeguamenti AI Act. <strong>Il bando finanzia interamente lo Sprint AI Act Compliance Tier Standard nel caso di PMI con i requisiti.</strong> La consulenza Humai Studio è ammissibile come spesa.</p>
+        <p>Apertura sportello prevista settembre 2026, finestra di sei mesi, valutazione a sportello. Modulistica da preparare nei mesi estivi.</p>
+      </div>
+
+      <div class="opp-card">
+        <div class="num">OPPORTUNITÀ 02</div>
+        <h4>Credito d'imposta Industria 4.0 + Transizione 5.0</h4>
+        <p>Le spese di consulenza per AI Act compliance sono ammesse al credito d'imposta Transizione 5.0 quando integrate in un progetto di riduzione consumi energetici o di sostenibilità. Il credito copre fino al 35% delle spese ammissibili (fascia base) e fino al 45% (fascia maggiore investimento). <strong>Combinazione con voucher MIMIT possibile se le spese non sono sovrapposte.</strong></p>
+      </div>
+
+      <div class="opp-card">
+        <div class="num">OPPORTUNITÀ 03</div>
+        <h4>Vantaggio competitivo · quattordici mesi sull'Annex III</h4>
+        <p>La data Annex III è 2 dicembre 2027. Chi parte oggi ha quattordici mesi pieni per costruire un sistema di compliance che funziona, testare, iterare, formare. Chi parte a settembre 2027 affronterà tutto sotto pressione, pagando i consulenti il doppio per metà del lavoro. <strong>L'investimento di oggi non è una spesa di compliance — è un investimento in vantaggio temporale.</strong></p>
+      </div>
+
+      <div class="opp-card">
+        <div class="num">OPPORTUNITÀ 04</div>
+        <h4>Cliente enterprise come moltiplicatore · la precondizione contrattuale</h4>
+        <p>I grandi clienti enterprise — banche, telco, GDO, gruppi industriali — stanno introducendo da Q4 2026 una <strong>clausola di precondizione contrattuale di AI Act readiness</strong> nei propri contratti di fornitura. Significa che la PMI fornitrice di servizi a un grande cliente deve attestare conformità AI Act per restare nei panel. Chi non si adegua, perde i contratti enterprise. La compliance diventa <em>condizione di permanenza nei mercati upstream</em>.</p>
+      </div>
+
+      <div class="opp-card">
+        <div class="num">OPPORTUNITÀ 05</div>
+        <h4>Posizionamento di mercato · prima del proprio settore</h4>
+        <p>La conformità AI Act dichiarata pubblicamente è un asset di posizionamento. <strong>Essere la prima banca regionale, la prima fintech italiana, il primo intermediario assicurativo del proprio territorio a dichiarare AI Act compliance è una posizione commerciale.</strong> Vale come campagna marketing — molto di più di una campagna marketing equivalente. Costa meno e dura di più.</p>
+      </div>
+
+      <h2>Tre leve commerciali nuove · post Digital Omnibus</h2>
+
+      <div class="annex-card">
+        <div class="num">LEVA 01</div>
+        <h3>Il "doppio cuscinetto temporale"</h3>
+        <p>Il Digital Omnibus ha creato due finestre distinte: <strong>agosto 2026 per la trasparenza, dicembre 2027 per l'alto rischio</strong>. La leva commerciale è offrire un percorso a due tappe: Sprint Trasparenza adesso (basso impegno, deliverable veloce), Sprint AI Act Compliance entro Q1 2027 (alto valore, finestra di costruzione). Più clienti entrano dal basso impegno e si convertono al pieno valore.</p>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">LEVA 02</div>
+        <h3>L'integrazione DPIA + FRIA come prodotto</h3>
+        <p>Le linee guida AgID del febbraio 2026 hanno fissato uno schema italiano per DPIA + FRIA integrate. <strong>Diventa un prodotto vendibile autonomamente</strong>: la PMI che ha già fatto la DPIA con il proprio DPO non rifà tutto, integra la sezione FRIA con noi. Vendita rapida, deliverable concreto, bassa frizione. Pricing 4-7k€, durata cinque-sette giornate.</p>
+      </div>
+
+      <div class="annex-card">
+        <div class="num">LEVA 03</div>
+        <h3>Il "pathway ISO/IEC 42001" come asset di durata</h3>
+        <p>La certificazione ISO/IEC 42001 (AI Management System, pubblicata fine 2023) è il binario complementare all'AI Act. Chi ottiene la certificazione 42001 ha presunzione di conformità su una parte degli obblighi AI Act. <strong>Vendiamo lo Sprint AI Act Compliance come fase 1 del Pathway ISO 42001</strong>: il cliente che vuole certificarsi nel 2027-2028 firma il retainer 30h per dodici mesi e arriva alla certificazione con un solo fornitore.</p>
+      </div>
+    </section>
+
+    <!-- 09 FONTI -->
+    <section class="page" id="fonti">
+      <div class="page-num">09 · Studio</div>
+      <h1>Le 60 fonti da <span class="accent">studiare</span></h1>
+      <p class="lead">Mappa organizzata per categoria e priorità. La base bibliografica del nostro mestiere — quello che leggiamo, quello che citiamo, quello su cui costruiamo i deliverable.</p>
+
+      <div class="fonti-cat">
+        <h3>1 · Normativa primaria europea</h3>
+        <div class="meta">★★★★★ · subito · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener" class="fonte-link">Regolamento (UE) 2024/1689 · AI Act · testo integrale</a> — GUUE L 1689/2024 del 12 luglio 2024 — <em>da leggere capo per capo</em></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#anx_1" target="_blank" rel="noopener" class="fonte-link">Allegato I · armonizzazione settoriale</a> — riferimento operativo</li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#anx_3" target="_blank" rel="noopener" class="fonte-link">Allegato III · otto ambiti alto rischio</a> — riferimento quotidiano</li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#anx_4" target="_blank" rel="noopener" class="fonte-link">Allegato IV · documentazione tecnica</a></li>
+          <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202401689" target="_blank" rel="noopener" class="fonte-link">Rettifiche al testo OJ L 202401689</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/policies/regulatory-framework-ai" target="_blank" rel="noopener" class="fonte-link">Codice di buone pratiche GPAI · AI Office</a> — versione 1.0 definitiva</li>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/library/commission-publishes-guidelines-ai-literacy" target="_blank" rel="noopener" class="fonte-link">Linee guida Art. 4 · AI Literacy · Commissione UE</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices" target="_blank" rel="noopener" class="fonte-link">Linee guida Art. 5 · pratiche proibite · Commissione UE</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/policies/regulatory-framework-ai" target="_blank" rel="noopener" class="fonte-link">Bozza linee guida 19 maggio 2026 · alto rischio</a> — consultazione aperta</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>2 · Normativa italiana</h3>
+        <div class="meta">★★★★★ · subito · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.gazzettaufficiale.it/eli/id/2025/09/10/25G00149/sg" target="_blank" rel="noopener" class="fonte-link">Legge 132/2025 · disposizioni AI</a> — pubblicata in GU</li>
+          <li><a href="https://www.gazzettaufficiale.it/eli/id/2022/07/29/22G00114/sg" target="_blank" rel="noopener" class="fonte-link">D.Lgs. 104/2022 · trasparenza algoritmi datore di lavoro</a></li>
+          <li><a href="https://www.agid.gov.it/" target="_blank" rel="noopener" class="fonte-link">AgID · Linee guida AI nella PA</a> — riferimento operativo per il pubblico</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>3 · Normativa europea collegata</h3>
+        <div class="meta">★★★★ · entro Q3 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener" class="fonte-link">GDPR · Reg. (UE) 2016/679</a> — base del rapporto con dati personali nei sistemi AI</li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" target="_blank" rel="noopener" class="fonte-link">Data Act · Reg. (UE) 2023/2854</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2022/868/oj" target="_blank" rel="noopener" class="fonte-link">Data Governance Act · Reg. (UE) 2022/868</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj" target="_blank" rel="noopener" class="fonte-link">Digital Services Act · Reg. (UE) 2022/2065</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener" class="fonte-link">NIS2 · Direttiva (UE) 2022/2555</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2017/745/oj" target="_blank" rel="noopener" class="fonte-link">MDR · Reg. (UE) 2017/745 · dispositivi medici</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>4 · Standard ISO/IEC</h3>
+        <div class="meta">★★★★ · entro Q3 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener" class="fonte-link">ISO/IEC 42001:2023 · AI Management System</a> — standard di gestione</li>
+          <li><a href="https://www.iso.org/standard/77304.html" target="_blank" rel="noopener" class="fonte-link">ISO/IEC 23894:2023 · Risk management per AI</a> — schema operativo</li>
+          <li><a href="https://www.iso.org/standard/81118.html" target="_blank" rel="noopener" class="fonte-link">ISO/IEC 5338:2023 · AI system lifecycle processes</a></li>
+          <li><a href="https://www.iso.org/standard/74296.html" target="_blank" rel="noopener" class="fonte-link">ISO/IEC 22989:2022 · Concetti e terminologia AI</a></li>
+          <li><a href="https://www.iso.org/standard/78507.html" target="_blank" rel="noopener" class="fonte-link">ISO/IEC 24368 · panoramica concetti etici AI</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>5 · Provvedimenti Garante Privacy</h3>
+        <div class="meta">★★★★ · entro Q3 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10241537" target="_blank" rel="noopener" class="fonte-link">Garante Privacy · 17 aprile 2026 · docweb 10241537</a> — linee guida AI &amp; GDPR</li>
+          <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10241943" target="_blank" rel="noopener" class="fonte-link">Garante Privacy · 17 aprile 2026 · docweb 10241943</a></li>
+          <li><a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10246345" target="_blank" rel="noopener" class="fonte-link">Garante Privacy · 6 maggio 2026 · docweb 10246345 · deepfake</a></li>
+          <li><a href="https://www.garanteprivacy.it/home/provvedimenti-normativa/provvedimenti" target="_blank" rel="noopener" class="fonte-link">Garante Privacy · pagina indice provvedimenti</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>6 · Università italiane</h3>
+        <div class="meta">★★★ · entro Q4 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.pok.polimi.it/course/view.php?id=229" target="_blank" rel="noopener" class="fonte-link">Polimi POK · AI Questioni legali</a> — MOOC gratuito</li>
+          <li><a href="https://www.pok.polimi.it/course/view.php?id=179" target="_blank" rel="noopener" class="fonte-link">Polimi POK · AI creatività</a> — MOOC</li>
+          <li><a href="https://www.polimi.it/en/education/specializing-masters-and-postgraduate-programmes/master-detail/445" target="_blank" rel="noopener" class="fonte-link">Polimi · Master AI nella PA</a></li>
+          <li><a href="https://www.gsom.polimi.it/course/ai-ambito-pubblico/" target="_blank" rel="noopener" class="fonte-link">Polimi GSoM · corso intensivo AI ambito pubblico</a></li>
+          <li><a href="https://www.cafoscarichallengeschool.it/formazione/ai-act-compliance-politiche-obiettivi-opportunita-e-rischi-associati-allintelligenza-artificiale-edizione-2026/" target="_blank" rel="noopener" class="fonte-link">Ca' Foscari Challenge School · AI Act Compliance 2026</a></li>
+          <li><a href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/Riferimenti-normativi-GenAI" target="_blank" rel="noopener" class="fonte-link">Unibo · riferimenti normativi GenAI</a></li>
+          <li><a href="https://thesis.unipd.it/handle/20.500.12608/89858" target="_blank" rel="noopener" class="fonte-link">Unipd · tesi DPIA-FRIA</a></li>
+          <li><a href="https://nexa.polito.it/" target="_blank" rel="noopener" class="fonte-link">Centro Nexa · Politecnico di Torino</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>7 · Studi legali italiani</h3>
+        <div class="meta">★★★ · entro Q4 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.belex.com" target="_blank" rel="noopener" class="fonte-link">BonelliErede</a> — DigiTax &amp; AI practice</li>
+          <li><a href="https://www.chiomenti.net" target="_blank" rel="noopener" class="fonte-link">Chiomenti</a> — TMT &amp; AI</li>
+          <li><a href="https://www.dlapiper.com/it-it" target="_blank" rel="noopener" class="fonte-link">DLA Piper Italia</a> — AI Act practice</li>
+          <li><a href="https://www.gop.it" target="_blank" rel="noopener" class="fonte-link">Gianni &amp; Origoni</a> — AI Compliance</li>
+          <li><a href="https://www.difesadautore.it/" target="_blank" rel="noopener" class="fonte-link">Studio Difesa Autore</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>8 · Riviste e blog di riferimento</h3>
+        <div class="meta">★★★ · entro Q4 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.rivistaitalianadiinformaticaediritto.it" target="_blank" rel="noopener" class="fonte-link">RIID · Rivista Italiana Informatica e Diritto</a></li>
+          <li><a href="https://www.nicfab.eu/en/posts/dpia-fria-ai-act/" target="_blank" rel="noopener" class="fonte-link">NicFab · Blog DPIA + FRIA AI Act</a></li>
+          <li><a href="https://www.federprivacy.org" target="_blank" rel="noopener" class="fonte-link">Federprivacy</a> — newsletter quotidiana</li>
+          <li><a href="https://privacyitaliana.com" target="_blank" rel="noopener" class="fonte-link">Privacy Italiana</a></li>
+          <li><a href="https://aipolicy.it" target="_blank" rel="noopener" class="fonte-link">aipolicy.it</a></li>
+          <li><a href="https://www.medialaws.eu" target="_blank" rel="noopener" class="fonte-link">MediaLaws</a></li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>9 · Associazioni e autorità di settore</h3>
+        <div class="meta">★★★ · entro Q4 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.anitec-assinform.it" target="_blank" rel="noopener" class="fonte-link">ANITEC-ASSINFORM</a> — associazione delle imprese ICT</li>
+          <li><a href="https://aixia.it" target="_blank" rel="noopener" class="fonte-link">AIxIA</a> — associazione italiana intelligenza artificiale</li>
+          <li><a href="https://www.confindustria.it" target="_blank" rel="noopener" class="fonte-link">Confindustria</a></li>
+          <li><a href="https://www.bancaditalia.it" target="_blank" rel="noopener" class="fonte-link">Banca d'Italia</a> — vigilanza AI in ambito bancario</li>
+          <li><a href="https://www.ivass.it" target="_blank" rel="noopener" class="fonte-link">IVASS</a> — vigilanza AI in ambito assicurativo</li>
+          <li><a href="https://www.aifa.gov.it" target="_blank" rel="noopener" class="fonte-link">AIFA</a> — agenzia farmaco · AI per dispositivi medici</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>10 · Big4 · consulenze · organismi di certificazione</h3>
+        <div class="meta">★★ · entro Q4 2026 · fonti cliccabili</div>
+        <ul>
+          <li><a href="https://www.deloitte.com/ce/en/issues/generative-ai/state-of-ai-in-enterprise.html" target="_blank" rel="noopener" class="fonte-link">Deloitte · State of AI in the Enterprise 2026</a></li>
+          <li><a href="https://www.csqa.it/it-it/certificazioni/information-technology/iso-42001" target="_blank" rel="noopener" class="fonte-link">CSQA · ISO 42001 in Italia</a></li>
+          <li><a href="https://www.csqa.it/it-it/press/csqa-rilascia-la-prima-certificazione-in-italia-accreditata-da-accredia-secondo-la-norma-iso-iec-420" target="_blank" rel="noopener" class="fonte-link">CSQA · prima certificazione ISO 42001 in Italia</a></li>
+          <li><a href="https://www.rina.org/it/iso-iec-42001" target="_blank" rel="noopener" class="fonte-link">RINA · schema ISO/IEC 42001</a></li>
+          <li><a href="https://scresources.rina.org/resources/Documents/ISO-42001-appendice.pdf" target="_blank" rel="noopener" class="fonte-link">RINA · appendice tecnica ISO 42001 (PDF)</a></li>
+        </ul>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Corsi aperti e gratuiti</strong> · Polimi POK ha aperto a maggio 2026 due corsi MOOC gratuiti in italiano: <em>AI Act per Imprese</em> (15 ore) e <em>FRIA: la valutazione di impatto</em> (8 ore). Ca' Foscari Challenge School ha aperto le iscrizioni al master executive <em>AI Compliance &amp; Governance</em> per ottobre 2026 (early bird entro fine luglio).</p>
+      </div>
+
+      <h2>09.X · Presentazioni, articoli e documenti operativi</h2>
+      <p>Estensione bibliografica con accesso diretto a pagine specifiche — guide settoriali, white paper, schede prodotto, tesi accademiche. Organizzata in quattro macro-categorie operative.</p>
+
+      <div class="fonti-cat">
+        <h3>A.1 · Articoli operativi italiani · aipolicy.it</h3>
+        <div class="meta">★★★★★ · blog tecnico-giuridico di riferimento</div>
+        <ul>
+          <li><a href="https://aipolicy.it/linee-guida-ai-act-alto-rischio-classificazione/" target="_blank" rel="noopener" class="fonte-link">Linee guida AI Act alto rischio · bozza 19 maggio 2026</a> — analisi della classificazione</li>
+          <li><a href="https://aipolicy.it/rinvio-ai-act-scadenze-pmi/" target="_blank" rel="noopener" class="fonte-link">Rinvio AI Act · scadenze 2027-2028 post Digital Omnibus</a> — calendario aggiornato</li>
+          <li><a href="https://aipolicy.it/obblighi-trasparenza-ai-act/" target="_blank" rel="noopener" class="fonte-link">Obblighi trasparenza AI Act · cosa fare entro 2 agosto 2026</a> — guida operativa Art. 50</li>
+          <li><a href="https://aipolicy.it/ai-agentica-ai-act-alto-rischio-pmi/" target="_blank" rel="noopener" class="fonte-link">AI agentica e AI Act · agenti autonomi alto rischio PMI</a> — frontiera regolatoria</li>
+          <li><a href="https://aipolicy.it/deepfake-ai-generativa-rischi-pmi-garante-privacy/" target="_blank" rel="noopener" class="fonte-link">Deepfake e AI generativa · avvertimento Garante maggio 2026</a> — provvedimento commentato</li>
+          <li><a href="https://aipolicy.it/gdpr-omnibus-pmi-semplificazioni-2026/" target="_blank" rel="noopener" class="fonte-link">GDPR Omnibus PMI · 5 semplificazioni 2026</a> — sintesi delle novità</li>
+          <li><a href="https://aipolicy.it/dpia-strumenti-ai/" target="_blank" rel="noopener" class="fonte-link">DPIA per strumenti AI · guida</a> — metodologia step-by-step</li>
+          <li><a href="https://aipolicy.it/contratti-fornitori-ai-clausole/" target="_blank" rel="noopener" class="fonte-link">Contratti con fornitori AI · clausole</a> — modelli contrattuali</li>
+          <li><a href="https://aipolicy.it/mappatura-strumenti-ai-azienda/" target="_blank" rel="noopener" class="fonte-link">Mappatura strumenti AI in azienda</a> — censimento sistemi</li>
+          <li><a href="https://aipolicy.it/ai-literacy-obbligo-aziendale/" target="_blank" rel="noopener" class="fonte-link">AI Literacy obbligo aziendale</a> — guida Art. 4</li>
+          <li><a href="https://aipolicy.it/definizione-sistema-ai-act/" target="_blank" rel="noopener" class="fonte-link">Definizione di sistema AI · 7 criteri</a> — perimetro applicativo</li>
+          <li><a href="https://aipolicy.it/ai-act-commercialisti/" target="_blank" rel="noopener" class="fonte-link">AI Act per commercialisti</a> — verticale professionale</li>
+          <li><a href="https://aipolicy.it/ai-act-agenzie-marketing/" target="_blank" rel="noopener" class="fonte-link">AI Act per agenzie marketing</a> — verticale professionale</li>
+          <li><a href="https://aipolicy.it/ai-act-ecommerce/" target="_blank" rel="noopener" class="fonte-link">AI Act per e-commerce</a> — verticale settoriale</li>
+          <li><a href="https://aipolicy.it/claude-gdpr-compliance-pmi/" target="_blank" rel="noopener" class="fonte-link">Claude e GDPR compliance PMI</a> — assessment vendor</li>
+          <li><a href="https://aipolicy.it/copilot-365-gdpr-configurazione-conforme/" target="_blank" rel="noopener" class="fonte-link">Copilot 365 e GDPR · configurazione conforme</a> — configurazione operativa</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>A.2 · Altri blog tecnici e guide italiane</h3>
+        <div class="meta">★★★★ · panorama editoriale specialistico</div>
+        <ul>
+          <li><a href="https://prompti.it/compliance-ai-act/" target="_blank" rel="noopener" class="fonte-link">prompti.it · Guida AI Act per aziende italiane</a> — manuale operativo</li>
+          <li><a href="https://www.tuxweb.it/blog/ai-act-pmi-agosto-2026" target="_blank" rel="noopener" class="fonte-link">tuxweb.it · AI Act 2026 per PMI italiane</a> — focus deadline</li>
+          <li><a href="https://www.tomshw.it/aioperator/ai-act-2026-roadmap-conformita-sistemi-high-risk" target="_blank" rel="noopener" class="fonte-link">Tom's Hardware · AI Act 2026 roadmap conformità high risk</a> — roadmap tecnica</li>
+          <li><a href="https://www.besttechpartner.ai/2026/04/17/intelligenza-artificiale-in-azienda-guida-pratica-2026-per-le-pmi-italiane/" target="_blank" rel="noopener" class="fonte-link">Best Tech Partner · AI in azienda · guida 2026 PMI</a> — guida divulgativa</li>
+          <li><a href="https://www.kinetikon.com/ai-act-faq-pmi-startup/" target="_blank" rel="noopener" class="fonte-link">Kinetikon · AI Act FAQ PMI e Startup 2026</a> — FAQ ragionata</li>
+          <li><a href="https://www.metacommunications.it/legal-ai/ai-act-2026-guida-pratica-alladeguamento-per-aziende-italiane/" target="_blank" rel="noopener" class="fonte-link">Meta Communications · AI Act 2026 adeguamento aziende</a> — pratica legale</li>
+          <li><a href="https://rafaelpatron.com/blog/ai/ai-act-scadenze-pmi-italiane-2026-2027/" target="_blank" rel="noopener" class="fonte-link">Rafael Patron · AI Act scadenze 2026-2027 PMI</a> — calendario annotato</li>
+          <li><a href="https://www.mauriziofonte.it/blog/post/ai-act-scadenza-2-agosto-2026-checklist-pmi-italiane-compliance.html" target="_blank" rel="noopener" class="fonte-link">Maurizio Fonte · checklist 90 giorni PMI</a> — checklist operativa</li>
+          <li><a href="https://www.maioralabs.it/2026/02/ai-act-2026-guida-compliance-per-evitare-sanzioni-gdpr/" target="_blank" rel="noopener" class="fonte-link">Maiora Labs · AI Act 2026 guida compliance</a> — focus sanzioni</li>
+          <li><a href="https://www.automazionenews.it/ai-compliance-officer-chi-e-cosa-fa/" target="_blank" rel="noopener" class="fonte-link">Automazione News · AI Compliance Officer · ruolo</a> — profilo professionale</li>
+          <li><a href="https://www.incentivimpresa.it/ai-act-finanza-agevolata-imprese-compliance-2026/" target="_blank" rel="noopener" class="fonte-link">Incentivimpresa · AI Act bandi e PMI italiane</a> — finanza agevolata</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>A.3 · Professional services e DPO outsourcing</h3>
+        <div class="meta">★★★ · pratica consulenziale di settore</div>
+        <ul>
+          <li><a href="https://www.floreani.com/dpo-diventa-tech/" target="_blank" rel="noopener" class="fonte-link">Floreani · DPO che diventa Tech (GDPR + AI)</a> — evoluzione del ruolo</li>
+          <li><a href="https://www.dgpservizi.com/privacy-data-protection/servizi/dpo-data-protection-officer-in-outsourcing" target="_blank" rel="noopener" class="fonte-link">DGP Servizi · DPO Outsourcing</a> — modello di servizio</li>
+          <li><a href="https://www.dpo-consulting.com/ai-act-compliance" target="_blank" rel="noopener" class="fonte-link">DPO Consulting · AI Act Compliance</a> — offerta consulenziale</li>
+          <li><a href="https://secureprivacy.ai/blog/dpo-as-a-service" target="_blank" rel="noopener" class="fonte-link">Secure Privacy · DPO as a Service</a> — modello internazionale</li>
+          <li><a href="https://www.bgt-grantthornton.it/en/tophic-newsletter/may-2025/dpos-role-in-ai-act-era/" target="_blank" rel="noopener" class="fonte-link">BGT Grant Thornton · DPO nell'era AI Act</a> — newsletter Big4</li>
+          <li><a href="https://www.federprivacy.org/informazione/punto-di-vista/l-82-delle-aziende-investe-sull-ai-ma-mancano-gli-esperti-dpo-e-privacy-manager-chiamati-a-evolversi-in-data-manager" target="_blank" rel="noopener" class="fonte-link">Federprivacy · 82% aziende investe AI · DPO chiamati a evolversi</a> — analisi di scenario</li>
+          <li><a href="https://www.federprivacy.org/informazione/primo-piano/l-ia-nella-pubblica-amministrazione-e-nelle-imprese-agid-ai-act-e-strumenti-a-supporto-per-le-valutazioni-d-impatto" target="_blank" rel="noopener" class="fonte-link">Federprivacy · IA nella PA e imprese · AgID</a> — strumenti AgID</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>B · Presentazioni e corsi accademici italiani</h3>
+        <div class="meta">★★★★ · MOOC, master, riviste scientifiche</div>
+        <ul>
+          <li><a href="https://www.pok.polimi.it/course/view.php?id=229" target="_blank" rel="noopener" class="fonte-link">Polimi POK · Corso AI questioni legali, etiche, psicologiche</a> — MOOC gratuito</li>
+          <li><a href="https://www.pok.polimi.it/course/view.php?id=179" target="_blank" rel="noopener" class="fonte-link">Polimi POK · Corso AI creatività e arte civilistici</a> — MOOC</li>
+          <li><a href="https://www.polimi.it/en/education/specializing-masters-and-postgraduate-programmes/master-detail/445" target="_blank" rel="noopener" class="fonte-link">Polimi · Master AI nella Pubblica Amministrazione 2026</a> — specializing master</li>
+          <li><a href="https://www.gsom.polimi.it/course/ai-ambito-pubblico/" target="_blank" rel="noopener" class="fonte-link">Polimi GSoM · Corso intensivo AI in ambito pubblico</a> — executive education</li>
+          <li><a href="https://www.dirittiediritto.polimi.it/formazione/corso-intelligenza-artificiale-pa/" target="_blank" rel="noopener" class="fonte-link">Polimi Diritti e Diritto · Intelligenza artificiale nella PA</a> — corso ad hoc</li>
+          <li><a href="https://www.cafoscarichallengeschool.it/formazione/ai-act-compliance-politiche-obiettivi-opportunita-e-rischi-associati-allintelligenza-artificiale-edizione-2026/" target="_blank" rel="noopener" class="fonte-link">Ca' Foscari Challenge School · AI Act Compliance ed. 2026</a> — executive program</li>
+          <li><a href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/Riferimenti-normativi-GenAI" target="_blank" rel="noopener" class="fonte-link">Unibo · Riferimenti normativi per GenAI</a> — pagina istituzionale</li>
+          <li><a href="https://thesis.unipd.it/handle/20.500.12608/89858" target="_blank" rel="noopener" class="fonte-link">Unipd · Tesi · Integrazione AI Act e GDPR · DPIA e FRIA</a> — ricerca accademica</li>
+          <li><a href="https://nexa.polito.it/" target="_blank" rel="noopener" class="fonte-link">Centro Nexa · Politecnico di Torino</a> — centro di ricerca</li>
+          <li><a href="https://nexa.polito.it/about/" target="_blank" rel="noopener" class="fonte-link">Centro Nexa · About</a> — mission e team</li>
+          <li><a href="https://networkofcenters.net/center/nexa-center-internet-society-politecnico-di-torino" target="_blank" rel="noopener" class="fonte-link">Network of Centers · Nexa</a> — affiliazione internazionale</li>
+          <li><a href="https://www.rivistaitalianadiinformaticaediritto.it/" target="_blank" rel="noopener" class="fonte-link">RIID · Rivista Italiana di Informatica e Diritto</a> — homepage rivista</li>
+          <li><a href="https://www.rivistaitalianadiinformaticaediritto.it/index.php/RIID/article/view/300" target="_blank" rel="noopener" class="fonte-link">RIID · AI Act e consulenza legale online</a> — articolo scientifico</li>
+          <li><a href="https://www.nicfab.eu/en/posts/dpia-fria-ai-act/" target="_blank" rel="noopener" class="fonte-link">NicFab · DPIA e FRIA AI Act</a> — analisi tecnica</li>
+          <li><a href="https://privacyitaliana.com/2025/10/07/dpia-o-fria/" target="_blank" rel="noopener" class="fonte-link">Privacy Italiana · DPIA o FRIA?</a> — confronto metodologico</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>C.1 · Tool ufficiali e gratuiti AI Act</h3>
+        <div class="meta">★★★★★ · benchmark per Humai Diagnostic</div>
+        <ul>
+          <li><a href="https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker" target="_blank" rel="noopener" class="fonte-link">EU AI Act Compliance Checker · Commissione UE</a> — checker ufficiale</li>
+          <li><a href="https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/" target="_blank" rel="noopener" class="fonte-link">EU AI Act Compliance Checker · artificialintelligenceact.eu</a> — community open</li>
+          <li><a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener" class="fonte-link">artificialintelligenceact.eu · sito principale</a> — hub di riferimento</li>
+          <li><a href="https://aqua-cloud.io/eu-ai-act-compliance-checker/" target="_blank" rel="noopener" class="fonte-link">aqua-cloud.io · Free EU AI Act Compliance Checker</a> — risk assessment</li>
+          <li><a href="https://www.trail-ml.com/eu-ai-act-compliance-checker" target="_blank" rel="noopener" class="fonte-link">trail-ml.com · EU AI Act Compliance Checker</a> — Allegato III + GPAI</li>
+          <li><a href="https://securiti.ai/eu-ai-act/assessments/" target="_blank" rel="noopener" class="fonte-link">Securiti · EU AI Act Applicability Assessment</a> — checker enterprise</li>
+          <li><a href="https://euaiactchecklist.com/" target="_blank" rel="noopener" class="fonte-link">euaiactchecklist.com · risorse post-Omnibus 2026</a> — checklist aggiornata</li>
+          <li><a href="https://www.aiactgap.com/guides/checkers-compared" target="_blank" rel="noopener" class="fonte-link">aiactgap.com · Best EU AI Act Compliance Checkers Compared 2026</a> — comparativa</li>
+          <li><a href="https://www.zwillgen.com/artificial-intelligence/the-eus-ai-act-compliance-checker-explorer-whats-useful-today-whats-still-come/" target="_blank" rel="noopener" class="fonte-link">Zwillgen · Compliance Checker Explorer · analisi</a> — review critica</li>
+          <li><a href="https://www.prismocode.io/eu-ai-act-automation-checklist/" target="_blank" rel="noopener" class="fonte-link">PrismoCode · EU AI Act automation checklist 2026</a> — checklist tecnica</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>C.2 · Platform SaaS commerciali</h3>
+        <div class="meta">★★★★ · landscape competitor SaaS</div>
+        <ul>
+          <li><a href="https://www.credo.ai/eu-ai-act" target="_blank" rel="noopener" class="fonte-link">Credo AI · pagina prodotto EU AI Act</a> — scheda prodotto verticale</li>
+          <li><a href="https://www.credo.ai/product" target="_blank" rel="noopener" class="fonte-link">Credo AI · pagina prodotto generale</a> — overview piattaforma</li>
+          <li><a href="https://www.credo.ai/" target="_blank" rel="noopener" class="fonte-link">Credo AI · sito principale</a> — homepage</li>
+          <li><a href="https://www.modulos.ai/best-ai-governance-platforms/" target="_blank" rel="noopener" class="fonte-link">Modulos · Best AI Governance Platforms 2026</a> — comparativa di settore</li>
+          <li><a href="https://www.modulos.ai/modulos-vs-credo-ai/" target="_blank" rel="noopener" class="fonte-link">Modulos vs Credo AI · comparison 2026</a> — battle card</li>
+          <li><a href="https://www.modulos.ai/modulos-vs-holistic-ai/" target="_blank" rel="noopener" class="fonte-link">Modulos vs Holistic AI · comparison 2026</a> — battle card</li>
+          <li><a href="https://www.pwc.com/cz/en/sluzby/umela-inteligence-ai/ai-act/ai-compliance-tool.html" target="_blank" rel="noopener" class="fonte-link">PwC · AI Compliance Tool</a> — scheda prodotto Big4</li>
+          <li><a href="https://www.vanta.com/products/eu-ai-act" target="_blank" rel="noopener" class="fonte-link">Vanta · EU AI Act compliance automation</a> — scheda prodotto</li>
+          <li><a href="https://drata.com/learn/eu-ai/compliance-software" target="_blank" rel="noopener" class="fonte-link">Drata · EU AI Act compliance software</a> — scheda prodotto</li>
+          <li><a href="https://www.openlayer.com/blog/post/credo-ai-reviews-pricing-alternatives" target="_blank" rel="noopener" class="fonte-link">Open Layer · Credo AI reviews pricing alternatives gen 2026</a> — analisi pricing</li>
+          <li><a href="https://co-aims.com/blog/credo-ai-review-2026-compliance-officers" target="_blank" rel="noopener" class="fonte-link">CO-AIMS · Credo AI Pricing Review 2026 · 30K-150K</a> — fascia di prezzo</li>
+          <li><a href="https://cygeniq.ai/blog/credo-ai-alternatives/" target="_blank" rel="noopener" class="fonte-link">Cygeniq · Top Credo AI alternatives 2026</a> — landscape alternative</li>
+          <li><a href="https://www.cloudzero.com/blog/ai-governance-tools/" target="_blank" rel="noopener" class="fonte-link">CloudZero · Best AI Governance Tools 2026</a> — guida buyer</li>
+          <li><a href="https://difinity.ai/blog/best-ai-governance-platforms" target="_blank" rel="noopener" class="fonte-link">Difinity AI · Best AI Governance Platforms 2026 Buyer Guide</a> — guida buyer</li>
+          <li><a href="https://www.centraleyes.com/top-ai-compliance-tools/" target="_blank" rel="noopener" class="fonte-link">Centraleyes · Top 13 AI Compliance Tools 2026</a> — top list</li>
+          <li><a href="https://predictionguard.com/blog/best-eu-ai-act-compliance-tools-for-enterprise-ai-programs-in-2026" target="_blank" rel="noopener" class="fonte-link">Prediction Guard · Best EU AI Act compliance tools 2026</a> — focus enterprise</li>
+          <li><a href="https://caxtra.com/blog/ai-governance-compliance-may-2026/" target="_blank" rel="noopener" class="fonte-link">Caxtra · AI Governance Compliance Tools maggio 2026</a> — review periodica</li>
+          <li><a href="https://delve.co/learn/grc/ai-transforming-grc-compliance" target="_blank" rel="noopener" class="fonte-link">Delve · How AI is transforming GRC compliance 2026</a> — trend di mercato</li>
+          <li><a href="https://www.layer3labs.io/guides/ai-compliance-software" target="_blank" rel="noopener" class="fonte-link">Layer3Labs · Compliance Software Buyer Guide 2026</a> — guida buyer</li>
+          <li><a href="https://saascity.io/blog/saas-compliance-checklist-2026-soc2-gdpr-ai-act" target="_blank" rel="noopener" class="fonte-link">SaaSCity · SaaS Compliance Checklist 2026 · SOC2 GDPR AI Act</a> — checklist combinata</li>
+          <li><a href="https://www.tredence.com/blog/eu-ai-act-compliance-guide-us-companies" target="_blank" rel="noopener" class="fonte-link">Tredence · EU AI Act 2026 Compliance Guide for US Companies</a> — prospettiva US</li>
+          <li><a href="https://medium.com/@vicki-larson/ai-act-compliance-checklist-your-2026-survival-guide-with-free-template-44cdcd8fbf8e" target="_blank" rel="noopener" class="fonte-link">Medium · AI Act Compliance Checklist 2026 Survival Guide</a> — template gratuito</li>
+          <li><a href="https://blog.mean.ceo/regulatory-trends-impact-startups/" target="_blank" rel="noopener" class="fonte-link">Mean.ceo · Regulatory Trends 2026 startup edition</a> — focus startup</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>C.3 · Tool italiani pure-play AI Act</h3>
+        <div class="meta">★★★★★ · competitor diretti del mercato locale</div>
+        <ul>
+          <li><a href="https://aptus.ai/en/" target="_blank" rel="noopener" class="fonte-link">Aptus.AI · pagina principale</a> — AI per professional legal</li>
+          <li><a href="https://aicomplyonline.it/" target="_blank" rel="noopener" class="fonte-link">AIComplyOnline · piattaforma PMI italiane</a> — competitor concettuale diretto</li>
+          <li><a href="https://euaiact.pro/en/" target="_blank" rel="noopener" class="fonte-link">euaiact.pro · consulting boutique AI Act</a> — boutique consulenziale</li>
+          <li><a href="https://euaiact.pro/en/guide-ai-act/" target="_blank" rel="noopener" class="fonte-link">euaiact.pro · guide AI Act 2026</a> — guida operativa</li>
+          <li><a href="https://www.itland.it/servizi/ai-act/" target="_blank" rel="noopener" class="fonte-link">ITland · AI Act consulenza formazione ISO</a> — offerta integrata</li>
+          <li><a href="https://panetta.it/ai-governance-lab/" target="_blank" rel="noopener" class="fonte-link">Panetta Consulting Group · AI Governance Lab</a> — practice consulenziale</li>
+          <li><a href="https://www.slglaw.it/aree-di-attivita/compliance-ai-act-diritto-ai/" target="_blank" rel="noopener" class="fonte-link">SLGLAW · Compliance AI Act e Diritto AI</a> — studio legale</li>
+          <li><a href="https://www.linkedin.com/company/ictlc" target="_blank" rel="noopener" class="fonte-link">ICTLC · ICT Legal Consulting LinkedIn</a> — practice internazionale</li>
+          <li><a href="https://yellowtech.it/guida/ai-act-guida-aziende" target="_blank" rel="noopener" class="fonte-link">Yellow Tech · Guida AI Act per aziende</a> — guida competitor</li>
+          <li><a href="https://yellowtech.it/guida/migliori-aziende-consulenza-ai-italia" target="_blank" rel="noopener" class="fonte-link">Yellow Tech · Migliori aziende consulenza AI Italia 2026</a> — ranking di settore</li>
+          <li><a href="https://www.economyup.it/startup/ai-compliance-per-le-startup-nel-mondo-guida-strategica-alla-gestione-delle-normative-2026/" target="_blank" rel="noopener" class="fonte-link">Economyup · AI compliance startup mondo · guida 2026</a> — guida strategica</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>C.4 · Organismi di certificazione e formazione ISO 42001</h3>
+        <div class="meta">★★★★ · partner naturali Pathway ISO</div>
+        <ul>
+          <li><a href="https://www.csqa.it/it-it/certificazioni/information-technology/iso-42001" target="_blank" rel="noopener" class="fonte-link">CSQA · pagina ISO 42001</a> — scheda servizio</li>
+          <li><a href="https://www.csqa.it/it-it/press/csqa-rilascia-la-prima-certificazione-in-italia-accreditata-da-accredia-secondo-la-norma-iso-iec-420" target="_blank" rel="noopener" class="fonte-link">CSQA · press release prima certificazione Italia</a> — comunicato stampa</li>
+          <li><a href="https://www.csqa.it/it-it/press/intelligenza-artificiale-certificazione-accreditata-e-mitigazione-del-rischio" target="_blank" rel="noopener" class="fonte-link">CSQA · IA certificazione accreditata e mitigazione rischio</a> — nota tecnica</li>
+          <li><a href="https://www.csqa.it/it-it/elenco-corsi-csqa/information-technology/la-certificazione-iso-42001-scopri-se-sei-un-producer-developer-o-user" target="_blank" rel="noopener" class="fonte-link">CSQA · ISO 42001 Producer/Developer/User</a> — corso di qualifica</li>
+          <li><a href="https://www.rina.org/it/iso-iec-42001" target="_blank" rel="noopener" class="fonte-link">RINA · ISO 42001 pagina prodotto</a> — scheda servizio</li>
+          <li><a href="https://scresources.rina.org/resources/Documents/ISO-42001-appendice.pdf" target="_blank" rel="noopener" class="fonte-link">RINA · ISO 42001 appendice tecnica (PDF)</a> — documento operativo</li>
+          <li><a href="https://www.rassegnabusiness.news/csqa-certifica-smi-group-prima-isoiec-42001-italia/" target="_blank" rel="noopener" class="fonte-link">Rassegna Business · CSQA certifica SMI Group · prima ISO 42001</a> — caso reale</li>
+          <li><a href="https://www.magazinequalita.it/csqa-rilascia-prima-certificazione-italia-accreditata-secondo-norma-iso-iec-42001-su-intelligenza-artificiale/" target="_blank" rel="noopener" class="fonte-link">Magazine Qualità · CSQA prima certificazione ISO 42001 Accredia</a> — copertura editoriale</li>
+        </ul>
+      </div>
+
+      <div class="fonti-cat">
+        <h3>D · Documenti istituzionali e white paper</h3>
+        <div class="meta">★★★★ · fonti primarie Commissione UE e Big4</div>
+        <ul>
+          <li><a href="https://digital-strategy.ec.europa.eu/it/policies/regulatory-framework-ai" target="_blank" rel="noopener" class="fonte-link">Commissione UE · Digital Strategy · Regulatory Framework AI</a> — pagina ufficiale</li>
+          <li><a href="https://ai-act-service-desk.ec.europa.eu" target="_blank" rel="noopener" class="fonte-link">Commissione UE · AI Act Service Desk</a> — supporto operativo</li>
+          <li><a href="https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker" target="_blank" rel="noopener" class="fonte-link">Commissione UE · AI Act Single Information Platform · giu 2026</a> — piattaforma unica</li>
+          <li><a href="https://www.deloitte.com/ce/en/issues/generative-ai/state-of-ai-in-enterprise.html" target="_blank" rel="noopener" class="fonte-link">Deloitte CE · State of AI in the Enterprise 2026</a> — white paper Big4</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10 MERCATO -->
+    <section class="page" id="mercato">
+      <div class="page-num">10 · Studio</div>
+      <h1>Il mercato · i 12 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Matrice del mercato italiano della consulenza AI Act compliance. Tre famiglie · concorrenti diretti, concorrenti indiretti, partner naturali.</p>
+
+      <h2>Concorrenti diretti</h2>
+      <div class="comp-grid">
+        <div class="comp-card diretto">
+          <h4>Yellow Tech AI</h4>
+          <div class="role">PURE-PLAY AI COMPLIANCE · TORINO · 12 PERSONE</div>
+          <p>Studio italiano nato 2024, focus AI Act + ISO 42001. Pricing Sprint compliance 25-40k€. Cliente tipo: PMI 100-500 dipendenti.</p>
+          <span class="minaccia alta">MINACCIA ALTA</span>
+        </div>
+        <div class="comp-card diretto">
+          <h4>PwC Italia · TLS AI</h4>
+          <div class="role">BIG4 · MILANO + ROMA</div>
+          <p>Practice AI Compliance dentro TLS. Sprint compliance 80-130k€. Cliente tipo: gruppo medio-grande, banche.</p>
+          <span class="minaccia media">MINACCIA MEDIA</span>
+        </div>
+        <div class="comp-card diretto">
+          <h4>Deloitte · AI Institute</h4>
+          <div class="role">BIG4 · MILANO</div>
+          <p>Offerta integrata AI Strategy + Compliance. Pricing 100-200k€. Cliente tipo: gruppo grande, multinazionali.</p>
+          <span class="minaccia media">MINACCIA MEDIA</span>
+        </div>
+        <div class="comp-card diretto">
+          <h4>EY Studio Legale</h4>
+          <div class="role">BIG4 · STUDIO LEGALE · ROMA</div>
+          <p>Sprint AI Act Legal · pricing 60-120k€. Forza: copertura legale completa. Debolezza: poca verticalità di prodotto.</p>
+          <span class="minaccia media">MINACCIA MEDIA</span>
+        </div>
+        <div class="comp-card diretto">
+          <h4>KPMG · AI Risk</h4>
+          <div class="role">BIG4 · MILANO</div>
+          <p>Pacchetto AI Risk Assessment. Pricing 70-110k€. Cliente tipo: banche regionali, assicurazioni.</p>
+          <span class="minaccia media">MINACCIA MEDIA</span>
+        </div>
+        <div class="comp-card diretto">
+          <h4>Reply · AI Centers</h4>
+          <div class="role">CONSULENZA TECH · TORINO + MILANO</div>
+          <p>Spinge implementazione + compliance integrata. Pricing 50-100k€. Forza: capacità tecnica. Debolezza: poco lessico cliente.</p>
+          <span class="minaccia alta">MINACCIA ALTA</span>
+        </div>
+      </div>
+
+      <h2>Concorrenti indiretti · platform globali</h2>
+      <div class="comp-grid">
+        <div class="comp-card indiretto">
+          <h4>Credo AI</h4>
+          <div class="role">USA · SAAS GOVERNANCE AI</div>
+          <p>Piattaforma SaaS di AI governance. Pricing 30-80k€/anno. Forza: tecnologia. Debolezza: zero lessico italiano.</p>
+          <span class="minaccia media">MINACCIA MEDIA</span>
+        </div>
+        <div class="comp-card indiretto">
+          <h4>Modulos</h4>
+          <div class="role">SVIZZERA · GRC AI</div>
+          <p>GRC platform con focus AI Act. Pricing 40-90k€/anno. Forza: contesto europeo. Debolezza: vendita a sé senza consulenza.</p>
+          <span class="minaccia bassa">MINACCIA BASSA</span>
+        </div>
+        <div class="comp-card indiretto">
+          <h4>Holistic AI</h4>
+          <div class="role">UK · GOVERNANCE SUITE</div>
+          <p>Suite di AI governance + assurance. Forte su algorithm audit. Pricing 50-120k€/anno.</p>
+          <span class="minaccia bassa">MINACCIA BASSA</span>
+        </div>
+        <div class="comp-card indiretto">
+          <h4>Trail (ex-Robust Intelligence)</h4>
+          <div class="role">USA · AI RISK MONITORING</div>
+          <p>Monitoring runtime di sistemi AI. Pricing enterprise 80k€+. Concorrenza solo nella fase post-deployment.</p>
+          <span class="minaccia bassa">MINACCIA BASSA</span>
+        </div>
+      </div>
+
+      <h2>Partner naturali</h2>
+      <div class="comp-grid">
+        <div class="comp-card partner">
+          <h4>CSQA Certificazioni</h4>
+          <div class="role">ODC · THIENE</div>
+          <p>Organismo di certificazione italiano. Apre schema ISO 42001 in italiano. Partner naturale per Pathway ISO 42001.</p>
+          <span class="minaccia bassa">PARTNER</span>
+        </div>
+        <div class="comp-card partner">
+          <h4>RINA Services</h4>
+          <div class="role">ODC · GENOVA</div>
+          <p>Certificatore italiano internazionale. AI Act per Annex I dispositivi medici e automotive.</p>
+          <span class="minaccia bassa">PARTNER</span>
+        </div>
+        <div class="comp-card partner">
+          <h4>BonelliErede</h4>
+          <div class="role">STUDIO LEGALE · MILANO + ROMA</div>
+          <p>Partner per la copertura legale strutturata su clienti enterprise. Co-delivery sui mandati alto valore.</p>
+          <span class="minaccia bassa">PARTNER</span>
+        </div>
+        <div class="comp-card partner">
+          <h4>Privacy Italiana / Federprivacy</h4>
+          <div class="role">ASSOCIAZIONI DPO</div>
+          <p>Reti di DPO italiani in outsourcing. Canale principale di acquisizione clienti per sezione DPIA + FRIA integrata.</p>
+          <span class="minaccia bassa">PARTNER</span>
+        </div>
+      </div>
+
+      <h2>La matrice in due assi</h2>
+      <table>
+        <tr><th>Asse</th><th>Lato debole del mercato</th><th>Lato forte del mercato</th></tr>
+        <tr><td>Pricing</td><td>Freelance 5-12k€ · low cost</td><td>Big4 80-200k€ · high end</td></tr>
+        <tr><td>Lessico</td><td>Globale anglofono (Credo AI, Modulos)</td><td>Italiano-culturale (vuoto)</td></tr>
+        <tr><td>Offerta</td><td>Tool/SaaS standalone</td><td>Consulenza integrata + sistema</td></tr>
+        <tr><td>Target</td><td>Pure-play 50-200 dip</td><td>Enterprise 1000+ dip</td></tr>
+        <tr><td>Modalità</td><td>Audit puntuale</td><td>Retainer continuo</td></tr>
+      </table>
+
+      <div class="info-banner">
+        <p><strong>Il quadrante vuoto</strong> · pricing medio (15-25k€), lessico italiano-culturale, offerta integrata sistema+formazione+governance, target PMI 100-500 dipendenti, modalità Sprint + retainer 30h. <strong>Nessuno è lì oggi.</strong> Yellow Tech è il più vicino ma più caro e meno strutturato sul lato culturale. Big4 stanno sopra. Pure-play sotto. Il quadrante vuoto è il posto di Humai Studio.</p>
+      </div>
+    </section>
+
+    <!-- 11 POSTO -->
+    <section class="page" id="posto">
+      <div class="page-num">11 · Studio</div>
+      <h1>Il posto di <span class="accent">Humai Studio</span></h1>
+      <p class="lead">Dove ci posizioniamo. I cinque differenziatori. La frontiera competitiva è il lessico, non lo scope.</p>
+
+      <h2>Cinque differenziatori, in ordine di forza</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">01</div>
+          <div>
+            <h4>Brand italiano-culturale · lessico Humai Studio</h4>
+            <p>Non parliamo come Yellow Tech (slide blu e parole vuote), non parliamo come Big4 (frame anglofono). Parliamo italiano colto asciutto, con parole come <em>Comunità</em>, <em>mestiere</em>, <em>custodire</em>. L'imprenditore italiano sente la differenza al primo paragrafo. È un asset che non si compra in licenza.</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">02</div>
+          <div>
+            <h4>Otto deliverable concreti · non slide, ma documenti firmabili</h4>
+            <p>Ogni Sprint produce otto deliverable nominati e firmabili: Mappa dei Sistemi, Classificazione di Rischio, Policy AI, DPIA+FRIA integrate, Documentazione Tecnica, Sorveglianza Umana progettata, FRIA standalone, Manuale Trasparenza. Niente "white paper di approfondimento": cose che il cliente può portare davanti a un'autorità.</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">03</div>
+          <div>
+            <h4>Retainer 30 ore / mese · presenza continua, non audit puntuale</h4>
+            <p>Lo Sprint dura quattro settimane, poi inizia il retainer 30h/mese per dodici mesi. Significa che siamo dentro all'azienda per tredici mesi continuativi — non veniamo a fare l'audit e ce ne andiamo. La Comunità interna si forma durante lo Sprint e si consolida durante il retainer. Pricing 1.500€/mese, totale annuo 18k€.</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">04</div>
+          <div>
+            <h4>Pathway ISO/IEC 42001 · binario di durata</h4>
+            <p>Lo Sprint AI Act Compliance è la fase 1 del Pathway ISO 42001: il cliente che vuole certificarsi ISO 42001 nel 2027-2028 sa che siamo il fornitore unico dall'inizio alla certificazione. Per noi è ricavo ricorrente; per il cliente è continuità di fornitore su 18-24 mesi. Yellow Tech non offre la continuità.</p>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">05</div>
+          <div>
+            <h4>Voucher MIMIT coverable · spesa quasi azzerata per il cliente</h4>
+            <p>Il bando MIMIT 2026 finanzia integralmente lo Sprint Tier Standard. Significa che il cliente PMI con i requisiti paga la quota di compartecipazione (30-50% delle spese) e il resto è a fondo perduto. <strong>Il pricing di lista non è il pricing reale per il cliente</strong>. Big4 non sono ammessi al voucher; freelance non hanno la struttura per gestire la pratica. Humai Studio sì.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>UVP · cosa offriamo, come lo proponiamo, perché funziona</h2>
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition · Humai Studio · v1.0</div>
+
+        <div class="uvp-block">
+          <span class="label">Cosa offriamo <span class="sub">· in una frase</span></span>
+          <p class="promessa accent">"Aiutiamo le PMI italiane a raggiungere la conformità sostanziale con l'AI Act in trenta giorni, con cultura della persona al centro e voucher MIMIT che spesso azzera il cash-out."</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Per chi</span>
+          <p>PMI italiane 50-250 dipendenti, fatturato €15-80M, che hanno almeno un sistema AI in uso (anche solo ChatGPT) e che hanno responsabilità su persone (HR, scoring credito, decisioni cliente).</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Come lo proponiamo</span>
+          <p>Sprint da trenta giorni che produce sempre tre cose insieme: <strong>(1) sistema tecnico</strong> — AI Inventory + Risk Register + Pathway ISO 42001 cofirmato con OdC partner; <strong>(2) Comunità interna formata</strong> — cinque moduli AI Literacy che soddisfano <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_4" target="_blank" rel="noopener" class="articolo-link">Art. 4 — Alfabetizzazione in materia di IA</a> per i dipendenti che usano l'AI; <strong>(3) governance scritta</strong> — sei policy approvate dal CdA + FRIA compilata + Executive Briefing al CdA con accompagnamento di 30 ore continuative nei dodici mesi successivi.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Perché funziona <span class="sub">· cinque promesse</span></span>
+          <ol>
+            <li><em>Trenta giorni reali</em> — non sei mesi</li>
+            <li><em>Otto deliverable consegnati</em> — non solo advisory</li>
+            <li><em>Comunità interna formata</em> — non solo un PDF</li>
+            <li><em>Pathway ISO 42001 cofirmato</em> — non un audit isolato</li>
+            <li><em>Voucher MIMIT che copre fino al 100%</em> — cash-out zero per PMI eleggibile</li>
+          </ol>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Cosa garantiamo</span>
+          <ul class="bare">
+            <li><em>Indipendenza</em> · a fine progetto il cliente mantiene da solo</li>
+            <li><em>Esplicabilità</em> · ogni sistema produce narrazione intelligibile (Floridi)</li>
+            <li><em>Cura</em> · ogni Sprint include la farmacologia organizzativa (Stiegler)</li>
+          </ul>
+        </div>
+
+        <div class="uvp-final">
+          <span class="label">Il nostro posto nel mercato <span class="sub">· in una riga</span></span>
+          <p class="promessa">"Lo studio italiano boutique che integra l'AI nelle PMI mantenendo il valore delle persone — con metodo Multiplier Strategy e con la cultura del lavoro al centro."</p>
+        </div>
+      </div>
+
+      <h2>La frontiera competitiva · una nota di posizionamento</h2>
+      <p>Il mercato AI Act in Italia non si differenzia <strong>per scope</strong>. Tutti dicono di fare la stessa cosa: <em>mappa, classificazione, FRIA, governance, formazione</em>. La parola è la stessa. Quello che cambia è <strong>come</strong> la dicono. E quando un imprenditore italiano deve scegliere fra tre fornitori che dicono la stessa cosa, sceglie quello che parla la sua lingua.</p>
+
+      <p>La nostra lingua è <strong>italiano colto asciutto</strong>, con parole come <em>mestiere</em> e <em>Comunità</em> dove gli altri scrivono <em>professional skills</em> e <em>stakeholders</em>. È <strong>memoria culturale implicita</strong> — Olivetti si sente, non si cita. È <strong>onestà sui limiti</strong>: diciamo cosa non sappiamo, diciamo quando non siamo i migliori per il caso.</p>
+
+      <p>Non è un dettaglio di brand. È <strong>la nostra unica vera differenziazione di lungo periodo</strong>. Lo scope si copia, il pricing si batte, il lessico no. <strong>Il lessico è il prodotto.</strong></p>
+
+      <div class="manifesto-block">
+        <div class="quote">Il quadrante vuoto del mercato italiano dell'AI Act è popolato di silenzio italiano. Non c'è una sola voce, oggi, che parli la lingua dell'imprenditore italiano. La occuperemo noi.</div>
+        <div class="attr">Humai Studio · posizionamento giugno 2026</div>
+      </div>
+    </section>
+
+    <!-- 12 OFFERTA -->
+    <section class="page" id="offerta">
+      <div class="page-num">12 · Offerta</div>
+      <h1>Cosa offriamo · gli <span class="accent">otto deliverable</span> dello Sprint</h1>
+      <p class="lead">Sprint AI Act Compliance · quattro settimane · otto deliverable nominati · firmabili davanti a un'autorità. Tre tier di prezzo, due gateway low-risk in ingresso.</p>
+
+      <h2>I due gateway low-risk</h2>
+
+      <div class="del-card">
+        <div class="num">G1 · GATEWAY</div>
+        <h4>Mappa dei Sistemi AI</h4>
+        <p>Cinque giornate di lavoro, deliverable autonomo. Inventario completo dei sistemi AI in uso (interni + SaaS + embedded), classificazione preliminare di rischio, identificazione dei sistemi Annex III. Documento di trenta-cinquanta pagine, presentato in riunione finale di due ore al cliente. Si vende anche a chi <em>non</em> firmerà mai lo Sprint completo.</p>
+        <div class="meta-row">
+          <span><b>Durata</b>5 giorni lavorativi</span>
+          <span><b>Pricing</b>€5.000</span>
+          <span><b>Owner</b>Senior consultant</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">G2 · GATEWAY</div>
+        <h4>Giornata Diagnostica</h4>
+        <p>Una giornata in azienda con il management, il DPO, l'IT manager. Si fa la mappatura veloce, si individuano i tre sistemi più critici, si scrive un report di dieci pagine con il piano dei prossimi passi. Il cliente esce con una visione chiara di cosa deve fare nei prossimi dodici mesi — anche se sceglie di non procedere con noi.</p>
+        <div class="meta-row">
+          <span><b>Durata</b>1 giornata + 2 giorni redazione</span>
+          <span><b>Pricing</b>€2.500</span>
+          <span><b>Owner</b>Partner</span>
+        </div>
+      </div>
+
+      <h2>Lo Sprint AI Act Compliance · gli otto deliverable</h2>
+
+      <div class="del-card">
+        <div class="num">D1</div>
+        <h4>Mappa dei Sistemi AI</h4>
+        <p>Inventario completo di tutti i sistemi AI in uso nell'azienda, distinti per modulo. Per ogni sistema: provider, descrizione funzionale, dati trattati, finalità, base giuridica, classificazione preliminare di rischio. Versione estesa della G1, con interviste a tutti i responsabili di funzione.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>1</span>
+          <span><b>Formato</b>PDF 60-80 pagine + foglio Excel</span>
+          <span><b>Owner</b>Senior + analyst</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D2</div>
+        <h4>Classificazione di Rischio</h4>
+        <p>Per ogni sistema mappato, classificazione definitiva ai sensi dell'AI Act: proibito (Art. 5) / alto rischio Annex I / alto rischio Annex III / rischio limitato (Art. 50) / minimo. Per i casi limite, valutazione della deroga Art. 6 par. 3 secondo i criteri della bozza UE del 19 maggio 2026. Documento firmato dal partner Humai Studio + DPO cliente.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>1-2</span>
+          <span><b>Formato</b>PDF 30-40 pagine</span>
+          <span><b>Owner</b>Partner + DPO</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D3</div>
+        <h4>Policy AI aziendale</h4>
+        <p>Documento di governance interna che definisce: chi può approvare l'introduzione di nuovi sistemi AI, quali criteri di selezione si applicano, chi è responsabile della sorveglianza umana, come si gestiscono gli incidenti, come si forma il personale. Approvata dal CdA cliente e adottata formalmente.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>2</span>
+          <span><b>Formato</b>PDF 20-30 pagine + delibera CdA</span>
+          <span><b>Owner</b>Partner</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D4</div>
+        <h4>DPIA + FRIA integrate</h4>
+        <p>Valutazione d'impatto sulla protezione dei dati (Art. 35 GDPR) e valutazione d'impatto sui diritti fondamentali (Art. 27 AI Act) integrate in un unico documento, secondo lo schema AgID di febbraio 2026. Una per ogni sistema ad alto rischio identificato. Firmate da partner Humai Studio + DPO cliente.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>2-3</span>
+          <span><b>Formato</b>PDF 25-40 pagine per sistema</span>
+          <span><b>Owner</b>Senior + DPO</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D5</div>
+        <h4>Documentazione Tecnica</h4>
+        <p>Documentazione tecnica del sistema AI ad alto rischio richiesta dall'Art. 11 e dall'Annex IV: descrizione generale del sistema, processo di sviluppo, dati di training/validazione/test, metriche di performance, gestione del rischio, sorveglianza umana, robustezza-accuratezza-cibersicurezza. Si redige in coordinamento con il provider del sistema.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>3</span>
+          <span><b>Formato</b>PDF 40-60 pagine + cartella tecnica</span>
+          <span><b>Owner</b>Tech lead + provider</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D6</div>
+        <h4>Sorveglianza Umana progettata</h4>
+        <p>Disegno operativo della sorveglianza umana ai sensi dell'Art. 14: chi controlla cosa, con quali strumenti, con quale frequenza, con quale livello di autonomia di intervento. Non un foglio in più, ma un workflow integrato nei processi aziendali. Include i poteri di <em>override</em> e i criteri di escalation.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>3</span>
+          <span><b>Formato</b>PDF + flow chart + SOP</span>
+          <span><b>Owner</b>Partner + capo reparto</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D7</div>
+        <h4>FRIA standalone (per casi pubblici)</h4>
+        <p>Valutazione d'impatto sui diritti fondamentali in versione standalone, richiesta quando il deployer è soggetto di diritto pubblico o eroga servizi essenziali pubblici. Schema più approfondito del D4 sulla parte FRIA, con consultazione di portatori d'interesse. Si applica solo a sottoinsieme dei clienti.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>4 (se applicabile)</span>
+          <span><b>Formato</b>PDF 35-50 pagine</span>
+          <span><b>Owner</b>Partner</span>
+        </div>
+      </div>
+
+      <div class="del-card">
+        <div class="num">D8</div>
+        <h4>Manuale Trasparenza Art. 50</h4>
+        <p>Manuale operativo per la conformità Art. 50: come si dichiara l'interazione con AI nei chatbot, come si marcano i contenuti generati, come si informa l'utente nei sistemi di riconoscimento emozioni, come si gestiscono i deepfake. Include layout tipo, copy approvati, screenshot di esempio. Pronto per il 2 agosto 2026.</p>
+        <div class="meta-row">
+          <span><b>Settimana</b>4</span>
+          <span><b>Formato</b>PDF 20-30 pagine + asset</span>
+          <span><b>Owner</b>Senior</span>
+        </div>
+      </div>
+
+      <h2>I tre tier di pricing</h2>
+
+      <div class="tier-grid">
+        <div class="tier-card early">
+          <div class="name">EARLY ADOPTER · primi 5</div>
+          <div class="price">€15.500</div>
+          <p style="font-size:13.5px; margin: 0 0 8px;">Riservato ai primi cinque clienti che firmano entro settembre 2026. Otto deliverable inclusi. Retainer 30h/mese per dodici mesi a €1.200/mese (€14.400/anno).</p>
+          <ul>
+            <li>D1 → D8 completi</li>
+            <li>Pricing scontato del 20%</li>
+            <li>Case study autorizzato (opzionale)</li>
+            <li>Referente cliente nel comitato editoriale</li>
+          </ul>
+        </div>
+        <div class="tier-card standard">
+          <div class="name">STANDARD · pricing di lista</div>
+          <div class="price">€19.500</div>
+          <p style="font-size:13.5px; margin: 0 0 8px;">Pricing di lista. Otto deliverable inclusi. Retainer 30h/mese per dodici mesi a €1.500/mese (€18.000/anno). Modulistica MIMIT inclusa.</p>
+          <ul>
+            <li>D1 → D8 completi</li>
+            <li>Modulistica voucher MIMIT</li>
+            <li>1 sessione formazione 8h Comunità interna</li>
+            <li>Hotline 4h/mese (entro retainer)</li>
+          </ul>
+        </div>
+        <div class="tier-card plus">
+          <div class="name">STANDARD+ · alto valore</div>
+          <div class="price">€24.500</div>
+          <p style="font-size:13.5px; margin: 0 0 8px;">Cliente con più sistemi alto rischio o complessità multi-divisione. Otto deliverable estesi. Retainer 40h/mese a €2.000/mese (€24.000/anno). Pathway ISO 42001 incluso.</p>
+          <ul>
+            <li>D1 → D8 completi su più sistemi</li>
+            <li>2 sessioni formazione (mgmt + ops)</li>
+            <li>Pathway ISO 42001 fase 1</li>
+            <li>Audit di follow-up al sesto mese</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Razionale del pricing</h2>
+      <p><strong>Cost-of-delivery</strong> · uno Sprint Standard impegna circa 35-40 giornate lavorative tra partner (8 gg), senior consultant (18 gg), analyst (12 gg). Costo interno totale ~9.000 €. Margine lordo 53%. Coerente con benchmark di consulenza italiana media.</p>
+      <p><strong>Value-based</strong> · evita una sanzione potenziale da 15M€/3% fatturato (Art. 99 fascia 2). Anche solo come <em>riduzione del rischio atteso</em>, il valore per un cliente da 50M€ di fatturato è dell'ordine di centinaia di migliaia di euro. 19.500 € è il dieci-quindici per cento del valore.</p>
+      <p><strong>Benchmark</strong> · Yellow Tech 25-40k€ · PwC TLS 80-130k€ · Deloitte 100-200k€ · freelance 5-12k€. Il nostro pricing standard è <strong>40% sotto il pure-play italiano</strong>, <strong>80% sotto Big4</strong>, <strong>nettamente sopra il freelance</strong>. È il quadrante vuoto.</p>
+    </section>
+
+    <!-- 13 DIALOGO -->
+    <section class="page" id="dialogo">
+      <div class="page-num">13 · Offerta</div>
+      <h1>Il dialogo · cliente e noi a <span class="accent">confronto</span></h1>
+      <p class="lead">Dieci scenette tra il cliente e Humai Studio. Italiano colto asciutto. Mai difensivi. Sempre concreti. Il lessico del brand in azione.</p>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 01 · sul prezzo vs freelance</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Perché dovrei pagarvi €19.500 quando un freelance me lo fa a €8.000?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Tre ragioni. La prima · un freelance le porta un PDF. Noi le portiamo otto documenti firmati che reggono davanti al Garante. La seconda · noi restiamo dodici mesi nel retainer, il freelance se ne va dopo tre. La terza · il voucher MIMIT copre la nostra parcella, non quella del freelance. Se il prezzo finale è la sua vera obiezione, parliamo del voucher.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 02 · sul prezzo vs Big4</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Big4 mi hanno proposto €130.000. Non sarà meglio andare con loro?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Dipende dal cliente che vuole essere. Se ha bisogno della firma di un brand globale per una board internazionale, vada con loro. Se ha bisogno di una Comunità interna formata e di un sistema che funzioni nei prossimi tre anni, sceglie noi. La nostra proposta a €19.500 le costa una settima parte. E il deliverable è verificabile, non firmato.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 03 · sul consulente legale interno</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Ho già un consulente legale per l'AI Act. Cosa fate voi in più?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Volentieri lavoriamo accanto al suo consulente legale. Lui le spiega cosa dice la legge. Noi costruiamo i sistemi che la rispettano. Mappiamo le sue applicazioni AI, le classifichiamo, le scriviamo la FRIA, formiamo la Comunità interna. Il legale resta il custode dell'interpretazione, noi siamo il costruttore della conformità. Sono mestieri diversi.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 04 · sull'attesa post Digital Omnibus</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Il Digital Omnibus ha rinviato l'Annex III al 2027. Posso aspettare."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Può aspettare. Ma chi aspetta agosto 2027 paga i consulenti il doppio per metà del lavoro. E il 2 agosto 2026 resta in piedi per la trasparenza Art. 50 — i suoi chatbot e i contenuti generati. La nostra proposta è iniziare da lì in settembre, e arrivare al pieno con calma per dicembre 2027. Diciotto mesi di costruzione invece di sei di emergenza.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 05 · sulla piattaforma SaaS</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Abbiamo già un Credo AI deployment. Non basta?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Credo AI è uno strumento, non una compliance. Riempire i campi di una piattaforma non significa essere conformi — significa avere un registro. Manca la classificazione di merito, manca la FRIA, manca il documento tecnico ai sensi dell'Art. 11, manca la Policy AI deliberata dal CdA. La piattaforma resta. Noi le mettiamo dentro quello che serve perché funzioni.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 06 · sull'incertezza di classificazione</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Non capisco se ho davvero sistemi high-risk."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Quasi tutte le aziende sopra i cinquanta dipendenti che incontriamo ne hanno almeno uno. Il software HR — Workday, HiBob, Personio — è quasi sempre Annex III punto 4. Se usate scoring credito, è il punto 5. La Giornata Diagnostica costa €2.500 e in otto ore le diciamo esattamente cosa ha. Se non ha nulla di rilevante, paga la giornata e basta. Se ce l'ha, lo sa e decide.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 07 · sul lessico Comunità</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Cosa significa esattamente Comunità interna?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Dieci, quindici, venti persone della sua azienda — non solo IT, non solo HR — che durante lo Sprint imparano insieme a leggere i sistemi AI con noi. Alla fine restano in azienda con il sapere e con i documenti. La Comunità non è un corso. È un presidio interno che dura. Quando viene fuori un caso nuovo, sanno chi chiamare in azienda prima ancora di chiamare noi.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 08 · sulla durata di quattro settimane</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Quanto dura davvero questo Sprint? Sembra troppo poco."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Quattro settimane di lavoro nostro, intense, con incontri due-tre volte la settimana. Più dodici mesi di retainer al ritmo di trenta ore al mese. In totale, tredici mesi insieme. La metafora corretta non è <em>una visita</em>, è <em>il primo anno di esercizio</em>. Le quattro settimane producono i documenti; i dodici mesi tengono in vita la conformità.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 09 · sulla fine del retainer</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"E dopo i dodici mesi? Ci abbandonate?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Al tredicesimo mese la sua Comunità interna è autonoma. Possiamo continuare il retainer su base annuale rinnovabile, o accompagnarla verso la certificazione ISO/IEC 42001 nel Pathway lungo. Oppure ci salutiamo e ci sente a un evento Comunità Humai. Mai lock-in. La sua autonomia è il nostro standard di fabbrica.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 10 · sull'eredità Olivetti</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Perché Olivetti? Cosa c'entra con l'AI Act?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Olivetti non c'entra con l'AI Act. C'entra con come ci si muove dentro un cambiamento tecnologico tenendo le persone al centro. Adriano ha attraversato l'arrivo dei computer in azienda nel modo che ha cambiato la storia industriale italiana. Noi attraversiamo l'AI con la stessa attenzione al lessico, alla Comunità, alla cultura del lavoro. Non lo diciamo per fare effetto. Lo diciamo perché abbiamo letto.</div>
+        </div>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>Note di stile sul dialogo</strong> · domande del cliente in italic crema · risposte in serif normale ink · ogni risposta è breve (3-5 righe), sobria, peer-to-peer, mai difensiva. Esprime il tono brand: italiano colto asciutto, memoria culturale implicita, mai grida.</p>
+      </div>
+    </section>
+
+    <!-- 14 SAAS · HUMAI DIAGNOSTIC -->
+    <section class="page" id="saas">
+      <div class="page-num">14 · Frontiere</div>
+      <h1>Opportunità SaaS · <span class="accent">Humai Diagnostic</span></h1>
+      <p class="lead">Adiacente allo Sprint, esiste un mercato di tool di assessment self-service per AI Act. Vale milioni l'anno. Vale la pena valutare se Humai Studio ne lancia uno proprio.</p>
+
+      <h2>15.1 · Premessa · perché ne parliamo qui</h2>
+      <p>Il prodotto Sprint AI Act è servizio consulenza. Adiacente al servizio esiste un mercato di tool di assessment self-service che vale potenzialmente milioni l'anno. Vale la pena valutare se Humai Studio ne lancia uno proprio — non come distrazione dal core, ma come <em>gateway commerciale</em> verso lo Sprint.</p>
+
+      <h2>15.2 · Cosa esiste già nel mercato</h2>
+
+      <div class="tool-list">
+        <h4>Tool ufficiali e gratuiti</h4>
+        <ul>
+          <li><a href="https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker" target="_blank" rel="noopener" class="fonte-link">EU AI Act Compliance Checker ufficiale (Commissione UE)</a> — questionario strutturato che mappa il sistema rispetto a categorie di rischio e pratiche proibite. Free.</li>
+          <li><a href="https://artificialintelligenceact.eu/assessment/eu-ai-act-compliance-checker/" target="_blank" rel="noopener" class="fonte-link">artificialintelligenceact.eu · checker</a> — comunità open, assessment guidato. Free.</li>
+          <li><a href="https://artificialintelligenceact.eu/" target="_blank" rel="noopener" class="fonte-link">artificialintelligenceact.eu · hub principale</a> — il portale di riferimento globale sull'AI Act.</li>
+          <li><a href="https://aqua-cloud.io/eu-ai-act-compliance-checker/" target="_blank" rel="noopener" class="fonte-link">aqua-cloud.io · EU AI Act Compliance Checker</a> — free risk assessment.</li>
+          <li><a href="https://securiti.ai/eu-ai-act/assessments/" target="_blank" rel="noopener" class="fonte-link">Securiti · AI Act Applicability Assessment</a> — checker.</li>
+          <li><a href="https://www.trail-ml.com/eu-ai-act-compliance-checker" target="_blank" rel="noopener" class="fonte-link">trail-ml.com · EU AI Act Compliance Checker</a> — struttura su Allegato III + GPAI.</li>
+          <li><a href="https://euaiactchecklist.com/" target="_blank" rel="noopener" class="fonte-link">euaiactchecklist.com</a> — risorse post-Omnibus 2026.</li>
+          <li><a href="https://www.aiactgap.com/guides/checkers-compared" target="_blank" rel="noopener" class="fonte-link">aiactgap.com · Best EU AI Act Compliance Checkers Compared 2026</a> — guida comparativa fra checker.</li>
+          <li><a href="https://www.zwillgen.com/artificial-intelligence/the-eus-ai-act-compliance-checker-explorer-whats-useful-today-whats-still-come/" target="_blank" rel="noopener" class="fonte-link">Zwillgen · EU AI Act Compliance Checker Explorer · analisi</a> — review critica utilità e limiti.</li>
+          <li><a href="https://www.prismocode.io/eu-ai-act-automation-checklist/" target="_blank" rel="noopener" class="fonte-link">PrismoCode · EU AI Act automation checklist 2026</a> — checklist automazione tecnica.</li>
+        </ul>
+      </div>
+
+      <div class="tool-list">
+        <h4>SaaS commerciali</h4>
+        <ul>
+          <li><a href="https://www.pwc.com/cz/en/sluzby/umela-inteligence-ai/ai-act/ai-compliance-tool.html" target="_blank" rel="noopener" class="fonte-link">PwC · AI Compliance Tool</a> — platform multi-team, single source of truth.</li>
+          <li><a href="https://www.vanta.com/products/eu-ai-act" target="_blank" rel="noopener" class="fonte-link">Vanta · EU AI Act compliance automation</a> — compliance automation completa.</li>
+          <li><a href="https://drata.com/learn/eu-ai/compliance-software" target="_blank" rel="noopener" class="fonte-link">Drata · EU AI Act compliance software</a></li>
+          <li><a href="https://www.credo.ai/eu-ai-act" target="_blank" rel="noopener" class="fonte-link">Credo AI · EU AI Act</a> — pagina prodotto verticale.</li>
+          <li><a href="https://www.credo.ai/product" target="_blank" rel="noopener" class="fonte-link">Credo AI · prodotto generale</a> — overview piattaforma, $30-150k/anno enterprise.</li>
+          <li><a href="https://www.credo.ai/" target="_blank" rel="noopener" class="fonte-link">Credo AI · sito principale</a> — homepage.</li>
+          <li><a href="https://www.modulos.ai/best-ai-governance-platforms/" target="_blank" rel="noopener" class="fonte-link">Modulos · Best AI Governance Platforms 2026</a> — multi-framework + monetary risk quantification.</li>
+          <li><a href="https://www.modulos.ai/modulos-vs-credo-ai/" target="_blank" rel="noopener" class="fonte-link">Modulos vs Credo AI · comparison 2026</a> — battle card competitiva.</li>
+          <li><a href="https://www.modulos.ai/modulos-vs-holistic-ai/" target="_blank" rel="noopener" class="fonte-link">Modulos vs Holistic AI · comparison 2026</a> — battle card competitiva.</li>
+          <li><a href="https://www.holisticai.com" target="_blank" rel="noopener" class="fonte-link">Holistic AI</a> — bias + Guardian Agents + Shadow AI discovery, $80-300k/anno.</li>
+          <li><a href="https://www.trustible.ai" target="_blank" rel="noopener" class="fonte-link">Trustible</a> — deep EU AI Act coverage, pricing enterprise.</li>
+          <li><a href="https://www.openlayer.com/blog/post/credo-ai-reviews-pricing-alternatives" target="_blank" rel="noopener" class="fonte-link">Open Layer · Credo AI reviews pricing alternatives gen 2026</a> — analisi pricing terza parte.</li>
+          <li><a href="https://co-aims.com/blog/credo-ai-review-2026-compliance-officers" target="_blank" rel="noopener" class="fonte-link">CO-AIMS · Credo AI Pricing Review 2026 · 30K-150K</a> — fascia di prezzo dettagliata.</li>
+          <li><a href="https://cygeniq.ai/blog/credo-ai-alternatives/" target="_blank" rel="noopener" class="fonte-link">Cygeniq · Top Credo AI alternatives 2026</a> — landscape alternative.</li>
+          <li><a href="https://www.cloudzero.com/blog/ai-governance-tools/" target="_blank" rel="noopener" class="fonte-link">CloudZero · Best AI Governance Tools 2026</a> — guida buyer.</li>
+          <li><a href="https://difinity.ai/blog/best-ai-governance-platforms" target="_blank" rel="noopener" class="fonte-link">Difinity AI · Best AI Governance Platforms 2026 Buyer Guide</a> — guida buyer alternativa.</li>
+          <li><a href="https://www.centraleyes.com/top-ai-compliance-tools/" target="_blank" rel="noopener" class="fonte-link">Centraleyes · Top 13 AI Compliance Tools 2026</a> — top list aggregata.</li>
+          <li><a href="https://predictionguard.com/blog/best-eu-ai-act-compliance-tools-for-enterprise-ai-programs-in-2026" target="_blank" rel="noopener" class="fonte-link">Prediction Guard · Best EU AI Act compliance tools 2026</a> — focus enterprise programs.</li>
+          <li><a href="https://caxtra.com/blog/ai-governance-compliance-may-2026/" target="_blank" rel="noopener" class="fonte-link">Caxtra · AI Governance Compliance Tools maggio 2026</a> — review periodica.</li>
+          <li><a href="https://delve.co/learn/grc/ai-transforming-grc-compliance" target="_blank" rel="noopener" class="fonte-link">Delve · AI is transforming GRC compliance 2026</a> — trend di mercato GRC.</li>
+          <li><a href="https://www.layer3labs.io/guides/ai-compliance-software" target="_blank" rel="noopener" class="fonte-link">Layer3Labs · Compliance Software Buyer Guide 2026</a> — guida buyer.</li>
+          <li><a href="https://saascity.io/blog/saas-compliance-checklist-2026-soc2-gdpr-ai-act" target="_blank" rel="noopener" class="fonte-link">SaaSCity · SaaS Compliance Checklist 2026 · SOC2 GDPR AI Act</a> — checklist combinata.</li>
+          <li><a href="https://www.tredence.com/blog/eu-ai-act-compliance-guide-us-companies" target="_blank" rel="noopener" class="fonte-link">Tredence · EU AI Act Compliance Guide for US Companies</a> — prospettiva US.</li>
+          <li><a href="https://medium.com/@vicki-larson/ai-act-compliance-checklist-your-2026-survival-guide-with-free-template-44cdcd8fbf8e" target="_blank" rel="noopener" class="fonte-link">Medium · AI Act Compliance Checklist 2026 · Survival Guide</a> — template gratuito.</li>
+          <li><a href="https://blog.mean.ceo/regulatory-trends-impact-startups/" target="_blank" rel="noopener" class="fonte-link">Mean.ceo · Regulatory Trends 2026 startup edition</a> — focus startup.</li>
+        </ul>
+      </div>
+
+      <div class="tool-list">
+        <h4>Italiani · pure-play AI Act</h4>
+        <ul>
+          <li><a href="https://aicomplyonline.it/" target="_blank" rel="noopener" class="fonte-link">AIComplyOnline</a> — piattaforma italiana free quiz + AI registry + audit-ready documents + AI literacy. <strong>Vero competitor concettuale.</strong></li>
+          <li><a href="https://aptus.ai/en/" target="_blank" rel="noopener" class="fonte-link">Aptus.AI</a> — AI per avvocati e compliance professional. Italia.</li>
+          <li><a href="https://euaiact.pro/en/" target="_blank" rel="noopener" class="fonte-link">euaiact.pro</a> — consulting boutique AI Act, focalizzato sul perimetro.</li>
+          <li><a href="https://euaiact.pro/en/guide-ai-act/" target="_blank" rel="noopener" class="fonte-link">euaiact.pro · guide AI Act 2026</a> — guida operativa pubblicata.</li>
+          <li><a href="https://www.itland.it/servizi/ai-act/" target="_blank" rel="noopener" class="fonte-link">ITland · AI Act consulenza formazione ISO</a> — offerta integrata italiana.</li>
+          <li><a href="https://panetta.it/ai-governance-lab/" target="_blank" rel="noopener" class="fonte-link">Panetta Consulting Group · AI Governance Lab</a> — practice consulenziale verticale.</li>
+          <li><a href="https://www.slglaw.it/aree-di-attivita/compliance-ai-act-diritto-ai/" target="_blank" rel="noopener" class="fonte-link">SLGLAW · Compliance AI Act e Diritto AI</a> — studio legale dedicato.</li>
+          <li><a href="https://yellowtech.it/guida/ai-act-guida-aziende" target="_blank" rel="noopener" class="fonte-link">Yellow Tech · Guida AI Act per aziende</a> — guida del competitor diretto.</li>
+        </ul>
+      </div>
+
+      <h2>15.3 · Il gap di mercato · dove c'è spazio per noi</h2>
+      <p>Tre vuoti che nessun player attuale copre:</p>
+      <div class="opp-card" style="border-left-color: var(--terracotta);">
+        <div class="num">VUOTO 01</div>
+        <h4>Brand italiano-culturale</h4>
+        <p>Tutti i tool gratuiti sono di matrice anglosassone o burocratica europea. Nessuno parla italiano colto con riferimenti Olivetti / Faggin / Chiriatti. AIComplyOnline è italiano ma stile burocratico-DPO.</p>
+      </div>
+      <div class="opp-card" style="border-left-color: var(--terracotta);">
+        <div class="num">VUOTO 02</div>
+        <h4>White-label per partner italiani</h4>
+        <p>Nessun tool italiano si rivende con brand personalizzato a studi legali, DPO outsourcing, OdC certificatori, AI Academy. È un canale commerciale aperto.</p>
+      </div>
+      <div class="opp-card" style="border-left-color: var(--terracotta);">
+        <div class="num">VUOTO 03</div>
+        <h4>Integrazione esplicita con servizio consulenza</h4>
+        <p>I tool free sono fine a se stessi, i tool SaaS sono platform indipendenti. Nessuno è progettato come <em>gateway naturale verso uno Sprint commerciale</em>. È il nostro vantaggio competitivo: il tool genera lead qualificati per il prodotto.</p>
+      </div>
+
+      <h2>15.4 · L'opportunità · Humai Diagnostic</h2>
+      <p>Tool web italiano gratuito + Pro per PMI + Enterprise + White-Label. Quattro tier.</p>
+
+      <table class="saas-table">
+        <thead>
+          <tr><th>Tier</th><th>Per chi</th><th>Prezzo</th><th>Cosa offre</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gratuito</td>
+            <td>PMI singola</td>
+            <td>€0</td>
+            <td>Questionario 20 domande + classificazione rischio Allegato III + report PDF brand Humai + raccomandazione "valuta uno Sprint con noi"</td>
+          </tr>
+          <tr>
+            <td>Pro PMI</td>
+            <td>PMI con multi-sistema</td>
+            <td>€29-49 / mese</td>
+            <td>Salvataggio + iterazione + 5 valutazioni/mese + Risk Register esportabile + AI Literacy basic</td>
+          </tr>
+          <tr>
+            <td>Enterprise</td>
+            <td>Gruppi industriali</td>
+            <td>€299-499 / mese</td>
+            <td>Multi-tenant + multi-società + audit log + integrazione API</td>
+          </tr>
+          <tr>
+            <td>White Label</td>
+            <td>Studi legali, DPO outsourcing, AI Academy, OdC</td>
+            <td>€5-15k / anno</td>
+            <td>Rivendita brand-personalizzato + dashboard partner + revenue share 50/50 sui PRO/Enterprise venduti dal partner</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Funzionalità del questionario · MVP</h3>
+      <ul>
+        <li>20-30 domande in italiano colto sobrio — niente burocrazia</li>
+        <li>Mappa su <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#anx_III" target="_blank" rel="noopener" class="articolo-link">Allegato III — Sistemi di IA ad alto rischio</a> + <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_5" target="_blank" rel="noopener" class="articolo-link">Art. 5 — Pratiche di IA vietate</a> + <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_50" target="_blank" rel="noopener" class="articolo-link">Art. 50 — Trasparenza</a> + <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32024R1689#art_4" target="_blank" rel="noopener" class="articolo-link">Art. 4 — Alfabetizzazione</a></li>
+        <li>Output: classificazione rischio (Proibito / Alto / Limitato / Minimo) + scenari operativi + checklist remediation + 10 azioni concrete + raccomandazione Sprint</li>
+        <li>Report PDF brand Humai Studio (palette Latte/Ink/Terracotta, font Bricolage Grotesque, dot terracotta)</li>
+        <li>Voce sobria, citazioni Chiriatti / Floridi in epigrafe</li>
+      </ul>
+
+      <h2>15.5 · Modello di business</h2>
+      <p><strong>Funzione strategica primaria · gateway commerciale.</strong> Il subagent stima <em>"every assessment delivered generating between three and five follow-on implementation projects worth three to eight times the assessment fee"</em>. Per Humai significa: 100 valutazioni gratuite al mese → 3-5 lead qualificati al mese → 1-2 Sprint firmati al mese a €19.500. <strong>Revenue indiretta: €20-40k / mese.</strong></p>
+
+      <p><strong>Funzione strategica secondaria · revenue diretta.</strong> Pro PMI a €29-49/mese × 100 clienti pagamento = €3-5k/mese ricorrenti. Enterprise a €299-499/mese × 10 clienti = €3-5k/mese ricorrenti. White-label a €5-15k/anno × 5 partner = €25-75k/anno ricorrenti. <strong>Total recurring potenziale Y2: €100-200k / anno.</strong></p>
+
+      <h2>15.6 · Roadmap tecnica + investimento</h2>
+      <div class="del-card">
+        <div class="num">STACK</div>
+        <h4>Next.js + Vercel + Supabase + pdf-lib + Resend</h4>
+        <p>Stack senza overhead, sviluppabile da Alessandro + 1 junior. Next.js per il frontend, Vercel per l'hosting, Supabase per database e auth, pdf-lib per generazione report PDF, Resend per email transazionali.</p>
+      </div>
+      <div class="del-card">
+        <div class="num">MVP TIMELINE</div>
+        <h4>4-6 settimane sviluppo + 2 settimane test → live agosto 2026</h4>
+        <p>Sprint di sviluppo intenso e focalizzato. Coincide con la data Art. 50 (2 agosto 2026), che è anche la prima ondata di pressing mediatico sul tema.</p>
+      </div>
+      <div class="del-card">
+        <div class="num">INVESTIMENTO</div>
+        <h4>€15-25k iniziali</h4>
+        <p>Alessandro 60% time × 6 settimane + 1 junior dev × 4 settimane + design + copy + hosting Y1. Break-even atteso: 4-6 mesi (con 1-2 Sprint firmati al mese dal lead generation del tool).</p>
+      </div>
+
+      <h2>15.7 · La decisione · domanda aperta ai 4 founder</h2>
+      <p>Tre opzioni a confronto. La domanda da chiudere insieme.</p>
+
+      <div class="opt-grid">
+        <div class="opt-card opt-a">
+          <div class="nn">OPZIONE A · agire ora</div>
+          <h4>Lanciamo MVP gratuito subito (agosto 2026)</h4>
+          <p>Investimento €15-25k, lead generation early, brand visibility.</p>
+          <p><strong>Rischio</strong> · distrazione tecnica dal core consulenza.</p>
+        </div>
+        <div class="opt-card opt-b">
+          <div class="nn">OPZIONE B · maturare</div>
+          <h4>Costruiamo dopo i primi 5-10 Sprint (Y2 H1 2027)</h4>
+          <p>Sappiamo cosa misurare davvero, MVP più solido perché costruito sull'esperienza reale.</p>
+          <p><strong>Rischio</strong> · arriva quando il mercato è più affollato.</p>
+        </div>
+        <div class="opt-card opt-c">
+          <div class="nn">OPZIONE C · partnership</div>
+          <h4>Non lo costruiamo · partnership con AIComplyOnline o altro player</h4>
+          <p>Zero investimento, lead generation via referral. Si tiene la testa sul mestiere.</p>
+          <p><strong>Rischio</strong> · dipendenza esterna + condivisione brand.</p>
+        </div>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>La domanda da chiudere insieme.</strong> Non è una decisione che si prende da soli. È materia da consiglio di fondazione: i quattro founder ne discutono, si vota, si decide. La direzione tecnica (Alessandro) e la direzione commerciale (Diego + Andrea) devono concordare. Senza unanimità, l'opzione C resta quella di default.</p>
+      </div>
+    </section>
+
+    <!-- 15 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">15 · Offerta</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Le aree da costruire nei prossimi tre mesi. Il piano operativo Q3-Q4 2026.</p>
+
+      <h2>Cinque cantieri aperti</h2>
+
+      <div class="open-card">
+        <div class="when">Q3 2026 · entro 30 settembre</div>
+        <h4>Risorse operative · template degli 8 deliverable</h4>
+        <p>Otto template Word/PDF standardizzati per i deliverable D1-D8, in formato editabile con sezioni pre-impostate. Servono per accelerare la delivery a partire dal primo pilot. Stimato: 12 giornate di lavoro Senior. Da iniziare la seconda settimana di luglio.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Entro luglio 2026</div>
+        <h4>Primi tre pilot Early Adopter</h4>
+        <p>Identificazione e firma dei primi tre clienti pilot a pricing Early Adopter (€15.500). Profilo target: PMI 100-300 dipendenti, due in fascia HR (Annex III 4), uno in fintech/credito (Annex III 5). Outreach attivo a partire dalla settimana del 15 giugno. Conversione attesa: 1 pilot a settimana fino al 20 luglio.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Entro 23 giugno 2026 alle 22:00 CET</div>
+        <h4>Partecipazione consultazione UE</h4>
+        <p>Sottomissione delle nostre sette osservazioni alla consultazione pubblica UE sull'Art. 6 par. 3. Materiale già pronto in <code>04_POSIZIONAMENTO/01_osservazioni_consultazione_UE_23giu2026.md</code>. Da revisione finale Andrea + Diego entro il 20 giugno. Sottomissione tecnica entro 21-22 giugno.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q3 2026 · settembre-ottobre</div>
+        <h4>Outreach cinque partner strutturali</h4>
+        <p>Apertura conversazioni con cinque partner strutturali: <strong>CSQA</strong> e <strong>RINA</strong> per Pathway ISO 42001 + Annex I; <strong>BonelliErede</strong> per copertura legale enterprise; <strong>Privacy Italiana</strong> e <strong>Federprivacy</strong> per canale DPO. Obiettivo: due accordi firmati entro dicembre 2026.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 · ottobre-dicembre</div>
+        <h4>Riferimenti documentali · consolidamento dei 23 MD prodotti</h4>
+        <p>I 23 documenti MD prodotti in questa cartella vanno consolidati in un <em>Compendio interno Humai Studio AI Act</em>: 80-120 pagine PDF a uso interno, con cross-reference, glossario, indice analitico. È il manuale di lavoro del team Humai Studio. Stimato: 8 giornate di lavoro Partner + Senior.</p>
+      </div>
+
+      <h2>Cosa NON facciamo nel prossimo trimestre</h2>
+      <ul>
+        <li><strong>Non sviluppiamo un tool SaaS proprietario.</strong> Il mercato è già coperto da Credo AI, Modulos, Holistic AI. La nostra differenziazione è il lessico e la consulenza, non la piattaforma.</li>
+        <li><strong>Non ci espandiamo su mercati esteri Q3-Q4 2026.</strong> L'Italia ha 22.861 medie imprese. La penetrazione anche solo dello 0,3% (70 clienti) è il nostro obiettivo Y1-Y2. Estero dal 2028.</li>
+        <li><strong>Non assumiamo a tempo pieno prima del decimo cliente firmato.</strong> Lavoriamo con un team di 3 partner + 2 consultant freelance di fiducia fino al raggiungimento di 10 contratti standard firmati. Poi prima hire senior.</li>
+        <li><strong>Non firmiamo clienti fuori target.</strong> Niente PMI sotto i 50 dipendenti (l'investimento non si recupera), niente enterprise sopra i 2000 (siamo strutturalmente inadeguati rispetto a Big4 nel pricing alto).</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">L'AI Act è un'occasione di mestiere. Si attraversa con il metodo, non con la fretta. Si abita con la Comunità, non con la piattaforma. Si custodisce per dodici mesi, non per quattro settimane.</div>
+        <div class="attr">Humai Studio · giugno 2026 · v1.0</div>
+      </div>
+
+      <h2>Riferimenti documentali · i 23 MD prodotti</h2>
+      <p style="font-size:14.5px;">Cartella <code>03_CONFORMITA_AI_ACT/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_AI_ACT.md</strong> · documento di sintesi (24kB)</li>
+        <li><strong>01_NORMATIVA/</strong> · 10 documenti normativi (Art. 4, 5, 50, Allegato III · 1-5, sintesi)</li>
+        <li><strong>02_LINEE_GUIDA/</strong> · 2 documenti (bozza UE 19 maggio, provvedimento Garante deepfake)</li>
+        <li><strong>03_COMPETITORS/</strong> · 12 schede competitor analizzate</li>
+        <li><strong>04_POSIZIONAMENTO/</strong> · 4 documenti (osservazioni consultazione, strategia istituzionale, pricing benchmark, outreach partnership)</li>
+        <li><strong>05_RISORSE_OPERATIVE/</strong> · cartella vuota — da popolare in Q3 2026</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO · Conformità AI Act · v1.0 · 7 giugno 2026 · documento di lavoro interno · si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

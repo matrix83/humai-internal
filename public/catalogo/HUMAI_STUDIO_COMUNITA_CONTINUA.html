@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Comunità Continua · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .persona-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .persona-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .persona-card h3 { margin: 0 0 6px; }
+  .persona-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .persona-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .persona-card .trigger { font-style: italic; color: var(--terracotta); font-size: 14.5px; padding: 8px 12px; background: var(--crema); border-left: 3px solid var(--terracotta); margin: 8px 0; }
+
+  .month-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .month-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .month-card.event { border-top-color: var(--giallo); background: var(--crema); }
+  .month-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .month-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .month-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .month-card .tema { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .gov-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--verde); max-width: 1000px; }
+  .gov-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .gov-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .gov-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .month-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Comunit&agrave; Continua</div>
+      <div class="version">v1.0 &middot; giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Cos'&egrave; una Comunit&agrave;</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>3 tier in dettaglio</button>
+      <div class="nav-section">Modello</div>
+      <button class="nav-item" data-page="modello"><span class="num">03</span>Modello membership</button>
+      <button class="nav-item" data-page="contenuti"><span class="num">04</span>Content strategy</button>
+      <div class="nav-section">Iscritti</div>
+      <button class="nav-item" data-page="personas"><span class="num">05</span>9 personas</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="competitor"><span class="num">06</span>4 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">07</span>3 cluster SW play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">08</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">09</span>Pricing + benchmark</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">10</span>10 sales objections</button>
+      <button class="nav-item" data-page="funnel"><span class="num">11</span>Funnel acquisizione</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="calendario"><span class="num">12</span>Calendario Anno 1</button>
+      <button class="nav-item" data-page="governance"><span class="num">13</span>Governance Comunit&agrave;</button>
+      <button class="nav-item" data-page="aperto"><span class="num">14</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo trasversale &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Comunit&agrave; <span class="accent">Continua</span></div>
+      <div class="sub">Pavimento ricorrente di vicinanza al mestiere AI italiano applicato al lavoro PMI. Tre tier &mdash; Ascoltatore, Praticante, Compagno &mdash; piattaforma di lavoro, biblioteca cumulata, quattro eventi all'anno, peer-to-peer dosato. La Comunit&agrave; del mestiere AI italiano.</div>
+      <div class="tier-grid" style="max-width: 940px;">
+        <div class="tier-card">
+          <div class="name">ASCOLTATORE &middot; PAVIMENTO</div>
+          <h3>Vicinanza al tema</h3>
+          <div class="price" style="font-size: 24px;">&euro;1.500 / mese</div>
+          <p>Piattaforma + biblioteca + newsletter mensile + 4 eventi quarterly.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">PRATICANTE &middot; MESTIERE</div>
+          <h3>Confronto regolare</h3>
+          <div class="price" style="font-size: 24px;">&euro;3.000 / mese</div>
+          <p>Tutto Ascoltatore + 12 incontri mensili piccolo gruppo + 12 micro-consulenze scritte.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">COMPAGNO &middot; ACCOMPAGNAMENTO</div>
+          <h3>Senior dedicato</h3>
+          <div class="price" style="font-size: 24px;">&euro;5.000 / mese</div>
+          <p>Tutto Praticante + 4 chiamate 1:1 trimestrali con Senior + sconto 10% Sprint.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 15 sezioni dal menu a sinistra &middot; 00 &rarr; 14</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 &middot; Premessa</div>
+      <h1>Cos'&egrave; una <span class="accent">Comunit&agrave;</span></h1>
+      <p class="lead">La Comunit&agrave; Continua &egrave; il prodotto con cui Humai Studio si siede al tavolo del decisore PMI che vuole stare al passo sull'AI senza ancora aprire un cantiere. Non vendiamo formazione, non vendiamo abbonamento a un giornale, non vendiamo accesso a un club. Vendiamo l'appartenenza a una Comunit&agrave; di mestiere dove la pratica dell'AI applicata al lavoro italiano si tramanda mese dopo mese.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Una Comunit&agrave; non &egrave; un club di status, non &egrave; un abbonamento commerciale. &Egrave; un luogo dove si tramanda il mestiere mese dopo mese. Il pavimento di vicinanza al tema AI italiano applicato al lavoro PMI."</div>
+        <div class="attr">Humai Studio &middot; Comunit&agrave; Continua &middot; giugno 2026</div>
+      </div>
+
+      <p>Il prodotto vive nel territorio in cui <strong>i club premium italiani sono inaccessibili</strong> (Ambrosetti Club &euro;15-25k l'anno, solo CEO, agenda istituzionale) e <strong>i corsi singoli sono insufficienti</strong> (un workshop di tre giorni non costruisce mestiere). In mezzo c'&egrave; un vuoto preciso, abitato dal CEO di una PMI 30-150 dipendenti che ha capito che l'AI non &egrave; un'ondata ma una piattaforma e vuole accompagnamento <em>light</em> per i prossimi due o tre anni di evoluzione del suo lavoro.</p>
+
+      <h2>Vs club, vs membership commerciale, vs abbonamento</h2>
+
+      <div class="framework-card">
+        <div class="label">Distinzione 1 &middot; vs club premium</div>
+        <h3>Comunit&agrave; di mestiere, non agenda istituzionale</h3>
+        <p>Ambrosetti vende status. Aspen vende politica. La Comunit&agrave; Continua vende <em>mestiere</em>. Saggi mensili italiani colti che prendono posizione di mestiere. Casi anonimizzati di PMI italiane reali. Strumenti operativi scaricabili in italiano. Incontri mensili in piccolo gruppo con Senior italiano. Eventi quarterly dove si tramanda pratica, non si fa networking come fine.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Distinzione 2 &middot; vs media membership</div>
+        <h3>Comunit&agrave; viva, non cronaca</h3>
+        <p>Sole24Ore Plus, MF+ e Forbes Italia Pro fanno giornalismo a copertura ampia. La Comunit&agrave; Continua fa <em>cronaca del mestiere</em>: peer-to-peer reale, biblioteca cumulata che cresce nel tempo, eventi in presenza, micro-consulenze scritte. Sono cose complementari, non sostitutive.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Distinzione 3 &middot; vs Substack indipendenti</div>
+        <h3>Comunit&agrave; strutturata, non singolarit&agrave;</h3>
+        <p>Substack ti d&agrave; la voce di un singolo autore. La Comunit&agrave; Continua ti d&agrave; una Comunit&agrave; con peer-to-peer reale, biblioteca cumulata, 4 eventi all'anno in presenza, e quando arriver&agrave; il cantiere AI avrai gi&agrave; rapporto con noi.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Distinzione 4 &middot; vs corporate learning platforms</div>
+        <h3>Comunit&agrave; continuativa italiana, non catalogo SaaS</h3>
+        <p>Reforge, Maven, Section sono ottimi per capability tecniche specifiche in inglese. La Comunit&agrave; Continua &egrave; <em>italiana per costruzione</em>, applicata al lavoro PMI italiano, con Senior italiani con curriculum riconoscibile. Connessione organica al catalogo Sprint Humai per quando arriver&agrave; il momento del cantiere.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Distinzione 5 &middot; il pavimento del catalogo</div>
+        <h3>Connessione al catalogo Sprint Humai</h3>
+        <p>La Comunit&agrave; Continua &egrave; il <em>pavimento del catalogo Humai</em>. Sotto sta la base ampia di vicinanza al cliente; sopra stanno i prodotti puntuali (Sprint Conformit&agrave; AI Act, Officina AI, Decisione Strategica, Prova Generale, Mestiere Trasmesso) e continuativi pesanti (Compagnia di Mestiere). Il Compagno ha sconto fissato 10% sugli Sprint e priorit&agrave; di prenotazione. Nessun altro prodotto di membership ha questa configurazione.</p>
+      </div>
+
+      <h2>I quattro trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; <em>"Voglio stare al passo senza spendere subito &euro;50k."</em></strong> Il CEO ha letto tre articoli, ha sentito il commercialista parlare dell'AI Act, ha visto un competitor annunciare un agente customer service. Non ha ancora un problema operativo concreto, ma sa che lo avr&agrave;.</p>
+      <p><strong>Trigger 2 &middot; <em>"Mi serve un posto dove decifrare l'AI Act senza pagare ogni volta un consulente."</em></strong> Il decisore HR o Innovation Manager ha sul tavolo l'AI Act, la compliance, le linee guida che cambiano ogni tre mesi. Cerca un abbonamento alla <em>conversazione viva</em>.</p>
+      <p><strong>Trigger 3 &middot; <em>"Il mio CdA mi chiede aggiornamenti sull'AI e non so dove pescare."</em></strong> Il CEO ha un CdA con due-tre consiglieri esterni che chiedono aggiornamenti. La Comunit&agrave; &egrave; il luogo da cui il CEO prende i materiali, li adatta, li porta al CdA.</p>
+      <p><strong>Trigger 4 &middot; <em>"Vorrei un incontro mensile con qualcuno che pratica AI ogni giorno."</em></strong> Il COO, lo Strategy Director, l'Innovation Manager hanno bisogno di un confronto operativo regolare, non occasionale. Una chiamata in piccolo gruppo (massimo 8 persone) ogni mese con un esperto Humai che ha visto trenta casi simili.</p>
+
+      <p>I quattro trigger condividono un denominatore: la <strong>vicinanza necessaria al tema</strong> senza l'impegno di Sprint puntuali. Il cliente non ha un dolore acuto e non vuole comprare un cantiere. Ha una condizione cronica di esposizione al tema AI e vuole comprare <em>appartenenza a un luogo dove il tema si tramanda</em>.</p>
+    </section>
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 &middot; Prodotto</div>
+      <h1>3 tier <span class="accent">in dettaglio</span></h1>
+      <p class="lead">Tre configurazioni costruite sulla profondit&agrave; della relazione e sulla densit&agrave; del peer-to-peer con Humai. Contratto annuale a cadenza mensile, cancellabile con 60 giorni di preavviso.</p>
+
+      <h2>Pricing pubblico Comunit&agrave; Continua</h2>
+      <table>
+        <tr><th>Tier</th><th>Ticket mensile</th><th>Ticket annuale</th><th>Cap utenti</th><th>ICP primario</th></tr>
+        <tr><td><strong>Ascoltatore</strong></td><td>&euro;1.500</td><td>&euro;18.000</td><td>Illimitati (1 referente)</td><td>HR Director, Innovation Manager curioso, CdA, CEO PMI piccola</td></tr>
+        <tr class="hi"><td><strong>Praticante</strong></td><td>&euro;3.000</td><td>&euro;36.000</td><td>1 referente + 2 ospiti</td><td>COO, CFO, Strategy Director, Innovation Manager con mandato</td></tr>
+        <tr><td><strong>Compagno</strong></td><td>&euro;5.000</td><td>&euro;60.000</td><td>1 referente + 1 delegato</td><td>CEO, founder, presidente, decisore strategico triennale</td></tr>
+      </table>
+
+      <h3>Ascoltatore &middot; &euro;1.500 / mese &middot; il pavimento</h3>
+      <p>L'ingresso. Il decisore PMI che vuole stare vicino al tema senza ancora chiedere accompagnamento diretto. Accesso piena alla piattaforma di membership, alla biblioteca dei materiali che cresce mese dopo mese (saggi brevi, casi anonimizzati, strumenti operativi), alla newsletter mensile con il drop di contenuti del mese (1 saggio + 1 caso + 1 strumento), a quattro eventi all'anno &mdash; due in presenza Milano (Q1, Q4) e due hybrid Veneto/Bologna (Q2, Q3). Iscritti illimitati per azienda al tier Ascoltatore, ma con un solo referente principale.</p>
+
+      <h3>Praticante &middot; &euro;3.000 / mese &middot; il mestiere</h3>
+      <p>Il salto. Il decisore PMI che ha capito che la Comunit&agrave; &egrave; utile e vuole portarla dentro il proprio lavoro mensile. Tutto ci&ograve; che &egrave; nell'Ascoltatore, pi&ugrave;: un incontro mensile di 90 minuti in piccolo gruppo (massimo 8 partecipanti) con un esperto Humai, dove i partecipanti portano casi propri e l'esperto naviga insieme; pi&ugrave; una micro-consulenza scritta al mese (richiesta di 1-2 cartelle dal cliente, risposta strutturata di 2-3 cartelle in 5-7 giorni lavorativi). Il Praticante ha un solo referente principale ma pu&ograve; portare fino a 2 ospiti agli incontri mensili. Adatto a COO, CFO, Strategy Director, HR Director, Innovation Manager.</p>
+
+      <h3>Compagno &middot; &euro;5.000 / mese &middot; l'accompagnamento</h3>
+      <p>Il livello dove la Comunit&agrave; diventa accompagnamento personale. Tutto ci&ograve; che &egrave; nel Praticante, pi&ugrave;: una chiamata 1:1 trimestrale di 60 minuti con un Senior Consultant Humai dedicato per l'anno; pi&ugrave; accesso prioritario al calendario degli Sprint Humai con uno <strong>sconto fissato del 10%</strong> sul listino pubblico. Il Compagno ha un referente principale e pu&ograve; delegare la titolarit&agrave; della membership a un altro nominale dell'azienda. Adatto a CEO/founder, presidente esecutivo, decisore strategico del triennio.</p>
+
+      <h2>Modalit&agrave; contrattuali</h2>
+      <div class="info-banner">
+        <p><strong>Contratto annuale, cadenza mensile.</strong> Cancellabile con 60 giorni di preavviso. Una sola tranche di tre mesi dovuta a chiusura (fondo di sostenibilit&agrave;), nessuna penalit&agrave; extra.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Upgrade in corso d'anno.</strong> Possibile dal tier inferiore al superiore in qualsiasi momento, con effetto dal mese successivo, pro-rata gratuito. Downgrade in corso d'anno possibile dal mese successivo, ma non torna indietro il gi&agrave; pagato.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Free trial 30 giorni Ascoltatore.</strong> Per profili che passano il filtro di qualificazione (azienda 30-150 dip, ruolo C/D-level, settore in ICP). Card non caricata fino al giorno 30. Conversion attesa free trial &rarr; paid: 60-75%.</p>
+      </div>
+
+      <h2>Add-on opzionali</h2>
+      <ul>
+        <li><strong>Micro-consulenza extra (Praticante)</strong> oltre cap 12/anno: <strong>&euro;500 ciascuna</strong>.</li>
+        <li><strong>Ospite extra a evento quarterly in presenza</strong> oltre cap del tier: <strong>&euro;250 ciascuno</strong>.</li>
+        <li><strong>Bundle Sprint Humai entro 12 mesi</strong>: -10% sul listino Sprint per Compagno (incluso, default). -5% per Praticante.</li>
+      </ul>
+
+      <h2>Mix atteso Y1 e Y2</h2>
+      <table>
+        <tr><th>Tier</th><th>Iscritti Y1 (target)</th><th>% mix Y1</th><th>Revenue annualizzata Y1</th><th>Iscritti Y2 (target)</th><th>Revenue annualizzata Y2</th></tr>
+        <tr><td>Ascoltatore</td><td>30</td><td>57%</td><td>&euro;540k</td><td>70</td><td>&euro;1,26M</td></tr>
+        <tr class="hi"><td>Praticante</td><td>15</td><td>28%</td><td>&euro;540k</td><td>35</td><td>&euro;1,26M</td></tr>
+        <tr><td>Compagno</td><td>8</td><td>15%</td><td>&euro;480k</td><td>20</td><td>&euro;1,20M</td></tr>
+        <tr><td><strong>Totale</strong></td><td><strong>53</strong></td><td><strong>100%</strong></td><td><strong>&euro;1,56M annualizzati</strong></td><td><strong>125</strong></td><td><strong>&euro;3,72M annualizzati</strong></td></tr>
+      </table>
+      <p><strong>Cash Y1 con ramp-up H2 2026: &euro;600-900k effettivi.</strong> Cash Y2 a regime: &euro;2,5-3,2M.</p>
+    </section>
+
+    <!-- 03 MODELLO -->
+    <section class="page" id="modello">
+      <div class="page-num">03 &middot; Modello</div>
+      <h1>Modello <span class="accent">membership</span></h1>
+      <p class="lead">Cadenza prima dei contenuti. Peer-to-peer dosato. Biblioteca cumulata. Tre principi che guidano l'architettura del prodotto su orizzonte triennale.</p>
+
+      <h2>Tre principi architetturali</h2>
+
+      <div class="framework-card">
+        <div class="label">Principio 1 &middot; cadenza</div>
+        <h3>Cadenza prima dei contenuti</h3>
+        <p>Una Comunit&agrave; non vive di colpi singoli ma di cadenze regolari. Il drop mensile (1 saggio + 1 caso + 1 strumento), la newsletter mensile, l'incontro mensile in piccolo gruppo, l'evento quarterly: sono <em>appuntamenti</em> che il cliente impara a riconoscere e ad aspettare. Senza cadenza la Comunit&agrave; diventa un archivio.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Principio 2 &middot; peer-to-peer</div>
+        <h3>Peer-to-peer dosato per tier</h3>
+        <p>La Comunit&agrave; ha tre livelli di peer-to-peer: con gli altri iscritti (bacheca + eventi quarterly), con un Senior Humai (incontri Praticante + 1:1 Compagno), con i founder (presenza selettiva). Ogni tier modula la profondit&agrave; della relazione. Sovra-vendere peer-to-peer in tier bassi &egrave; morte commerciale. Sotto-venderlo in tier alti &egrave; morte di prodotto.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Principio 3 &middot; biblioteca</div>
+        <h3>Biblioteca cumulata cresce nel tempo</h3>
+        <p>Tutto ci&ograve; che la Comunit&agrave; produce &mdash; saggi, casi, strumenti, registrazioni eventi &mdash; rimane in biblioteca consultabile. Il valore cresce nel tempo: l'iscritto al 24&deg; mese accede a 24 mesi di materiali cumulati. La biblioteca &egrave; il <em>moat invisibile</em> che rende difficile a un newcomer competere senza partire da zero. Y3: 120 materiali in biblioteca.</p>
+      </div>
+
+      <h2>Cadenza settimanale della Comunit&agrave;</h2>
+      <table>
+        <tr><th>Settimana del mese</th><th>Attivit&agrave; primaria</th><th>Tier coinvolti</th></tr>
+        <tr><td>Settimana 1</td><td>Drop di contenuti del mese (saggio + caso + strumento)</td><td>tutti</td></tr>
+        <tr><td>Settimana 2</td><td>Newsletter mensile (sintesi + raccomandazioni)</td><td>tutti</td></tr>
+        <tr><td>Settimana 3</td><td>Incontro mensile Praticante (90 min, max 8 pp)</td><td>Praticante + Compagno</td></tr>
+        <tr><td>Settimana 4</td><td>Bacheca aperta + Q&amp;A in piattaforma</td><td>tutti</td></tr>
+      </table>
+
+      <h2>Cadenza trimestrale &middot; 4 eventi quarterly</h2>
+      <div class="month-grid">
+        <div class="month-card event">
+          <div class="w">Q1 &middot; gennaio/febbraio</div>
+          <h4>Evento Comunit&agrave; in presenza Milano</h4>
+          <p>3-4 ore pomeriggio + cena facoltativa. Tema dell'anno annunciato. Tutti i tier invitati. Ospite esterno (intellettuale, founder, accademico) per dare prospettiva.</p>
+          <span class="tema">Sede Milano &middot; capacity 80-120 &middot; tutti i tier</span>
+        </div>
+        <div class="month-card event">
+          <div class="w">Q2 &middot; aprile/maggio</div>
+          <h4>Evento Pratica aperta hybrid</h4>
+          <p>2-3 ore. Un caso reale Humai presentato da chi lo ha vissuto. Domande dal pubblico. Streaming + sala fisica a Bologna o Milano.</p>
+          <span class="tema">Sede rotazione &middot; presenza 30-50 + streaming</span>
+        </div>
+        <div class="month-card event">
+          <div class="w">Q3 &middot; settembre/ottobre</div>
+          <h4>Evento Pratica aperta hybrid</h4>
+          <p>Stesso format del Q2 ma su tema diverso. Sala a Milano o Veneto. Streaming aperto a tutti i tier.</p>
+          <span class="tema">Sede rotazione &middot; presenza 30-50 + streaming</span>
+        </div>
+        <div class="month-card event">
+          <div class="w">Q4 &middot; novembre/dicembre</div>
+          <h4>Evento Comunit&agrave; in presenza Milano</h4>
+          <p>3-4 ore + cena facoltativa. Bilancio dell'anno della Comunit&agrave; + anticipazione dell'anno successivo.</p>
+          <span class="tema">Sede Milano &middot; capacity 80-120 &middot; tutti i tier</span>
+        </div>
+      </div>
+
+      <h2>Servizi tier-specifici</h2>
+      <ul>
+        <li><strong>Praticante &middot; 12 micro-consulenze scritte all'anno.</strong> Una al mese, richiesta del cliente 1-2 cartelle, risposta strutturata 2-3 cartelle in 5-7 giorni lavorativi.</li>
+        <li><strong>Compagno &middot; 4 chiamate 1:1 trimestrali.</strong> 60 minuti ciascuna, con un Senior Consultant Humai dedicato per l'anno (matching iniziale). Andrea/Diego allocano massimo il 30-40% delle 1:1.</li>
+        <li><strong>Compagno &middot; sconto fissato 10% su Sprint Humai.</strong> Su listino pubblico Conformit&agrave; AI Act, Officina AI, Decisione Strategica, Prova Generale, Mestiere Trasmesso. Priorit&agrave; di prenotazione: 2 settimane di anticipo su cliente nuovo.</li>
+      </ul>
+
+      <h2>Team allocato Y1</h2>
+      <table>
+        <tr><th>Ruolo</th><th>Allocazione</th><th>Responsabilit&agrave;</th></tr>
+        <tr><td><strong>Community Lead (full-time)</strong></td><td>100%</td><td>Cura editoriale, calendario, moderazione, onboarding, eventi, reportistica</td></tr>
+        <tr><td>Pool Senior Consultant (2-3 figure)</td><td>25-35% ciascuno</td><td>Incontri Praticante, micro-consulenze, saggi/casi, 1:1 Compagno</td></tr>
+        <tr><td>Andrea Denaro + Diego Chiavarelli</td><td>3-5% ciascuno</td><td>Saggi firmati (1-2/anno), 30-40% 1:1 Compagno, presenza eventi</td></tr>
+        <tr><td>Alessandro Iori</td><td>2-3%</td><td>Saggi tecnici (1-2/anno), demo strumenti</td></tr>
+        <tr><td>Coordinamento operativo</td><td>5-10%</td><td>Amministrazione, fatturazione, calendari</td></tr>
+      </table>
+      <p><strong>Capacity Y1 saturazione</strong>: ~53 iscritti (30 Ascoltatore + 15 Praticante + 8 Compagno). Y2 a regime: ~125 iscritti.</p>
+    </section>
+
+    <!-- 04 CONTENUTI -->
+    <section class="page" id="contenuti">
+      <div class="page-num">04 &middot; Modello</div>
+      <h1>Content <span class="accent">strategy</span> annuale</h1>
+      <p class="lead">La Comunit&agrave; Continua produce contenuti come <em>cronaca del mestiere AI italiano</em>. Non giornalismo di copertura, non report di tendenza, non vademecum compilativi. Cronaca: storie di chi pratica, riflessioni di chi pensa, strumenti di chi opera.</p>
+
+      <h2>Tre regole editoriali</h2>
+
+      <div class="framework-card">
+        <div class="label">Regola 1 &middot; sostanza</div>
+        <h3>Sostanza prima di copertura</h3>
+        <p>La Comunit&agrave; non insegue ogni novit&agrave; AI mondiale. Si concentra su quello che ha <em>peso operativo</em> per il decisore PMI italiano. Un saggio sul Multiplier Strategy applicato al cantiere AI vale dieci articoli su GPT-6.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Regola 2 &middot; italiano colto</div>
+        <h3>Italiano colto prima di marketing-speak</h3>
+        <p>Il tono &egrave; italiano colto asciutto. Riferimenti possibili a Olivetti, Calasso, Faggin, Chiriatti, Floridi, Stiegler, Wittgenstein. Vietati: trasformazione digitale, AI etica, best practice, engagement, commitment, insight, disruption, sinergie, paradigma, abilitatore, leva strategica, end-to-end. Le esclamative non si usano.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Regola 3 &middot; cadenza</div>
+        <h3>Tre per mese, mai uno per mese</h3>
+        <p>Il drop &egrave; triplo (saggio + caso + strumento) e mensile. Mai monolitico. Il cliente che apre il drop trova tre tipi di nutrimento, ognuno per un momento diverso del suo lavoro.</p>
+      </div>
+
+      <h2>Tema dell'Anno 1 &middot; <em>Pavimento del mestiere</em></h2>
+      <p>Tema 2026-2027: <em>cos'&egrave; la pratica AI italiana applicata al lavoro</em>. Chi la pratica, dove sta, come si tramanda. Saggi e casi raccontano cosa si sa e cosa si sta scoprendo. Strumenti consegnano gli artefatti basici per cominciare a operare.</p>
+      <p>Tema 2027-2028 (proposto): <em>Il cantiere come istituzione</em>. Come si organizza il lavoro AI dentro un'azienda italiana, dove va, dove non va, quale governance ha.</p>
+      <p>Tema 2028-2029 (proposto): <em>Il mestiere e il suo limite</em>. Dove la pratica AI italiana incontra il proprio limite (etico, regolatorio, culturale, economico).</p>
+
+      <h2>Tre tipologie del drop mensile</h2>
+
+      <h3>Saggio (8-12 pp)</h3>
+      <p>Riflessione tecnica o strategica su un tema AI applicato al lavoro italiano. Tono asciutto, italiano colto. Non &egrave; un articolo di copertura, &egrave; una posizione di mestiere. <strong>Chi lo scrive</strong>: rotazione fra i Senior Humai. Andrea e Diego firmano 1-2 saggi/anno ciascuno. Lunghezza media 3.000-4.500 parole.</p>
+
+      <h3>Caso (3-5 pp + appendice)</h3>
+      <p>Esperienza reale di un cliente Humai (Sprint precedente, Officina, Decisione, Prova) anonimizzata e raccontata come <em>cronaca di mestiere</em>. Esempio: <em>"Una manifattura veneta da &euro;52M ha aperto un cantiere agente customer service. Cosa &egrave; successo in 8 settimane."</em> Storia reale, lezioni reali, errori reali.</p>
+
+      <h3>Strumento (template + istruzioni 1-2 pp)</h3>
+      <p>Artefatto operativo scaricabile in formato editabile (<code>.xlsx</code>, <code>.docx</code>, <code>.md</code> secondo natura) + istruzioni d'uso 1-2 pp. Esempi: checklist scoping fattibilit&agrave; AI per PMI, template stakeholder mapping per cantiere AI, modello budget Sprint AI 8 settimane, decision matrix scelta agente custom vs SaaS.</p>
+
+      <h2>Doppia newsletter mensile</h2>
+      <table>
+        <tr><th>Newsletter</th><th>Target</th><th>Cadenza</th><th>Lunghezza</th><th>Scopo</th></tr>
+        <tr><td><strong>Pubblica (Substack, gratuita)</strong></td><td>Prospect, network amico, lettori curiosi non ancora iscritti</td><td>Settimana 2 del mese</td><td>600-900 parole</td><td>Funnel verso free trial Ascoltatore</td></tr>
+        <tr class="hi"><td><strong>Iscritti (Mailchimp, firmata)</strong></td><td>Iscritti Comunit&agrave; (Ascoltatore, Praticante, Compagno)</td><td>Settimana 2, 3-4 giorni dopo la pubblica</td><td>1.000-1.400 parole</td><td>Sintesi drop + annunci + raccomandazioni</td></tr>
+      </table>
+
+      <h2>Voci editoriali</h2>
+      <p><strong>Voce A &middot; Andrea Denaro</strong>: pensiero strategico. Saggi su strategia, decisione, mestiere. Tono peer-to-peer CEO.</p>
+      <p><strong>Voce B &middot; Diego Chiavarelli</strong>: capitale, governance, mercati. Saggi su pricing, governance, finanza, M&amp;A AI. Tono peer-to-peer PE/CdA.</p>
+      <p><strong>Voce C &middot; Senior Consultant pool</strong>: pratica applicata. Saggi e casi di esperienza diretta nei cantieri. Tono peer-to-peer COO/Innovation Manager. La voce dominante del drop.</p>
+      <p><strong>Voce D &middot; Alessandro Iori</strong> (occasionale): architettura tecnica. Saggi tecnici 1-2/anno su agenti, AI Architect, sistemi.</p>
+    </section>
+
+    <!-- 05 PERSONAS -->
+    <section class="page" id="personas">
+      <div class="page-num">05 &middot; Iscritti</div>
+      <h1>9 personas &middot; <span class="accent">tre cluster</span></h1>
+      <p class="lead">Tre tier, tre personas archetipiche per ciascuno. Nove figure di mestiere che il Community Lead e i founder devono riconoscere al primo contatto.</p>
+
+      <h2>Cluster 1 &middot; Ascoltatore (&euro;1.500/mese)</h2>
+
+      <div class="persona-card">
+        <div class="num">1.1 &middot; Ascoltatore</div>
+        <h3>CEO curioso</h3>
+        <div class="cat">CEO/AD manifatturiera Brianza/Veneto/Emilia &middot; 50-120 dip, &euro;15-40M &middot; 45-55 anni &middot; ingegneria gestionale</div>
+        <p>La PMI sta vivendo un anno di stabilit&agrave; operativa. Ha tempo mentale per guardare oltre il trimestre. Ha sentito colleghi del settore raccontare iniziative AI. Sa che dovr&agrave; aprire un cantiere entro 12-18 mesi.</p>
+        <div class="trigger">"Voglio stare al passo senza spendere subito &euro;50k. Mi serve un posto dove imparare il mestiere AI italiano stando vicino a chi lo pratica, prima di scegliere quando e dove aprire il mio cantiere."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">1.2 &middot; Ascoltatore</div>
+        <h3>HR scopritore</h3>
+        <div class="cat">HR Director studi professionali / servizi B2B premium &middot; 60-150 dip, &euro;10-30M &middot; 40-52 anni &middot; scienze sociali / MBA HR</div>
+        <p>L'azienda ha piano triennale di trasformazione competenze. L'HR ha mandato esplicito dal CEO/CdA: <em>"capire cosa serve fare in azienda sull'AI nei prossimi 24 mesi"</em>. Budget formazione individuale annuale disponibile.</p>
+        <div class="trigger">"Devo capire cosa significa AI per le persone della mia azienda. Mi serve un posto dove imparare cosa sta succedendo nel mestiere senza spendere &euro;40k all'anno in formazione."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">1.3 &middot; Ascoltatore</div>
+        <h3>Innovation Manager osservatore</h3>
+        <div class="cat">Innovation Manager scaleup B2B / manifattura mid &middot; 40-120 dip, &euro;8-30M &middot; 30-42 anni &middot; ingegneria gestionale / MBA / ex-Big4</div>
+        <p>Assunto da 6-18 mesi con mandato esplorativo. Ha portato a casa due-tre piloti operativi ma non ha ancora <em>posizione di mestiere</em> sul tema. Cerca rete di colleghi italiani.</p>
+        <div class="trigger">"Sto facendo Innovation Manager da poco e mi serve una rete di colleghi italiani che pratichi AI per mestiere. La Comunit&agrave; &egrave; il modo per non essere solo nella mia trincea aziendale."</div>
+      </div>
+
+      <h2>Cluster 2 &middot; Praticante (&euro;3.000/mese)</h2>
+
+      <div class="persona-card">
+        <div class="num">2.1 &middot; Praticante</div>
+        <h3>COO che applica</h3>
+        <div class="cat">COO/Direttore Operativo manifattura mid / food/pharma &middot; 80-150 dip, &euro;25-50M &middot; 42-52 anni</div>
+        <p>Ha fatto uno o due piloti AI operativi. Ha imparato che <em>aprire un pilota &egrave; facile, scalarlo &egrave; il mestiere</em>. Cerca confronto regolare con peer di altre PMI passate da pilota a produzione.</p>
+        <div class="trigger">"Ho fatto i miei piloti, ora mi serve un confronto regolare con chi &egrave; gi&agrave; passato dal pilota alla produzione. Un incontro mensile in piccolo gruppo con un Senior e con altri COO. Non un workshop, non una lezione: una conversazione di mestiere."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">2.2 &middot; Praticante</div>
+        <h3>CFO che si forma</h3>
+        <div class="cat">CFO/Direttore Finanziario PMI italiana &middot; 60-130 dip, &euro;15-45M &middot; 42-55 anni &middot; economia/commercialista</div>
+        <p>Mandato esplicito dal CEO/CdA: <em>"portare al board un piano costi AI triennale"</em>. Ha visto listini boutique consulenza AI italiane e rimasto perplesso. Cerca capability finanziaria sul tema.</p>
+        <div class="trigger">"Il mio CdA mi chiede un piano costi AI triennale e io non so neanche da dove cominciare a costruirlo. Mi serve un posto dove parlare con chi pratica e che mi sappia rispondere domande finanziarie specifiche."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">2.3 &middot; Praticante</div>
+        <h3>Strategy Director sperimentale</h3>
+        <div class="cat">Strategy Director/Innovation Director PMI mid / scaleup B2B &middot; 70-140 dip, &euro;15-50M &middot; 35-45 anni &middot; ex-MBB junior</div>
+        <p>Ha appena chiuso piano triennale con CdA. Carrying del piano AI per il triennio. Non vuole bruciarsi: prima di proporre Sprint da &euro;40k al CEO vuole costruire <em>posizione di mestiere</em>.</p>
+        <div class="trigger">"Ho il carrying del piano AI per il triennio e devo proporre al CEO i primi cantieri entro 6 mesi. Non posso permettermi di sbagliare il primo. Mi serve un posto dove costruire posizione di mestiere personale."</div>
+      </div>
+
+      <h2>Cluster 3 &middot; Compagno (&euro;5.000/mese)</h2>
+
+      <div class="persona-card">
+        <div class="num">3.1 &middot; Compagno</div>
+        <h3>CEO che gradua il proprio interno</h3>
+        <div class="cat">CEO/AD PMI mid in crescita &middot; 80-150 dip, &euro;25-70M &middot; 48-58 anni &middot; ing. gest./eco. + MBA</div>
+        <p>Ha chiuso anno di crescita 15-25%. CdA ha approvato triennio strategico con capitolo AI esplicito. Vuole <em>consulente di vicinanza per il triennio</em>, non retainer pesante.</p>
+        <div class="trigger">"Devo guidare l'AI in azienda per i prossimi 3 anni e voglio farlo con un compagno strategico al tavolo. &euro;5k/mese &egrave; il prezzo giusto per quel livello di vicinanza."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">3.2 &middot; Compagno</div>
+        <h3>CdA che si forma collettivamente</h3>
+        <div class="cat">CdA di holding family business / fondi PE-controllati &middot; aziende portafoglio &euro;30-100M &middot; consiglieri 50-68 anni</div>
+        <p>CdA ha deciso che l'AI &egrave; <em>tema di board</em>. Vuole programma di formazione collettiva per consiglieri. Vogliono diventare <em>consiglieri AI-literate</em>, non tecnici.</p>
+        <div class="trigger">"Il nostro CdA deve formarsi sull'AI collettivamente. Cerchiamo una Comunit&agrave; seria italiana dove i nostri consiglieri possano leggere, partecipare, e dove un Senior Humai possa dedicare 4 chiamate all'anno al CdA collettivamente."</div>
+      </div>
+
+      <div class="persona-card">
+        <div class="num">3.3 &middot; Compagno</div>
+        <h3>Founder family business 3a generazione</h3>
+        <div class="cat">Founder family business 3a gen &middot; manifattura/food/vinicolo &middot; 100-180 dip, &euro;40-90M &middot; 42-52 anni</div>
+        <p>Ha preso da poco le redini. Mandato di <em>modernizzare senza tradire la cultura</em>. AI &egrave; uno dei temi. Vuole compagno strategico al tavolo che parli anche di dinamiche familiari.</p>
+        <div class="trigger">"Ho preso da poco le redini, devo modernizzare senza tradire. Sull'AI mi serve un compagno serio italiano per i prossimi tre anni. Cinquemila al mese va bene se le 4 chiamate sono con un Senior con cui posso parlare anche di famiglia, non solo di tecnologia."</div>
+      </div>
+
+      <h2>Mix atteso Y1 e Y2</h2>
+      <p>Il mix Y1 (30 Ascoltatori + 15 Praticanti + 8 Compagni) riflette la distribuzione attesa nel pavimento del catalogo Humai. Y2 a regime (70 + 35 + 20) mantiene proporzioni con crescita ×2,4.</p>
+    </section>
+
+    <!-- 06 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">06 &middot; Mercato</div>
+      <h1>4 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">La Comunit&agrave; Continua vive nel margine tra quattro mondi che oggi non si parlano: club premium italiani, comunit&agrave; AI internazionali, media membership, corporate learning platforms.</p>
+
+      <div class="comp-card aspirational">
+        <div class="num">Cluster 1 &middot; aspirational reference</div>
+        <h3>Club premium italiani &middot; <a href="https://www.ambrosetti.eu" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Ambrosetti Club</a> &middot; <a href="https://www.aspeninstitute.it" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Aspen Italia</a> &middot; Vision &middot; Club Investitori Torino &middot; Confindustria/AIDP/AIFI</h3>
+        <p>Cluster <em>aspirational</em>. Brand riconoscibile, peso istituzionale. Ambrosetti Club: 60 anni di brand, 5.000 CEO italiani, Forum Cernobbio. Aspen Italia: cultura politica e geopolitica. Vision: imprenditori pro-mercato. Vincolo strutturale: <strong>CEO-only, non AI applicata</strong>.</p>
+        <div class="pricing">Ambrosetti Club &euro;15-25k/anno &middot; Aspen &euro;8-12k &middot; Vision &euro;5-10k &middot; Confindustria &euro;500-5k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CEO PMI top tier &euro;100-200M con CdA che pretende brand Ambrosetti per status; cliente con relazione decennale</div>
+          <div><b>Quando vinciamo</b>PMI 30-150 dip &euro;15-50M (sotto soglia comoda Ambrosetti); decisori non-CEO (COO/CFO/HR/Innovation Manager) non ammessi; AI applicata vs agenda istituzionale</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 2 &middot; community AI internazionali</div>
+        <h3><a href="https://a16z.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">a16z Speedrun AI</a> &middot; Sequoia AI &middot; AI Salon SF &middot; <a href="https://aitinkerers.org" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">AI Tinkerers Italia</a> &middot; AI Engineer Pact</h3>
+        <p>Cluster di community AI internazionali. a16z e Sequoia: by invitation, free, funnel di investimento US. AI Salon SF: in presenza Silicon Valley. <strong>AI Tinkerers Italia</strong>: capitolo italiano grassroots free con 600-1.000 membri. AI Engineer Pact + Latent Space: 10k+ Discord community US.</p>
+        <div class="pricing">a16z/Sequoia/AI Salon: free (by invitation) &middot; AI Tinkerers IT: free &middot; Latent Space Community: $200/mese paid tier</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Innovation Manager italiano tecnico con inglese fluente che cerca network internazionale; founder scaleup tech AI italiano</div>
+          <div><b>Quando vinciamo</b>Tutti gli altri profili: italiano + applicato + PMI + non solo CEO + peer-to-peer reale italiano + connessione catalogo Sprint</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 &middot; media membership</div>
+        <h3><a href="https://www.ilsole24ore.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Il Sole 24 Ore Plus</a> &middot; <a href="https://www.milanofinanza.it" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">MF+</a> &middot; <a href="https://www.bloomberg.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Bloomberg Italia Pro</a> &middot; <a href="https://www.ft.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">FT Pro</a> &middot; Forbes Italia Pro</h3>
+        <p>Cluster di abbonamenti premium giornalistici. Brand storici, cronaca quotidiana, copertura ampia. <strong>Vincolo strutturale</strong>: giornalismo a copertura, non Comunit&agrave; strutturata; nessun peer-to-peer reale; nessun evento in piccolo gruppo; nessuna micro-consulenza dedicata.</p>
+        <div class="pricing">Il Sole 24 Ore Plus &euro;240/anno &middot; MF+ &euro;470/anno &middot; Bloomberg Italia Pro &euro;350-700/anno &middot; FT Pro &euro;630/anno &middot; Forbes IT Pro &euro;96-149/anno</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Decisore che cerca solo informazione quotidiana sul tema AI mondiale; CFO che vuole real-time market news</div>
+          <div><b>Quando vinciamo</b>Tutti coloro che oltre all'informazione cercano Comunit&agrave; di mestiere + peer-to-peer + biblioteca cumulata + eventi presenza. <em>Sono prodotti complementari, non sostitutivi.</em></div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 &middot; corporate learning platforms</div>
+        <h3><a href="https://maven.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Maven Cohorts</a> &middot; <a href="https://www.beondeck.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">On Deck</a> &middot; <a href="https://www.reforge.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Reforge</a> &middot; <a href="https://www.sectionschool.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Section</a></h3>
+        <p>Cluster di piattaforme learning premium internazionali. Modello corsi 4-8 settimane a coorte + community Slack + biblioteca. Forte qualit&agrave; tecnica, US-centric. Reforge ha modello continuativo annuale ($2k/anno) pi&ugrave; vicino al nostro.</p>
+        <div class="pricing">Maven $500-2.500/corso &middot; On Deck $3-7k/fellowship &middot; Reforge $2k/anno &middot; Section $1.450-2.500/programma + $1.200/anno membership</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Innovation Manager italiano con inglese fluente e mandato di certificazione formale; founder scaleup tech</div>
+          <div><b>Quando vinciamo</b>Decisori che cercano continuativo italiano + presenza reale + peer-to-peer dosato + Senior dedicato + connessione catalogo Sprint Humai italiano</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Vero competitor diretto in zona vicina: solo <strong>Ambrosetti Club</strong> (se decidesse di aprire capitolo AI 2026-2027) e <strong>Reforge</strong> (se aprisse capitolo italiano, improbabile breve termine). Tutti gli altri sono complementari, non sostituibili. <strong>Lo spazio di mercato unico difendibile</strong>: italiano + AI applicata + PMI + non-CEO-only + peer-to-peer dosato + biblioteca cumulata + connessione catalogo Sprint italiano + brand Humai Studio + framework Multiplier italiani.</p>
+      </div>
+    </section>
+
+    <!-- 07 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">07 &middot; Mercato</div>
+      <h1>3 cluster <span class="accent">SW play</span></h1>
+      <p class="lead">Architettura tecnica a tre strati: membership platform, event platform, content tools. Stack maturo off-the-shelf. Investimento sul contenuto e sul peer-to-peer, non sull'infrastruttura.</p>
+
+      <div class="sw-section">
+        <h3>1 &middot; Membership platforms (cuore della Comunit&agrave;)</h3>
+        <div class="player">
+          <h4><a href="https://circle.so" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Circle.so</a> &middot; <strong>candidato primario Y1</strong></h4>
+          <p>Founded 2020 US. Community-first design, supporto italiano nativo (dal 2025), integrazioni native Zapier/Stripe/Substack/Luma/Mailchimp/Zoom, bacheca + eventi + biblioteca + spazi tematici nello stesso prodotto. Esportabilit&agrave; contenuti garantita.</p>
+          <span class="price">Business plan $360/mese &middot; ~&euro;4.500/anno &middot; fino a 500 iscritti Y1</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.mightynetworks.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Mighty Networks</a> &middot; candidato secondario</h4>
+          <p>Founded 2017. Pricing pi&ugrave; basso per tier base, eventi nativi ben integrati, mobile app native, UX pi&ugrave; <em>creator-marketer</em> che <em>community premium</em>. No supporto italiano nativo.</p>
+          <span class="price">Community Plan $41/mese &middot; Business $98/mese &middot; Path-to-Pro $199/mese</span>
+        </div>
+        <div class="player">
+          <h4>Kajabi &middot; non adatto</h4>
+          <p>Learning-first design. Troppo focalizzato su corsi modulari, meno su Comunit&agrave; strutturata di mestiere. DNA <em>online course business</em>, non <em>Comunit&agrave; di mestiere</em>.</p>
+          <span class="price">$149-399/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.discourse.org" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Discourse</a> &middot; candidato Y3+</h4>
+          <p>Open source, no lock-in, full control. UX tech-first non premium per CEO PMI italiani. Self-hosted richiede team DevOps interno. Da considerare Y3+ a 500+ iscritti per controllo totale dati.</p>
+          <span class="price">Self-hosted gratuito + hosting &euro;100-300/mese &middot; Discourse Hosted $100-500/mese</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Decisione Y1</strong>: Circle.so Business plan. Proof of Concept 30 giorni prima del lancio pubblico. Decision gate Y2 a 200+ iscritti, Y3 a 500+.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 &middot; Event platforms (eventi quarterly + incontri Praticante)</h3>
+        <div class="player">
+          <h4><a href="https://lu.ma" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Luma</a> &middot; <strong>candidato primario eventi quarterly</strong></h4>
+          <p>Founded 2020 US. UX di RSVP molto pulita, brand riconoscibile (AI Tinkerers Italia, Brera Design Week, AI Engineer Summit), check-in app per eventi in presenza, integrazioni calendar native. Plus plan $25/mese sufficiente per 4 eventi quarterly.</p>
+          <span class="price">Plus $25/mese ~&euro;300/anno &middot; Pro $100/mese</span>
+        </div>
+        <div class="player">
+          <h4>Hopin / RingCentral Events &middot; non adatto Y1</h4>
+          <p>Hybrid events professionali ma over-engineered per dimensioni 60-150 partecipanti. Pricing alto rispetto al valore aggiunto. UX pi&ugrave; <em>enterprise corporate</em> che <em>boutique premium italiana</em>.</p>
+          <span class="price">Starter $99/mese &middot; Growth $250+/mese &middot; Enterprise $1.000+/mese</span>
+        </div>
+        <div class="player">
+          <h4>Hubilo &middot; non adatto Y1-Y2</h4>
+          <p>Enterprise virtual events specialist. Strong AI features per matchmaking. Pricing troppo alto per Humai Y1-Y2.</p>
+          <span class="price">~$500-3.000/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://zoom.us" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Zoom Pro</a> + <strong>Zoom Webinar Pro</strong> &middot; per incontri Praticante + streaming hybrid</h4>
+          <p>Familiarit&agrave; totale per il decisore italiano. Stabilit&agrave; riconosciuta. 3 host abbonamenti per incontri Praticante (12-24/anno) + 1:1 Compagno (32/anno). Webinar Pro stagionale per streaming hybrid Q2/Q3.</p>
+          <span class="price">Zoom Pro $14,99/host/mese &middot; Webinar Pro $99/mese stagionale</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Decisione Y1</strong>: Luma per RSVP eventi quarterly + Zoom Pro per incontri Praticante e 1:1 Compagno + Zoom Webinar Pro stagionale per streaming hybrid. Sale fisiche partner Milano/Bologna/Veneto &euro;700-1.100 per evento.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 &middot; Content tools (newsletter + biblioteca + pubblicazione)</h3>
+        <div class="player">
+          <h4><a href="https://substack.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Substack</a> &middot; <strong>candidato primario newsletter pubblica</strong></h4>
+          <p>Brand riconoscibile per il decisore italiano. UX pulita ottimizzata per lettura. Esportabilit&agrave; completa. Substack network come canale di crescita organica. Pricing gratuito per newsletter gratuita. Dominio <code>humaistudio.substack.com</code> Y1.</p>
+          <span class="price">Free se gratuita &middot; 10% commission se paid</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://beehiiv.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Beehiiv</a> &middot; candidato secondario</h4>
+          <p>Feature growth-oriented (referral, automation). Da considerare Y2 se newsletter pubblica raggiunge 5.000+ subscribers e si vuole automation pi&ugrave; strutturata.</p>
+          <span class="price">Launch free fino 2.500 sub &middot; Scale $42/mese &middot; Max $99/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://ghost.org" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Ghost</a> &middot; candidato Y2+</h4>
+          <p>Open source publishing platform. Premium publishing UX, full control branding, SEO-friendly. Y2+ per blog SEO autonomo (<code>letture.humaistudio.it</code> su Ghost self-hosted con full branding).</p>
+          <span class="price">Self-hosted gratuito + hosting &euro;10-30/mese &middot; Ghost(Pro) $9-199/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://mailchimp.com" target="_blank" rel="noopener" style="color: var(--terracotta); font-weight: 600;">Mailchimp</a> &middot; <strong>candidato newsletter iscritti</strong></h4>
+          <p>Integrazione Circle.so native. Newsletter iscritti firmata dal Senior conduttore del saggio del mese va su Mailchimp con design pulito Humai Studio. Essentials plan $15/mese (&euro;180/anno).</p>
+          <span class="price">Essentials $15/mese &middot; Standard $28/mese &middot; Premium $350+/mese</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Decisione Y1</strong>: Substack (gratuito) per newsletter pubblica + Mailchimp Essentials per newsletter iscritti + Circle.so + Google Drive Workspace per biblioteca cumulata. Costo content tools Y1: ~&euro;180/anno. Trascurabile.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Totale stack annuo Y1</strong>: Circle.so &euro;4.500 + Luma &euro;300 + Zoom &euro;540 + Webinar Pro &euro;270 + Substack &euro;0 + Mailchimp &euro;180 + sale fisiche partner &euro;2.500-4.500 = <strong>&euro;8.290-10.290/anno</strong>. Sostenibile su revenue cash Y1 &euro;600-900k.</p>
+      </div>
+    </section>
+
+    <!-- 08 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">08 &middot; Posizionamento</div>
+      <h1>UVP e <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">L'unico prodotto italiano che combina pavimento ricorrente del catalogo + Comunit&agrave; di mestiere AI applicata + apertura non-CEO + peer-to-peer dosato + brand italiano. Sotto questa configurazione nessun competitor compete davvero.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition &middot; Comunit&agrave; Continua &middot; v1.0</div>
+
+        <div class="uvp-block">
+          <span class="label">UVP completa <span class="sub">&middot; il manifesto</span></span>
+          <p class="promessa accent">"La Comunit&agrave; del mestiere AI italiano. Pavimento ricorrente di vicinanza al tema per il decisore PMI 30-150 dipendenti. Tre tier &mdash; Ascoltatore &euro;1.500/mese, Praticante &euro;3.000/mese, Compagno &euro;5.000/mese &mdash; piattaforma, biblioteca cumulata, drop mensile, quattro eventi all'anno, peer-to-peer dosato con Senior Humai italiani."</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Per chi</span>
+          <p>PMI italiane 30-150 dipendenti, fatturato &euro;5-50M. Settori manifattura mid (Brianza, Veneto, Emilia), food &amp; beverage industriale, Pharma boutique e Medical Device, studi professionali (notarili, legali, commercialisti, ingegneri associati 30-80 professionisti), family business 2a-3a generazione, scaleup B2B post-seed. Decisori: CEO/founder, COO, CFO, HR Director, Strategy Director, Innovation Manager. Momento aziendale di <em>vicinanza necessaria al tema AI senza ancora cantiere aperto</em>.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Come lo proponiamo</span>
+          <p>Tre tier trasparenti &mdash; <strong>Ascoltatore &euro;18k/anno &middot; Praticante &euro;36k/anno &middot; Compagno &euro;60k/anno</strong>. Contratto annuale a cadenza mensile, cancellabile con 60gg preavviso. Free trial 30 giorni Ascoltatore per profili che passano filtro di qualificazione. Cross-sell organico verso Sprint Humai con sconto fissato 10% per il Compagno + priorit&agrave; di prenotazione.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">UVP in una riga &middot; per metadati e payoff</span>
+          <p class="promessa">"Stare al passo, mese dopo mese, vicino a chi pratica. La Comunit&agrave; del mestiere AI italiano."</p>
+        </div>
+      </div>
+
+      <h2>I cinque differenziatori chiave</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">1</div>
+          <div>
+            <h4>Pavimento ricorrente del catalogo Humai</h4>
+            <p>La Comunit&agrave; Continua non &egrave; prodotto isolato: &egrave; il <em>pavimento del catalogo Humai</em>. Sotto sta la base ampia di vicinanza al cliente; sopra stanno i prodotti puntuali (Sprint Conformit&agrave;, Officina, Decisione Strategica, Prova Generale) e continuativi pesanti (Compagnia di Mestiere). Il Compagno ha sconto fissato 10% sugli Sprint e priorit&agrave; di prenotazione &mdash; connessione organica al catalogo. Nessun altro prodotto di membership ha questa configurazione.</p>
+            <span class="sales-line">"Quando arriver&agrave; il momento del cantiere, la Comunit&agrave; avr&agrave; gi&agrave; fatto il suo lavoro: tu saprai chi siamo, noi sapremo chi sei. Lo Sprint si apre in due settimane invece che in due mesi."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">2</div>
+          <div>
+            <h4>Comunit&agrave; di mestiere italiana, non agenda istituzionale</h4>
+            <p>Ambrosetti vende status. Aspen vende politica. Sole24Ore vende cronaca. La Comunit&agrave; Continua vende <em>mestiere</em>. Saggi mensili italiani colti che prendono posizione di mestiere. Casi anonimizzati di PMI italiane reali. Strumenti operativi scaricabili in italiano. Incontri mensili in piccolo gruppo con Senior italiano. Eventi quarterly dove si tramanda pratica, non si fa networking come fine.</p>
+            <span class="sales-line">"La Comunit&agrave; Continua &egrave; di mestiere, non di status. Per il network istituzionale c'&egrave; Ambrosetti &mdash; sono cose complementari. Per il mestiere AI italiano applicato c'&egrave; solo questa."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">3</div>
+          <div>
+            <h4>Non solo CEO &middot; apertura al cluster di mestiere</h4>
+            <p>Tutti i club premium italiani sono CEO-only. Ambrosetti, Aspen, Vision, Forbes IT Pro: il COO non entra, il CFO non entra, l'HR Director non entra, l'Innovation Manager non entra. Eppure &egrave; l'executive team che fa muovere l'AI in azienda, non solo il CEO. La Comunit&agrave; Continua apre Praticante e Compagno a tutti i profili decisionali. Un COO della Brianza siede a fianco di un CFO di Veneto e di un HR Director toscano. Comunit&agrave; orizzontale di mestiere.</p>
+            <span class="sales-line">"Non vendiamo a CEO solo perch&eacute; &egrave; il CEO. Vendiamo a chi pratica il mestiere AI italiano &mdash; CEO, COO, CFO, HR Director, Innovation Manager. &Egrave; il cluster di mestiere che conta, non il titolo."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">4</div>
+          <div>
+            <h4>Peer-to-peer dosato per tier</h4>
+            <p>Il peer-to-peer &egrave; la chiave del valore &mdash; ma sovra-vendere in tier bassi &egrave; morte commerciale, sotto-vendere in tier alti &egrave; morte di prodotto. La Comunit&agrave; Continua modula con disciplina: Ascoltatore accesso a Comunit&agrave; + biblioteca + eventi (peer-to-peer asincrono). Praticante aggiunge incontri mensili piccolo gruppo + micro-consulenze (peer-to-peer sincrono con Senior). Compagno aggiunge 4 chiamate 1:1 trimestrali Senior dedicato (peer-to-peer 1:1 dosato). Ogni tier ha la sua promessa precisa.</p>
+            <span class="sales-line">"Tre tier, tre profondit&agrave; di peer-to-peer. Sai esattamente cosa compri ad ogni livello. Niente upsell aggressivi, niente sotto-promesse mascherate."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">5</div>
+          <div>
+            <h4>Brand Humai Studio + framework Multiplier italiani</h4>
+            <p>La Comunit&agrave; Continua eredita il brand Humai Studio (italiano-culturale contemporaneo, eredit&agrave; Olivetti come <em>cultura della persona nel tempo dell'AI</em>) e il framework Multiplier Strategy&reg; di Andrea Denaro (opera intellettuale italiana firmata). Saggi, casi e strumenti seguono linguaggio italiano colto asciutto. Nessun marketing-speak, nessuna importazione passiva di pensiero anglosassone. La cultura di partenza &egrave; italiana &mdash; non <em>italianizzata</em>.</p>
+            <span class="sales-line">"La Comunit&agrave; Continua &egrave; italiana per costruzione, non per traduzione. Multiplier Strategy&reg; di Andrea Denaro &egrave; opera italiana firmata, in pubblicazione. Nessun competitor anglofono pu&ograve; copiarla."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Matrice differenziatori vs competitor</h2>
+      <table>
+        <tr><th>Differenziatore</th><th>Comunit&agrave; Continua</th><th>Ambrosetti</th><th>Substack indip.</th><th>Reforge AI</th><th>Sole24Ore Plus</th></tr>
+        <tr><td>Pavimento di catalogo Sprint connesso</td><td class="hi"><strong>S&igrave; (sconto 10%)</strong></td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>Comunit&agrave; di mestiere AI applicata</td><td class="hi"><strong>S&igrave;</strong></td><td>Istituzionale</td><td>Singolarit&agrave;</td><td>Sì (US, prod)</td><td>Cronaca</td></tr>
+        <tr><td>Apertura non-CEO</td><td class="hi"><strong>S&igrave; (Praticante)</strong></td><td>No</td><td>S&igrave;</td><td>S&igrave;</td><td>S&igrave;</td></tr>
+        <tr><td>Peer-to-peer dosato per tier</td><td class="hi"><strong>S&igrave; (3 tier)</strong></td><td>Eventi</td><td>No</td><td>S&igrave; Plus</td><td>No</td></tr>
+        <tr><td>Brand italiano + framework italiano</td><td class="hi"><strong>S&igrave; (Multiplier IT)</strong></td><td>Istituzionale</td><td>Singolarit&agrave;</td><td>No</td><td>Cronaca</td></tr>
+        <tr><td>Pricing PMI 30-150 dip italiana</td><td class="hi"><strong>&euro;18-60k</strong></td><td>&euro;15-25k</td><td>&euro;200-500</td><td>$2-3,5k</td><td>&euro;240</td></tr>
+        <tr><td><strong>Score totale</strong></td><td class="hi"><strong>6/6</strong></td><td>1/6</td><td>2/6</td><td>2/6</td><td>1/6</td></tr>
+      </table>
+    </section>
+
+    <!-- 09 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">09 &middot; Posizionamento</div>
+      <h1>Pricing &middot; <span class="accent">benchmark</span></h1>
+      <p class="lead">Tre strati di razionale per giustificare ogni euro. Cost-of-delivery, valore per il cliente, benchmark del mercato. Pi&ugrave; uno strato 4 di pricing pressure futuro 2026-2028.</p>
+
+      <h2>Sintesi pricing pubblico</h2>
+      <table>
+        <tr><th>Tier</th><th>Mese</th><th>Anno</th><th>Inclusi principali</th><th>Cap utenti</th></tr>
+        <tr><td><strong>Ascoltatore</strong></td><td><strong>&euro;1.500</strong></td><td><strong>&euro;18.000</strong></td><td>Piattaforma + biblioteca + newsletter + 4 eventi quarterly</td><td>Illimitati (1 referente)</td></tr>
+        <tr class="hi"><td><strong>Praticante</strong></td><td><strong>&euro;3.000</strong></td><td><strong>&euro;36.000</strong></td><td>+ 12 incontri mensili piccolo gruppo + 12 micro-consulenze</td><td>1 referente + 2 ospiti</td></tr>
+        <tr><td><strong>Compagno</strong></td><td><strong>&euro;5.000</strong></td><td><strong>&euro;60.000</strong></td><td>+ 4 chiamate 1:1 trimestrali Senior + sconto 10% Sprint</td><td>1 referente + 1 delegato</td></tr>
+        <tr><td>Micro-consulenza extra (Praticante)</td><td>&euro;500 ciascuna</td><td>&mdash;</td><td>oltre cap 12/anno</td><td>&mdash;</td></tr>
+        <tr><td>Ospite extra evento quarterly presenza</td><td>&euro;250 ciascuno</td><td>&mdash;</td><td>oltre cap del tier</td><td>&mdash;</td></tr>
+      </table>
+
+      <div class="pricing-tier strato1">
+        <div class="label">Strato 1 &middot; Cost-of-delivery (la verit&agrave; interna)</div>
+        <h3>Y1 margini 32-63% &middot; Y2 margini 38-68% a regime</h3>
+        <p><strong>Ascoltatore &euro;18k</strong>. Quota Community Lead &euro;2.500 + piattaforma &euro;600 + eventi pro-rata &euro;2.500 + coordinamento &euro;1.000 = <strong>costo &euro;6.600 &middot; margine 63%</strong>. Tier a margine alto strutturale.</p>
+        <p><strong>Praticante &euro;36k</strong>. Quota Community Lead &euro;3.500 + Senior pool &euro;12.000 + piattaforma &euro;800 + eventi &euro;3.500 + coordinamento &euro;1.500 = <strong>costo &euro;21.300 &middot; margine 41%</strong>. Vincolo: capacity Senior.</p>
+        <p><strong>Compagno &euro;60k</strong>. Quota Community Lead &euro;4.500 + Senior pool &euro;14.000 + Andrea/Diego &euro;15.000 + piattaforma &euro;1.000 + eventi &euro;4.500 + coordinamento &euro;2.000 = <strong>costo &euro;41.000 &middot; margine 32%</strong>. Cross-sell verso Sprint giustifica il pricing.</p>
+        <p>Y2 a regime con riuso biblioteca: margini salgono 5-10 punti su tutti i tier.</p>
+      </div>
+
+      <div class="pricing-tier strato2">
+        <div class="label">Strato 2 &middot; Value-based (la verit&agrave; del cliente)</div>
+        <h3>ROI 3-8x sul tempo dirigenziale e sul cantiere futuro</h3>
+        <p><strong>Ascoltatore &euro;18k</strong> = equivalente a 4 mezze giornate di formazione AI on-site (&euro;4-5k l'una). Confrontato con leggere 50 articoli sparsi e perdere 3 mesi di tempo proprio: <strong>ROI 3-5x sul tempo dirigenziale</strong>.</p>
+        <p><strong>Praticante &euro;36k</strong> = equivalente a 12 sessioni 1:1 di coaching AI da &euro;2,5-3k l'una OPPURE &euro;1k/mese di micro-consulenze. Comunit&agrave; d&agrave; valore <em>cumulato</em> (biblioteca + gruppo + eventi). <strong>ROI 5-8x annuale</strong>.</p>
+        <p><strong>Compagno &euro;60k</strong> = equivalente a retainer leggero con Senior (&euro;5k/mese) ma con Comunit&agrave; + biblioteca + eventi aggiunti. Sconto 10% su Sprint medio &euro;30-50k recupera &euro;3-5k della spesa. <strong>ROI 4-7x</strong>.</p>
+        <p style="font-style: italic; color: #555;">"Il decisore PMI accetta facilmente &euro;18k come abbonamento di vicinanza al tema (sotto soglia psicologica &euro;25k formazione annuale), &euro;36k come retainer di mestiere (sotto soglia &euro;40k consulenza ricorrente), &euro;60k come retainer leggero strategico (sotto soglia &euro;80k consulenza dedicata)."</p>
+      </div>
+
+      <div class="pricing-tier strato3">
+        <div class="label">Strato 3 &middot; Benchmark competitor (la verit&agrave; del mercato)</div>
+        <h3>Range Italia + globale 2026 per "membership AI applicata"</h3>
+        <table>
+          <tr><th>Competitor</th><th>Pricing tipico</th><th>Posizionamento Humai</th></tr>
+          <tr><td><strong>Ambrosetti Club</strong> (Italia, CEO-only, istituzionale)</td><td>&euro;15-25k/anno</td><td>Ascoltatore in range, ma AI applicata + non solo CEO</td></tr>
+          <tr><td><strong>Aspen Institute Italia</strong> (politica-geopolitica)</td><td>&euro;8-12k/anno</td><td>Ascoltatore sopra &euro;6-10k, ma AI applicata vs politica</td></tr>
+          <tr><td><strong>Sole24Ore Plus / MF+ / Forbes IT Pro</strong></td><td>&euro;100-500/anno</td><td>Ascoltatore 35-180x sopra, ma Comunit&agrave; strutturata vs giornalismo</td></tr>
+          <tr><td><strong>Substack premium italiani</strong> (Recnet, Dataninja)</td><td>&euro;100-500/anno</td><td>Ascoltatore 35-180x sopra, ma biblioteca + eventi + accompagnamento</td></tr>
+          <tr><td><strong>Reforge AI</strong> (US, product managers)</td><td>$2-3,5k/anno</td><td>Praticante 10-15x sopra, ma italiano + PMI + Senior italiano dedicato</td></tr>
+          <tr><td><strong>Maven Cohorts</strong> (US, corsi)</td><td>$500-2,5k per corso</td><td>non comparable (corsi puntuali vs continuativo)</td></tr>
+          <tr><td><strong>On Deck</strong> (US, fellowship)</td><td>$3-7k/fellowship</td><td>Compagno 9-20x sopra, ma continuativo italiano PMI</td></tr>
+          <tr><td><strong>AI Tinkerers Italia</strong> (grassroots, free)</td><td>&euro;0</td><td>non sostituibili (curatela + peer-to-peer dedicato + Sprint)</td></tr>
+          <tr class="hi"><td><strong>Comunit&agrave; Continua Humai</strong></td><td><strong>&euro;18-60k/anno</strong></td><td><strong>Slot di mercato unico difendibile</strong></td></tr>
+        </table>
+        <p style="margin-top: 14px;">Posizionamento esplicito: <strong>"la Comunit&agrave; del mestiere AI italiano, al prezzo dei club premium italiani ma con sostanza tecnica AI applicata + accesso non-solo-CEO + peer-to-peer reale + connessione catalogo Sprint italiano"</strong>.</p>
+      </div>
+
+      <div class="pricing-tier strato4">
+        <div class="label">Strato 4 &middot; Pricing pressure futuro (la verit&agrave; del tempo)</div>
+        <h3>2026-2028 &middot; finestra commerciale + evoluzione</h3>
+        <p><strong>2026 &middot; Panic Window AI italiana</strong>. Decisori PMI cercano luoghi di orientamento sul tema. Pochi player italiani strutturati &rarr; pricing regge su tutti e tre i tier. Differenziale vs Substack &euro;100-500: la Comunit&agrave; si paga con servizio peer-to-peer + eventi presenza.</p>
+        <p><strong>2027 &middot; Mid-cycle</strong>. Possibile entrata Ambrosetti AI Club (&euro;18-25k). Wisdom AI Italia. Una-due boutique italiane AI che lanciano loro membership. Ascoltatore subir&agrave; pressione &rarr; possibile floor &euro;14-15k Y3. Praticante e Compagno reggono.</p>
+        <p><strong>2028+ &middot; Commoditization sui contenuti free</strong>. LLM consumer producono saggi AI accettabili a costo zero. Comunit&agrave; si difende sul <em>peer-to-peer reale</em> (incontri Praticante, 1:1 Compagno, eventi presenza) che la commodity non replica. Floor Ascoltatore &euro;12-14k; Praticante e Compagno reggono &euro;30-55k.</p>
+        <p><strong>2029-2030</strong> &middot; Mercato a due velocit&agrave;: membership commodity AI &euro;5-15k vs Comunit&agrave; Continua Humai &euro;15-55k. Difensibilit&agrave; sulla <em>Comunit&agrave; costruita</em> nei tre anni precedenti &mdash; non replicabile dai newcomer.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Discount policy Y1</strong>. Referral Compagno -10% per 3 mesi se referral firma entro 90gg. Cross-sell post-Sprint -10% primo mese di Comunit&agrave; se cliente esce da Sprint entro 60gg. Bundle Sprint + Comunit&agrave; Compagno -10% sul listino Sprint (incluso). Partner Quadrivio/PE -15% per 6 mesi master agreement. <strong>Mai sotto cost-of-delivery</strong>: Ascoltatore &euro;7k floor, Praticante &euro;25k floor, Compagno &euro;45k floor. Sotto questi limiti il prodotto si svaluta.</p>
+      </div>
+    </section>
+
+    <!-- 10 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">10 &middot; Sales</div>
+      <h1>10 sales <span class="accent">objections</span></h1>
+      <p class="lead">Dieci obiezioni preparate per il discovery call e la fase di proposta. Risposte sintetiche, peer-to-peer, mai difensive.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01 &middot; pricing Ascoltatore</div>
+        <p class="domanda">"&euro;18k l'anno per Ascoltatore &egrave; caro per un'iscrizione."</p>
+        <p class="risposta">Vero, sembra caro confrontato con Substack a &euro;200/anno. Ma stai confrontando prodotti strutturalmente diversi. Substack ti d&agrave; la voce di un singolo autore. La Comunit&agrave; Continua ti d&agrave; una Comunit&agrave; con peer-to-peer reale, biblioteca cumulata che cresce nel tempo, 4 eventi all'anno in presenza, e quando arriver&agrave; il cantiere AI avrai gi&agrave; rapporto con noi. &euro;18k &egrave; il prezzo di 4 mezze giornate di formazione AI on-site singole. La Comunit&agrave; copre 12 mesi di vicinanza al mestiere. ROI implicito 3-5x sul tempo dirigenziale.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02 &middot; vs Ambrosetti</div>
+        <p class="domanda">"Vado direttamente con Ambrosetti Club."</p>
+        <p class="risposta">Ottima scelta se hai bisogno del network istituzionale italiano e cerchi status nel tuo CdA. Ambrosetti &egrave; eccellente in quel posizionamento, ha 60 anni di brand. Ma Ambrosetti &egrave; agenda istituzionale, non AI applicata. Ed &egrave; CEO-only &mdash; il tuo COO, il tuo CFO, il tuo HR Director non entrano. La Comunit&agrave; Continua &egrave; AI applicata di mestiere e apre il Praticante anche a non-CEO. Si possono fare entrambi senza conflitto.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03 &middot; vs Substack premium</div>
+        <p class="domanda">"Ho gi&agrave; Substack premium italiani, leggo Dataninja Pro e Recnet."</p>
+        <p class="risposta">Ottime newsletter italiane di settore. Continua a leggerli &mdash; sono complementari. La Comunit&agrave; Continua aggiunge ci&ograve; che le newsletter singolari non danno: peer-to-peer reale (incontro mensile con Senior in piccolo gruppo, eventi quarterly in presenza), biblioteca cumulata che cresce nel tempo (Y3 saranno 120 materiali), micro-consulenze scritte personalizzate, connessione al catalogo Sprint quando arriver&agrave; il momento del cantiere. Sono prodotti diversi.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04 &middot; vs ChatGPT/Claude</div>
+        <p class="domanda">"ChatGPT/Claude gratuiti mi danno gi&agrave; tutta l'informazione AI che mi serve."</p>
+        <p class="risposta">Vero, ChatGPT e Claude rispondono a tutte le tue domande tecniche. Ma rispondono a turni singoli senza memoria del tuo contesto specifico, senza Comunit&agrave; di peer reali, senza eventi dove confrontarti in presenza con altri decisori italiani, senza biblioteca curata cumulata di casi PMI italiani anonimizzati, senza un Senior italiano che ti dice <em>"attenzione, qui sbagli"</em>. Sono cose diverse. Se cerchi solo informazione gratuita, ChatGPT basta. Se cerchi mestiere, serve la Comunit&agrave;.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05 &middot; free trial lungo</div>
+        <p class="domanda">"Voglio prima vedere il prodotto, fatemi un free trial 6 mesi."</p>
+        <p class="risposta">Free trial 30 giorni Ascoltatore s&igrave;, 6 mesi no. Sotto i 30 giorni non si percepisce il valore di una Comunit&agrave; di mestiere (cadenza mensile, ciclo dei drop, eventi quarterly). Sopra i 30 giorni il valore &egrave; chiaro. Dopo 30 giorni decidi se restare o uscire &mdash; niente penalit&agrave;, niente carte caricate senza preavviso. Il free trial &egrave; per profili che passano filtro di qualificazione (azienda 30-150 dip, ruolo C/D-level, settore in ICP).</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06 &middot; vs Mestiere Trasmesso</div>
+        <p class="domanda">"Per &euro;36k Praticante, vorrei un programma di formazione strutturato con certificazione."</p>
+        <p class="risposta">Per formazione strutturata con certificazione c'&egrave; Mestiere Trasmesso, prodotto separato del catalogo Humai per HR Director / Innovation Manager. Listino &euro;25-45k a percorso 6-12 mesi. La Comunit&agrave; Continua &egrave; prodotto diverso: vicinanza continuativa al mestiere, non certificazione. Per il tuo team puoi fare entrambi &mdash; sono complementari.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07 &middot; vs Compagnia di Mestiere</div>
+        <p class="domanda">"Cinquemila al mese per Compagno &egrave; retainer leggero, mi serve di pi&ugrave;."</p>
+        <p class="risposta">Per accompagnamento strategico continuativo settimanale c'&egrave; Compagnia di Mestiere, prodotto separato Famiglia 3 retainer continuativo, listino &euro;10-15k/mese. Sessione mensile dedicata con Andrea o Diego, accesso continuativo a Senior. La Comunit&agrave; Continua Compagno &egrave; prodotto diverso: pavimento di vicinanza + 4 chiamate trimestrali Senior + sconto 10% Sprint. Compagno &egrave; il primo step naturale che poi pu&ograve; graduarsi in Compagnia di Mestiere &mdash; non c'&egrave; da decidere oggi tutto e per sempre.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08 &middot; valore per COO</div>
+        <p class="domanda">"Non capisco perch&eacute; un COO debba pagare &euro;36k l'anno per una Comunit&agrave;."</p>
+        <p class="risposta">Il COO non paga per una Comunit&agrave; in astratto. Paga per 12 incontri mensili in piccolo gruppo con un Senior Humai che ha condotto 15-30 cantieri AI italiani &mdash; al ritmo di uno al mese, in piccolo gruppo, dove pu&ograve; portare i suoi casi reali. Paga per 12 micro-consulenze scritte all'anno su domande operative specifiche. Paga per la biblioteca cumulata con strumenti operativi scaricabili. Paga per quattro eventi all'anno dove confrontarsi con altri COO PMI italiani. Una sessione di coaching AI 1:1 con Senior italiano costa &euro;2,5-3k. &euro;36k/anno = ~12 sessioni equivalenti + biblioteca + eventi + Comunit&agrave;. &Egrave; pricing onesto.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09 &middot; flessibilit&agrave; uscita</div>
+        <p class="domanda">"Posso entrare e uscire quando voglio?"</p>
+        <p class="risposta">Contratto annuale a cadenza mensile. Cancellabile con 60 giorni di preavviso. Sotto i 60 giorni paghi anche i 3 mesi successivi (fondo di sostenibilit&agrave;) ma nessuna penalit&agrave; extra. Upgrade in corso d'anno pro-rata gratuito. Downgrade in corso d'anno possibile dal mese successivo, ma non torna indietro il gi&agrave; pagato. Nessun vincolo pluriennale, ma una cadenza annuale che riflette la natura del prodotto.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10 &middot; dipendenza founder</div>
+        <p class="domanda">"Cosa succede se Andrea Denaro e Diego Chiavarelli escono da Humai?"</p>
+        <p class="risposta">Andrea e Diego sono co-founder Humai Studio + Senior Advisor dichiarati per Y1-Y3. Sono allocati al 30-40% delle 1:1 Compagno e a 1-2 saggi all'anno ciascuno. Il prodotto Comunit&agrave; Continua non dipende esclusivamente da loro. Il Senior Consultant pool &egrave; 2-3 figure ruotate e crescer&agrave; a 4-5 Y2. La biblioteca cumulata &egrave; patrimonio Humai Studio. Il framework Multiplier Strategy&reg; &egrave; IP di Andrea Denaro ma in licenza esclusiva permanente a Humai. Se Andrea o Diego decidessero di ridurre presenza, la Comunit&agrave; Continua continua. Andrea e Diego non sono il prodotto &mdash; sono parte della firma del prodotto.</p>
+      </div>
+    </section>
+
+    <!-- 11 FUNNEL -->
+    <section class="page" id="funnel">
+      <div class="page-num">11 &middot; Sales</div>
+      <h1>Funnel <span class="accent">acquisizione</span></h1>
+      <p class="lead">Il prodotto &egrave; membership annuale che richiede maturazione del decisore. Il funnel &egrave; progettato per essere lento e organico, non aggressivo. Tre canali primari.</p>
+
+      <h2>Tre canali di acquisizione</h2>
+      <table>
+        <tr><th>Canale</th><th>% nuovi iscritti Y1</th><th>Ciclo di vendita</th><th>Profili</th></tr>
+        <tr><td><strong>A &middot; Inbound editoriale</strong></td><td>50-60%</td><td>6-10 settimane</td><td>Newsletter pubblica, post LinkedIn founder, articoli ospiti, podcast italiani</td></tr>
+        <tr class="hi"><td><strong>B &middot; Cross-sell post-Sprint</strong></td><td>25-30%</td><td>2-4 settimane</td><td>Clienti Sprint Humai (Conformit&agrave;, Officina, Decisione, Prova, Mestiere)</td></tr>
+        <tr><td><strong>C &middot; Referral CEO-to-CEO</strong></td><td>15-20%</td><td>4-8 settimane</td><td>Iscritti Compagno/Praticante che portano peer</td></tr>
+      </table>
+
+      <h2>Canale A &middot; sequenza inbound editoriale</h2>
+      <div class="framework-card">
+        <div class="label">Punto di ingresso 1 &middot; newsletter pubblica Substack</div>
+        <h3>Cadenza mensile gratuita</h3>
+        <p>Iscrizione gratuita alla newsletter pubblica mensile (drop parziale: 1 saggio anonimizzato + 1 segnalazione caso + 1 strumento gratuito). Form di iscrizione su <code>humaistudio.substack.com</code> + footer del sito Humai + post LinkedIn dei founder.</p>
+        <p><strong>Conversion rate atteso</strong>: subscriber pubblico &rarr; paid Ascoltatore: ~1-2% annuo. Target Y1: 2.000-3.500 subscriber pubblici &rarr; 20-40 free trial &rarr; 12-30 paid Ascoltatori.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Punto di ingresso 2 &middot; post LinkedIn founder</div>
+        <h3>Cadenza settimanale</h3>
+        <p>3 post a settimana totali (Andrea, Diego, Alessandro Iori) + 4 post al mese del Community Lead. Tono: sostanza tecnica, italiano colto, riferimenti culturali. 1 post su 4 ha CTA alla newsletter o al free trial. <strong>Stima</strong>: 400k impressioni/anno cumulative founder &rarr; 1.000-1.200 nuovi subscriber pubblici/anno.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Punto di ingresso 3 &middot; articoli ospiti su pubblicazioni</div>
+        <h3>Cadenza trimestrale</h3>
+        <p>4 articoli/anno totali (1 a trimestre a rotazione fra i founder) su: Industria Italiana, Il Sole 24 Ore Plus, MF Plus Tecnologia, Largo Consumo, Pharmaceutical Technology Italia, AIDP magazine, HBR Italia. <strong>Stima</strong>: 200-600 nuovi subscriber pubblici/anno via articoli ospiti.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Punto di ingresso 4 &middot; podcast italiani</div>
+        <h3>Cadenza trimestrale</h3>
+        <p>4 apparizioni/anno totali su: Italian Tech, Marketing Espresso, Voci dal mondo dell'AI, Founder Stories Italia, PMI Digitali, Class CNBC Tech. <strong>Stima</strong>: 30-80 nuovi subscriber per apparizione.</p>
+      </div>
+
+      <h2>Canale B &middot; sequenza cross-sell post-Sprint</h2>
+      <p><strong>Trigger</strong>: Sprint Humai in chiusura con NPS &ge; 8.</p>
+      <ol>
+        <li>Handover Sprint (T-7gg): Senior conduttore segnala cliente al Community Lead.</li>
+        <li>Proposta Comunit&agrave; durante handover finale: pitch 5-10 min.</li>
+        <li>Discovery call dedicata entro 14gg post-Sprint.</li>
+        <li>Proposta scritta entro 7gg dalla discovery (con sconto cross-sell -10% primo mese).</li>
+        <li>Firma entro 21gg dalla proposta.</li>
+      </ol>
+      <p><strong>Conversion rate atteso</strong>: cliente Sprint &rarr; Comunit&agrave; Continua: 25-35% Y1.</p>
+      <table>
+        <tr><th>Sprint originario</th><th>Tier raccomandato</th><th>% conversion atteso</th></tr>
+        <tr><td>Conformit&agrave; AI Act</td><td>Praticante (60%) / Ascoltatore (40%)</td><td>25-30%</td></tr>
+        <tr><td>Officina AI</td><td>Praticante (70%) / Compagno (30%)</td><td>30-35%</td></tr>
+        <tr><td>Decisione Strategica</td><td>Compagno (80%) / Praticante (20%)</td><td>35-40%</td></tr>
+        <tr><td>Prova Generale</td><td>Praticante (50%) / Compagno (50%)</td><td>25-30%</td></tr>
+        <tr><td>Mestiere Trasmesso</td><td>Praticante HR (90%) / Ascoltatore altri (10%)</td><td>30-35%</td></tr>
+      </table>
+
+      <h2>Discovery call &middot; script base</h2>
+      <p>Tre domande di qualificazione:</p>
+      <ol>
+        <li><strong>Profilo aziendale e ruolo</strong>: <em>"Mi racconti brevemente la sua azienda &mdash; settore, dimensioni, struttura &mdash; e qual &egrave; il suo ruolo?"</em></li>
+        <li><strong>Momento aziendale e relazione con l'AI</strong>: <em>"In quale momento del percorso AI &egrave; la sua azienda? Cosa la spinge a guardare la Comunit&agrave; Continua adesso?"</em></li>
+        <li><strong>Aspettativa</strong>: <em>"Cosa cerca dalla Comunit&agrave; specificamente? Cosa la deluderebbe se al primo mese non lo trovasse?"</em></li>
+      </ol>
+
+      <h2>Funnel metrics target Y1 H2 2026 + Y2</h2>
+      <table>
+        <tr><th>Metrica</th><th>Target Y1 H2 (sett-dic 2026)</th><th>Target Y2</th></tr>
+        <tr><td>Subscriber newsletter pubblica</td><td>2.000-3.500</td><td>8.000-12.000</td></tr>
+        <tr><td>Discovery call condotte</td><td>60-100</td><td>200-350</td></tr>
+        <tr><td>Free trial attivati</td><td>30-50</td><td>100-180</td></tr>
+        <tr><td>Conversion free trial &rarr; paid</td><td>60-75%</td><td>65-80%</td></tr>
+        <tr class="hi"><td><strong>Iscritti pagati totali fine periodo</strong></td><td><strong>53</strong></td><td><strong>125</strong></td></tr>
+        <tr><td>Revenue annualizzata</td><td>&euro;1,56M</td><td>&euro;3,72M</td></tr>
+        <tr><td><strong>Revenue cash effettiva</strong></td><td><strong>&euro;600-900k</strong></td><td><strong>&euro;2,5-3,2M</strong></td></tr>
+        <tr><td>Cross-sell Comunit&agrave; &rarr; Sprint Humai</td><td>3-5 deal</td><td>12-18 deal</td></tr>
+      </table>
+
+      <div class="info-banner">
+        <p><strong>Velocit&agrave; di crescita controllata.</strong> Crescere troppo velocemente Y1 &egrave; rischio operativo: la capacity Senior pool &egrave; limitata. Cap di crescita Y1 a ~60 iscritti totali, eventuale waitlist per Praticante e Compagno se si superano i 20+10 di target. Ruolo Community Lead come vendor primario libera i founder dalla saturazione commerciale.</p>
+      </div>
+    </section>
+
+    <!-- 12 CALENDARIO -->
+    <section class="page" id="calendario">
+      <div class="page-num">12 &middot; Operativo</div>
+      <h1>Calendario <span class="accent">Anno 1</span></h1>
+      <p class="lead">Settembre 2026 &rarr; agosto 2027. Tema dell'anno <em>Pavimento del mestiere</em>. 12 saggi + 12 casi + 12 strumenti + 4 eventi quarterly + 12-24 incontri mensili + 32 chiamate 1:1 Compagno + 24 newsletter.</p>
+
+      <h2>Tema dell'Anno 1 &middot; <em>Pavimento del mestiere</em></h2>
+      <p>Cos'&egrave; la pratica AI italiana applicata al lavoro PMI. Chi la pratica, dove sta, come si tramanda. Saggi e casi raccontano cosa si sa e cosa si sta scoprendo. Strumenti consegnano gli artefatti basici per cominciare a operare.</p>
+
+      <h2>I 12 mesi del calendario editoriale</h2>
+
+      <div class="month-grid">
+        <div class="month-card">
+          <div class="w">Mese 1 &middot; settembre 2026</div>
+          <h4>Apertura del cantiere</h4>
+          <p>Saggio Andrea Denaro: <em>"Cosa &egrave; un cantiere AI in una PMI italiana"</em>. Caso: <em>"Manifattura veneta &middot; cantiere agente customer service"</em>. Strumento: <em>"Checklist scoping fattibilit&agrave; AI per PMI 30-150 dip"</em>.</p>
+          <span class="tema">Mese di lancio Y1 &middot; onboarding iscritti pilota</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 2 &middot; ottobre 2026</div>
+          <h4>I quattro luoghi del mestiere</h4>
+          <p>Saggio Diego Chiavarelli: <em>"Conformit&agrave;, Officina, Pensiero, Comunit&agrave;"</em>. Caso: <em>"Studio professionale 65 commercialisti &middot; pratica AI Act"</em>. Strumento: <em>"Mappa stakeholder per cantiere AI"</em>.</p>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 3 &middot; novembre 2026</div>
+          <h4>La memoria del cantiere</h4>
+          <p>Saggio Senior Consultant: <em>"Cosa resta dopo lo Sprint &middot; memoria istituzionale AI"</em>. Caso: <em>"PMI Pharma che ha mantenuto memoria post-Sprint"</em>. Strumento: <em>"Template runbook AI"</em>.</p>
+        </div>
+        <div class="month-card event">
+          <div class="w">Evento Q4 2026 &middot; 1 dicembre</div>
+          <h4>Apertura della Comunit&agrave;</h4>
+          <p>In presenza Milano (Talent Garden Calabiana, cap 80) + cena facoltativa. Ospite esterno: Chiriatti / Accoto / Faggin call. Tavola rotonda 3 iscritti Compagno pilota. Chiusura Andrea + Diego.</p>
+          <span class="tema">Sede Milano &middot; presenza 60-80 &middot; budget &euro;4-7k</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 4 &middot; dicembre 2026</div>
+          <h4>Bilancio del primo trimestre</h4>
+          <p>Saggio Community Lead + Andrea: <em>"Cosa abbiamo imparato nei primi tre mesi"</em>. Caso: <em>"Due iscritti pilota a confronto"</em>. Strumento: <em>"Checklist apertura anno AI 2027"</em>.</p>
+          <span class="tema">Mese ridotto &middot; pausa 23 dic-7 gen</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 5 &middot; gennaio 2027</div>
+          <h4>L'AI Act come scadenza viva</h4>
+          <p>Saggio Senior compliance: <em>"L'AI Act &egrave; pratica continua"</em>. Caso: <em>"PMI manifattura post-Sprint AI Act 6 mesi dopo"</em>. Strumento: <em>"Calendario adempimenti AI Act 2027"</em>.</p>
+        </div>
+        <div class="month-card event">
+          <div class="w">Evento Q1 2027 &middot; 9 febbraio</div>
+          <h4>Tema dell'Anno 2027-2028</h4>
+          <p>In presenza Milano. Annuncio tema dell'anno successivo. Ospite esterno: secondo intellettuale italiano AI da definire.</p>
+          <span class="tema">Sede Milano &middot; presenza 80-100</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 6 &middot; febbraio 2027</div>
+          <h4>Decisione Strategica in piccolo</h4>
+          <p>Saggio Andrea Denaro: <em>"Cosa &egrave; una decisione strategica AI per una PMI da &euro;30M"</em>. Caso: <em>"PMI famiglia 3a gen &middot; decisione AI al CdA"</em>. Strumento: <em>"Template board memo AI &middot; 3 pagine"</em>.</p>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 7 &middot; marzo 2027</div>
+          <h4>Le persone del cantiere</h4>
+          <p>Saggio Alessandro Iori: <em>"Chi sta dentro il cantiere AI &middot; ruoli, persone, voci"</em>. Caso: <em>"Food &euro;80M ha assunto Innovation Manager"</em>. Strumento: <em>"Job description Innovation Manager PMI"</em>.</p>
+        </div>
+        <div class="month-card event">
+          <div class="w">Evento Q2 2027 &middot; 27 aprile</div>
+          <h4>Pratica aperta &middot; cantiere agente</h4>
+          <p>Hybrid Veneto (Padova/Vicenza). Senior Humai presenta caso completo + Q&amp;A + Pratica aperta. Streaming aperto a tutti i tier.</p>
+          <span class="tema">Sede Veneto &middot; presenza 30-50 + streaming</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 8 &middot; aprile 2027</div>
+          <h4>L'agente come collega</h4>
+          <p>Saggio Senior: <em>"Quando un agente entra in ufficio"</em>. Caso: <em>"PMI servizi B2B &middot; agente customer ops"</em>. Strumento: <em>"Protocollo onboarding agente AI"</em>.</p>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 9 &middot; maggio 2027</div>
+          <h4>Il prezzo del cantiere</h4>
+          <p>Saggio Diego Chiavarelli: <em>"Quanto costa veramente un cantiere AI in PMI"</em>. Caso: <em>"Manifattura conta i costi nascosti a 18 mesi"</em>. Strumento: <em>"Modello TCO cantiere AI"</em>.</p>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 10 &middot; giugno 2027</div>
+          <h4>La governance del cantiere</h4>
+          <p>Saggio Senior compliance: <em>"Chi decide nel cantiere AI &middot; governance interna PMI"</em>. Caso: <em>"PMI Pharma con comitato AI interno"</em>. Strumento: <em>"Carta del comitato AI"</em>.</p>
+        </div>
+        <div class="month-card event">
+          <div class="w">Evento Q3 2027 &middot; 21 settembre</div>
+          <h4>Pratica aperta &middot; cantiere fermato e riaperto</h4>
+          <p>Hybrid Bologna o Milano. Rientro dalla pausa estiva. Casi di cantiere fermato e cantiere riaperto.</p>
+          <span class="tema">Sede Bologna/Milano &middot; presenza 30-50 + streaming</span>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 11 &middot; luglio 2027</div>
+          <h4>Il limite del cantiere</h4>
+          <p>Saggio Andrea Denaro: <em>"Dove si ferma il cantiere AI &middot; il limite onesto"</em>. Caso: <em>"Cantiere fermato dopo 6 mesi"</em>. Strumento: <em>"Checklist kill-switch del cantiere"</em>.</p>
+        </div>
+        <div class="month-card">
+          <div class="w">Mese 12 &middot; agosto 2027</div>
+          <h4>Bilancio dell'Anno 1</h4>
+          <p>Saggio Comunit&agrave; + founder: <em>"Cosa abbiamo costruito nell'Anno 1"</em>. Caso: <em>"Cinque casi a confronto &middot; 12 mesi"</em>. Strumento: <em>"Anno 2 della tua pratica"</em>.</p>
+          <span class="tema">Pausa estiva 1-25 agosto</span>
+        </div>
+      </div>
+
+      <h2>Capacity allocata Y1 in ore Humai</h2>
+      <table>
+        <tr><th>Componente</th><th>Ore/mese</th><th>Ore/anno</th></tr>
+        <tr><td>Drop saggio + caso + strumento</td><td>53-72</td><td>636-864</td></tr>
+        <tr><td>Newsletter pubblica + iscritti</td><td>8-10</td><td>96-120</td></tr>
+        <tr><td>Incontri Praticante</td><td>6-12</td><td>72-144</td></tr>
+        <tr><td>1:1 Compagno</td><td>12-16</td><td>144-192</td></tr>
+        <tr><td>Eventi quarterly</td><td>&mdash;</td><td>100-160</td></tr>
+        <tr><td>Moderazione + ops piattaforma</td><td>8-12</td><td>96-144</td></tr>
+        <tr class="hi"><td><strong>Totale ore/anno Humai</strong></td><td>&mdash;</td><td><strong>~1.150-1.600h</strong></td></tr>
+      </table>
+      <p><strong>Distribuzione</strong>: Community Lead full-time (1.500-1.800h/anno) + Senior pool 2-3 figure (700-1.000h/anno cumulate) + Andrea/Diego (100-150h/anno ciascuno) + Alessandro Iori (60-100h/anno).</p>
+    </section>
+
+    <!-- 13 GOVERNANCE -->
+    <section class="page" id="governance">
+      <div class="page-num">13 &middot; Operativo</div>
+      <h1>Governance <span class="accent">della Comunit&agrave;</span></h1>
+      <p class="lead">La Comunit&agrave; Continua &egrave; un luogo curato. Non &egrave; un forum aperto, non &egrave; un WhatsApp group. Ha regole esplicite, ha un Community Lead che modera attivamente, ha la possibilit&agrave; di rimuovere chi viola il code of conduct.</p>
+
+      <h2>Tre principi di governance</h2>
+      <div class="framework-card">
+        <div class="label">Principio 1 &middot; cura</div>
+        <h3>La cura precede la libert&agrave;</h3>
+        <p>Una Comunit&agrave; libera ma curata vale pi&ugrave; di un'agora aperta senza moderazione. Gli iscritti pagano per la <em>qualit&agrave; della Comunit&agrave; che li circonda</em>. Se non si modera, la qualit&agrave; si degrada.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Principio 2 &middot; regole esplicite</div>
+        <h3>Le regole sono scritte e visibili</h3>
+        <p>Tutti gli iscritti accettano esplicitamente il Code of Conduct al momento dell'iscrizione. Nessuna sorpresa. Nessuna regola implicita.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Principio 3 &middot; decisione</div>
+        <h3>Decisione del Community Lead, escalation ai founder</h3>
+        <p>Le decisioni di moderazione sono del Community Lead. Escalation ai founder solo per casi gravi (espulsione, dispute legali, abuse).</p>
+      </div>
+
+      <h2>Code of Conduct &middot; sette articoli</h2>
+
+      <div class="gov-card">
+        <div class="num">Articolo 1 &middot; rispetto</div>
+        <h4>Rispetto della Comunit&agrave;</h4>
+        <p>Buona fede, contributo alla Comunit&agrave;, rispetto degli altri iscritti. Nessun attacco personale, nessuna molestia, nessun linguaggio offensivo. Disaccordi e dibattiti benvenuti &mdash; ma su contenuti, mai su persone.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 2 &middot; riservatezza</div>
+        <h4>Riservatezza condivisa</h4>
+        <p>Iscritti possono condividere casi propri (anonimizzati o autorizzati). Quello che viene condiviso in incontri Praticante &egrave; <strong>off-the-record</strong>. Quello che viene scritto in bacheca rimane in bacheca. I materiali della biblioteca sono per uso interno aziendale, non per ridistribuzione commerciale.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 3 &middot; no spam</div>
+        <h4>No spam, no self-promotion aggressiva</h4>
+        <p>Iscritto pu&ograve; condividere proprie iniziative se rilevanti, ma con buon senso. Community Lead modera promozioni eccessive. Vietato vendere prodotti propri attraverso la bacheca o gli incontri.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 4 &middot; no poaching</div>
+        <h4>No competitor poaching</h4>
+        <p>Vietato avvicinare iscritti per offrire servizi consulenza concorrenti a Humai Studio. Community Lead modera attivamente le conversazioni private. Violazione = sospensione 30 giorni + warning ufficiale. Recidiva = espulsione.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 5 &middot; confidenzialit&agrave;</div>
+        <h4>Confidenzialit&agrave; dei contenuti Humai</h4>
+        <p>Saggi, casi, strumenti, registrazioni eventi sono <strong>propriet&agrave; intellettuale Humai Studio</strong> in licenza per uso interno aziendale. Vietata la condivisione esterna pubblica. Condivisione interna aziendale (colleghi sotto stesso dominio per Ascoltatore) consentita.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 6 &middot; GDPR</div>
+        <h4>Dati personali e GDPR</h4>
+        <p>L'iscritto &egrave; responsabile della tutela dei dati personali condivisi in Comunit&agrave;. Humai Studio &egrave; Data Processor. Diritto di cancellazione su richiesta.</p>
+      </div>
+
+      <div class="gov-card">
+        <div class="num">Articolo 7 &middot; no discriminazioni</div>
+        <h4>Apertura senza discriminazioni</h4>
+        <p>Comunit&agrave; aperta a iscritti indipendentemente da genere, etnia, religione, orientamento, et&agrave;, disabilit&agrave;. Discriminazioni di qualsiasi tipo vietate. Violazione = <strong>espulsione immediata</strong> + comunicazione ai founder.</p>
+      </div>
+
+      <h2>Regola dell'off-the-record &middot; incontri Praticante</h2>
+      <div class="info-banner dark">
+        <p><strong>Gli incontri mensili Praticante sono off-the-record.</strong> Nessuna registrazione audio o video. Nessuna trascrizione AI in tempo reale. Solo la sintesi 1 pp scritta dal Senior conduttore pu&ograve; essere condivisa sulla bacheca. Quello che viene detto durante l'incontro non viene riportato altrove. <strong>Violazione = sospensione 30gg + warning. Recidiva = espulsione.</strong></p>
+      </div>
+
+      <h2>Sospensione e espulsione &middot; processo</h2>
+      <table>
+        <tr><th>Tipo</th><th>Trigger</th><th>Processo</th><th>Conseguenze</th></tr>
+        <tr><td><strong>Sospensione 7gg</strong></td><td>Violazione minore (post fuori tema ripetuti, tono inappropriato, spam leggero)</td><td>Community Lead, email privata</td><td>Accesso bloccato 7gg, pagamento prosegue</td></tr>
+        <tr><td><strong>Sospensione 30gg</strong></td><td>Violazione moderata (poaching, violazione off-the-record, spam grave)</td><td>Community Lead + consulta founder</td><td>Accesso bloccato 30gg, pagamento interrotto pro-rata</td></tr>
+        <tr class="hi"><td><strong>Espulsione</strong></td><td>Violazione grave (discriminazione, harassment, recidiva sospensione 30gg)</td><td>Community Lead + 2 founder collegiale</td><td>Cancellazione iscrizione, restituzione mesi pagati non goduti, no reingresso per 24 mesi</td></tr>
+        <tr><td><strong>Espulsione immediata</strong></td><td>Discriminazione / harassment / frode / divulgazione commerciale dei contenuti</td><td>Andrea + Diego + Community Lead immediato</td><td>Cancellazione immediata</td></tr>
+      </table>
+
+      <h2>Diritti dell'iscritto</h2>
+      <ul>
+        <li><strong>Diritto di accesso ai contenuti</strong> pagati (tutti i materiali della biblioteca durante l'iscrizione + accesso 60gg post-cancellazione per scaricare materiali propri).</li>
+        <li><strong>Diritto di cancellazione</strong> con 60gg di preavviso e una tranche di 3 mesi dovuta a chiusura.</li>
+        <li><strong>Diritto di esportare</strong> i propri contenuti pubblicati in bacheca.</li>
+        <li><strong>Diritto alla privacy</strong> dei propri dati (GDPR).</li>
+        <li><strong>Diritto di chiedere chiarimenti</strong> su decisioni di moderazione.</li>
+      </ul>
+
+      <h2>Governance interna Humai Studio</h2>
+      <table>
+        <tr><th>Tipo di decisione</th><th>Chi decide</th></tr>
+        <tr><td>Decisioni operative quotidiane</td><td>Community Lead in autonomia</td></tr>
+        <tr><td>Sospensione 7-30gg</td><td>Community Lead in autonomia, notifica founder</td></tr>
+        <tr><td>Espulsione</td><td>Community Lead + 2 founder collegiale</td></tr>
+        <tr><td>Strategiche (pricing, tier, calendario annuale)</td><td>4 founder + Community Lead</td></tr>
+        <tr><td>Emergenza (incidenti, problemi legali)</td><td>Andrea + Diego + Community Lead immediato</td></tr>
+      </table>
+
+      <p><strong>Reportistica interna</strong>: settimanale (Community Lead nota ai founder), mensile (report KPI completi), trimestrale (walkthrough con i 4 founder), annuale (bilancio editoriale + finanziario + strategico).</p>
+    </section>
+
+    <!-- 14 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">14 &middot; Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Dodici decisioni critiche da chiudere prima del lancio pubblico. Scelta piattaforma, free trial, capacity Y1, governance contenuti, GDPR, validazione finale founder.</p>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; piattaforma</div>
+        <h4>Scelta finale della piattaforma di membership</h4>
+        <p>Circle.so &egrave; la candidata primaria (matura, italiano supportato, integrazioni native, community-first design). Alternative: Mighty Networks (pi&ugrave; monetizzazione), Kajabi (learning-first), Discourse (open source ma require dev). <strong>Da decidere entro Q3 2026 con Proof of Concept 30 giorni</strong> sulla candidata primaria.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; free trial</div>
+        <h4>Free trial 30 giorni Ascoltatore &middot; vincoli di qualificazione</h4>
+        <p>Free trial abbassa la barriera ma rischia di attrarre profili sotto-segmentati. Proposta: free trial 30 giorni <em>solo per profili che passano un filtro di qualificazione</em> (azienda 30-150 dip, ruolo C-level o D-level, settore in ICP). <strong>Da formalizzare protocollo discovery call.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; iscritti per azienda</div>
+        <h4>Cap iscritti illimitato per Ascoltatore &middot; come funziona?</h4>
+        <p>Se un'azienda iscrive 50 persone, come si gestisce? Proposta: tier Ascoltatore &egrave; <em>per azienda</em>, non per persona. Una sola newsletter, un solo referente che riceve gli inviti, ma accesso illimitato alla piattaforma per tutti i collaboratori sotto lo stesso dominio email aziendale. <strong>Da validare con i piloti.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; newsletter</div>
+        <h4>Doppia newsletter (pubblica + iscritti) &middot; tono e frequenza</h4>
+        <p>Una sola newsletter mensile oppure due distinte? Proposta: <strong>doppia frequenza fin dal lancio</strong>, due toni distinti, la pubblica funge da funnel verso il free trial.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; eventi</div>
+        <h4>Eventi quarterly &middot; digitale, hybrid o presenza?</h4>
+        <p>Proposta: due eventi all'anno in presenza Milano (Q1, Q4), due hybrid (Q2, Q3) con sala fisica Bologna/Veneto + streaming. <strong>Da validare con i primi 50 iscritti su preferenze.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; micro-consulenza</div>
+        <h4>Micro-consulenza scritta Praticante &middot; chi risponde, SLA, cap</h4>
+        <p>Pool di 2-3 Senior Consultant che si alternano. SLA: risposta in 5-7 giorni lavorativi. Cap di 12 micro-consulenze l'anno per iscritto Praticante (1 al mese in media), eventuale extra a pagamento (&euro;500 ciascuna). <strong>Da formalizzare in contratto.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; 1:1 Compagno</div>
+        <h4>Chiamata 1:1 trimestrale del Compagno &middot; matching con chi?</h4>
+        <p>Proposta: matching iniziale Senior Consultant &lrarr; Compagno fatto manualmente nei primi 3 mesi di iscrizione, poi stabile per l'anno. Andrea e Diego allocano massimo 30-40% delle 1:1 trimestrali Compagno, il resto va su Senior Consultant. <strong>Capacity da pianificare prima del 30&deg; Compagno.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; governance contenuti</div>
+        <h4>Contenuti generati dagli iscritti &middot; chi ha diritti?</h4>
+        <p>Gli iscritti che pubblicano casi propri sulla piattaforma cedono diritti d'uso a Humai? Proposta: licenza non-esclusiva irrevocabile a Humai per uso editoriale anonimizzato. <strong>Da scrivere clausola contrattuale.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; capacity</div>
+        <h4>Capacity Y1 sostenibile prima della saturazione delivery</h4>
+        <p>Stima ragionevole Y1: 30 Ascoltatori + 15 Praticanti + 8 Compagni = revenue annualizzata &euro;1,56M (cash Y1 ramped &euro;600-900k). Y2 a regime: 125 iscritti / &euro;3,72M annualizzati. <strong>Da validare con piloti H2 2026.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y2 &middot; pricing pressure</div>
+        <h4>Pricing pressure 2027+ &middot; Ascoltatore floor a rischio</h4>
+        <p>Il tier Ascoltatore &euro;18k/anno &egrave; alla soglia sostenibile contro Substack premium e LinkedIn Premium. Possibile compressione Ascoltatore a &euro;12-15k Y3. Praticante e Compagno reggono grazie ai servizi peer-to-peer. <strong>Roadmap evoluzione tier Y2-Y3 da pianificare Q4 2026.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; legal</div>
+        <h4>Conformit&agrave; GDPR + AI Act sulla piattaforma stessa</h4>
+        <p>Circle.so (US-hosted) o equivalente, con dati di iscritti italiani. Da valutare: istanza europea, DPA dedicato, governance interna sulla curatela dei contenuti. <strong>Da chiudere con il legale prima del lancio.</strong></p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; validazione finale</div>
+        <h4>Walkthrough finale con i 4 founder</h4>
+        <p>Tutta la costruzione Comunit&agrave; Continua (panoramica, scheda prodotto, modello, tipologie membri, competitor, SW play, posizionamento, delivery, governance) &egrave; stata documentata pre-validazione con i 4 founder. <strong>Prima del lancio pubblico serve walkthrough completo</strong>: confermare lessico, confermare pricing, confermare positioning vs altri prodotti Humai, confermare promesse al cliente, confermare protocollo onboarding. <strong>Sessione di validazione da pianificare Q3 2026.</strong></p>
+      </div>
+
+      <div class="manifesto-block">
+        <div class="quote">"La Comunit&agrave; del mestiere AI italiano. Pavimento ricorrente di vicinanza al tema. Tre tier dosati, biblioteca cumulata che cresce nel tempo, peer-to-peer reale italiano. Sotto la finestra commerciale 2026-2028, la Comunit&agrave; Continua &egrave; l'unico prodotto italiano nel suo spazio."</div>
+        <div class="attr">Humai Studio &middot; Comunit&agrave; Continua &middot; giugno 2026</div>
+      </div>
+
+      <h2>Cosa la Comunit&agrave; NON &egrave;</h2>
+      <ul>
+        <li><strong>Non &egrave; un club di status</strong>. Per il network istituzionale c'&egrave; Ambrosetti. Comunit&agrave; Continua &egrave; di mestiere.</li>
+        <li><strong>Non &egrave; un abbonamento giornalistico</strong>. Per la cronaca quotidiana c'&egrave; il Sole 24 Ore Plus. Comunit&agrave; &egrave; mensile cronaca del mestiere.</li>
+        <li><strong>Non &egrave; formazione strutturata certificata</strong>. Per certificazione c'&egrave; Mestiere Trasmesso.</li>
+        <li><strong>Non &egrave; retainer continuativo strategico</strong>. Per accompagnamento ongoing c'&egrave; Compagnia di Mestiere.</li>
+        <li><strong>Non &egrave; un canale di execution</strong>. Per cantieri operativi c'&egrave; Officina AI.</li>
+        <li><strong>Non &egrave; user-generated content puro</strong>. Gli iscritti possono pubblicare casi propri ma la cura editoriale principale &egrave; Humai-led.</li>
+        <li><strong>Non &egrave; infinita</strong>. 3 pezzi al mese, niente di pi&ugrave;. Mai trasformare la Comunit&agrave; in macchina di pubblicazione che disperde l'attenzione.</li>
+      </ul>
+
+      <h2>Riferimenti documentali &middot; i materiali Comunit&agrave; Continua</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>09_COMUNITA_CONTINUA/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_COMUNITA_CONTINUA.md</strong> &middot; documento master</li>
+        <li><strong>scheda_prodotto.md</strong> &middot; scheda operativa master prodotto</li>
+        <li><strong>01_FRAMEWORK/</strong> &middot; modello membership + content strategy annuale</li>
+        <li><strong>02_TIPOLOGIE_MEMBRI/</strong> &middot; 3 cluster &times; 3 personas (9 figure di mestiere)</li>
+        <li><strong>03_COMPETITORS/</strong> &middot; 4 cluster (club premium IT, community AI internazionali, media membership, corporate learning platforms)</li>
+        <li><strong>04_SW_PLAY/</strong> &middot; stack tecnico (membership platforms, event platforms, content tools)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> &middot; UVP + 5 differenziatori + pricing 3 tier + 10 sales objections + funnel acquisizione</li>
+        <li><strong>06_DELIVERY/</strong> &middot; calendario editoriale Anno 1 + governance della Comunit&agrave;</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO &middot; Comunit&agrave; Continua &middot; v1.0 &middot; giugno 2026 &middot; documento di lavoro interno &middot; si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Officina AI · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  .recitabile { background: #fff; padding: 40px 48px; border: 1px solid #d8d2c4; margin: 24px 0; max-width: 900px; }
+  .recitabile p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.65; max-width: 100%; }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .product-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .product-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .product-card h3 { margin: 0 0 4px; }
+  .product-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .product-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .product-card ul { padding-left: 18px; margin: 6px 0; }
+  .product-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0; max-width: 1000px; }
+  .market-card { background: var(--ink); color: var(--latte); padding: 28px 30px; border-left: 6px solid var(--terracotta); }
+  .market-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--giallo); margin-bottom: 8px; }
+  .market-card .big { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; margin-bottom: 8px; }
+  .market-card p { font-size: 13px; line-height: 1.5; color: #ccc; max-width: none; margin: 0; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .framework-card .formula { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; background: var(--ink); color: var(--latte); padding: 12px 16px; margin: 10px 0; white-space: pre-wrap; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.frontale { border-left-color: var(--terracotta); }
+  .comp-card.principale { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card .star { color: var(--terracotta); font-weight: 700; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.principale .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .agent-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .agent-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .agent-card h3 { margin: 0 0 6px; }
+  .agent-card h3 .italian { color: var(--terracotta); font-style: italic; font-weight: 400; font-size: 0.85em; }
+  .agent-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .agent-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .agent-card .meta-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ebe3d4; }
+  .agent-card .meta-row span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #555; }
+  .agent-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; font-weight: 700; }
+
+  .dialogo { background: #fff; padding: 28px 32px; margin: 18px 0; border-left: 4px solid var(--terracotta); max-width: 920px; }
+  .dialogo .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 10px; }
+  .dialogo .battuta { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 8px 0; }
+  .dialogo .battuta + .battuta { border-top: 1px solid #ebe3d4; margin-top: 10px; padding-top: 14px; }
+  .dialogo .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: #888; padding-top: 4px; }
+  .dialogo .speaker.studio { color: var(--terracotta); }
+  .dialogo .testo { font-family: 'Source Serif Pro', serif; font-size: 15.5px; line-height: 1.55; }
+  .dialogo .battuta.cliente .testo { font-style: italic; color: #2a2a2a; }
+  .dialogo .battuta.studio .testo { font-style: normal; color: var(--ink); }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+  .fonte-link::after {
+    content: " \2197";
+    font-size: 0.78em;
+    opacity: 0.55;
+    margin-left: 1px;
+  }
+
+  .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .cal-card { background: #fff; padding: 22px 24px; border-top: 5px solid var(--terracotta); }
+  .cal-card .q { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .cal-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .cal-card ul { padding-left: 16px; margin: 6px 0; }
+  .cal-card li { font-size: 12.5px; line-height: 1.5; margin-bottom: 4px; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .product-grid, .market-grid, .calendar-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .dialogo .battuta { grid-template-columns: 1fr; gap: 4px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .agent-card .meta-row, .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Officina AI</div>
+      <div class="version">v1.0 · giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Cornice</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa</button>
+      <button class="nav-item" data-page="prodotti"><span class="num">02</span>I due prodotti</button>
+      <button class="nav-item" data-page="framework"><span class="num">03</span>Multiplier Strategy</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="mercato"><span class="num">04</span>Mercato Italia 2026</button>
+      <button class="nav-item" data-page="casi"><span class="num">05</span>12 casi con ROI</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">06</span>I 7 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">07</span>SW plug &amp; play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">08</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">09</span>Pricing · 4 strati</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">10</span>12 sales objections</button>
+      <div class="nav-section">Mestiere</div>
+      <button class="nav-item" data-page="agenti"><span class="num">11</span>Agent Library · 8 agenti</button>
+      <button class="nav-item" data-page="dialogo"><span class="num">12</span>Dialogo cliente · Humai</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="outreach"><span class="num">13</span>Outreach · 5 messaggi</button>
+      <button class="nav-item" data-page="calendario"><span class="num">14</span>Calendario commerciale</button>
+      <button class="nav-item" data-page="aperto"><span class="num">15</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio · catalogo famiglia 2 · v1.0 · giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Officina <span class="accent">AI</span></div>
+      <div class="sub">Cosa fa, dove si posiziona, come la proponiamo — agenti AI custom rilasciati certificati conformi, costruiti in italiano, consegnati con dossier sigillato.</div>
+      <div class="hint">Naviga le 16 sezioni dal menu a sinistra · 00 → 15</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 · Cornice</div>
+      <h1>Premessa</h1>
+      <p class="lead">L'Officina è il luogo del mestiere. La consulenza diventa codice, la mappa diventa agente, la diagnosi diventa sistema in produzione. Non vendiamo slide: vendiamo cose che lavorano dal lunedì successivo.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Crediamo che l'intelligenza artificiale sia uno strumento al servizio del lavoro umano. L'agente non sostituisce il mestiere: lo amplifica, ne libera l'esercizio, lo riporta al suo fondamento."</div>
+        <div class="attr">Humai Studio · manifesto · giugno 2026</div>
+      </div>
+
+      <p>Esistono già, in Italia, decine di operatori che costruiscono agenti AI. Sono utili. Costruiscono chatbot, voicebot, automazioni low-code, pacchetti enterprise. Questo documento parla di un'altra cosa: <strong>costruire agenti certificati</strong>. Non agenti che funzionano e basta. Agenti che reggono un audit dell'AI Act, che hanno un foglio A.I.M. archiviato, che si consegnano insieme al dossier di conformità, alla Comunità formata, all'handover documentato.</p>
+
+      <p>La differenza non è cosmetica. Tra un agente generico e un agente certificato c'è la differenza tra un servizio chiavi in mano e un servizio difendibile davanti a un'autorità. Tra una piattaforma con licensing perpetuo e un sistema che il cliente possiede dal primo giorno. Tra una boutique che dipende dal fondatore e un'officina con metodo industrializzato — la <em>Multiplier Strategy®</em> di Andrea Denaro come grammatica, gli otto agenti core della Agent Library come libreria di partenza, il dossier conformità come standard di rilascio.</p>
+
+      <p>L'Officina ha <strong>due prodotti in sequenza naturale</strong>: lo <em>Studio di Fattibilità AI</em> mappa e dimostra, la <em>Costruzione Agenti AI Certificati</em> realizza e mette in produzione. I due si possono comprare separati. Il viaggio commerciale tipico è uno solo: lo Studio apre la conversazione a basso impegno, la Costruzione la chiude. La sequenza naturale post-progetto coinvolge la Famiglia 1 (Conformità AI Act) e la Famiglia 3 (Comunità): è dentro questo telaio che si stratifica il valore.</p>
+
+      <p>Il lessico è quello di Humai Studio: italiano colto asciutto. Niente esclamativi, niente <em>trasformazione digitale</em>, niente <em>AI etica</em> come slogan vuoto. Sì <em>mestiere</em>, <em>Comunità</em>, <em>cultura del lavoro</em>, <em>agenti certificati</em>. Multiplier Strategy® al primo uso, poi senza simbolo. A.I.M. e D.R.A.G. sempre con i punti. Le 16 sezioni che seguono si leggono nell'ordine — dal framework al mercato al pricing — o si navigano per indice.</p>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="name">PRODOTTO 1 · entry</div>
+          <h3>Studio di Fattibilità AI</h3>
+          <div class="price">a partire da €10.000</div>
+          <p>Due-tre settimane. Cartografia del lavoro, backlog AI priorizzato, fino a tre demo dimostrative. Decision moment esplicito prima di qualunque costruzione.</p>
+        </div>
+        <div class="product-card">
+          <div class="name">PRODOTTO 2 · margine</div>
+          <h3>Costruzione Agenti AI Certificati</h3>
+          <div class="price">a partire da €45.000</div>
+          <p>Otto-quattordici settimane. Uno o più agenti AI custom, integrati con i sistemi cliente, rilasciati con dossier AI Act + ISO 42001 già sigillato. Comunità interna formata e handover documentato.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PRODOTTI -->
+    <section class="page" id="prodotti">
+      <div class="page-num">02 · Cornice</div>
+      <h1>Cosa fa l'Officina · i <span class="accent">due prodotti</span></h1>
+      <p class="lead">Due prodotti, una sola sequenza. Lo Studio apre la conversazione a basso rischio per il cliente. La Costruzione chiude il valore.</p>
+
+      <h2>Studio di Fattibilità AI</h2>
+      <p><strong>A partire da €10.000 · 2-3 settimane.</strong> Un'indagine strutturata che mappa il lavoro dell'organizzazione cliente lungo la <em>Two-Curve Analysis</em>, identifica i processi a più alto ROI di automazione, ne quantifica il payback e mostra fino a tre demo concrete prima della firma di qualsiasi build.</p>
+
+      <h3>Cosa contiene</h3>
+      <ul>
+        <li><strong>Cartografia del lavoro</strong> sull'area scelta (vendite, operations, finance, customer service, R&amp;D): mappa di esecuzione vs giudizio, identificazione delle attività D.R.A.G. automatizzabili.</li>
+        <li><strong>Backlog AI priorizzato</strong> con 5-10 opportunità ordinate per ROI atteso × fattibilità tecnica × tempo di implementazione.</li>
+        <li><strong>Business case quantificato</strong> sui top 3 use case: payback in mesi, Cognitive Reallocation Rate atteso, ipotesi di delta margine.</li>
+        <li><strong>Demo dimostrative</strong> (1 nella Base, fino a 3 nel Plus): pescate dall'Agent Library Humai (Brief Commerciale, RFQ Responder, Knowledge Base Interrogator) e adattate visivamente al brand cliente in 48 ore.</li>
+        <li><strong>Roadmap di implementazione</strong> a 90-180 giorni con dipendenze tecniche e organizzative.</li>
+      </ul>
+
+      <h3>Configurazioni</h3>
+      <table>
+        <tr><th>Configurazione</th><th>Prezzo</th><th>Durata</th><th>Area</th><th>Demo</th></tr>
+        <tr><td><strong>Base</strong></td><td>€10.000</td><td>2 settimane</td><td>1 funzione</td><td>1 demo Agent Library</td></tr>
+        <tr><td class="hi"><strong>Plus</strong></td><td class="hi">€15-18k</td><td class="hi">3 settimane</td><td class="hi">2 funzioni connesse</td><td class="hi">3 demo + microdemo sui dati cliente</td></tr>
+      </table>
+      <p>La microdemo Plus è l'arma più potente della conversazione commerciale: 50-200 record reali del cliente (anonimizzati se serve), agente Humai semplificato, output mostrato in riunione. Costa 2-3 giornate di Architect, ma in 9 casi su 10 chiude la Costruzione subito dopo.</p>
+
+      <h2>Costruzione Agenti AI Certificati</h2>
+      <p><strong>A partire da €45.000 · 8-14 settimane.</strong> Qui costruiamo. Uno o più agenti AI custom, integrati con i sistemi cliente (CRM, ERP, gestionale di settore, knowledge base, sistemi documentali), rilasciati con <strong>dossier di conformità già pronto</strong>: AI Act EU, ISO 42001, GDPR e — quando applicabile — verticalità di settore (EMA/AIFA per Pharma, IVASS per assicurativo, Banca d'Italia/EBA per banking, NIS2 per servizi essenziali).</p>
+
+      <div class="info-banner">
+        <p>La frase chiave è <strong>"GIÀ CERTIFICATO"</strong>. Nessun competitor italiano vende oggi Costruzione e Conformità in unico pacchetto. La maggior parte costruisce e lascia al cliente il problema regolamentare. Gli studi legali certificano ma non costruiscono. Noi facciamo entrambe.</p>
+      </div>
+
+      <h3>Cosa contiene un progetto Base</h3>
+      <ul>
+        <li>1 agente AI custom progettato secondo A.I.M. (Act-Input-Mission) e architettato secondo D.R.A.G. Engine.</li>
+        <li>1 integrazione tecnica con sistema cliente (API, webhook, RPA se necessario).</li>
+        <li>Dossier di conformità AI Act base: classificazione del rischio, technical documentation, human oversight protocol, transparency notice.</li>
+        <li>Test di accettazione su 30 casi reali con metriche di precisione, recall, allucinazioni residue.</li>
+        <li>Handover documentato con runbook operativo e formazione tecnica.</li>
+      </ul>
+
+      <h3>Configurazioni</h3>
+      <table>
+        <tr><th>Configurazione</th><th>Prezzo</th><th>Durata</th><th>Agenti</th><th>Integrazioni</th><th>Conformità</th><th>Retainer</th></tr>
+        <tr><td><strong>Base</strong></td><td>€45.000</td><td>8 settimane</td><td>1 custom</td><td>1 sistema</td><td>AI Act base</td><td>—</td></tr>
+        <tr><td class="hi"><strong>Plus</strong></td><td class="hi">€65-95k</td><td class="hi">10-12 settimane</td><td class="hi">2 connessi</td><td class="hi">2-3 sistemi</td><td class="hi">AI Act + ISO 42001</td><td class="hi">3 mesi</td></tr>
+        <tr><td><strong>Enterprise</strong></td><td>€95-110k</td><td>12-14 settimane</td><td>2-3 orchestrati</td><td>3+ sistemi</td><td>+ verticale settore</td><td>6 mesi</td></tr>
+      </table>
+
+      <h2>Add-on trasversali</h2>
+      <table>
+        <tr><th>Add-on</th><th>Prezzo</th><th>Quando si applica</th></tr>
+        <tr><td>Settore regolato (Pharma, Banking, Insurance)</td><td>+20-30%</td><td>Default per Pharma+MD e Financial Services</td></tr>
+        <tr><td>Multi-paese (più giurisdizioni EU)</td><td>+€15.000</td><td>Scope su filiali estere</td></tr>
+        <tr><td>Sistemi legacy (AS400, mainframe, pre-2010)</td><td>+€10-25k</td><td>Manifatturiero italiano tipico</td></tr>
+        <tr><td>Sessione formativa Comunità (Famiglia 3)</td><td>+€5-12k</td><td>Cross-sell a fine progetto</td></tr>
+        <tr><td>Retainer evolutivo aggiuntivo (per mese, post-Plus/Enterprise)</td><td>€4,5-6,5k/mese</td><td>Gestione e affinamento continuo</td></tr>
+      </table>
+
+      <div class="info-banner dark">
+        <p><strong>La sequenza commerciale tipica</strong> · Studio €10-18k → Costruzione Base €45k → Plus €65-95k → cross-sell Conformità AI Act €18-25k → cross-sell Comunità €5-12k → retainer €4-6k/mese → secondo progetto Costruzione €45-65k. <strong>LTV atteso su PMI tipica in 24 mesi: €140-180k</strong>. Su 8 clienti Costruzione Y1, significa €1,1-1,4M ricorrenti già impegnati in Y2.</p>
+      </div>
+    </section>
+
+    <!-- 03 FRAMEWORK -->
+    <section class="page" id="framework">
+      <div class="page-num">03 · Cornice</div>
+      <h1>Il framework <span class="accent">Multiplier Strategy®</span></h1>
+      <p class="lead">La grammatica operativa dell'Officina. Non un framework di consulenza, ma un modo per leggere ogni attività e decidere se va automatizzata, amplificata, o lasciata intatta.</p>
+
+      <p>Andrea Denaro ha pubblicato la <strong>Multiplier Strategy®</strong> in italiano nel 2024 dopo otto anni in Capgemini. È la nostra unica posizione difendibile rispetto ai system integrator. Quattro componenti del framework abilitano i due prodotti Officina. <strong>Two-Curve Analysis</strong> è lo strumento diagnostico dello Studio. <strong>Intelligent Laziness</strong> è il principio organizzativo. <strong>D.R.A.G. Engine</strong> è la tassonomia dei processi automatizzabili. <strong>A.I.M.</strong> è lo standard di progettazione degli agenti. <strong>Cognitive Reallocation Rate</strong> è il KPI proprietario di misurazione del risultato.</p>
+
+      <h2>Two-Curve Analysis · lavoro di esecuzione vs giudizio</h2>
+      <div class="framework-card">
+        <div class="label">Strumento diagnostico · Step 2 della Cartografia</div>
+        <h3>Z1 (esecuzione) vs Z2 (giudizio)</h3>
+        <p>Ogni attività dentro un'organizzazione produce valore secondo una di due curve. <strong>Curva di esecuzione (Z1, capped payoffs)</strong>: la qualità non scala oltre soglia. Compilare un'offerta su template: bene è bene, meglio non esiste. <strong>Curva di giudizio (Z2, uncapped payoffs)</strong>: ogni unità di attenzione può sbloccare un risultato sproporzionato. Scegliere quale cliente strategico chiamare. Disegnare un'offerta complessa. Decidere se un paziente è candidabile a un protocollo.</p>
+        <p>La tesi è semplice e ruvida: le organizzazioni italiane spendono <strong>il 60-75% del tempo dei lavoratori della conoscenza sulla curva di esecuzione</strong>. L'AI permette di ribaltare la proporzione. Non sostituendo il lavoratore, ma liberandolo dal lavoro che cappa il suo valore.</p>
+      </div>
+
+      <h3>I 6 criteri di identificazione Z1</h3>
+      <p>Nello Studio di Fattibilità un'attività è candidata Z1 quando soddisfa almeno 4 dei 6 criteri:</p>
+      <ol>
+        <li><strong>Ripetibilità</strong>: la stessa attività si ripete &gt;50 volte al mese sulla stessa funzione.</li>
+        <li><strong>Output strutturato</strong>: documento, record di sistema, valore numerico — non giudizio interpretativo.</li>
+        <li><strong>Input recuperabile</strong>: dato dentro sistemi accessibili (CRM, ERP, mail, knowledge base) o documenti standardizzati.</li>
+        <li><strong>Regole esplicitabili</strong>: chi fa l'attività riesce a spiegare il "come" in 10-20 minuti a un junior.</li>
+        <li><strong>Cap di qualità</strong>: oltre una soglia, mettere più tempo non migliora il risultato in modo apprezzabile.</li>
+        <li><strong>Costo orario significativo</strong>: l'attività è fatta da personale qualificato (&gt;€35-40/h totalmente caricato).</li>
+      </ol>
+
+      <h2>Pillar I · Intelligent Laziness</h2>
+      <div class="framework-card">
+        <div class="label">Principio etico-operativo</div>
+        <h3>Economia del giudizio</h3>
+        <p>Chi lavora con la testa non deve sprecare la testa. Tre corollari pratici:</p>
+        <p><strong>1 · Amplificazione, non sostituzione.</strong> L'agente non rimpiazza il commerciale, lo libera. Quando il cliente chiede <em>"quante persone taglio?"</em>, la risposta è <em>"zero, ne dirotti il tempo dove conta"</em>. Non è retorica gentile: è la condizione di accettabilità sindacale e di adozione interna.</p>
+        <p><strong>2 · Z1 è la base di Z2, non il suo nemico.</strong> L'esecuzione produce i dati con cui il giudizio si esercita. Automatizzare Z1 senza capire la connessione con Z2 rompe la catena.</p>
+        <p><strong>3 · La latenza tra Z1 e Z2 è il vero collo di bottiglia.</strong> Agente che riassume call commerciali in 4 minuti significa coaching mercoledì invece di lunedì successivo. La velocità è anch'essa Multiplier.</p>
+      </div>
+
+      <h2>D.R.A.G. Engine · tassonomia delle attività automatizzabili</h2>
+      <p>Vocabolario condiviso che usiamo quando architettiamo un agente. Ogni agente Humai è documentato in termini di quale combinazione D.R.A.G. esegue.</p>
+
+      <div class="framework-card">
+        <div class="label">D · Drafting</div>
+        <h3>Generazione di artefatti testuali strutturati</h3>
+        <p>Bozze, non finali. L'umano resta nel loop come revisore. Esempi: prima bozza di offerta commerciale da capitolato + listino, risposta a RFQ con prezzi tirati dal gestionale, mail follow-up post-meeting, job description da skill matrix, draft technical file MDR.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">R · Research</div>
+        <h3>Recupero e sintesi di informazioni distribuite</h3>
+        <p>Più fonti, una domanda specifica. Esempi: <em>"Quali clienti hanno chiuso un'opera simile alla gara X negli ultimi 24 mesi?"</em>, <em>"Quali SOP citano il reagente Y?"</em>, <em>"Quali bandi aperti sono compatibili con i nostri codici CPV?"</em>. Si costruisce con motore RAG + retrieval su API esterne + citazione obbligatoria delle fonti.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">A · Analysis</div>
+        <h3>Lavoro analitico ripetitivo su pattern noti</h3>
+        <p>Non ragionamento creativo, applicazione meccanica di criteri. Esempi: classificazione ticket per categoria e priorità, lettura contratto contro checklist di review (NDA standard, MSA), confronto offerta cliente con parametri di marginalità, triage candidature, valutazione preliminare pratiche di credito.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">G · Grunt Work</div>
+        <h3>Lavoro a basso valore cognitivo, alto consumo di tempo</h3>
+        <p>Data entry, riconciliazioni, copia-incolla tra sistemi, formattazione. Esempi: trasferimento dati da mail/PDF al CRM, riconciliazione scontrini e prima nota, aggiornamento campi anagrafici, generazione proforma e DDT da ordini mail. Spesso si appoggia a RPA classica per il last-mile.</p>
+      </div>
+
+      <p>Un agente Humai mai puro. La maggioranza è una composizione: il <strong>Brief Commerciale</strong> combina Research (storico cliente) + Analysis (sentiment ultime call) + Drafting (talking points). L'<strong>Intake Compliance</strong> combina Research (policy interne) + Analysis (classificazione del caso) + Drafting (risposta strutturata). I progetti Plus ed Enterprise prevedono 2-3 agenti orchestrati perché rispecchiano la struttura naturale del lavoro Z1, che non è atomica.</p>
+
+      <h2>A.I.M. · standard di progettazione del prompt</h2>
+      <p><strong>A.I.M. (Act-Input-Mission)</strong> è lo standard proprietario Humai per progettare un agente. Architettura, non istruzione.</p>
+
+      <div class="framework-card">
+        <div class="label">A · Act</div>
+        <h3>Il verbo · cosa l'agente deve fare</h3>
+        <p>Verbo all'imperativo, oggetto esplicito, vincolo di forma.</p>
+        <p style="font-style: italic; color: var(--terracotta);">"Scrivi una bozza di offerta commerciale in formato Markdown rispettando la struttura: oggetto, contesto cliente, soluzione proposta, articolazione economica, tempi."</p>
+        <p>Non: <em>"Genera proposte commerciali di qualità."</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">I · Input</div>
+        <h3>Il contesto · su cosa l'agente lavora</h3>
+        <p>Lista esplicita delle fonti, gerarchia di affidabilità tra fonti contraddittorie, regole su dati mancanti. L'Input è dove il prompt fallisce nel 70% dei casi reali: non perché l'agente non capisce, ma perché chi l'ha progettato non ha esplicitato <em>dove guardare</em>.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">M · Mission</div>
+        <h3>Lo scopo · per chi e perché</h3>
+        <p>Determina tono, lunghezza, livello di dettaglio, criteri di successo. La Mission è anche il punto in cui esplicitamente diciamo all'agente <strong>cosa NON fare</strong>. Il "non" è metà del prompt. La Mission entra direttamente nel campo <em>intended purpose</em> del technical file AI Act: per questo A.I.M. è proprietario e per questo è compatibile con la classificazione di rischio.</p>
+      </div>
+
+      <h2>Cognitive Reallocation Rate · il KPI proprietario</h2>
+      <div class="framework-card">
+        <div class="label">CRR · misura del successo</div>
+        <h3>Tasso di riallocazione cognitiva su 90 giorni post-rollout</h3>
+        <p>Non ore risparmiate (metrica naïve), non tempo di esecuzione dell'agente (metrica tecnica). <strong>Quanta percentuale del tempo della funzione si è spostata da Z1 a Z2 nel periodo di osservazione.</strong></p>
+        <div class="formula">CRR (%) = ( ore_Z1_liberate × peso_economico_Z1 +
+            ore_Z2_amplificate × delta_produttivita_Z2 )
+          ──────────────────────────────────────────
+                  ore_totali_periodo × peso_medio</div>
+        <h4>Esempio applicato · manifattura 12 commerciali tecnici</h4>
+        <p>Baseline: 35% del tempo in Z1 (offerte) = 4,4 FTE su Z1 · 8% in Z2 (qualificazione, pricing) = 1,0 FTE su Z2. Post-rollout (90 gg) agente assistente offerte: Z1 sceso al 18% = 2,2 FTE (libera 2,2 FTE) · Z2 salito al 22% = 2,6 FTE (delta +1,6 FTE) · conversione gare 22% → 28% (+27% delta produttività Z2).</p>
+        <p><strong>CRR semplificato: +167% sull'asse Z2 · payback agente in 7 mesi · ROI Y1 stimato +340%.</strong></p>
+      </div>
+
+      <h2>Confronto con altri framework</h2>
+      <table>
+        <tr><th>Dimensione</th><th>McKinsey AI Value Tree</th><th>BCG AI Ladder</th><th>Accenture AI Maturity</th><th>Multiplier Strategy®</th></tr>
+        <tr><td>Unità di analisi</td><td>Macro-iniziativa di business</td><td>Capability aziendale</td><td>Livello di maturità</td><td><strong>Singola attività di lavoro</strong></td></tr>
+        <tr><td>Granularità</td><td>Bassa</td><td>Media</td><td>Bassa</td><td><strong>Alta</strong></td></tr>
+        <tr><td>Target</td><td>C-Suite Fortune 500</td><td>C-Suite Fortune 1000</td><td>CIO/CTO enterprise</td><td><strong>CEO PMI</strong></td></tr>
+        <tr><td>KPI primario</td><td>NPV/IRR di iniziativa</td><td>Capability score</td><td>Maturity score</td><td><strong>Cognitive Reallocation Rate</strong></td></tr>
+        <tr><td>Tempo di applicazione</td><td>12-18 settimane</td><td>8-12 settimane</td><td>16-24 settimane</td><td><strong>2-3 settimane (Studio)</strong></td></tr>
+        <tr><td>Costo tipico</td><td>€200-500k</td><td>€150-400k</td><td>€300-800k</td><td><strong>€10-18k (Studio)</strong></td></tr>
+        <tr><td>Output</td><td>Roadmap strategica</td><td>Investment plan</td><td>Maturity assessment</td><td><strong>Backlog operativo eseguibile</strong></td></tr>
+      </table>
+      <p>I framework dei Big 4 sono progettati per organizzazioni che hanno una funzione di strategia interna che li riceve e li traduce. La PMI italiana non l'ha. Per il CEO di una manifattura da 180 dipendenti, un <em>AI value tree</em> è un'astrazione costosa. Una Cartografia che gli dice <em>"su queste 4 attività della tua funzione vendite puoi mettere un agente, ecco la bozza, ecco il payback, ecco la demo"</em> è qualcosa che può comprare.</p>
+    </section>
+
+    <!-- 04 MERCATO -->
+    <section class="page" id="mercato">
+      <div class="page-num">04 · Mercato</div>
+      <h1>Il mercato Italia <span class="accent">2026</span></h1>
+      <p class="lead">Il biennio 2024-2026 ha attraversato una soglia qualitativa: dal proof of concept al rollout. 2026 è l'ultimo anno per il first mover advantage in Italia su PMI.</p>
+
+      <div class="market-grid">
+        <div class="market-card">
+          <div class="label">TAM · 2026-2028</div>
+          <div class="big">€1,2-1,8 mld</div>
+          <p>9.800 imprese italiane 50-500 dip nei settori target. Spesa media potenziale €120-180k per cliente nel triennio.</p>
+        </div>
+        <div class="market-card">
+          <div class="label">SAM · servibile</div>
+          <div class="big">€430-550 M</div>
+          <p>3.100-3.600 imprese filtrate per geografia Nord+Centro, decisione raggiungibile, maturità digitale minima.</p>
+        </div>
+        <div class="market-card">
+          <div class="label">SOM · catturabile 36 mesi</div>
+          <div class="big">€5-6,5 M</div>
+          <p>44 clienti Costruzione cumulati + 30 Studi standalone. 1,2-1,4% del SAM. Spazio per noi e per altri 8-12 operatori.</p>
+        </div>
+      </div>
+
+      <h2>I numeri di sistema</h2>
+      <table>
+        <tr><th>Indicatore</th><th>2024</th><th>2025</th><th>2026</th><th>2027 atteso</th></tr>
+        <tr><td>Mercato AI Italia (totale)</td><td>€0,76 mld</td><td>€1,8 mld</td><td>€2,4 mld*</td><td>&gt;€3 mld</td></tr>
+        <tr><td>PMI italiane con ≥1 progetto AI</td><td>19%</td><td>28%</td><td>38%</td><td>52%</td></tr>
+        <tr><td>Quota agentic (su totale AI)</td><td>&lt;8%</td><td>~15%</td><td>~25%</td><td>~38%</td></tr>
+        <tr><td class="hi">Mercato agentic Italia</td><td class="hi">~€60M</td><td class="hi">~€270M</td><td class="hi">~€600M</td><td class="hi">~€1,15 mld</td></tr>
+        <tr><td>Mercato AI Agents globale</td><td>$13,8 mld</td><td>$27,4 mld</td><td>$47,1 mld</td><td>$73 mld</td></tr>
+        <tr><td>CAGR globale agentic</td><td>—</td><td>+98%</td><td>+72%</td><td>+55%</td></tr>
+      </table>
+      <p style="font-size: 13px; color: #555;">* Stima ponderata sui primi cinque mesi 2026 e proiezione Anitec.</p>
+
+      <p>Il rapporto Gartner Q1 2026 stima che entro fine 2026 <strong>il 40% delle applicazioni enterprise integrerà sistemi agentici</strong> (era il 5% nel 2024). Per il segmento PMI italiano la stima è più conservativa ma direzionalmente identica: 28-32% entro fine 2027.</p>
+
+      <h2>Distribuzione per settore · domanda agentic Italia 2026</h2>
+      <table>
+        <tr><th>Settore</th><th>Quota</th><th>Maturità</th><th>Priorità Humai</th><th>Razionale</th></tr>
+        <tr><td class="hi"><strong>Manifatturiero industriale</strong></td><td class="hi">~26%</td><td class="hi">Media</td><td class="hi"><strong>Alta</strong></td><td class="hi">ROI asimmetrici, dolore tangibile, PMI accessibili</td></tr>
+        <tr><td class="hi"><strong>Financial Services boutique</strong></td><td class="hi">~18%</td><td class="hi">Media-alta</td><td class="hi"><strong>Alta</strong></td><td class="hi">Margine alto, regolamentazione richiede expertise (uplift +20-30%)</td></tr>
+        <tr><td class="hi"><strong>Pharma + Medical Device</strong></td><td class="hi">~12%</td><td class="hi">Alta</td><td class="hi"><strong>Alta</strong></td><td class="hi">Settore regolato (uplift premium), AI Act + MDR/GMP = sweet spot</td></tr>
+        <tr><td>Retail &amp; E-commerce</td><td>~14%</td><td>Alta</td><td>Media</td><td>Mercato contendibile (Indigo.ai, Yellow Tech dominano CS)</td></tr>
+        <tr><td>Servizi professionali</td><td>~11%</td><td>Bassa-media</td><td>Media</td><td>Sweet spot per Studio standalone</td></tr>
+        <tr><td>Public sector</td><td>~8%</td><td>Bassa</td><td>Bassa</td><td>Ciclo vendita 12-18 mesi, cash flow non compatibile</td></tr>
+        <tr><td>Energy &amp; Utilities</td><td>~6%</td><td>Media</td><td>Bassa</td><td>Big 4 dominano, deal size troppo grande</td></tr>
+      </table>
+      <p><strong>Tre settori prioritari Humai assorbono il 56% della domanda agentic italiana 2026.</strong> Con tre verticali ben presidiati copriamo più della metà del mercato.</p>
+
+      <h2>Distribuzione per dimensione cliente</h2>
+      <table>
+        <tr><th>Dimensione</th><th>Quota spesa 2026</th><th>Sweet spot Humai?</th><th>Note</th></tr>
+        <tr><td>10-50 dipendenti</td><td>~6%</td><td>No</td><td>Budget insufficiente</td></tr>
+        <tr><td class="hi"><strong>50-100 dipendenti</strong></td><td class="hi">~14%</td><td class="hi"><strong>ICP secondario</strong></td><td class="hi">Deal medio €55k, ottimo per case study</td></tr>
+        <tr><td class="hi"><strong>100-250 dipendenti</strong></td><td class="hi">~27%</td><td class="hi"><strong>ICP primario</strong></td><td class="hi">Cuore del modello, deal medio €75-90k</td></tr>
+        <tr><td class="hi"><strong>250-500 dipendenti</strong></td><td class="hi">~22%</td><td class="hi"><strong>ICP premium</strong></td><td class="hi">Costruzione Enterprise, deal medio €130-180k</td></tr>
+        <tr><td>500-1000 dipendenti</td><td>~13%</td><td>Opportunistico</td><td>Solo via partner o referenza forte</td></tr>
+        <tr><td>&gt;1000 dipendenti</td><td>~18%</td><td>No</td><td>Domina Capgemini/Accenture/Reply</td></tr>
+      </table>
+      <p><strong>Sweet spot Humai (50-500 dip.) = 63% del mercato.</strong></p>
+
+      <div class="info-banner dark">
+        <p><strong>2026 è l'ultimo anno per il first mover advantage.</strong> Quattro motivi: (1) il 2027 vedrà l'entrata strutturata dei system integrator sulla fascia PMI; (2) l'AI Act diventa enforcement attivo da agosto 2026; (3) le piattaforme orizzontali commoditizzano dal 2027 lo strato low-code; (4) il consolidamento competitivo arriva nel 2028. <strong>I primi 8 clienti Costruzione devono essere chiusi entro Q2 2027. Tre devono essere referenziabili pubblicamente entro Q3 2027.</strong></p>
+      </div>
+    </section>
+
+    <!-- 05 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">05 · Mercato</div>
+      <h1>12 casi d'uso con <span class="accent">ROI documentati</span></h1>
+      <p class="lead">PMI italiane reali. Payback medio 8,6 mesi. ROI Y1 medio 279%. CRR medio +42%. La libreria che portiamo nei pitch.</p>
+
+      <h2>Tabella di sintesi</h2>
+      <table>
+        <tr><th>#</th><th>Caso</th><th>Settore</th><th>Payback</th><th>ROI Y1</th><th>CRR</th><th>Pattern D.R.A.G.</th></tr>
+        <tr><td>1</td><td>Pre-qualifica lead inbound</td><td>Manifattura B2B</td><td>7 mesi</td><td>280%</td><td>+43%</td><td>Research + Analysis</td></tr>
+        <tr><td>2</td><td>Compilazione offerte tecniche</td><td>Manifattura B2B</td><td>6 mesi</td><td>340%</td><td>+52%</td><td>Research + Drafting + Analysis</td></tr>
+        <tr><td>3</td><td>Knowledge base produzione</td><td>Manifattura B2B</td><td>9 mesi</td><td>195%</td><td>+18%</td><td>Research</td></tr>
+        <tr><td>4</td><td>Compilazione technical file MDR</td><td>Medical Device</td><td>11 mesi</td><td>220%</td><td>+38%</td><td>Research + Drafting + Analysis</td></tr>
+        <tr><td>5</td><td>Intake e classificazione vigilance</td><td>Medical Device</td><td>14 mesi</td><td>170%</td><td>+29%</td><td>Multi-agent completo</td></tr>
+        <tr><td>6</td><td>Document review compliance GxP</td><td>Pharma CDMO</td><td>10 mesi</td><td>250%</td><td>+44%</td><td>Analysis + Drafting</td></tr>
+        <tr><td>7</td><td>Sales briefing pre-meeting</td><td>Asset Management</td><td>8 mesi</td><td>310%</td><td>+47%</td><td>Multi-agent completo</td></tr>
+        <tr><td>8</td><td>Compilazione questionari rinnovo polizze</td><td>Insurance Broker</td><td>6 mesi</td><td>380%</td><td>+51%</td><td>Grunt Work + Drafting</td></tr>
+        <tr><td>9</td><td>Istruttoria pratiche di credito</td><td>Banking mid-market</td><td>12 mesi</td><td>195%</td><td>+39%</td><td>Multi-agent completo</td></tr>
+        <tr><td>10</td><td>Riclassificazione bilanci + draft analisi</td><td>Studio commercialisti</td><td>7 mesi</td><td>290%</td><td>+58%</td><td>Analysis + Drafting</td></tr>
+        <tr><td>11</td><td>Customer service L1 deflection</td><td>Software house</td><td>8 mesi</td><td>260%</td><td>+41%</td><td>Research + Drafting + Analysis</td></tr>
+        <tr><td class="hi">12</td><td class="hi">Bid scouting + RFQ response</td><td class="hi">Distribuzione B2B</td><td class="hi">5 mesi</td><td class="hi">460%</td><td class="hi">+49%</td><td class="hi">Multi-agent completo</td></tr>
+      </table>
+
+      <h2>Cinque domande di intervista che fanno emergere i casi (Studio · Step 2)</h2>
+      <ol>
+        <li><em>"Mi descriva il lunedì mattina della funzione X. Dove arriva il lavoro, da chi, in che forma?"</em> — fa emergere casi di pre-qualifica e intake.</li>
+        <li><em>"Cosa fa la sua persona più qualificata e cosa vorrebbe non dover fare?"</em> — fa emergere drafting tecnico e document review.</li>
+        <li><em>"Se domani potesse raddoppiare la capacity senza assumere, dove la metterebbe?"</em> — fa emergere il dolore Z2 nascosto dal lavoro Z1.</li>
+        <li><em>"Quanto tempo passano le sue persone a cercare informazioni che esistono ma non trovano?"</em> — knowledge base.</li>
+        <li><em>"Quali sono i tre documenti più ripetitivi che la sua funzione produce ogni mese?"</em> — drafting strutturato.</li>
+      </ol>
+
+      <h2>Tre pattern architetturali nella Costruzione</h2>
+      <p><strong>Pattern A · Agente Singolo Verticale (Base €45k)</strong> · Caso 3 (KB produzione), Caso 6 (document review GxP), Caso 8 (questionari polizze), Caso 10 (riclassificazione bilanci). Un agente, una funzione, una integrazione. Tipicamente Drafting puro o Analysis puro.</p>
+      <p><strong>Pattern B · Multi-Agente Orchestrato (Plus €65-95k)</strong> · Caso 1 (pre-qualifica), Caso 2 (offerte), Caso 4 (technical file), Caso 7 (sales briefing), Caso 11 (CS L1), Caso 12 (RFQ). Due-tre agenti che collaborano end-to-end, tipicamente Research → Analysis → Drafting in cascata.</p>
+      <p><strong>Pattern C · Sistema Agentic Settoriale (Enterprise €95-110k)</strong> · Caso 5 (vigilance MDR), Caso 9 (istruttoria credito). 2-3 agenti complessi con vincoli regolatori settoriali, audit trail integrato, escalation umana esplicita.</p>
+
+      <div class="info-banner">
+        <p><strong>Vantaggio composto · template che riducono il tempo di build del 40-60%.</strong> Ogni pattern ha già il proprio template di codice base nello stack interno Humai (Claude Agent SDK + orchestratore + RAG layer + connettori). Al cliente n.20 partiamo con un kit di 14 agenti template; il system integrator parte ogni volta da zero.</p>
+      </div>
+    </section>
+
+    <!-- 06 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">06 · Concorrenza</div>
+      <h1>I 7 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Dove vinciamo, dove perdiamo, dove non vogliamo nemmeno provare. Sette cluster tracciati a giugno 2026.</p>
+
+      <div class="comp-card frontale">
+        <div class="num">Cluster 1 · ★ competitor frontale italiano</div>
+        <h3><a href="https://yellowtech.it" target="_blank" rel="noopener" class="fonte-link">Yellow Tech</a></h3>
+        <p>Milano, ~40-60 persone, fondata 2023, seed round 2024. Catalogo: AI Agent Builder Enterprise, "Operatore AI" chiavi in mano, formazione corporate (claim 20.000+ formati). Cover: education (Bocconi), assicurazioni (Groupama), benefit (Edenred), Kerakoll.</p>
+        <div class="pricing">Singolo agente €30-50k · Pacchetto enterprise €60-150k · Day rate consulente senior €1.000-1.500/gg</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CIO gruppo 800 dip, IT centrico, vuole agente customer care in 6 settimane, pre-shortlist con SI</div>
+          <div><b>Quando vinciamo</b>CEO PMI 150-300 dip esposta a AI Act, no CIO strutturato, cerca chi spieghi come usare l'AI senza sanzioni</div>
+        </div>
+      </div>
+
+      <div class="comp-card frontale">
+        <div class="num">Cluster 2 · scaleup conversazionale</div>
+        <h3><a href="https://indigo.ai" target="_blank" rel="noopener" class="fonte-link">Indigo.ai</a> · Series B €10M</h3>
+        <p>Milano + Lecce, ~80-100 persone, fondata 2016 (origine Heres). Series B €10M fine 2025 (P101 + United Ventures). Tre layer: Indigo Platform (SaaS), AI Studio (servizi), Enterprise Agents (pacchetti verticali). Asset notevole: Chatbot Arena Italia.</p>
+        <div class="pricing">Platform licensing €18-80k/anno · Servizio AI Studio €50-200k · Pacchetti verticali €25-60k + canone</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CIO assicurazione 500 dip vuole platform non progetto, ARR fits IT budget model</div>
+          <div><b>Quando vinciamo</b>CEO PMI 180 dip vuole agente operativo specifico + dossier + handover, no abbonamento perpetuo</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 · consulting tech network</div>
+        <h3><a href="https://www.reply.com" target="_blank" rel="noopener" class="fonte-link">Reply</a> · Industrial AI / Data Reply / Storm Reply / AI Reply</h3>
+        <p>Torino HQ, ~16.000 persone, quotata REY.MI capitalizzazione ~€7,5 mld. Data Reply per Agentic AI Factory, Storm Reply per cloud + Vertex/Bedrock/Azure, AI Reply sub-brand 2024 per GenAI enterprise, Concept Reply per IoT+AI manifatturiero.</p>
+        <div class="pricing">Day rate ML engineer €1.200-1.900/gg · Agentic AI Factory entry €80-150k · Enterprise multi-agente €150-400k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Gruppo industriale 1.500 dip già cliente Reply, frame agreement, propone €180k</div>
+          <div><b>Quando vinciamo</b>PMI manifatturiera 180 dip, CEO operativo: "troppo grande per me", offriamo Studio €10k per partire piccolo</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 · system integrator italiano</div>
+        <h3><a href="https://www.lutech.it" target="_blank" rel="noopener" class="fonte-link">Lutech Group</a></h3>
+        <p>Cinisello Balsamo, ~5.500 persone, fatturato ~€1 mld 2025. Controllata da Apax Partners (PE UK) + CDP Equity ~20%. Practice AI trasversale dentro digital transformation. Aree: AI Practice, Cybersecurity+AI, Customer Experience AI, Industry 4.0/Manufacturing AI.</p>
+        <div class="pricing">AI engineer €900-1.400/gg · AI PoC entry €60-120k · Production-grade €120-300k · Managed service €15-50k/mese</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Gruppo sanitario 800 dip già cliente Lutech, vuole programma unico €350k integrato</div>
+          <div><b>Quando vinciamo</b>PMI manifatturiera 130 dip, CEO perplesso: "troppo grande, troppo IT, troppo lontano"</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 5 · campioni nazionali</div>
+        <h3><a href="https://www.almaviva.it" target="_blank" rel="noopener" class="fonte-link">Almaviva</a> + <a href="https://www.eng.it" target="_blank" rel="noopener" class="fonte-link">Engineering</a></h3>
+        <p>Almaviva: Roma, ~46.000 persone, famiglia Tripi, fatturato ~€1,4 mld 2025. Almawave (società quotata) ha LLM Velvet + NLP Iride italiani. Engineering: Roma, ~15.000 persone, Bain Capital + NB Renaissance. Salesforce Partner Award 2025 per Agentforce in Europa.</p>
+        <div class="pricing">Almaviva NLP/Conversational entry €80-180k · Engineering Agentforce implementation €120-250k · Programmi PA €500k-3M</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Ente pubblico locale o azienda 600 dip con Salesforce: gara CONSIP per Almaviva, certificazione Salesforce per Engineering</div>
+          <div><b>Quando vinciamo</b>PMI farmaceutica 200 dip, fondatore-CEO, no Salesforce, no CONSIP, sì obblighi AI Act</div>
+        </div>
+      </div>
+
+      <div class="comp-card principale">
+        <div class="num">Cluster 6 · ★★ il VERO competitor · 70-80% dei deal</div>
+        <h3>Boutique italiane PMI <span class="star">★</span></h3>
+        <p><a href="https://www.castaldosolutions.it" target="_blank" rel="noopener" class="fonte-link">Castaldo Solutions</a> (Napoli), <a href="https://www.tready.it" target="_blank" rel="noopener" class="fonte-link">Tready</a> (Milano), <a href="https://www.uretech.it" target="_blank" rel="noopener" class="fonte-link">UreTech</a> (Verona), ContinDigital (Bologna), Cosmonet, Evolve Marketing, Everest Innovation + ~15-20 boutique minori. Cluster di 20-30 boutique italiane 5-30 persone ciascuna. Singolarmente piccole, collettivamente i nostri competitor più diretti per ICP. <strong>Vincono il 70-80% dei deal sotto i €30k.</strong></p>
+        <div class="pricing">Workshop/audit €3-10k · PoC chiavi in mano €15-35k · Implementazione completa €25-60k · Y1 bundle €18-30k · Retainer €1.500-4.000/mese</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>PMI 80 dip, budget €25k, CEO conosce il fondatore Castaldo via amico. "Non rompe le scatole con la compliance"</div>
+          <div><b>Quando vinciamo</b>PMI 140 dip che ha già provato con boutique locale e l'agente è morto a metà: niente doc, niente conformità, niente formazione</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 7 · il rumore di fondo</div>
+        <h3>Web agency evolute + Freelance senior AI</h3>
+        <p>~200-300 web agency italiane (5-25 persone) che dal 2024 hanno aggiunto "AI Agents" come servizio. ~500-1.500 freelance senior attivi su agenti AI (LinkedIn, Malt, Codeable, Toptal Italia). Sottraggono i deal piccoli sotto €15k. Sono il rumore in cui il cliente confuso annega.</p>
+        <div class="pricing">Web agency chatbot €3-12k · AI marketing €5-15k · Freelance senior forfait €20-50k · Freelance principal/ex-CTO €40-100k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Studio 25 dip vuole agente smistamento email, budget €8k. Freelance LinkedIn €6k + €500/mese</div>
+          <div><b>Quando vinciamo</b>PMI 130 dip che ha provato con freelance: agente a metà, niente doc, niente conformità, CEO preoccupato</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Il vero competitor non è Yellow Tech né Reply: è il <em>cluster 6</em> delle boutique italiane. Quelle vincono il 70-80% dei deal sotto €30k. Sopra €45k il cluster collassa: nessuna boutique ha metodo industrializzato, nessuna produce dossier conformità, nessuna forma una Comunità con curriculum strutturato. <strong>Il nostro mestiere inizia esattamente dove finisce il loro.</strong></p>
+      </div>
+    </section>
+
+    <!-- 07 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">07 · Concorrenza</div>
+      <h1>SW plug &amp; play che potrebbero <span class="accent">sostituirci</span></h1>
+      <p class="lead">Quattro famiglie di software. Big Tech, open source, no-code, vertical SaaS. Il "make vs buy" del cliente passa di qui — e la nostra risposta è "build certified on top".</p>
+
+      <div class="sw-section">
+        <h3>1 · Big Tech platforms</h3>
+        <div class="player">
+          <h4><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/microsoft-copilot-studio" target="_blank" rel="noopener" class="fonte-link">Microsoft Copilot Studio</a></h4>
+          <p>Studio low-code per agenti integrati in M365 (Teams, Outlook, SharePoint, Dynamics). Integrazione nativa Microsoft Graph + Power Platform + Azure OpenAI. Modello a crediti consumati per messaggio + bundle utenti M365 Copilot.</p>
+          <span class="price">$200/mese per 25.000 credits · M365 Copilot $30/user/mese · Azure OpenAI GPT-5 $5/1M input · $25/1M output</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://cloud.google.com/products/agent-builder" target="_blank" rel="noopener" class="fonte-link">Google Vertex AI Agent Builder</a> (Gemini Enterprise Agent Platform)</h4>
+          <p>Ribrandato al Cloud Next 2026. Multi-agent framework con Gemini 2.5/3.0 + Vertex AI Search + connettori GCP. Modello pay-per-compute + pay-per-query Vertex Search + token.</p>
+          <span class="price">Compute $0,0864/vCPU-ora · Vertex Search $1,50-6/1k query · Gemini 2.5 Pro $1,25/1M input · $10/1M output</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://platform.openai.com/docs/assistants/overview" target="_blank" rel="noopener" class="fonte-link">OpenAI Agents Platform</a></h4>
+          <p>SDK Agents + Responses API + tool calling nativo. Fortissima sulla velocità di prototipazione. Data residency meno chiara di Anthropic, governance più complessa per clienti regolati.</p>
+          <span class="price">GPT-5.5 $5/1M input · $30/1M output · GPT-5.5 mini $0,25/1M input · Tool use $0,02-0,15/chiamata</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://docs.anthropic.com/en/api/agent-sdk-reference" target="_blank" rel="noopener" class="fonte-link">Anthropic Claude Agent SDK</a></h4>
+          <p>SDK Python/TypeScript per agenti autonomi con Claude. Standard de facto dal 2025 per enterprise con vincoli forti di safety e auditability. Constitutional AI + tracciabilità + output strutturato + 1M context. Data residency EU dal Q1 2026.</p>
+          <span class="price">Claude Pro $20/mese · Max 5x $100/mese · Max 20x $200/mese · API Opus $15/$75 · Sonnet $3/$15 · Haiku $1/$5 per 1M tokens</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> ha M365 enterprise + Azure budget + IT manager con esperienza Power Platform. Use case semplice (chatbot interno su SharePoint). Cliente non esposto a AI Act, non vuole certificazione.<br><strong>Quando viene da noi:</strong> vuole dossier AI Act + integrazione cross-stack (gestionale italiano, AS400, MES). Non ha dev team interno. Vuole Comunità formata.<br><strong>Strategia:</strong> Anthropic Claude Partner Network (priorità alta · iter avviato) + Microsoft Partner Italia + Google Cloud Partner (post-Y1).</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 · Open source frameworks</h3>
+        <div class="player">
+          <h4><a href="https://www.langchain.com" target="_blank" rel="noopener" class="fonte-link">LangChain</a> + <a href="https://smith.langchain.com" target="_blank" rel="noopener" class="fonte-link">LangSmith</a> + LangGraph</h4>
+          <p>Framework Python/JS più diffuso al mondo per LLM application development. Astrazione su provider (Claude, OpenAI, Gemini, modelli open). LangSmith per observability/evaluation/prompt versioning. LangGraph per agenti stateful, multi-step, multi-agente (graph-based).</p>
+          <span class="price">Core free MIT · LangSmith Plus $39/seat/mese · LangGraph Cloud $200-1.500/mese per istanza</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.crewai.com" target="_blank" rel="noopener" class="fonte-link">CrewAI</a></h4>
+          <p>Framework Python per multi-agent orchestration. Astrazione di "ruoli". Più "opinionated" di LangChain: meno flessibile ma più rapido per setup multi-agente. ~30k stars GitHub giugno 2026.</p>
+          <span class="price">Framework free MIT · CrewAI Enterprise managed $99-499/mese/utente</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener" class="fonte-link">Microsoft AutoGen → Agent Framework</a></h4>
+          <p>AutoGen + Semantic Kernel mergiati ufficialmente in <strong>Microsoft Agent Framework</strong> a febbraio 2026. Forte integrazione Azure AI Foundry + Copilot Studio. Pattern conversational + autonomous.</p>
+          <span class="price">Core free MIT · Pricing legato ad Azure compute + Azure OpenAI tokens</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> in pratica <em>mai direttamente</em>. PMI tech con team dev senior già esperto Python o startup con CTO ex-ML engineer.<br><strong>Per Humai:</strong> è il nostro stack di delivery. Alessandro standardizza LangGraph + Claude SDK per agenti stateful production-grade, CrewAI + Claude per multi-agent semplice, LlamaIndex + Claude per RAG. LangSmith come backbone observability.<br><strong>Strategia:</strong> LangChain Partner Program valutabile. Posizionamento: <em>"Usiamo i framework open source più maturi al mondo. Non ti vendiamo lock-in: ti vendiamo un agente certificato che la tua Comunità può evolvere."</em></p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 · No-code / low-code automation</h3>
+        <div class="player">
+          <h4><a href="https://n8n.io" target="_blank" rel="noopener" class="fonte-link">n8n</a></h4>
+          <p>Open source fair-source. 400+ connettori giugno 2026. AI Agent nodes introdotti 2025. LangChain native integration con 70+ nodi LangChain dentro n8n. Self-hosting completo gratuito (Docker, Kubernetes, on-prem).</p>
+          <span class="price">Self-hosted Community free · Cloud Starter $20/mese · Pro $50/mese · Enterprise self-hosted ~$2.000/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.make.com" target="_blank" rel="noopener" class="fonte-link">Make</a> (ex-Integromat)</h4>
+          <p>SaaS visuale drag-and-drop, ~1.700 app integrate. Maia AI assistant integrato dal 2025 (workflow via prompt natural language). Modello consumi-operazioni mensili.</p>
+          <span class="price">Free 1.000 ops · Core $9/mese · Pro $16/mese · Teams $29/mese · Enterprise custom</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://zapier.com" target="_blank" rel="noopener" class="fonte-link">Zapier</a></h4>
+          <p>Storico leader integrazioni SaaS-to-SaaS, 8.000+ app. Zapier Agents lanciato 2024, maturato 2025: agenti AI che eseguono workflow multi-step. Costo che esplode oltre 5-10k task/mese.</p>
+          <span class="price">Free 100 task · Professional $19,99/mese · Team $69/mese · Company $103,50/mese · Zapier Agents da $19,99</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://flowiseai.com" target="_blank" rel="noopener" class="fonte-link">Flowise</a></h4>
+          <p>Open source Apache 2.0 per LLM apps con drag-and-drop. Forte su agenti AI, RAG, chatbot. Self-hosting gratuito + Cloud managed.</p>
+          <span class="price">Self-hosted free · Cloud Starter $35/mese · Pro $99/mese · Enterprise ~$5-15k/anno</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> automazione semplice (mail → task Asana), automation enthusiast interno, chatbot semplice su sito con KB prodotti.<br><strong>Per Humai:</strong> <strong>n8n come backbone interno</strong>. Alessandro lo standardizza per orchestrazione di default no on-prem stretto. Self-hostable, open source, ampia community Italia, LangChain nativo. <strong>A fine progetto consegniamo workflow n8n esportati + documentazione al cliente.</strong><br><strong>Strategia:</strong> n8n Community Italia (Alessandro presente e attivo) + partnership formale con n8n Inc. valutare Y2. Posizionamento: <em>"n8n è ottimo. Lo usiamo. Però non ti dà dossier, non ti forma la Comunità, non garantisce passi un audit AI Act."</em></p>
+      </div>
+
+      <div class="sw-section">
+        <h3>4 · Vertical SaaS AI-native</h3>
+        <div class="player">
+          <h4><a href="https://www.salesforce.com/agentforce/" target="_blank" rel="noopener" class="fonte-link">Salesforce Agentforce</a></h4>
+          <p>Lanciato Dreamforce 2024. Agenti integrati in Sales Cloud, Service Cloud, Marketing Cloud, Commerce Cloud. Agent Builder low-code + Atlas Reasoning Engine + Data Cloud + MuleSoft + Slack.</p>
+          <span class="price">Agentforce Service $2/conversazione · per Sales/Service $50/user/mese · Unlimited ~$150-300/user/mese · Data Cloud da $108k/anno</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.hubspot.com/products/breeze" target="_blank" rel="noopener" class="fonte-link">HubSpot Breeze</a></h4>
+          <p>Suite AI di HubSpot annunciata Inbound 2024. Breeze Agents: Prospecting, Content, Social Media, Customer. Integrazione nativa HubSpot CRM + tutti gli Hub.</p>
+          <span class="price">Breeze Intelligence $30/user/mese · Agents $25-50/agent/mese + credits · Bundle Enterprise + Breeze $5-15k/mese</span>
+        </div>
+        <div class="player">
+          <h4>Microsoft 365 Copilot</h4>
+          <p>Assistente AI in tutte le app M365. Copilot Agents costruibili via Copilot Studio + Microsoft Graph. Agente "default" della knowledge worker enterprise.</p>
+          <span class="price">M365 Copilot $30/user/mese · Copilot Pro $20/user/mese · M365 base $12,50-57/user/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.sap.com/products/artificial-intelligence/ai-assistant.html" target="_blank" rel="noopener" class="fonte-link">SAP Joule</a></h4>
+          <p>Assistente AI generativo SAP integrato in S/4HANA, SuccessFactors, Ariba, Concur. Joule Agents in roadmap 2026 per workflow autonomi su processi SAP. Target enterprise globali.</p>
+          <span class="price">Joule incluso nei piani SAP Premium/Premium Plus · Joule Agents stima $30-80/user/mese add-on (atteso GA H2 2026)</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> cliente "tutto Salesforce" o "tutto HubSpot" e vuole agente dentro la stessa famiglia. Use case standard customer service. Non vuole un terzo fornitore.<br><strong>Quando viene da noi:</strong> agente che orchestra trasversalmente più sistemi (Salesforce + gestionale + database custom + email). Vuole certificazione AI Act <em>indipendente</em> dal vendor. Vuole dossier settoriale italiano. Ha fallito un PoC con Agentforce/Breeze perché "non parla il mio business".<br><strong>Strategia:</strong> Salesforce Consulting Partner (Y2), HubSpot Solutions Partner (Y1, low-effort alto valore canale — HubSpot è canale naturale PMI 50-250 dip italiane = ICP perfetto). Posizionamento: <em>"Agentforce, Breeze, Copilot, Joule sono ottimi se sei dentro un solo vendor. Se il tuo business gira su 3-5 sistemi, se sei regolato, se vuoi dossier indipendente, ti serve qualcuno che orchestra tutto."</em></p>
+      </div>
+    </section>
+
+    <!-- 08 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">08 · Posizionamento</div>
+      <h1>UVP e <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">L'unica officina italiana che costruisce agenti AI custom rilasciandoli già certificati conformi.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition · Officina AI · v1.0</div>
+
+        <div class="uvp-block">
+          <span class="label">Cosa offriamo <span class="sub">· in una frase</span></span>
+          <p class="promessa accent">"Officina AI è il catalogo di Humai Studio per costruire agenti AI certificati nelle PMI italiane. Non vendiamo strumenti: costruiamo agenti che eseguono il lavoro, formiamo la Comunità che li mantiene, consegniamo il dossier che li rende auditabili."</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Per chi</span>
+          <p>PMI italiane 50-250 dipendenti, fatturato €15-80M. Sweet spot 100-250 dip con dolore operativo ricorrente quantificabile e CEO/proprietario decisore raggiungibile direttamente. Settori prioritari: manifatturiero industriale, pharma + medical device, financial services boutique.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Come lo proponiamo</span>
+          <p>Prezzi pubblici "a partire da" — <strong>Studio €10.000 · Costruzione €45.000</strong> — con add-on espliciti. Niente preventivi opachi, niente day-rate, niente retainer perpetuo. Sequenza naturale: Studio di Fattibilità (2-3 settimane) → Costruzione (8-14 settimane) → cross-sell Famiglia 1 Conformità AI Act → cross-sell Famiglia 3 Comunità → retainer evolutivo opt-in.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">UVP in una riga · per metadati e payoff</span>
+          <p class="promessa">"Agenti AI certificati per PMI italiane. Prezzo trasparente, dossier sigillato, Comunità formata."</p>
+        </div>
+      </div>
+
+      <h2>I cinque differenziatori chiave</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">1</div>
+          <div>
+            <h4>Brand italiano-culturale · Multiplier Strategy® + Olivetti + 7 voci</h4>
+            <p>Unico brand di consulenza AI italiana costruito su un patrimonio culturale italiano esplicito — l'eredità Olivetti come cultura della persona nel tempo dell'AI, il Multiplier Strategy® come metodo, le 7 voci di riferimento (Adriano Olivetti, Chiriatti, Faggin, AI&amp;HUMANS, Floridi, Russell, Stiegler/Pasquinelli) come framework intellettuale. Il CEO PMI italiano cinquantenne non si commuove davanti a "AI-first transformation": si commuove davanti a un linguaggio che riconosce come proprio.</p>
+            <span class="sales-line">"Per noi l'AI non è un'astrazione anglofona. È mestiere italiano, fatto nelle nostre fabbriche e nei nostri uffici."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">2</div>
+          <div>
+            <h4>Certificazione integrata AI Act + ISO 42001 + GDPR + settoriali</h4>
+            <p>Officina AI integra nativamente — in ogni pacchetto Costruzione — un dossier conformità completo. <strong>Nessun competitor diretto lo fa.</strong> Yellow Tech, Indigo.ai, boutique italiane vendono agente, dossier non incluso. Reply, Lutech, Engineering producono dossier dentro programmi enterprise da €120k+. Microsoft, Google, OpenAI, Anthropic forniscono mattoni (logging, evaluation) ma non il dossier deployer-side.</p>
+            <span class="sales-line">"Quando un'autorità verrà a chiederle evidenze sul suo uso dell'AI — e verrà — lei aprirà un cassetto e troverà il dossier sigillato e auditabile."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">3</div>
+          <div>
+            <h4>Modello "a partire da" trasparente con add-on visibili</h4>
+            <p>Uno dei pochi cataloghi di consulenza AI in Italia con prezzi pubblici "a partire da" e add-on listati esplicitamente. Studio Base €10k, Costruzione Base €45k. Add-on visibili: dossier settoriale +€20-35k, retainer evolutivo +€5-15k/mese, formazione Comunità estesa +€8-15k. Quando il CEO PMI vede un prezzo pubblico trasparente, due cose succedono: si sente <strong>rispettato</strong> e capisce che siamo <strong>sicuri del valore</strong>.</p>
+            <span class="sales-line">"Pubblichiamo i nostri prezzi base perché siamo sicuri del valore. Niente sorprese, niente preventivi-romanzo."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">4</div>
+          <div>
+            <h4>Cross-sell con Conformità AI Act · sconto coerenza famiglia 10%</h4>
+            <p>Humai Studio ha due famiglie complementari di catalogo. Cliente che ha fatto <strong>Famiglia 1 · Conformità AI Act</strong> ha Risk Register esistente: la Costruzione Famiglia 2 nasce coerente con quel Risk Register, senza re-discovery costoso. Sconto "coerenza famiglia" 10% per chi fa entrambe. Aspettativa di conversione: 35-45% sui clienti Costruzione, 15-25% sui clienti Studio.</p>
+            <span class="sales-line">"Se ha già fatto la Conformità AI Act con noi, la Costruzione parte dalla pagina 1 del suo Risk Register. Risparmia 3 settimane e ~€8k."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">5</div>
+          <div>
+            <h4>Comunità formata + handover documentato · no lock-in</h4>
+            <p>Ogni Costruzione include formazione Comunità interna (16-32 ore di curriculum strutturato) + handover documentato completo: codice sorgente, prompt, dossier, dashboard LangSmith, runbook operativi. Il modello dominante della consulenza AI italiana è retainer perpetuo + dipendenza vendor. Noi vendiamo l'opposto: il cliente è libero di continuare con noi (opt-in trimestrale) o continuare in autonomia. Etico e commercialmente forte.</p>
+            <span class="sales-line">"Le costruiamo l'agente, le formiamo la Comunità, le consegniamo il codice. Poi lei sceglie. Non vendiamo lock-in. Vendiamo mestiere."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Matrice differenziatori vs competitor</h2>
+      <table>
+        <tr><th>Differenziatore</th><th>Humai</th><th>Yellow Tech</th><th>Indigo.ai</th><th>Reply / Lutech</th><th>Boutique IT</th><th>Big Tech</th></tr>
+        <tr><td>Brand italiano-culturale</td><td class="hi"><strong>Sì</strong></td><td>No</td><td>No</td><td>No</td><td>Parziale</td><td>No</td></tr>
+        <tr><td>Certificazione integrata AI Act + ISO 42001</td><td class="hi"><strong>Sì</strong></td><td>No</td><td>No</td><td>Solo enterprise</td><td>No</td><td>Mattoni</td></tr>
+        <tr><td>Prezzo pubblico "a partire da"</td><td class="hi"><strong>Sì</strong></td><td>No</td><td>No</td><td>No</td><td>No</td><td>Sì (pay-per-use)</td></tr>
+        <tr><td>Cross-sell Conformità + Costruzione</td><td class="hi"><strong>Sì</strong></td><td>No</td><td>No</td><td>Parziale</td><td>No</td><td>No</td></tr>
+        <tr><td>Comunità formata + handover</td><td class="hi"><strong>Sì</strong></td><td>Parziale</td><td>No</td><td>Parziale</td><td>No</td><td>No</td></tr>
+        <tr><td><strong>Score totale</strong></td><td class="hi"><strong>5/5</strong></td><td>0,5/5</td><td>0/5</td><td>1,5/5</td><td>1/5</td><td>1/5</td></tr>
+      </table>
+    </section>
+
+    <!-- 09 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">09 · Posizionamento</div>
+      <h1>Pricing benchmark · <span class="accent">4 strati</span></h1>
+      <p class="lead">Quattro strati di razionale per giustificare ogni euro. Cost-of-delivery, valore per il cliente, mercato, finestra temporale.</p>
+
+      <h2>Sintesi pricing pubblico Officina AI</h2>
+      <table>
+        <tr><th>Prodotto</th><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Scope</th></tr>
+        <tr><td rowspan="2"><strong>Studio di Fattibilità AI</strong></td><td>Base</td><td>da <strong>€10.000</strong></td><td>2 settimane</td><td>1 area, 1 demo</td></tr>
+        <tr><td>Plus</td><td><strong>€15-18k</strong></td><td>3 settimane</td><td>2 aree, 3 demo + microdemo</td></tr>
+        <tr><td rowspan="3"><strong>Costruzione Agenti AI Certificati</strong></td><td>Base</td><td>da <strong>€45.000</strong></td><td>8 settimane</td><td>1 agente + dossier</td></tr>
+        <tr><td>Plus</td><td><strong>€65-95k</strong></td><td>12 settimane</td><td>2 agenti + retainer 3 mesi</td></tr>
+        <tr><td>Enterprise</td><td><strong>€95-110k</strong></td><td>16-20 settimane</td><td>2-3 agenti + retainer 6 mesi + dossier settoriale</td></tr>
+      </table>
+
+      <div class="pricing-tier strato1">
+        <div class="label">Strato 1 · Cost-of-delivery (la verità interna)</div>
+        <h3>Studio Base €10k · margine 28% · Costruzione Base €45k · margine 22%</h3>
+        <p><strong>Studio di Fattibilità Base €10.000.</strong> ~12 giornate-uomo equivalenti (Compliance Lead, Alessandro, Junior consultant). Cost-of-delivery €7.200 (day rate blended ~€600). Margine assoluto €2.800. <strong>Margine 28%.</strong> Sano per un entry product. La vera leva non è il margine del €10k, è la conversione verso Costruzione (€45k) o Conformità (Famiglia 1). Stima conversione realistica 40-55% nei primi 12 mesi.</p>
+        <p><strong>Costruzione Base €45.000.</strong> ~56 giornate-uomo (architettura + sviluppo + integrazione + evaluation + dossier + formazione + PM) = €31.900. + LLM API tokens €4.000 + infrastructure €600 + connettori €1.000 + materiali €500. Cost-of-delivery totale ~€38.000. Margine assoluto €7.000. <strong>Margine 15-22%</strong> (range incluso variance progetto). Basso ma intenzionale per acquisire i primi 10-15 clienti referenziali. Y2 con economie di scala (template riusabili, evaluation framework standardizzato) il margine sale al 28-35%.</p>
+      </div>
+
+      <div class="pricing-tier strato2">
+        <div class="label">Strato 2 · Value-based (la verità del cliente)</div>
+        <h3>ROI Y1 200-500% · payback 6-18 mesi · NPV 3 anni ~€280k</h3>
+        <p><strong>Calcolo per PMI 150 dip, Costruzione Base €45k:</strong> investimento Y1 (progetto + LLM API + manutenzione) €55.000. Time savings 1,2 FTE liberati (€55k/FTE blended) = €66.000. Riduzione errori operativi €25.000. Riduzione churn customer service (3% → 2,3%) €40.000. <strong>Beneficio annuo Y1 €131.000 · ROI Y1 138% · Payback ~10 mesi · NPV 3 anni ~€280.000.</strong></p>
+        <p><strong>Vs DIY (cliente costruisce in casa):</strong> Microsoft Copilot Studio + Azure OpenAI 100 utenti + M365 Copilot 100 utenti + Vertex Search = ~$6.600/mese platform + €54k dev senior FTE 40% = <strong>€130k+ Y1</strong>, senza dossier conformità, esposto a sanzione AI Act fino a €15M.</p>
+        <p><strong>Vs sanzione AI Act (Art. 99):</strong> fino a €35M o 7% fatturato per pratiche vietate. Fino a €15M o 3% per non-compliance obblighi alto rischio. Per PMI €30M fatturato: rischio massimo €900k-€2,1M. <strong>Il nostro dossier vale come polizza assicurativa.</strong></p>
+      </div>
+
+      <div class="pricing-tier strato3">
+        <div class="label">Strato 3 · Benchmark competitor (la verità del mercato)</div>
+        <h3>Range Italia 2026 per "agente AI per impresa"</h3>
+        <table>
+          <tr><th>Competitor</th><th>Entry price</th><th>Mid price</th><th>Top price</th><th>Note</th></tr>
+          <tr><td><strong>Yellow Tech</strong></td><td>€30k singolo agente</td><td>€60-90k pacchetto</td><td>€150k enterprise</td><td>preventivo opaco</td></tr>
+          <tr><td><strong>Indigo.ai</strong></td><td>€25k bundle entry</td><td>€50-100k servizi + platform</td><td>€200k+ enterprise</td><td>platform recurring</td></tr>
+          <tr><td><strong>Reply</strong></td><td>€80k Agentic AI Factory</td><td>€120-180k</td><td>€400k+ programma</td><td>only enterprise</td></tr>
+          <tr><td><strong>Lutech</strong></td><td>€60k AI PoC</td><td>€120-200k</td><td>€500k+ programma</td><td>only enterprise</td></tr>
+          <tr><td><strong>Almaviva</strong></td><td>€80k conversational</td><td>€150-250k</td><td>€500k+ PA</td><td>only enterprise</td></tr>
+          <tr><td><strong>Engineering</strong></td><td>€120k Agentforce</td><td>€200-300k</td><td>€400k+</td><td>Salesforce-bound</td></tr>
+          <tr><td><strong>Boutique italiane</strong></td><td>€5-20k workshop</td><td>€18-30k Y1 bundle</td><td>€40-60k custom</td><td>preventivo personale</td></tr>
+          <tr><td><strong>Web agency evolute</strong></td><td>€3-12k chatbot</td><td>€10-20k automazione</td><td>€25-35k custom</td><td>bolt-on web</td></tr>
+          <tr><td><strong>Freelance senior</strong></td><td>€8-15k forfait</td><td>€25-40k progetto</td><td>€60-100k principal</td><td>T&amp;M €100-300/h</td></tr>
+          <tr><td class="hi"><strong>Humai Studio Officina AI</strong></td><td class="hi">€10k Studio Base</td><td class="hi">€45k Costr. Base</td><td class="hi">€95-110k Enterprise</td><td class="hi"><strong>"a partire da" trasparente</strong></td></tr>
+        </table>
+        <p style="margin-top: 14px;">Day rate blended interno Humai: <strong>€600-800/gg</strong> equivalenti. Fattura prezzo equivalente a <strong>€1.500-1.800/gg</strong> sui pacchetti chiavi in mano = margine 2-3x sul day rate puro, ma il cliente percepisce "prezzo fisso" non day rate.</p>
+      </div>
+
+      <div class="pricing-tier strato4">
+        <div class="label">Strato 4 · Pricing pressure futuro (la verità del tempo)</div>
+        <h3>2026 panic window · 2027 commodity emerging · 2028 collapse</h3>
+        <p><strong>2026 · ultimo anno first mover advantage</strong> su "agenti AI per PMI italiane". Il mercato è in scarsity → premium possibile.</p>
+        <p><strong>2027 · commodity emerging</strong> sul layer agenti semplici. Tool low-code (n8n + Claude) abbattono il pricing dei chatbot/workflow basici. Boutique nascono e muoiono. Prezzi entry workflow scendono a €5-10k.</p>
+        <p><strong>2028 · collapse pricing</strong> sugli agenti "semplici" (€2-5k chiavi in mano). <strong>Premium pricing si concentra su "agenti certificati"</strong> = dossier conformità + Comunità formata + handover documentato + integrazione sistemi complessi. <em>Sarà esattamente il nostro perimetro.</em></p>
+        <p><strong>Tre traiettorie strategiche.</strong> <em>Difensiva (Y1):</em> mantenere "a partire da €10k / €45k" trasparente. Aggressivo sul primo cliente. <em>Premium (Y2+):</em> salire del 15-25% sui pacchetti Plus/Enterprise man mano che brand cresce. <em>Add-on settoriali:</em> dossier conformità settoriale (pharma, MD, finance) +€20-35k Y2+.</p>
+        <p><strong>Indicatori per aggiustare.</strong> Win rate &gt;40% = prezzi sotto valore, alzare 10-15%. Win rate 25-40% = sweet spot, mantenere. Win rate &lt;20% = troppo alto o scope sbagliato, diagnosi prima di abbassare.</p>
+      </div>
+    </section>
+
+    <!-- 10 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">10 · Posizionamento</div>
+      <h1>12 sales objections <span class="accent">preparate</span></h1>
+      <p class="lead">Le dodici obiezioni che sentiremo per davvero, con risposta numerica già pronta. Italiano colto asciutto, mai difensivi, sempre concreti.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01 · vs Microsoft Copilot Studio</div>
+        <p class="domanda">"Microsoft Copilot Studio costa $200/mese e fa lo stesso."</p>
+        <p class="risposta">Copilot Studio è un mattone tecnico, non un agente certificato. $200/mese = $2.400/anno solo licensing, <em>escluso</em> M365 Copilot ($30/user/mese × 100 utenti = $36k/anno), <em>escluso</em> Azure OpenAI tokens ($25-30k/anno), <em>escluso</em> il dev interno che lo configura (€55k/anno FTE 40%), <em>escluso</em> il dossier conformità AI Act (rischio sanzione fino a €15M). Costo Y1 reale DIY: <strong>~€130k+ senza dossier</strong>. Il nostro pacchetto Base <strong>€45k all-in con dossier</strong>.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02 · vs Yellow Tech</div>
+        <p class="domanda">"Yellow Tech mi ha fatto preventivo €80k."</p>
+        <p class="risposta">Confronta due cose diverse. Yellow Tech vende agente, noi vendiamo agente <strong>certificato AI Act + ISO 42001 + dossier conformità + Comunità formata</strong>. Chieda a Yellow Tech: <em>"Mi consegnerete un dossier conformità AI Act sigillato e auditabile?"</em> La risposta sarà no. Se non le interessa il dossier, perché ci sta parlando? Se le interessa, il nostro prezzo è coerente.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03 · vs n8n self-service</div>
+        <p class="domanda">"n8n lo faccio io a costo zero."</p>
+        <p class="risposta">n8n è ottimo, lo usiamo anche noi come backbone. Però n8n non scrive il dossier AI Act, non fa bias testing strutturato, non forma la Comunità con un curriculum, non firma alcun documento di conformità. Se la PMI viene auditata su uso AI e mostra <em>"ho fatto da me con n8n"</em>, l'auditor vorrà evidenze documentali. Noi gliele consegniamo.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04 · vs dev interno</div>
+        <p class="domanda">"Il mio dev interno costruisce, basta che gli paghi l'extra."</p>
+        <p class="risposta">Stima realistica: dev senior 40% allocazione 6 mesi = ~€33k. + LLM tokens ~€5k. + niente dossier conformità. + tempo di formazione (zero). + nessun handover documentato per chi viene dopo. + rischio "uomo solo al comando": se il dev si dimette, perde tutto. Costo reale DIY: €40k+ senza certificazione. Il nostro pacchetto €45k include certificazione + Comunità formata + handover documentato + dossier.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05 · vs Salesforce Agentforce</div>
+        <p class="domanda">"Salesforce Agentforce è incluso nella licenza."</p>
+        <p class="risposta">Scelta legittima se ha <em>un solo</em> vendor dominante e use case standard. Domanda: i suoi processi reali stanno solo su Salesforce, o toccano anche gestionale, ERP, database custom, email? Se toccano più sistemi, l'agente nativo del vendor <strong>non orchestra trasversalmente</strong>. E nessun vendor le produce un dossier AI Act italiano settoriale. Noi facciamo entrambe le cose, e possiamo configurare Agentforce al posto suo se è il punto di partenza.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06 · sul prezzo Costruzione</div>
+        <p class="domanda">"€45.000 è caro per la mia PMI."</p>
+        <p class="risposta">Domanda: il problema è il prezzo o il ROI? Se il payback è 10 mesi e il ROI Y1 è 138%, <em>il prezzo è il vincolo o l'opportunità?</em> Posso mostrarle case study di PMI delle sue dimensioni con questi numeri. Se davvero il budget è sotto i €30k, lo Studio di Fattibilità Plus a €15-18k è un buon punto di partenza — meglio iniziare bene piccolo che male grande.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07 · vs freelance</div>
+        <p class="domanda">"Il pricing dei freelance è la metà."</p>
+        <p class="risposta">A €22k Y1 il freelance le fa un PoC + supporto leggero. Niente dossier AI Act, niente Comunità formata strutturata, dipendenza dal singolo professionista. Se il freelance si ammala o cambia lavoro, lei è scoperto. Domanda: cosa fa se l'agente sbaglia su un cliente importante e l'autorità le chiede evidenze documentali sui controlli? €22k oggi possono diventare €200k di costo reputazionale o sanzionatorio domani.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08 · sul rinvio</div>
+        <p class="domanda">"Possiamo aspettare il 2027 quando il mercato sarà più maturo."</p>
+        <p class="risposta">Può aspettare. Ma chi aspetta paga il triplo per metà del lavoro. Il 2026 è il <em>panic window</em>: i primi clienti referenziabili li chiudiamo a pricing favorevole (Early Adopter). Nel 2027 entrano i system integrator sulla fascia PMI, i prezzi del workflow semplice crollano a €5-10k ma il <em>certified</em> sale del 15-25%. Iniziare oggi con noi le permette di arrivare al 2027 con un agente già in produzione e una Comunità formata. Iniziare nel 2027 le costa più del doppio e perde quindici mesi.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09 · vs Indigo.ai</div>
+        <p class="domanda">"Indigo.ai ha appena chiuso €10M di Series B, sono leader."</p>
+        <p class="risposta">Indigo.ai è una scaleup eccellente, ha capitale per il prossimo triennio, è autorevole su conversazionale enterprise. Differenza strutturale: loro vendono <strong>piattaforma in licenza ricorrente</strong> al CIO di enterprise 500+ dip; noi vendiamo <strong>progetto chiuso con handover</strong> al CEO di PMI 150 dip. Sono mestieri diversi. Se vuole una piattaforma e ha un IT strutturato, vada con loro. Se vuole un agente in produzione, dossier conformità, codice nelle sue mani senza canone perpetuo, siamo noi.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10 · vs Reply</div>
+        <p class="domanda">"Reply ha 12.000 dipendenti, voi siete in quattro."</p>
+        <p class="risposta">Vero. Reply è la scelta giusta se è un gruppo da €500M con frame agreement esistente, ciclo procurement strutturato, decisore CIO. Noi se è una PMI sotto i €100M con CEO che decide, ciclo veloce, budget non enterprise. Il nostro vantaggio strutturale è il <strong>basso costo di delivery</strong>: blended day rate €600-800 vs €1.500-2.500 Reply. Possiamo darle un agente certificato a €45k quando loro non scendono sotto €150k. Stesso scope tecnico, struttura di costo diversa, prezzo diverso.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 11 · sulla certificazione</div>
+        <p class="domanda">"Non ci servono agenti certificati, basta l'agente."</p>
+        <p class="risposta">Domanda di ritorno: il suo agente toccherà dati di dipendenti, candidati, scoring clienti, decisioni di credito, contenuti generati pubblicati? Se sì, lei è nel perimetro Annex III dell'AI Act e — dal 2 dicembre 2027 — un'autorità potrà chiedere evidenze documentali. Se no, va benissimo l'agente non certificato e probabilmente non siamo il fornitore giusto. Possiamo perdere il deal: ma di solito alla seconda domanda emerge che sì, qualcosa nel perimetro c'è. Allora torniamo a parlarci.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 12 · vs boutique locale</div>
+        <p class="domanda">"Castaldo Solutions me lo fa a €20k."</p>
+        <p class="risposta">Castaldo è seria, conosce il mercato locale, è veloce. Ma €20k è il prezzo di un PoC con retainer leggero. Domanda concreta: a fine progetto avrà <strong>codice sorgente, dossier sigillato, runbook operativo, Comunità formata</strong>? La risposta sarà parziale o no. Avrà <strong>integrazione cross-sistema</strong> oltre il workflow base? La risposta sarà no. Avrà <strong>evaluation framework documentato</strong> per il monitoring di precision e hallucination rate nei 12 mesi successivi? La risposta sarà no. Lei sta confrontando un PoC con un sistema in produzione. Sono cose diverse. Se le basta il PoC, vada con Castaldo. Se ha bisogno del sistema, parliamo noi.</p>
+      </div>
+    </section>
+
+    <!-- 11 AGENTI -->
+    <section class="page" id="agenti">
+      <div class="page-num">11 · Mestiere</div>
+      <h1>Agent Library · 8 <span class="accent">agenti core</span></h1>
+      <p class="lead">La libreria di partenza Y1 dell'Officina. Ogni agente copre un caso d'uso ricorrente in almeno uno dei sette settori ICP. Insieme coprono tutte e quattro le categorie operative e tutte le zone della Two-Curve.</p>
+
+      <div class="agent-card">
+        <div class="num">Agente 01 · Lead/Sales · esecuzione → giudizio</div>
+        <h3>Bid Scout <span class="italian">· Cercatore di Bandi</span></h3>
+        <div class="cat">Settore orizzontale · manifattura, studi tecnici, scaleup, family business</div>
+        <p><strong>Cosa fa.</strong> Monitora 8-12 portali pubblici e privati (MEPA, BandImpresa, MISE, Regione Lombardia/Veneto/Emilia, Camere di Commercio, TED, fondi ENEA, CDP). Estrae opportunità rilevanti per profilo cliente (ATECO, dimensione, ambito), assegna scoring, produce ogni mattina brief sintetico con le 3-5 opportunità più rilevanti della settimana.</p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 · LangGraph · scraper Playwright + Bright Data · vector store su embedding multilingue · email SMTP · dashboard Streamlit.</p>
+        <p><strong>Demo.</strong> 5 minuti su dataset Humai (brief mattutino su PMI manifattura demo) + 10 minuti live con ATECO reali del cliente sui portali del giorno. I bandi pertinenti arrivano in tempo di riunione.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>PMI 50-250 con finanza agevolata</span>
+          <span><b>Build</b>3-4 gg Architect</span>
+          <span><b>ROI</b>Payback 3-4 mesi</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 02 · Compliance/Risk · giudizio supportato</div>
+        <h3>Document Reviewer <span class="italian">· Revisore Documentale</span></h3>
+        <div class="cat">Settore verticale · food/HACCP, medical device/MDR, industria/ISO, pharma/FDA</div>
+        <p><strong>Cosa fa.</strong> Pre-review della documentazione regolatoria in vista di audit di terza parte o ispezione. Confronta documenti aziendali con quadro normativo applicabile, individua lacune e riferimenti normativi mancanti, produce report di pre-audit con non-conformità potenziali ordinate per gravità.</p>
+        <p><strong>Stack.</strong> Claude Opus 4 per analisi documentale lunga · LangGraph con nodi per famiglia normativa · vector store corpus normativo aggiornato semestralmente · OCR Tesseract · output PDF brandizzato con riferimento puntuale ai paragrafi.</p>
+        <p><strong>Demo.</strong> 5 minuti su dataset Humai (manuale qualità + check su 3 articoli MDR, due lacune segnalate con citazione) + 10 minuti su capitolo reale del manuale qualità cliente. Cliente vede 2-3 rilievi sul proprio QMS in tempo reale.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>MD 150 dip pre-audit MDR</span>
+          <span><b>Build</b>4-5 gg Architect</span>
+          <span><b>ROI</b>Payback immediato vs consulente esterno</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 03 · Lead/Sales · esecuzione pura → giudizio commerciale</div>
+        <h3>RFQ Responder <span class="italian">· Risponditore RFQ</span></h3>
+        <div class="cat">Settore orizzontale · B2B con volume RFQ alto, manifattura su commessa, distribuzione tecnica</div>
+        <p><strong>Cosa fa.</strong> Riceve RFQ standardizzata (PDF, email), estrae voci di capitolato, confronta con catalogo prodotti cliente, propone bozza valorizzata su prezziario, genera risposta in formato cliente (Word/Excel/PDF). Mette in coda per la revisione del commerciale prima di invio.</p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 · LangGraph · integrazione ERP cliente REST (SAP B1, Microsoft Dynamics, Zucchetti, gestionali custom) · template Word/Excel parametrici · controllo umano obbligatorio pre-invio.</p>
+        <p><strong>Demo.</strong> 5 minuti su RFQ esempio (estrazione capitolato + valorizzazione + documento generato in formato cliente) + 10 minuti live su RFQ reale del cliente. Il commerciale vede la propria offerta in formato proprio davanti agli occhi.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>Distributore 120 dip, 250 RFQ/mese</span>
+          <span><b>Build</b>4-5 gg Architect</span>
+          <span><b>ROI</b>Payback 7-8 mesi · latenza 6gg → 2gg</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 04 · Compliance/Risk · giudizio supportato</div>
+        <h3>Quality Auditor <span class="italian">· Audit Qualità</span></h3>
+        <div class="cat">Settore orizzontale per ISO · verticale per IATF/OHSAS</div>
+        <p><strong>Cosa fa.</strong> Audit interno periodico sul QMS cliente. Confronta processi documentati con evidenze operative (registrazioni, log, KPI), individua scostamenti vs ISO di riferimento (9001, 14001, 27001, 45001), genera lista non-conformità con classificazione di gravità, propone azioni correttive, traccia stato di chiusura nel tempo.</p>
+        <p><strong>Stack.</strong> Claude Opus 4 · LangGraph · vector store corpus ISO · integrazione QMS digitali (Q-Pulse, MasterControl, Plesh, SharePoint) · output report PDF auditing standard cliente · dashboard Streamlit.</p>
+        <p><strong>Demo.</strong> 5 minuti su audit interno simulato (processo Approvvigionamento, ISO 9001 par. 8.4) con citazione puntuale + 10 minuti su 2-3 procedure cliente. Emergono 1-2 rilievi reali davanti al responsabile qualità.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>Manifattura ISO 9001 180 dip</span>
+          <span><b>Build</b>4-5 gg Architect</span>
+          <span><b>ROI</b>-30-50% rilievi audit certificazione</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 05 · Lead/Sales · esecuzione → giudizio amplificato</div>
+        <h3>Sales Intelligence Brief <span class="italian">· Brief Commerciale</span></h3>
+        <div class="cat">Settore orizzontale · commerciale B2B in tutti i settori ICP</div>
+        <p><strong>Cosa fa.</strong> Prepara brief sintetico pre-meeting per ogni incontro in calendario nelle 24h successive. Recupera profilo cliente, ultime interazioni (email/call/ticket), opportunità CRM, eventi rilevanti del cliente (news web, LinkedIn). Brief di una pagina via push email mattutina.</p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 · LangGraph · integrazione CRM (HubSpot, Salesforce, Pipedrive, gestionale custom) · Outlook 365 / Google Workspace · accesso web monitorato per news · output PDF/markdown.</p>
+        <p><strong>Demo.</strong> 5 minuti su brief mattutino di commerciale demo (struttura: intestazione, storia, interazioni, eventi, opportunità, osservazioni) + 10 minuti su brief reale per riunione vera del giorno seguente. Il responsabile commerciale legge e conferma la qualità.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>Software house 20 AE</span>
+          <span><b>Build</b>3-4 gg Architect</span>
+          <span><b>ROI</b>Payback 2-3 mesi · prep 25min → 7min</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 06 · Knowledge/Documentation · giudizio supportato</div>
+        <h3>Knowledge Base Interrogator <span class="italian">· Interrogatore del Sapere</span></h3>
+        <div class="cat">Settore orizzontale · studi professionali, family business, manifattura matura, software house</div>
+        <p><strong>Cosa fa.</strong> Risponde a query interne interrogando archivio aziendale (documenti, procedure, manuali, KB, email storico, Confluence/Notion/SharePoint). Restituisce risposta in italiano colto con citazione puntuale di fonte/paragrafo/data. Distingue tra fonte autoritativa e indicativa. <strong>Quando non sa, lo dichiara esplicitamente — non inventa.</strong></p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 (conversazione) + Opus 4 (query complesse) · LangGraph retrieval gerarchico · vector store embeddings multilingue (Voyage AI o BGE-M3) · pipeline OCR + parser Word/PDF/Excel/MD · integrazione SharePoint/Confluence/Notion/Box/Egnyte · log puntuale per audit.</p>
+        <p><strong>Demo.</strong> 5 minuti su KB demo (parere fiscale con citazione esatta + caso in cui l'agente dichiara <em>"non ho una fonte autoritativa per rispondere"</em> — è il momento che convince i clienti più esigenti) + 10 minuti su porzione reale dell'archivio cliente (100-200 documenti).</p>
+        <div class="meta-row">
+          <span><b>ICP</b>Studio commercialisti 35 collab, archivio 18 anni</span>
+          <span><b>Build</b>5-7 gg Architect</span>
+          <span><b>ROI</b>Payback 4-6 mesi · ricerca 35min → 3min</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 07 · Operations · esecuzione → handover umano</div>
+        <h3>L1 Customer Support Triage <span class="italian">· Triage Assistenza L1</span></h3>
+        <div class="cat">Settore verticale · software house, e-commerce mid, retail con assistenza tecnica</div>
+        <p><strong>Cosa fa.</strong> Riceve ticket di assistenza (email, form web, chat), classifica per tipologia (informazione, bug, configurazione, escalation commerciale), genera risposta di primo livello sulla base di FAQ/KB note, oppure inoltra a L2 con brief preparato. Controllo umano <em>prima</em> dell'invio su risposte sostantive, <em>automatico</em> solo su template di prima accoglienza.</p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 · LangGraph (nodi classificazione, retrieval KB, generazione, routing) · integrazione ticketing (Zendesk, Freshdesk, Intercom, HubSpot Service) · vector store KB cliente · log puntuale per audit qualità.</p>
+        <p><strong>Demo.</strong> 5 minuti su flusso triage 3 ticket esempio (informazione/bug/configurazione) + 10 minuti su 3-5 ticket reali della giornata cliente (read-only). Il responsabile assistenza vede il flusso sul proprio caso d'uso.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>Software house 250-300 ticket/mese</span>
+          <span><b>Build</b>3-4 gg Architect</span>
+          <span><b>ROI</b>Payback 7-9 mesi · NPS +6-8 punti</span>
+        </div>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 08 · Operations · esecuzione pura</div>
+        <h3>Reporting Auto-generator <span class="italian">· Generatore di Report</span></h3>
+        <div class="cat">Settore orizzontale · CFO, COO, direzione generale di tutte le PMI ICP</div>
+        <p><strong>Cosa fa.</strong> Genera report periodici (settimanale/mensile/trimestrale) attingendo a ERP, CRM, data warehouse, gestionali. Compone seguendo template cliente: KPI sintesi, tabelle, commento testuale in italiano colto sui movimenti significativi, grafici essenziali, segnalazione anomalie statisticamente rilevanti. Recapita via email o pubblica su dashboard.</p>
+        <p><strong>Stack.</strong> Claude Sonnet 4.5 (commento testuale) · LangGraph · connessione ERP (SAP B1, Dynamics, Zucchetti) e/o data warehouse (Postgres, MySQL, BigQuery, Snowflake) · matplotlib + palette Humai cliente · output PDF/HTML/PowerPoint · scheduler interno.</p>
+        <p><strong>Demo.</strong> 5 minuti su report mensile demo manifattura (struttura, commento Humai-style, segnalazioni anomalia) + 10 minuti live su data warehouse demo cliente (read-only). La struttura prende vita sui numeri del cliente davanti al CFO.</p>
+        <div class="meta-row">
+          <span><b>ICP</b>PMI 220 dip, CFO + team controllo gestione</span>
+          <span><b>Build</b>4-5 gg Architect</span>
+          <span><b>ROI</b>Payback 5-7 mesi · chiusura mese 8-12gg → 2gg</span>
+        </div>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>Crescita Y1 → Y3 · da 8 a 60 agenti riusabili.</strong> Prima release Q3 2026: 8 agenti core. Seconda release Q1 2027 (+4): bid scouting verticale settore, document review GxP, customer service L1, istruttoria credito semplificata. Terza release Q3 2027 (+3): scelti data-driven sui 3 settori dove avremo più clienti. Fine Y2: 30 agenti. Fine Y3: 60. <strong>Vantaggio composto: al cliente n.20 partiamo con un kit di 14 agenti template, il system integrator parte ogni volta da zero.</strong></p>
+      </div>
+    </section>
+
+    <!-- 12 DIALOGO -->
+    <section class="page" id="dialogo">
+      <div class="page-num">12 · Mestiere</div>
+      <h1>Il dialogo · cliente e <span class="accent">Humai a confronto</span></h1>
+      <p class="lead">Dieci micro-dialoghi. Italiano colto asciutto. Mai difensivi. Sempre concreti. Il lessico del brand in azione.</p>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 01 · sul prezzo vs n8n + ChatGPT</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"€45k per un agente è caro. n8n + ChatGPT mi costa €100 al mese."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">n8n e ChatGPT li usiamo anche noi. Sono ottimi mattoni. Ma €100/mese le compra l'infrastruttura, non l'agente. Le costruiamo l'agente sopra quegli stessi mattoni, con foglio A.I.M. archiviato, dossier conformità firmato, 30 test di accettazione su casi reali, runbook operativo, Comunità interna formata. Il valore non sta nel canone della piattaforma. Sta nel sistema che funziona il lunedì dopo l'avvio.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 02 · sui numeri del track record</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Yellow Tech dice di avere 300 agenti in produzione. Voi quanti?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Pochi. Siamo nuovi sul mercato come Humai Studio. Il nostro CTO Alessandro Iori ha 12+ anni di agenti AI in produzione. Diego Chiavarelli viene da Quadrivio AI Fund. Andrea Denaro da Capgemini Doing — autore della Multiplier Strategy®. Non vendiamo numeri totali, vendiamo metodo. I primi dieci clienti hanno pricing favorevole proprio per questo: sono partner di costruzione del catalogo. Se le serve un fornitore con 300 referenze esistenti vada da loro. Se le serve un metodo italiano applicato bene al suo caso, parliamo noi.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 03 · sull'M365 già pagato</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Microsoft Copilot Studio è già nel mio M365. Perché dovrei pagare voi?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Copilot Studio è un mattone tecnico, non un agente. Per averlo configurato come agente operativo sul suo gestionale italiano serve dev team, prompt engineering serio, integrazioni custom, dossier conformità. Il suo IT lo può fare? Se sì, faccia da sé — è una scelta legittima. Se no, il calcolo è semplice: €130k+ Y1 in totale (licensing + Azure tokens + dev interno 40% + nessun dossier) contro €45k all-in nostro con dossier. Quando vuole prendiamoci 30 minuti e facciamo il conto sui suoi numeri reali.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 04 · sul dev interno</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Il mio dev interno costruisce in due settimane con Claude API."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Il suo dev interno è bravo, certamente. Domande concrete: chi scrive il foglio A.I.M.? Chi fa i 30 test di accettazione documentati? Chi redige la classificazione di rischio AI Act, la transparency notice, il protocollo di human oversight? Chi forma la Comunità interna oltre al dev stesso? Se il dev si dimette tra sei mesi, chi resta a manutenere? Il problema non è la velocità di build — è la <em>auditabilità</em> nei tre anni successivi. Costruire è la parte facile. Documentare il costruito perché regga davanti a un'autorità è il vero mestiere.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 05 · sul significato di "certificato"</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Cosa significa esattamente <em>agente certificato</em>?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Significa cinque cose. Foglio A.I.M. (Act/Input/Mission) archiviato. Test di accettazione su 30 casi reali con precision, recall e hallucination rate misurati. Dossier AI Act con classificazione rischio + technical documentation + human oversight protocol + transparency notice. Runbook operativo con cosa fare se l'agente sbaglia. Log auditabile di ogni interazione con override umani. Solo quando le sette voci della checklist di rilascio sono soddisfatte l'agente viene marcato <em>CERTIFICATO HUMAI</em>. È un marchio nostro, non di terza parte — ma con ISO 42001 nel pacchetto Plus diventa parte di uno schema certificabile da OdC.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 06 · chi costruisce davvero</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"L'agente lo costruite voi o noi?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Lo costruiamo noi, lo possedete voi. Architettura, sviluppo, integrazione con i suoi sistemi, evaluation, dossier: tutto nostro carico di lavoro durante le 8 settimane. A fine progetto: codice nel suo GitHub, dossier firmato nei suoi cassetti, dashboard LangSmith nel suo accesso, runbook nel suo wiki. Il suo team viene formato in 16 ore di curriculum strutturato. Da quel momento in poi voi siete autonomi. Se vuole il retainer evolutivo è opt-in trimestrale, non perpetuo.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 07 · sul dopo retainer</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Dopo i tre mesi del retainer Plus, cosa succede?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Succede quello che decide lei. Tre scenari tipici. Primo: il suo team Comunità formata gestisce l'evolutivo in autonomia. Lei ci chiama solo se serve un secondo agente o una versione nuova. Secondo: retainer evolutivo aggiuntivo €4,5-6,5k/mese, contratto trimestrale, ore incluse, SLA scritto. Terzo: secondo progetto Costruzione su altra funzione, parte da zero con riuso del nostro framework — il prezzo è uguale al primo ma il time-to-value scende del 30-40%. Nessuno dei tre la lega a noi più di un trimestre alla volta.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 08 · sulla scelta del metodo</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Perché la Multiplier Strategy® invece di un audit qualunque?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Perché un audit le dice <em>cosa</em>. La Multiplier Strategy® le dice <em>quanto vale</em>. Un audit le elenca le opportunità AI in azienda. La Cartografia Humai applica la Two-Curve Analysis e le quantifica il Cognitive Reallocation Rate atteso per ognuna: quanta percentuale del tempo della funzione si sposterà da Z1 a Z2. È una metrica più colta, più memorabile, più decisionale del classico "ROI medio 230%". Per un CEO PMI è la differenza tra una slide e un mandato. E il framework è italiano, scritto da Andrea Denaro, applicato già 60 volte. Non è un brand di consulenza, è una grammatica del lavoro.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 09 · sulla demo generica</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"L'Agent Library di esempio è generica. Voglio vederlo girare sui MIEI dati."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Giusta domanda. È precisamente il senso della microdemo nello Studio Plus: 50-200 record reali del suo CRM o del suo gestionale, anonimizzati se serve, un agente Humai semplificato adattato al suo brand, output mostrato in riunione. €15-18k di Studio Plus le porta tre demo di cui una sui suoi dati. Se preferisce procedere subito alla Costruzione Base senza Studio, partiamo con due settimane di setup tecnico e mostriamo il primo output sui suoi dati alla fine della settimana 3. Si fa entrambi.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 10 · sulla responsabilità</div>
+        <div class="battuta cliente">
+          <div class="speaker">IL CLIENTE</div>
+          <div class="testo">"Se l'agente sbaglia, di chi è la responsabilità?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">HUMAI STUDIO</div>
+          <div class="testo">Domanda sana. La risposta giuridica: lei è il <em>deployer</em> ai sensi dell'AI Act, la responsabilità ultima dell'uso resta sua. La risposta operativa: progettiamo l'agente perché la responsabilità sia gestibile. Human oversight protocol scritto, soglie di confidence sotto le quali l'output esce al revisore umano, log audit trail di ogni override, dossier per dimostrare che il sistema rispetta i requisiti tecnici Art. 9-15. Se l'autorità le chiede evidenze, lei apre il cassetto e mostra la documentazione. Se ci sono allucinazioni residue oltre la soglia dichiarata, il contratto Plus prevede correzione gratuita entro 30 giorni. Non vendiamo magia: vendiamo presidio.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">13 · Operativo</div>
+      <h1>Outreach · 5 messaggi pronti per <span class="accent">partire</span></h1>
+      <p class="lead">Cinque messaggi outreach calibrati per founder e canale. Lessico Humai Studio. Mai esclamativi, mai "trasformazione digitale", sempre una sola call to action.</p>
+
+      <p>Lessico: italiano colto asciutto, frasi brevi. Mai esclamativi. Mai "AI etica" come slogan. Mai "trasformazione digitale". Sì <em>mestiere</em>, <em>Comunità</em>, <em>cultura del lavoro</em>, <em>Multiplier Strategy®</em>, <em>agenti certificati</em>.<br>
+      Lunghezza: LinkedIn 800-1.200 caratteri, email 1.200-1.800 caratteri.<br>
+      Call to action: sempre una sola, non binaria, non aggressiva. Mai "book a demo". Sì <em>"una chiamata di 30 minuti"</em>, <em>"uno scambio breve"</em>.</p>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 01</div>
+        <h4>Andrea → CEO PMI manifatturiero</h4>
+        <div class="meta-row">
+          <span><b>Destinatario</b>CEO/proprietario manifattura 80-250 dip, fatturato €30-100M</span>
+          <span><b>Firmatario</b>Andrea Denaro · Compliance Lead</span>
+          <span><b>Canale</b>Email diretta o LinkedIn DM (rete Capgemini Doing)</span>
+          <span><b>Obiettivo</b>Chiamata 30 min · peer-to-peer fondatore</span>
+        </div>
+        <p style="margin-top: 14px; font-style: italic; font-size: 13.5px; color: #555;">Soggetto: <em>Un'officina italiana per costruire agenti AI nei vostri reparti.</em> Voce: peer-to-peer industriale, lessico fabbrica, niente jargon tech. Apertura sul rapporto Capgemini Doing, problema (AI Act + concorrenza che attiva + PMI tra due fuochi: Reply €150k e 6 mesi vs boutique €20k senza dossier), proposta (Studio €10k 2 settimane, Costruzione €45k 8 settimane), chiusura niente lock-in.</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 02</div>
+        <h4>Giorgio → CEO startup tech / scaleup</h4>
+        <div class="meta-row">
+          <span><b>Destinatario</b>CEO/CTO scaleup tech 30-150 dip, SaaS/marketplace/fintech/healthtech</span>
+          <span><b>Firmatario</b>Giorgio Manno · Co-founder</span>
+          <span><b>Canale</b>LinkedIn DM (rete Filo) o email warm intro</span>
+          <span><b>Obiettivo</b>Chiamata 30 min · peer-to-peer founder</span>
+        </div>
+        <p style="margin-top: 14px; font-style: italic; font-size: 13.5px; color: #555;">Soggetto: <em>Agenti AI certificati per scaleup italiane — facciamo un giro?</em> Voce: peer-to-peer founder, tone più diretto e tech-aware, lessico startup ma non hype. Riferimento contestuale al loro prodotto/round/notizia. Argomento centrale: AI Act + enterprise customer regolati, stack LangGraph + Claude + n8n zero lock-in, dev team che continua a evolvere dopo l'handover.</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 03</div>
+        <h4>Diego → CFO/CIO PMI Pharma + MD</h4>
+        <div class="meta-row">
+          <span><b>Destinatario</b>CFO/CIO PMI pharma/medical device 80-250 dip, fatturato €40-150M</span>
+          <span><b>Firmatario</b>Diego Chiavarelli · Co-founder</span>
+          <span><b>Canale</b>Email warm intro (rete Quadrivio AI Fund)</span>
+          <span><b>Obiettivo</b>Chiamata 30 min · regolatorio settoriale</span>
+        </div>
+        <p style="margin-top: 14px; font-style: italic; font-size: 13.5px; color: #555;">Soggetto: <em>Costruire agenti AI conformi in pharma — un'iniziativa italiana che potrebbe servirvi.</em> Voce: peer-to-peer dirigenziale, lessico regulatory e finance, riferimento al fondo Quadrivio. Esposizione AI Act alta strutturalmente per pharma/MD (pharmacovigilance, qualità batch, dossier regulatory). Problema operativo: Reply/Lutech €200k+ parlano CIO, boutique €25k senza dossier audit-ready AIFA/EMA. Configurazione Enterprise €95-110k + dossier settoriale + retainer 6 mesi.</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 04</div>
+        <h4>Alessandro → CTO PMI tech con dev interno</h4>
+        <div class="meta-row">
+          <span><b>Destinatario</b>CTO scaleup tech 30-120 dip, dev team 8-25 persone</span>
+          <span><b>Firmatario</b>Alessandro Iori · CTO</span>
+          <span><b>Canale</b>LinkedIn DM o GitHub message</span>
+          <span><b>Obiettivo</b>Scambio tecnico 30 min · peer CTO</span>
+        </div>
+        <p style="margin-top: 14px; font-style: italic; font-size: 13.5px; color: #555;">Soggetto: <em>Industrializzare agenti AI senza retainer perpetuo.</em> Voce: peer tech CTO, lessico tecnico preciso ma non ostile. Pattern riconosciuto: esperimenti che funzionano nei demo, faticano in production (rate limit, cost spike, evaluation flaky, prompt drift), CEO chiede produzione, AI Act in arrivo. Stack consegnato: LangGraph + Claude SDK + LangSmith + n8n self-hostable. A fine progetto: codice nel vostro GitHub, dossier sigillato, Comunità formata.</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 05</div>
+        <h4>Partnership n8n Community Italia + Microsoft/Anthropic Partner Network</h4>
+        <div class="meta-row">
+          <span><b>Destinatario</b>n8n Community Italia · Microsoft Partner Italia · Anthropic Partner Network</span>
+          <span><b>Firmatario</b>Alessandro (Comunità) · Co-founder (Network)</span>
+          <span><b>Canale</b>Post forum + LinkedIn group · email warm intro</span>
+          <span><b>Obiettivo</b>Avvio iter Partner Network · rete referral</span>
+        </div>
+        <p style="margin-top: 14px; font-style: italic; font-size: 13.5px; color: #555;">Versione A · post n8n Community: <em>Humai Studio cerca partnership con SI italiani su n8n + agenti AI certificati.</em> Logica win-win: a loro i deal sotto €15k che non vogliamo, a noi i clienti che chiedono dossier conformità + Comunità formata. Versione B · email Microsoft Partner Italia / Anthropic Claude Partner Network: avvio iter, stack tecnico, posizionamento unico studio italiano che integra nativamente agenti custom + dossier conformità + Comunità.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Volume e conversion target Q3 2026.</strong> Andrea 30 messaggi/mese · Diego 25 · Giorgio 30 · Alessandro 15 · partner 8-12 = totale ~100/mese. Risposta 12-18%, meeting booked 6-10%, deal chiuso 1-3%. Calibrare su dati reali dopo 2 mesi. Personalizzare sempre il riferimento contestuale del primo paragrafo. Follow-up #1 a 7 giorni, #2 a 14 giorni con angolazione diversa, poi stop. Mai allegare materiali al primo messaggio.</p>
+      </div>
+    </section>
+
+    <!-- 14 CALENDARIO -->
+    <section class="page" id="calendario">
+      <div class="page-num">14 · Operativo</div>
+      <h1>Calendario commerciale <span class="accent">Y1</span></h1>
+      <p class="lead">Quattro trimestri, una sola tesi temporale: i primi otto clienti Costruzione chiusi entro Q2 2027. Tre referenziabili pubblicamente entro Q3 2027.</p>
+
+      <div class="calendar-grid">
+        <div class="cal-card">
+          <div class="q">Q3 2026 · luglio-settembre</div>
+          <h4>Early Adopter window</h4>
+          <ul>
+            <li>3 Studio Fattibilità Early Adopter</li>
+            <li>1 Costruzione pilot Base</li>
+            <li>Volume outreach ~100/mese</li>
+            <li>Agent Library 8 agenti pronti</li>
+            <li>Anthropic Partner avviato</li>
+            <li>n8n Community Italia presidio</li>
+            <li>Target revenue · €60-80k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q4 2026 · ottobre-dicembre</div>
+          <h4>Pricing standard live</h4>
+          <ul>
+            <li>5 Studio Fattibilità</li>
+            <li>2-3 Costruzione Base / Plus</li>
+            <li>Primi retainer evolutivi attivi</li>
+            <li>Cross-sell Famiglia 1 (Conformità)</li>
+            <li>HubSpot Solutions Partner</li>
+            <li>Sito + brand book + case study 0</li>
+            <li>Target revenue · €180-220k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q1 2027 · gennaio-marzo</div>
+          <h4>Scaling brand + verticali</h4>
+          <ul>
+            <li>8 Studio Fattibilità</li>
+            <li>4 Costruzione (mix Base/Plus)</li>
+            <li>Prime 2 referenze pubblicabili</li>
+            <li>Seconda release Agent Library (+4)</li>
+            <li>Microsoft Partner Italia</li>
+            <li>Capacity team +2 hire (Architect + Engineer)</li>
+            <li>Target revenue · €280-340k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q2 2027 · aprile-giugno</div>
+          <h4>Sweet spot Enterprise</h4>
+          <ul>
+            <li>10+ Costruzione attive in parallelo</li>
+            <li>Primi Enterprise (settori regolati)</li>
+            <li>3 referenze pubblicate · CEO citabili</li>
+            <li>Cross-sell Comunità (Famiglia 3)</li>
+            <li>Secondo progetto su primi clienti</li>
+            <li>Capacity team +2 (Compliance + Sales)</li>
+            <li>Target revenue · €400-500k</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Capacity e LTV</h2>
+      <table>
+        <tr><th>Voce</th><th>Y1 (Q3 26 → Q2 27)</th><th>Y2 (Q3 27 → Q2 28)</th><th>Y3 (Q3 28 → Q2 29)</th></tr>
+        <tr><td>Clienti Costruzione cumulati</td><td>8</td><td>22</td><td>44</td></tr>
+        <tr><td>Studi standalone (no conversione)</td><td>6</td><td>16</td><td>30</td></tr>
+        <tr><td>Spesa media per cliente (mix)</td><td>€115k</td><td>€140k</td><td>€155k</td></tr>
+        <tr><td>Team Humai (FTE equivalenti)</td><td>4 founder + 2 hire</td><td>6 + 4 hire</td><td>10 + 4 hire</td></tr>
+        <tr><td class="hi">Revenue cumulato</td><td class="hi">€0,9-1,1M</td><td class="hi">€2,8-3,4M</td><td class="hi">€5,0-6,5M</td></tr>
+      </table>
+      <p><strong>LTV atteso su PMI tipica in 24 mesi: €140-180k</strong> considerando Studio + Costruzione Plus + Conformità + Formazione + 6 mesi retainer + secondo progetto. Su 8 clienti Costruzione Y1 = €1,1-1,4M ricorrenti già impegnati in Y2.</p>
+
+      <h2>Indicatori di mercato da monitorare trimestralmente</h2>
+      <ul>
+        <li>Quota PMI italiane con progetto agentic in produzione · target nostro 28% Q4 2026 → 35% Q4 2027.</li>
+        <li>Numero di system integrator italiani con offering "AI agents per PMI" attivo · oggi 4 · <strong>soglia di allarme 12</strong>.</li>
+        <li>Numero di acquisizioni nel segmento boutique italiana · oggi 2 negli ultimi 12 mesi · <strong>soglia di allarme 6 in 12 mesi</strong>.</li>
+        <li>Dinamica prezzo Studio di Fattibilità sui competitor · range €8-25k · <strong>soglia: collasso sotto €5k</strong>.</li>
+        <li>Adozione Claude Agent SDK in Italia · oggi early adopter ~120 aziende · proiezione ~600 entro Q4 2027.</li>
+      </ul>
+    </section>
+
+    <!-- 15 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">15 · Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Sei nodi da chiudere nei prossimi sei mesi. Refinement post-pilot, decisioni strutturali, cross-sell. La cartografia che resta da riempire.</p>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 · post primi 3 pilot</div>
+        <h4>Refinement pricing dopo i primi 3 pilot Early Adopter</h4>
+        <p>I tre Early Adopter Q3 2026 sono il primo banco di prova del pricing reale. Win rate, durata effettiva di delivery, costo blended reale per giornata, margine osservato. Calibrare gli "a partire da" sui dati reali. Se win rate &gt;40% alziamo del 10-15% sui Plus/Enterprise. Se win rate &lt;20% diagnosi prima di abbassare — più spesso è scope sbagliato del prezzo.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 · decisione strutturale</div>
+        <h4>Tool software interno · Fase 1 Dogfooding</h4>
+        <p>Decidere se sviluppare un tool proprietario di orchestrazione dell'Officina (dashboard interna che gestisce i progetti, l'Agent Library, gli stati di certificazione, i dossier in versionamento, il monitoring CRR sui clienti attivi). Pro: efficienza interna + asset proprietario. Contro: distrazione dal mestiere commerciale Y1. Proposta: prototipo interno (dogfooding) entro dicembre, decisione prodotto formale Q2 2027.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q3-Q4 2026 · modulistica formativa</div>
+        <h4>Modulo A7 pronto · A8-A11 da costruire</h4>
+        <p>Il curriculum Comunità interna (Famiglia 3) ha il modulo A7 (uso operativo dell'agente) già pronto da inserire nella Costruzione Plus. Restano da costruire: A8 manutenzione tecnica, A9 evolutivo prompt, A10 governance AI Act, A11 incident management. Ogni modulo 4-8 ore, asset riusabile su tutti i clienti Costruzione. Stimato: 12-16 giornate Compliance Lead + Architect tra Q4 2026 e Q1 2027.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 · cross-sell test</div>
+        <h4>Cross-sell test con Conformità AI Act (Famiglia 1)</h4>
+        <p>Sui primi 3-5 clienti Costruzione testare in modo strutturato il cross-sell verso il pacchetto Conformità AI Act Famiglia 1 (Assessment €8-12k o Dossier €18-25k). Misurare tasso di conversione vs target (35-45% Costruzione, 15-25% Studio standalone). Sconto coerenza famiglia 10% applicato. Risultato decide se Famiglia 1 entra di default nel pitch o resta cross-sell opzionale.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">2027-2028 · espansione catalogo</div>
+        <h4>Y2 · espansione Agent Library a 30 agenti</h4>
+        <p>Dai 8 core Y1 ai 30 entro fine Y2. Tre release: Q1 2027 (+4 agenti su pattern emersi dai primi clienti), Q3 2027 (+3 agenti data-driven sui settori dominanti), Q1 2028 (+15 agenti settoriali su manifattura, pharma/MD, financial services). Ogni agente nuovo nasce da un progetto Costruzione e diventa template riusabile. Il vantaggio composto al cliente n.20 è 14 agenti template pronti.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Continuo · governance interna</div>
+        <h4>Domande aperte dal 00_PANORAMICA da chiudere</h4>
+        <p>Otto questioni da chiudere prima del 5° cliente: (1) microdemo Plus chi la costruisce — Iori da solo o + Architect junior; (2) Agent Library iniziale conferma 8 agenti core o 5 dei core; (3) pricing settori regolati +20-30% sufficient?; (4) modello retainer post-progetto SLA/ore/escalation; (5) soglia ingaggio Conformità dentro Officina vs Famiglia 1 separata; (6) garanzia di risultato sullo Studio (rimborso parziale se backlog non identifica payback &lt;18 mesi?); (7) branding dossier "Humai Compliance Pack" vs nome italiano cerimoniale; (8) Mid tier €70k tra Plus e Enterprise sì o no.</p>
+      </div>
+
+      <div class="manifesto-block">
+        <div class="quote">L'Officina costruisce. Il cliente possiede. La Comunità mantiene. Il dossier resta. Il resto è canone perpetuo da cui ci teniamo lontani.</div>
+        <div class="attr">Humai Studio · Officina AI · giugno 2026</div>
+      </div>
+
+      <h2>Cosa NON facciamo nel prossimo trimestre</h2>
+      <ul>
+        <li><strong>Non vendiamo platform.</strong> La piattaforma è di Indigo.ai e degli hyperscaler. Noi vendiamo agenti costruiti sopra piattaforme di terzi, con dossier nostro e libertà di stack.</li>
+        <li><strong>Non vendiamo retainer perpetuo.</strong> Il retainer evolutivo è opt-in trimestrale. Mai bundle annuale obbligatorio.</li>
+        <li><strong>Non scendiamo sotto i €10k Studio e €45k Costruzione.</strong> Sotto questa soglia il margine collassa e il brand si svaluta. Meglio lasciare il deal alle boutique.</li>
+        <li><strong>Non firmiamo clienti fuori ICP.</strong> Niente PMI sotto i 50 dipendenti (il ciclo non si recupera), niente corporate sopra i 1.000 (perdiamo strutturalmente vs Big 4).</li>
+        <li><strong>Non vendiamo "AI strategy" generica.</strong> Lo Studio di Fattibilità è uno strumento operativo, non un esercizio di visioning. Se il cliente cerca <em>roadmap di trasformazione</em>, non è il nostro mestiere.</li>
+      </ul>
+
+      <h2>Riferimenti documentali · i materiali Officina AI</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>04_OFFICINA_AI/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_OFFICINA_AI.md</strong> · documento master (24kB)</li>
+        <li><strong>01_FRAMEWORK/</strong> · Multiplier Strategy applicata + Two-Curve + D.R.A.G. + A.I.M. + CRR</li>
+        <li><strong>02_MERCATO/</strong> · dimensioni mercato Italia + 12 casi ROI documentati</li>
+        <li><strong>03_COMPETITORS/</strong> · 7 schede competitor (Yellow Tech, Indigo.ai, Reply, Lutech, Almaviva+Engineering, boutique, web agency+freelance)</li>
+        <li><strong>04_SW_PLAY/</strong> · 4 schede SW (Big Tech platforms, OS frameworks, no-code/low-code, vertical SaaS)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> · pricing 4 strati + UVP + outreach 5 messaggi</li>
+        <li><strong>06_DEMO_GALLERY/</strong> · Agent Library overview + catalogo 8 agenti core</li>
+        <li><strong>07_FORMAZIONE/</strong> · curriculum modulo A7 pronto · A8-A11 da costruire</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO · Officina AI · v1.0 · giugno 2026 · documento di lavoro interno · si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

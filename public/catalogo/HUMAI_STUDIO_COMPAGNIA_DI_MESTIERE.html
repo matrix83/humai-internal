@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Compagnia di Mestiere · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .week-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .week-card.fase1 { border-top-color: var(--blu); }
+  .week-card.fase2 { border-top-color: var(--verde); }
+  .week-card.fase3 { border-top-color: var(--giallo); }
+  .week-card.fase4 { border-top-color: var(--terracotta); }
+  .week-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .week-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .week-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .week-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-bottom: 12px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+  .outreach-card .body { font-size: 14px; line-height: 1.55; max-width: none; padding: 12px 0; border-top: 1px solid #ebe3d4; font-style: italic; color: #2a2a2a; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .week-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Compagnia di Mestiere</div>
+      <div class="version">v1.0 &middot; giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa &middot; cum-panis</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>3 tier in dettaglio</button>
+      <div class="nav-section">Metodo</div>
+      <button class="nav-item" data-page="retainer"><span class="num">03</span>Modello retainer mensile</button>
+      <button class="nav-item" data-page="multiplier"><span class="num">04</span>Multiplier ongoing</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="casi"><span class="num">05</span>7 casi post-Sprint</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">06</span>4 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">07</span>3 cluster SW play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">08</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">09</span>Pricing + benchmark</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">10</span>10 sales objections</button>
+      <button class="nav-item" data-page="outreach"><span class="num">11</span>3 outreach pronti</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="operativo"><span class="num">12</span>Modello operativo mensile</button>
+      <button class="nav-item" data-page="carryover"><span class="num">13</span>Carry-over + renewal</button>
+      <button class="nav-item" data-page="aperto"><span class="num">14</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo famiglia 3 &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Compagnia di <span class="accent">Mestiere</span></div>
+      <div class="sub">Spezzare il pane con chi conosce il tuo mestiere. Retainer mensile peer-to-peer con Andrea o Diego dopo lo Sprint, fee fisso prevedibile, simulation engine alle spalle, sei o dodici mesi, disponibile solo a chi ha gi&agrave; lavorato con noi.</div>
+      <div class="tier-grid" style="max-width: 880px;">
+        <div class="tier-card">
+          <div class="name">LIGHT &middot; 6 MESI</div>
+          <h3>Cadenza leggera</h3>
+          <div class="price" style="font-size: 24px;">&euro;5k/mese</div>
+          <p>6h advisory/mese &middot; 1 micro-simulation/quarter &middot; review trimestrale opzionale +&euro;2k.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">STANDARD &middot; 6-12 MESI</div>
+          <h3>Cadenza piena</h3>
+          <div class="price" style="font-size: 24px;">&euro;8k/mese</div>
+          <p>12h advisory/mese &middot; 2 micro-simulation/quarter &middot; review trimestrale 4h inclusa.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">PREMIUM &middot; 12 MESI</div>
+          <h3>Decision Document incluso</h3>
+          <div class="price" style="font-size: 24px;">&euro;12k/mese</div>
+          <p>20h advisory/mese &middot; 4 micro-simulation/quarter &middot; review trimestrale 6h &middot; 1 Decision Document board-ready/anno.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 15 sezioni dal menu a sinistra &middot; 00 &rarr; 14</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 &middot; Premessa</div>
+      <h1>Premessa &middot; <span class="accent">cum-panis</span></h1>
+      <p class="lead">Compagnia di Mestiere &egrave; il retainer mensile con cui Andrea Denaro o Diego Chiavarelli restano al tavolo del CEO dopo lo Sprint. Non vendiamo coaching, non vendiamo advisory generica. Vendiamo mestiere ongoing peer-to-peer italiano.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Compagnia viene dal latino cum-panis &mdash; chi spezza il pane con te. Nel medioevo italiano era il termine per la confraternita di arti e mestieri che si riconoscevano nello stesso lavoro. Non &egrave; una metafora: &egrave; una rivendicazione di postura."</div>
+        <div class="attr">Humai Studio &middot; etimologia di prodotto &middot; giugno 2026</div>
+      </div>
+
+      <p>La parola va presa sul serio. *Coaching* &egrave; anglosassone, transattivo, ottocentesco-sportivo &mdash; sa di sport coach che spinge l'atleta. *Compagnia di mestiere* &egrave; italianissimo, artigianale, peer-to-peer. Riconosce che chi sta dall'altra parte conosce il proprio lavoro almeno quanto noi conosciamo il nostro. Il CEO PMI italiano riconosce questa parola perch&eacute; viene dalla cultura di chi ha costruito le aziende di distretto da cui le PMI di oggi discendono.</p>
+
+      <p>Il prodotto vive nel territorio in cui <strong>la consulenza tradizionale fattura a ore e nessuno &egrave; felice</strong>: il consulente perch&eacute; deve giustificare ogni minuto, il CEO perch&eacute; esita a chiamare per paura del contatore. Vive anche nel territorio in cui <strong>i coach executive vendono psicologia del decisore</strong> (utile ma laterale) e non mestiere della decisione. Compagnia di Mestiere &egrave; un terzo spazio: pricing fisso mensile, ore advisory definite a perimetro, carry-over delle ore non usate, accesso prioritario al simulation engine MiroFish per micro-simulazioni emergenti.</p>
+
+      <h2>I cinque trigger ricorrenti del cliente</h2>
+
+      <div class="framework-card">
+        <div class="label">Trigger 1 &middot; post-M&amp;A in fase di integrazione</div>
+        <h3>L'integrazione &egrave; in corso e ogni due settimane esce qualcosa</h3>
+        <p><em>"L'acquisizione l'abbiamo chiusa a marzo, l'integrazione &egrave; in corso. Ora ogni due settimane esce fuori una cosa che non avevo previsto. Vorrei poter chiamare qualcuno che ha visto il quadro grande dalla settimana zero, senza ripartire da zero ogni volta."</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Trigger 2 &middot; ingresso nuovo mercato Y1</div>
+        <h3>I primi sei mesi sono sotto piano del 30%</h3>
+        <p><em>"Abbiamo firmato Germania a gennaio. Adesso siamo a settembre, abbiamo i primi sei mesi di numeri e sono sotto del 30% del piano. Devo decidere se &egrave; il partner sbagliato, il direttore vendite sbagliato, il prodotto sbagliato. Mi serve qualcuno che mi guardi i numeri due ore al mese."</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Trigger 3 &middot; cambio modello commerciale</div>
+        <h3>Ogni settimana c'&egrave; un caso strano</h3>
+        <p><em>"Stiamo passando da rete agenti a rete diretta. Ogni settimana c'&egrave; un caso strano: l'agente storico che minaccia causa, il cliente che chiede a chi pagare adesso, il commerciale nuovo che non chiude nei tempi previsti. Voglio avere Andrea al telefono una volta al mese per quattro mesi e poi vediamo."</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Trigger 4 &middot; governance agenti AI in produzione</div>
+        <h3>Gli agenti funzionano ma emergono problemi di confine</h3>
+        <p><em>"Officina AI ha messo in piedi gli agenti commerciali e di supporto a giugno. Adesso emergono problemi che non sono tecnici, sono di confine. Un cliente top vuole parlare con un umano e l'agente non lo riconosce. Mi serve qualcuno che mi aiuti a governare gli agenti, non a costruirli."</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Trigger 5 &middot; mantenimento Conformit&agrave; AI Act ongoing</div>
+        <h3>Vorrei una sintesi mensile filtrata della guidance normativa</h3>
+        <p><em>"Conformit&agrave; AI Act l'abbiamo chiusa a marzo con voi. Da allora ogni mese ci sono novit&agrave; &mdash; la circolare AgID, la guidance EU, il caso giurisprudenziale tedesco. Vorrei una sintesi mensile filtrata, e quando capita la cosa nuova grossa una chiamata di un'ora che mi dice se mi tocca o no."</em></p>
+      </div>
+
+      <h2>Il denominatore comune</h2>
+      <p>I cinque trigger condividono una cosa: il CEO ha bisogno di <strong>continuit&agrave; informata</strong>, non di pensiero anticipato (per quello c'&egrave; Decisione Strategica) n&eacute; di rodaggio pre-firma (per quello c'&egrave; Prova Generale). Vuole continuare la conversazione dove l'aveva lasciata con noi, su un ritmo mensile compatibile con la sua agenda, su un perimetro economico prevedibile. Compagnia di Mestiere &egrave; il prodotto che chiude quello spreco.</p>
+    </section>
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 &middot; Mestiere</div>
+      <h1>Cos'&egrave; &middot; <span class="accent">3 tier in dettaglio</span></h1>
+      <p class="lead">Tre configurazioni costruite sul volume mensile di advisory e sul livello di intimit&agrave; desiderato. Stessa struttura, profondit&agrave; diversa. Tre add-on opzionali a perimetro chiuso.</p>
+
+      <h2>Pricing pubblico Compagnia di Mestiere</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Advisory/mese</th><th>Simulation/quarter</th><th>Review trimestrale</th><th>Decision Document</th></tr>
+        <tr><td><strong>Light</strong></td><td>&euro;5k/mese</td><td>6h</td><td>1</td><td>opzionale +&euro;2k</td><td>&mdash;</td></tr>
+        <tr class="hi"><td><strong>Standard</strong></td><td>&euro;8k/mese</td><td>12h</td><td>2</td><td>4h inclusa</td><td>add-on +&euro;15k</td></tr>
+        <tr><td><strong>Premium</strong></td><td>&euro;12k/mese</td><td>20h</td><td>4</td><td>6h inclusa</td><td>1/anno incluso</td></tr>
+      </table>
+
+      <h3>Light &middot; &euro;5k/mese &middot; 6h advisory + 1 simulation/quarter</h3>
+      <p>Pensato per il CEO che ha chiuso uno Sprint singolo e vuole *avere Andrea o Diego in agenda* senza un impegno mensile pesante. Sei ore di advisory al mese: una chiamata di due ore + quattro ore di email asincrone. Una micro-simulazione a trimestre sul simulation engine MiroFish per testare una decisione emergente. Cadenza: la chiamata mensile &egrave; opzionale (carry-over delle ore non usate fino a 12h accumulate).</p>
+
+      <h3>Standard &middot; &euro;8k/mese &middot; 12h advisory + 2 simulation/quarter + review 4h inclusa</h3>
+      <p>Pensato per il CEO che ha appena chiuso uno Sprint impegnativo (Decisione Strategica Plus o Premium, Officina AI Pieno) e sta in fase di esecuzione attiva. Dodici ore di advisory al mese: una chiamata di due ore + email illimitate fino a soft-cap 12h. Due micro-simulazioni a trimestre. <strong>Sessione trimestrale di review strategica 4h inclusa</strong> &mdash; &egrave; il vero motore del rinnovo. Add-on: Decision Document board-ready ad-hoc (+&euro;15k).</p>
+
+      <h3>Premium &middot; &euro;12k/mese &middot; 20h advisory + 4 simulation/quarter + Decision Document/anno</h3>
+      <p>Pensato per il CEO che vuole un *consigliere di mestiere strutturale*. Venti ore di advisory al mese: due chiamate di due ore con cadenza quindicinale + email illimitate fino a soft-cap 20h. Quattro micro-simulazioni a trimestre. Sessione trimestrale di review 6h. <strong>Una volta l'anno &egrave; incluso un Decision Document board-ready completo</strong> (formato Decisione Strategica Plus a scope ristretto) su una decisione che il CEO sceglie nel corso dell'anno.</p>
+
+      <h2>Add-on opzionali</h2>
+      <div class="info-banner">
+        <p><strong>Workshop CdA singolo (+&euro;8k, tutti i tier)</strong> &middot; 2h on-site con board del cliente. Andrea/Diego presentano findings tecnici al CdA con il CEO come sponsor.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Decision Document board-ready ad-hoc (+&euro;15k, Standard)</strong> &middot; 4 settimane di esecuzione, 30-40 pagine, formato Decisione Strategica Plus ridotto. Margine 40%, leva di margine principale del tier Standard.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Sessione trimestrale review strategica (+&euro;2k, solo Light)</strong> &middot; 4h on-site o video. Anchor di valore raccomandato per blindare il rinnovo Light.</p>
+      </div>
+
+      <h2>Durata e sconti</h2>
+      <p><strong>Durata standard</strong>: 6 mesi rinnovabili (ciclo semestrale) oppure 12 mesi con sconto 10% (ciclo annuale). Tacito rinnovo: no. Ogni ciclo si riapre formalmente con bilancio di mestiere a fine ciclo.</p>
+      <p><strong>Sconto fedelt&agrave;</strong>: -10% per primo ciclo annuale, -15% dal secondo rinnovo annuale.</p>
+      <p><strong>Carry-over ore non usate</strong>: fino al doppio della mensile (12h Light, 24h Standard, 40h Premium). Le ore della chiamata mensile non vanno in carry-over: la cadenza dichiarata &egrave; il prodotto, se la salti la perdi.</p>
+
+      <div class="info-banner dark">
+        <p><strong>Disponibile solo ai clienti che hanno completato uno Sprint Humai.</strong> No cold sale, no proposta a CEO sconosciuti. La fiducia non si costruisce da freddo. La Compagnia &egrave; il prodotto di continuit&agrave; del funnel interno.</p>
+      </div>
+    </section>
+
+    <!-- 03 RETAINER -->
+    <section class="page" id="retainer">
+      <div class="page-num">03 &middot; Metodo</div>
+      <h1>Modello retainer &middot; <span class="accent">cadenza mensile</span></h1>
+      <p class="lead">Il retainer Compagnia non &egrave; un contratto di disponibilit&agrave;. Non vendiamo "chiamaci quando ti serve". Vendiamo una cadenza mensile dichiarata: ogni mese capita qualcosa, ogni mese tu sai cosa ricevi, ogni mese noi sappiamo cosa preparare.</p>
+
+      <h2>Il calendario di mestiere &middot; tre cadenze parallele</h2>
+      <table>
+        <tr><th>Cadenza</th><th>Frequenza</th><th>Output</th><th>Tempo Strategic Lead</th></tr>
+        <tr><td><strong>Mensile</strong></td><td>12/anno</td><td>Dossier mensile + chiamata 2h/4h + minuta</td><td>4-8h/mese</td></tr>
+        <tr><td><strong>Trimestrale</strong></td><td>4/anno</td><td>Sessione review 4h/6h + documento 5-8 pp</td><td>6-10h/trimestre</td></tr>
+        <tr><td><strong>Annuale (Premium)</strong></td><td>1/anno</td><td>Decision Document 30-40 pp + working session 4h + CdA 2h</td><td>30-40h una tantum</td></tr>
+      </table>
+
+      <h2>Il giorno per giorno tipico &middot; settimana 1 del mese</h2>
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Lunedi-Mercoledi</div>
+          <h4>Preparazione invisibile</h4>
+          <p>Senior Associate aggiorna calendario, invia reminder cliente. Strategic Lead legge dossier, prepara note di conversazione 1-2 pp.</p>
+          <p>Iori setup engine per eventuali micro-simulazioni.</p>
+          <span class="deliv">Output: note interne preparatorie</span>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Giovedi</div>
+          <h4>Chiamata mensile</h4>
+          <p>Strategic Lead chiamata 2h con cliente (10:00-12:00 cadenza tipica). Standard una sessione, Premium spezzato in due 2h quindicinali.</p>
+          <p>Senior Associate prende note per minuta.</p>
+          <span class="deliv">Output: registrazione + minuta drafting</span>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Venerdi</div>
+          <h4>Chiusura e archivio</h4>
+          <p>Senior Associate drafting minuta sintetica 1-2 pp. Strategic Lead revisione, aggiunta action items, condivisione cliente entro 24h.</p>
+          <span class="deliv">Output: minuta consegnata cliente</span>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Settimane 2-3</div>
+          <h4>Ritmo asincrono</h4>
+          <p>Email cliente, drafting note ad-hoc, micro-simulazioni, ricerca contesto. Risposta entro 48h lavorative. Premium ha seconda chiamata 2h.</p>
+          <span class="deliv">Output: lavoro distribuito su email</span>
+        </div>
+      </div>
+
+      <h2>La regola della preparazione 5x</h2>
+      <p>Il principio operativo che distingue il prodotto: <strong>per ogni ora di conversazione con il cliente, lavoriamo 5 ore in preparazione invisibile</strong>. Per la chiamata mensile di 2h: 2-3h Iori (dossier) + 1h Strategic Lead (revisione + note di mestiere) + 1h Senior Associate (coordinamento) + 3-4h simulation engine in passive scan. Totale: ~10h di preparazione per 2h di conversazione.</p>
+
+      <div class="info-banner dark">
+        <p><strong>Il cliente paga per 2h ma riceve il valore di 10h.</strong> Questo &egrave; ci&ograve; che la fee oraria non pu&ograve; comprare e ci&ograve; che giustifica il pricing fisso.</p>
+      </div>
+
+      <h2>Le sette regole di governance</h2>
+      <p><strong>Regola 1 &middot; Strategic Lead unico per cliente.</strong> No rotation. L'altro &egrave; backup formale per indisponibilit&agrave; oltre 48h.</p>
+      <p><strong>Regola 2 &middot; Cadenza mensile non saltabile (Standard e Premium).</strong> Si riprogramma, non si salta. Tre no-show in un ciclo trimestrale &egrave; warning.</p>
+      <p><strong>Regola 3 &middot; Sessione trimestrale obbligatoria.</strong> Non si salta. Si riprogramma entro 30 giorni.</p>
+      <p><strong>Regola 4 &middot; Email response time 48h lavorative.</strong> Per urgenze segnalate esplicitamente: 24h. Numero atteso urgenze: &lt;5/anno.</p>
+      <p><strong>Regola 5 &middot; No emergenze 24/7.</strong> Per supporto continuo esiste Mattino Esecutivo (prodotto separato).</p>
+      <p><strong>Regola 6 &middot; NDA reciproco standard.</strong> Attenzione particolare al conflict-of-interest cliente Compagnia &harr; cliente Compagnia.</p>
+      <p><strong>Regola 7 &middot; Bilancio di mestiere a fine ciclo.</strong> Documento 3-5 pp scritto dallo Strategic Lead entro 15 giorni dalla scadenza. Base materiale del dialogo di rinnovo.</p>
+    </section>
+
+    <!-- 04 MULTIPLIER -->
+    <section class="page" id="multiplier">
+      <div class="page-num">04 &middot; Metodo</div>
+      <h1>Multiplier applicato <span class="accent">in modalit&agrave; ongoing</span></h1>
+      <p class="lead">La Multiplier Strategy&reg; di Andrea Denaro nasce per gli Sprint. Applicata al retainer mantiene la stessa logica ma cambia ritmo: il moltiplicatore non opera in burst di 6 settimane ma in cicli mensili che si ripetono.</p>
+
+      <h2>Two-Curve Analysis applicata ongoing</h2>
+      <table>
+        <tr><th>Curva</th><th>Cosa contiene</th><th>Volume mensile</th><th>Chi/Cosa</th></tr>
+        <tr><td><strong>Esecuzione</strong> (automabile)</td><td>Scan novit&agrave; settoriali, drafting dossier, ingestione normative, monitoring competitor, scrittura minute, archiviazione</td><td>70% del tempo totale</td><td>AI Architect + simulation engine (Iori + Claude API + Pinecone)</td></tr>
+        <tr><td><strong>Giudizio</strong> (amplificabile)</td><td>Lettura strategica del dossier, conversazione con CEO, scelta di quali segnali deboli portare al tavolo, framing delle decisioni</td><td>30% del tempo totale</td><td>Strategic Lead (Andrea o Diego)</td></tr>
+      </table>
+
+      <p>Nel retainer, il rapporto si <strong>inverte</strong> rispetto allo Sprint Decisione Strategica (dove era 60/40 esecuzione/giudizio). La ragione: nel retainer molto del lavoro di esecuzione &egrave; <em>ripetitivo</em> (scan settoriali ricorrenti, dossier in template, monitoring competitor automatizzato). Il lavoro di giudizio resta intermittente ma intenso.</p>
+
+      <h2>I quattro agenti residenti</h2>
+
+      <div class="framework-card">
+        <div class="label">Agente 1 &middot; residente</div>
+        <h3>Customer</h3>
+        <p>Monitora segnali sui clienti top del cliente Compagnia: notizie, cambi management, finanziamenti, contratti pubblici, eventi. Lista di 8-15 watch-customers definita in onboarding. Alert mensile su 1-3 movimenti rilevanti.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Agente 2 &middot; residente</div>
+        <h3>Competitor</h3>
+        <p>Monitora prodotti nuovi, prezzi, M&amp;A, hiring, presenza eventi dei competitor noti. Lista di 5-12 watch-competitors. Alert mensile su 1-3 movimenti rilevanti.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Agente 3 &middot; residente</div>
+        <h3>Regulator</h3>
+        <p>Monitora circolari, decreti, guidance EU per il settore del cliente. Cadenza alert: mensile per settori standard, settimanale per Pharma/FS in fase di pubblicazione attiva di guidance.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Agente 4 &middot; residente</div>
+        <h3>Analyst</h3>
+        <p>Monitora pubblicazioni di analisti, broker, ratings, sentiment di mercato sul settore del cliente. Alert mensile sintetico.</p>
+      </div>
+
+      <h2>Confronto Sprint vs retainer</h2>
+      <table>
+        <tr><th>Dimensione</th><th>Sprint (Decisione Strategica)</th><th>Retainer (Compagnia di Mestiere)</th></tr>
+        <tr><td>Durata</td><td>6-8 settimane</td><td>6 o 12 mesi</td></tr>
+        <tr><td>Intensit&agrave; AI</td><td>Burst alta (LLM API &euro;5-10k in 6 settimane)</td><td>Continuativa bassa (&euro;250-1.000/mese)</td></tr>
+        <tr><td>Output al cliente</td><td>Documento board-ready 40-60 pp</td><td>Dossier mensili + review trimestrali + Decision Document annuale (Premium)</td></tr>
+        <tr><td>Engine</td><td>Costruito custom per la decisione</td><td>MiroFish + layer Humai in passive scan</td></tr>
+        <tr><td>Curva esecuzione</td><td>60% del tempo</td><td>70% del tempo</td></tr>
+        <tr><td>Visibilit&agrave; AI al cliente</td><td>Esplicita (Limited License consegnata)</td><td>Implicita (dossier prodotto, engine in background)</td></tr>
+      </table>
+
+      <h2>Multiplier in retainer &egrave; sostenibilit&agrave;</h2>
+      <div class="manifesto-block">
+        <div class="quote">La Multiplier nel retainer non amplifica una singola decisione: rende sostenibile una pratica di mestiere ongoing che senza AI sarebbe insostenibile per costo. La metrica chiave non &egrave; quanto &egrave; stata profonda la decisione, &egrave; quanti clienti il Strategic Lead riesce a portare nello stesso anno mantenendo qualit&agrave; di mestiere.</div>
+        <div class="attr">Humai Studio &middot; Multiplier ongoing &middot; giugno 2026</div>
+      </div>
+      <p>Il prodotto &egrave; economicamente fattibile se Andrea/Diego portano 8-10 clienti ciascuno. Sarebbe insostenibile a 3-4 clienti per la solitudine dell'ex-Partner singolo. <strong>L'AI &egrave; ci&ograve; che permette al peer-to-peer di scalare oltre la barriera fisica del Strategic Lead.</strong></p>
+    </section>
+
+    <!-- 05 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">05 &middot; Mercato</div>
+      <h1>7 casi d'uso <span class="accent">post-Sprint</span></h1>
+      <p class="lead">Sette casi documentati che seguono il pattern di cross-sell post-Sprint. Compagnia di Mestiere non si vende cold: ogni caso parte da un cliente che ha chiuso uno Sprint con noi.</p>
+
+      <h2>Post-Decisione Strategica &middot; 3 casi</h2>
+
+      <div class="comp-card">
+        <div class="num">CASO 1.1 &middot; Standard 12 mesi</div>
+        <h3>M&amp;A in fase post-close &middot; manifatturiero meccanico Brianza</h3>
+        <p>Cliente €60M, ha chiuso Sprint Decisione Strategica Plus (&euro;68k) su acquisizione &euro;4M. Integrazione in corso, micro-decisioni quindicinali. Standard ciclo annuale.</p>
+        <div class="pricing">Standard &euro;86,4k annuali &middot; Sprint successione cross-vendita &euro;68k Y2</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>La micro-simulazione preventiva al mese 2 (responsabile commerciale dimette) blinda la fiducia.</div>
+          <div><b>LTV 24 mesi</b>&euro;264,8k</div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="num">CASO 1.2 &middot; Premium 12 mesi con Decision Document</div>
+        <h3>Ingresso mercato DACH &middot; Pharma boutique €40M</h3>
+        <p>Cliente Pharma Quadrivio AI-backed, Sprint Decisione Strategica Premium chiuso, primi 6 mesi DACH sotto piano 30%. Premium ciclo annuale, Decision Document usato a Q4 su partner Y2.</p>
+        <div class="pricing">Premium &euro;129,6k annuali &middot; Decision Document incluso vale &euro;60-70k standalone</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Decision Document annuale &egrave; il vero anchor di rinnovo Premium.</div>
+          <div><b>LTV 24 mesi</b>&euro;364,5k</div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="num">CASO 1.3 &middot; Standard 6 mesi + Decision Document add-on</div>
+        <h3>Cambio modello commerciale &middot; meccanico packaging Emilia &euro;45M</h3>
+        <p>Conversione rete agenti a rete diretta. Standard semestrale (test del prodotto). Rinnovo annuale + add-on Decision Document su decisione internalizzazione totale Q1 Y2.</p>
+        <div class="pricing">Standard semestrale &euro;48k + annuale rinnovo &euro;86,4k + Decision Document add-on &euro;15k</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Ciclo semestrale &egrave; acquisition legittimo. Add-on Decision Document (+&euro;15k, margine 40%) &egrave; leva margine principale Standard.</div>
+          <div><b>LTV 24 mesi</b>&euro;221,4k</div>
+        </div>
+      </div>
+
+      <h2>Post-Officina AI &middot; 2 casi</h2>
+
+      <div class="comp-card partner">
+        <div class="num">CASO 2.1 &middot; Light 6 mesi</div>
+        <h3>Governance agenti AI deployati &middot; food&amp;beverage Veneto €30M</h3>
+        <p>Cliente con 3 agenti AI in produzione (commerciale, supporto HORECA, tracciabilit&agrave; DOP). Caso limite escalato al CEO. Light per governance leggera, review trimestrale opzionale attivata.</p>
+        <div class="pricing">Light semestrale &euro;30k + review trimestrali &euro;4k + rinnovo annuale &euro;54k + Sprint Officina micro-iterazione &euro;22k</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Compagnia post-Officina &egrave; governance, non costruzione. Micro-iterazione Officina &egrave; cross-sell frequente (30-40% dei casi).</div>
+          <div><b>LTV 18 mesi</b>&euro;205k</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">CASO 2.2 &middot; Standard 12 mesi</div>
+        <h3>Evoluzione roadmap agenti &middot; scaleup SaaS B2B €15M ARR</h3>
+        <p>Cliente Series A-backed con 3 agenti deployati, vuole aggiungere 6 agenti nei 12 mesi. Standard ciclo annuale per orchestrare sequenza Sprint Officina + sparring strategico ricorrente.</p>
+        <div class="pricing">Standard annuale &euro;86,4k + 2 Sprint Officina &euro;110k + Sprint Decisione Strategica Series B &euro;88k</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Scaleup SaaS in crescita rapida &egrave; il cliente Compagnia con LTV pi&ugrave; alto. Compagnia diventa orchestrazione di Sprint.</div>
+          <div><b>LTV 18 mesi</b>&euro;514k</div>
+        </div>
+      </div>
+
+      <h2>Post-Conformit&agrave; AI Act &middot; 2 casi</h2>
+
+      <div class="comp-card diretto">
+        <div class="num">CASO 3.1 &middot; Light 12 mesi</div>
+        <h3>Mantenimento compliance ongoing &middot; Financial Services boutique €25M</h3>
+        <p>Asset manager indipendente, 2 sistemi AI classificati (portfolio rebalancing + chatbot). Light annuale con Dossier Normativo dedicato. Sprint Aggiornamento Conformit&agrave; cross-vendita a met&agrave; ciclo (3&deg; sistema).</p>
+        <div class="pricing">Light annuale &euro;54k + review trimestrali &euro;4k + Sprint Aggiornamento Conformit&agrave; &euro;32k</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Per Pharma/FS, Dossier Normativo &egrave; formato dedicato. Coinvolgimento Compliance Lead 2-3h/mese.</div>
+          <div><b>LTV 18 mesi</b>&euro;189k</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">CASO 3.2 &middot; Light 6 mesi + Decision Document add-on</div>
+        <h3>Espansione perimetro AI Act &middot; Pharma oncologica €80M</h3>
+        <p>Cliente con 4 sistemi AI classificati (1 high risk), vuole arrivare a 8 sistemi in 18 mesi. Light semestrale + Decision Document add-on a met&agrave; ciclo su strategia AI 2027-2029.</p>
+        <div class="pricing">Light semestrale &euro;30k + Decision Document add-on &euro;15k + Light annuale &euro;54k + 2 Sprint Aggiornamento &euro;40k</div>
+        <div class="meta-row">
+          <div><b>Lezione</b>Decision Document add-on al Light per Pharma/FS &egrave; leva margine importante. 50-60% di attivazione attesa.</div>
+          <div><b>LTV 24 mesi</b>&euro;217k</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">06 &middot; Concorrenza</div>
+      <h1>4 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Compagnia di Mestiere occupa uno spazio che il mercato italiano della consulenza ongoing non ha ancora cucito. Quattro cluster servono parzialmente lo stesso CEO PMI italiana ma nessuno combina peer-to-peer + fee fisso mensile + simulation engine + framework codificato.</p>
+
+      <h2>Quadrante di posizionamento</h2>
+      <table>
+        <tr><th>Cluster</th><th>Modello</th><th>Pricing</th><th>Debolezza vs noi</th></tr>
+        <tr><td>Executive Coaching classico</td><td>One-to-one psicologia decisore</td><td>&euro;5-15k/mese o pacchetti</td><td>No simulation, no framework, no mestiere</td></tr>
+        <tr><td>Advisory Retainer Boutique</td><td>Mandato strategico continuativo</td><td>&euro;20-60k/anno o &euro;5-15k/mese</td><td>No scalabilit&agrave;, no tooling, no Comunit&agrave;</td></tr>
+        <tr><td>Membership Club Premium</td><td>Apprendimento collettivo + networking</td><td>&euro;5-30k/anno membership</td><td>No advisory uno-a-uno, no preparazione mensile</td></tr>
+        <tr><td>PE Advisory Retainer</td><td>Embedded nei fondi PE</td><td>&euro;80-200k/anno per fondo</td><td>Chiusi al portfolio del fondo, no diretto al CEO</td></tr>
+      </table>
+
+      <h2>Cluster 1 &middot; Executive Coaching classico</h2>
+
+      <div class="comp-card">
+        <div class="num">CLUSTER 1 &middot; Coaching esecutivo</div>
+        <h3>Marshall Goldsmith Italy &middot; Mara Verzicco &middot; BetterUp Executive</h3>
+        <p>Cluster di coach senior che lavorano con C-level italiani uno-a-uno su psicologia decisore, leadership team, executive presence, decision-making personale. 30-40 coach top tier in Italia.</p>
+        <div class="pricing">€15-50k/anno per pacchetto &middot; €500-1.500/h per session</div>
+        <div class="meta-row">
+          <div><b>Forza</b>Intimit&agrave; personale, match psicologico, discrezione assoluta, trasformazione del leader.</div>
+          <div><b>Debolezza</b>Zero mestiere della decisione strategica, zero tooling, zero output documentale, no team support, no simulation scenari.</div>
+        </div>
+        <div class="meta-row">
+          <div><b>Perdiamo quando</b>CEO con match psicologico ventennale, CEO in transizione carriera, CEO donna che cerca sponsor femminile.</div>
+          <div><b>Vinciamo quando</b>CEO con decisioni strategiche frequenti, CEO che ha gi&agrave; coach personal e cerca secondo binario mestiere.</div>
+        </div>
+      </div>
+
+      <h2>Cluster 2 &middot; Advisory Retainer Boutique italiane</h2>
+
+      <div class="comp-card">
+        <div class="num">CLUSTER 2 &middot; Boutique italiane advisory</div>
+        <h3>DGM &middot; Yellow Tech Advisory &middot; P4I &middot; Boutique satellite Ambrosetti</h3>
+        <p>Boutique italiane di advisory strategica continuativa per PMI mid-market. Modello retainer mensile o annuale, mix Partner senior + analisti junior che lavorano in background. Cap clienti per Partner stretto (3-5 attivi).</p>
+        <div class="pricing">€60-150k/anno per retainer &middot; €5-15k/mese</div>
+        <div class="meta-row">
+          <div><b>Forza</b>Relazioni consolidate decennali, team strutturato, presenza on-site frequente, brand di reputazione, network del Partner.</div>
+          <div><b>Debolezza</b>Zero simulation engine, cap clienti stretto, continuit&agrave; a rischio se Partner esce, fee orario o negoziato per cliente, junior fa il lavoro.</div>
+        </div>
+        <div class="meta-row">
+          <div><b>Perdiamo quando</b>CEO con relazione consolidata decennale, CEO che vuole Partner in CdA, family business 3a generazione con dinamiche familiari complesse.</div>
+          <div><b>Vinciamo quando</b>CEO che ha visto limiti del modello Partner+junior, CEO con appetito AI, cliente gi&agrave; nel funnel Humai.</div>
+        </div>
+      </div>
+
+      <h2>Cluster 3 &middot; Membership Club Premium</h2>
+
+      <div class="comp-card partner">
+        <div class="num">CLUSTER 3 &middot; Club premium C-level</div>
+        <h3>Ambrosetti Club &middot; Aspen Institute Italia &middot; Vision &middot; YPO Italia</h3>
+        <p>Club premium italiani che vendono *appartenenza* + *apprendimento collettivo* + *networking C-level*. Non vendono advisory uno-a-uno strutturata. Output: 5-15 eventi/anno, paper trimestrali, network di 200-400 peer.</p>
+        <div class="pricing">€5-30k/anno membership</div>
+        <div class="meta-row">
+          <div><b>Forza</b>Brand storico prestigioso, network di pari estesissimo, accesso contesti internazionali, house view come narrativa pronta.</div>
+          <div><b>Debolezza</b>Zero advisory uno-a-uno, nessuna preparazione del singolo CEO, no simulation, no documenti operativi, no cadenza mensile dedicata.</div>
+        </div>
+        <div class="meta-row">
+          <div><b>Perdiamo quando</b>CEO che cerca belonging + status, CEO con ambizioni di posizionamento pubblico, scaleup founder under 45 (YPO).</div>
+          <div><b>Vinciamo quando</b>CEO che ha gi&agrave; membership ma cerca peer al telefono, CEO con cadenza decisionale alta, cliente nel funnel Humai.</div>
+        </div>
+      </div>
+
+      <h2>Cluster 4 &middot; PE Advisory Retainer</h2>
+
+      <div class="comp-card aspirational">
+        <div class="num">CLUSTER 4 &middot; Advisory dei fondi PE</div>
+        <h3>Quadrivio Advisory &middot; Wisequity &middot; NB Renaissance &middot; A&amp;M, AlixPartners</h3>
+        <p>Team value creation interni o esterni ai fondi PE italiani. Lavorano *per il fondo*, non *per il CEO*. Modello focalizzato su EBITDA improvement, 100 days plan, exit prep. Bench di interim manager (A&amp;M, AlixPartners).</p>
+        <div class="pricing">€80-200k/anno per fondo (multi-portfolio) &middot; €60-150k per portfolio singola</div>
+        <div class="meta-row">
+          <div><b>Forza</b>PE playbook codificato, network buyer/seller, operational depth + bench, retainer annuali ricorrenti, costo per portfolio basso (leverage multi-portfolio).</div>
+          <div><b>Debolezza</b>Scope orientato al fondo non al CEO, bias quantitativo EBITDA-multiplo, cultura anglosassone, fuori scope per PMI non-sponsored, conflict-of-interest dichiarato.</div>
+        </div>
+        <div class="meta-row">
+          <div><b>Partnership strutturata</b>I fondi sono il nostro canale ideale di sourcing, non competitor diretti. Modello "Compagnia di Mestiere per portfolio company del fondo" con Quadrivio come fondo target priorit&agrave; 1.</div>
+          <div><b>Vinciamo quando</b>PMI non sponsorizzata da PE, family business 1a-2a generazione che diffida del fondo, portfolio company che vuole secondo parere indipendente sul piano del fondo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">07 &middot; Concorrenza</div>
+      <h1>3 cluster <span class="accent">SW play</span></h1>
+      <p class="lead">Diversamente da Decisione Strategica (dove il simulation engine &egrave; il cuore del prodotto), nel retainer il software &egrave; infrastruttura di sostenibilit&agrave;: serve a rendere la cadenza mensile possibile per Andrea/Diego senza saturare la loro agenda.</p>
+
+      <div class="sw-section">
+        <h3>Cluster 1 &middot; Executive AI Tools (ChatGPT Enterprise + Claude Enterprise)</h3>
+        <div class="player">
+          <h4>ChatGPT Enterprise (OpenAI)</h4>
+          <p>LLM enterprise SOC 2, no training su data, contesto 128k token. Usato per analisi quantitative rapide, drafting slide, code generation occasionale.</p>
+          <span class="price">$40-60/utente/mese</span>
+        </div>
+        <div class="player">
+          <h4>Claude Enterprise (Anthropic)</h4>
+          <p>LLM enterprise SOC 2, contesto 500k token. Usato per drafting testi lunghi, analisi semantica documenti, nota di mestiere dello Strategic Lead.</p>
+          <span class="price">$35-60/utente/mese</span>
+        </div>
+        <div class="player">
+          <h4>API consumption</h4>
+          <p>Claude API + OpenAI API per pipeline workflow automatizzata via LangGraph + Pinecone. Variabile su volume.</p>
+          <span class="price">$200-1.500/mese variabile</span>
+        </div>
+        <p style="font-size: 13px; margin-top: 12px; font-style: italic;">Totale stack LLM Humai 2026: ~$575-2.220/mese fisso + variabile API. Per cliente Compagnia: &euro;40-500/mese ammortizzato.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>Cluster 2 &middot; Advisory Platforms (gestione operativa retainer)</h3>
+        <div class="player">
+          <h4>CoachAccountable</h4>
+          <p>Piattaforma USA leader per coach indipendenti. Calendar booking, archivio sessioni, billing, brandable client portal. 30k utenti coach mondiali.</p>
+          <span class="price">$20-100/mese per coach</span>
+        </div>
+        <div class="player">
+          <h4>BetterUp Executive</h4>
+          <p>Piattaforma enterprise per coaching corporate. Non per uso singolo coach indipendente, ma per *enterprise* che acquista pacchetti.</p>
+          <span class="price">$5-15k/anno per executive coached</span>
+        </div>
+        <div class="player">
+          <h4>Stack DIY Humai 2026 (raccomandato)</h4>
+          <p>Calendly + Notion + Stripe + Google Workspace. Booking automatizzato, archivio dossier, billing ricorrente, brandato Humai Studio.</p>
+          <span class="price">$50-80/mese per Strategic Lead</span>
+        </div>
+        <p style="font-size: 13px; margin-top: 12px; font-style: italic;">Per Humai 2026 con 5-7 clienti: stack DIY brandato. Passaggio a CoachAccountable a 12-15 clienti (Y2-Y3).</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>Cluster 3 &middot; MiroFish riusabile + layer Humai</h3>
+        <div class="player">
+          <h4>MiroFish (AGPL-3.0, Shanda)</h4>
+          <p>Simulation engine multi-agente open-source, 60.9k stars GitHub. Selezionato a maggio 2026 come core engine Humai per Decisione Strategica, Prova Generale, Compagnia.</p>
+          <span class="price">€0 (open-source AGPL)</span>
+        </div>
+        <div class="player">
+          <h4>Layer Humai proprietario</h4>
+          <p>Protocollo 4 agenti residenti (Customer, Competitor, Regulator, Analyst), Knowledge Base custom Pinecone, orchestrazione LangGraph, API Claude + ChatGPT. Implementato come plugin/extension separato da MiroFish per gestire vincoli AGPL.</p>
+          <span class="price">Build interno Humai &middot; investimento Y0 incluso</span>
+        </div>
+        <div class="player">
+          <h4>Infra hosting per cliente Premium</h4>
+          <p>Render o AWS dedicato. Limited License 12 mesi coincidente con ciclo annuale. Accesso guidato (no self-service piena).</p>
+          <span class="price">€150-400/mese per cliente Premium</span>
+        </div>
+        <p style="font-size: 13px; margin-top: 12px; font-style: italic;">Costo totale Humai per cliente Premium: &euro;570-1.640/mese tutto incluso. Cliente Standard senza Limited License: &euro;250-500/mese. Cliente Light: trascurabile.</p>
+      </div>
+
+      <h2>La regola della trasparenza moderata</h2>
+      <div class="info-banner">
+        <p>Il cliente <strong>sa</strong> che usiamo AI dietro le quinte (dichiarato in manifesto). Non sa quale specifico LLM per quale specifico task. La trasparenza moderata riflette quella di un artigiano italiano: dichiara di usare *macchinari moderni* ma non rivela il dettaglio del processo di laboratorio.</p>
+      </div>
+    </section>
+
+    <!-- 08 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">08 &middot; Posizionamento</div>
+      <h1>UVP + <span class="accent">5 differenziatori</span></h1>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">UVP-block in apertura</div>
+        <div class="uvp-block">
+          <span class="label">L'unica forma di <span style="color: var(--terracotta);">advisory ongoing italiano</span> per il CEO PMI</span>
+          <p class="promessa">Fee fisso mensile prevedibile. Una chiamata preparata ogni mese. Simulation engine alle spalle. Disponibile solo a chi ha gi&agrave; lavorato con noi su uno Sprint.</p>
+          <p class="promessa accent">Spezzare il pane con chi conosce il tuo mestiere.</p>
+        </div>
+      </div>
+
+      <h2>5 differenziatori strutturali</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">01</div>
+          <div>
+            <h4>Fee fisso mensile &middot; pricing prevedibile</h4>
+            <p>Tre tier (&euro;5k Light, &euro;8k Standard, &euro;12k Premium) con ore advisory garantite, carry-over delle ore non usate, niente contatore amministrativo. Pricing pubblico dichiarato.</p>
+            <span class="sales-line">"Pricing prevedibile da rendicontare in budget annuale, no sorprese a fine mese. Non sentire colpa quando chiami: il fee &egrave; fisso, le ore sono pagate."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">02</div>
+          <div>
+            <h4>Cadenza mensile preparata &middot; vs disponibilit&agrave; on-demand</h4>
+            <p>Chiamata mensile fissa in calendario, preparata da dossier mensile prodotto in 5h di lavoro asincrono. Il cliente non chiama quando capita, partecipa ogni mese alla cadenza dichiarata.</p>
+            <span class="sales-line">"La conversazione di 2h &egrave; equivalente a 10h di lavoro AI + umano dietro le quinte. Per ogni ora di conversazione, 5 ore di preparazione invisibile."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">03</div>
+          <div>
+            <h4>Simulation engine residente &middot; micro-simulazioni mensili</h4>
+            <p>MiroFish + layer Humai configurato come engine residente per ogni cliente Standard/Premium. 4 agenti residenti scansionano il perimetro. Micro-simulazioni on-demand (2/quarter Standard, 4/quarter Premium).</p>
+            <span class="sales-line">"In 48h ti restituiamo probabilit&agrave; su 30 scenari. Nessun ex-Partner singolo lo pu&ograve; fare. Nessun tool enterprise &egrave; accessibile al CEO PMI."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">04</div>
+          <div>
+            <h4>Peer-to-peer Andrea + Diego &middot; ex-Capgemini Italy VP</h4>
+            <p>I due fondatori ex-Capgemini Italy VP, 25 anni esperienza CEO-level. Strategic Lead unico assegnato per cliente, no rotation. Backup formale dell'altro Strategic Lead blindato.</p>
+            <span class="sales-line">"Andrea per profili manifattura/modelli commerciali. Diego per Pharma/MD/scaleup/M&amp;A. Nessun Manager 30 anni che intermedia. Peer-to-peer reale."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">05</div>
+          <div>
+            <h4>Solo a clienti Sprint &middot; funnel interno blindato</h4>
+            <p>La Compagnia si vende solo a clienti che hanno chiuso uno Sprint con noi. No cold pitch, no inbound a freddo. Vocabolario condiviso, contesto noto, mappa stakeholder gi&agrave; costruita.</p>
+            <span class="sales-line">"La fiducia non si costruisce da freddo. La Compagnia &egrave; il prodotto di continuit&agrave;, non di apertura. Pipeline qualificata, non funnel commerciale."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Anti-positioning &middot; cosa Compagnia di Mestiere NON &egrave;</h2>
+      <ul>
+        <li><strong>Non &egrave;</strong> coaching esecutivo. Lavoriamo sul mestiere della decisione, non sulla psicologia del decisore.</li>
+        <li><strong>Non &egrave;</strong> consulenza generica. Cadenza dichiarata, dossier preparati, simulation engine integrato.</li>
+        <li><strong>Non &egrave;</strong> disponibilit&agrave; 24/7. Risposta email 48h lavorative, no weekend.</li>
+        <li><strong>Non &egrave;</strong> mandato in CdA. Andrea/Diego non siedono nel CdA del cliente. Peer esterno, non advisor formale.</li>
+        <li><strong>Non &egrave;</strong> team strutturato di consulenti. Uno Strategic Lead unico per cliente, backup formale.</li>
+        <li><strong>Non &egrave;</strong> software platform self-service. Il simulation engine si accede via Strategic Lead.</li>
+        <li><strong>Non &egrave;</strong> cold-sale. Solo clienti che hanno completato uno Sprint Humai.</li>
+      </ul>
+    </section>
+
+    <!-- 09 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">09 &middot; Posizionamento</div>
+      <h1>Pricing 3-tier <span class="accent">+ benchmark</span></h1>
+      <p class="lead">Pricing costruito su tre strati che si verificano a vicenda. Cost-of-delivery + value-based vs Sprint + benchmark competitor.</p>
+
+      <h2>Strato 1 &middot; Cost-of-delivery</h2>
+      <table>
+        <tr><th>Voce</th><th>Light &euro;5k</th><th>Standard &euro;8k</th><th>Premium &euro;12k</th></tr>
+        <tr><td>Andrea/Diego (Strategic Lead)</td><td>&euro;2.000</td><td>&euro;4.000</td><td>&euro;6.500</td></tr>
+        <tr><td>Iori (AI Architect)</td><td>&euro;700</td><td>&euro;1.000</td><td>&euro;1.500</td></tr>
+        <tr><td>Coordinamento + Senior Associate</td><td>&euro;500</td><td>&euro;700</td><td>&euro;900</td></tr>
+        <tr><td>LLM API + simulation engine</td><td>&euro;250</td><td>&euro;500</td><td>&euro;1.000</td></tr>
+        <tr><td>Materiali + archivio</td><td>&euro;150</td><td>&euro;200</td><td>&euro;300</td></tr>
+        <tr class="hi"><td><strong>Totale cost</strong></td><td><strong>&euro;3.600</strong></td><td><strong>&euro;6.400</strong></td><td><strong>&euro;10.200</strong></td></tr>
+        <tr><td><strong>Margine lordo</strong></td><td><strong>28%</strong></td><td><strong>20%</strong></td><td><strong>15%</strong></td></tr>
+      </table>
+      <p style="font-size: 14px; font-style: italic;">Margine si erode dal Light al Premium per inclusione progressiva di valore (review trimestrale inclusa Standard/Premium, Decision Document annuale Premium). Il Premium &egrave; prodotto strategico di blindatura LTV, non di massimo margine. Add-on (Decision Document +&euro;15k a 40% margine, Workshop CdA +&euro;8k a 38% margine) sono leva di margine reale.</p>
+
+      <h2>Strato 2 &middot; Value-based vs costo evitato di Sprint singoli</h2>
+      <div class="pricing-tier strato2">
+        <div class="label">Il riferimento del cliente</div>
+        <h3>Compagnia come *risparmio* rispetto al re-engagement Sprint</h3>
+        <p><strong>Cliente Post-Decisione Strategica Plus</strong> con 3 micro-decisioni in 6 mesi → 3 Sprint mini sarebbero assurdi (&euro;200k+). Standard semestrale &euro;48k = <strong>-77% percepito</strong>.</p>
+        <p><strong>Cliente Post-Officina AI Pieno</strong> con 4 governance ad-hoc in 6 mesi → 4 mini-progetti &euro;120k. Light semestrale &euro;30k = <strong>-75% percepito</strong>.</p>
+        <p><strong>Cliente Post-Conformit&agrave; AI Act</strong> con 2 update normativi grossi in 6 mesi → 2 Sprint Aggiornamento &euro;60k. Light semestrale &euro;30k = <strong>-50% percepito</strong>.</p>
+      </div>
+
+      <h2>Strato 3 &middot; Benchmark competitor</h2>
+      <table>
+        <tr><th>Competitor</th><th>Range tipico</th><th>Compagnia &middot; tier comparabile</th><th>Posizionamento</th></tr>
+        <tr><td>Coach esecutivo Goldsmith-certified</td><td>&euro;25-50k/anno</td><td>Light annuale &euro;54k</td><td>comparable</td></tr>
+        <tr><td>Coach esecutivo italiano senior</td><td>&euro;15-30k/anno</td><td>Light annuale &euro;54k</td><td>sopra (giustificato da AI + framework)</td></tr>
+        <tr><td>Advisory boutique Yellow Tech</td><td>&euro;5-12k/mese</td><td>Standard &euro;8k/mese</td><td>esattamente in range</td></tr>
+        <tr><td>Boutique satellite Ambrosetti</td><td>&euro;15-25k/mese</td><td>Premium &euro;12k/mese</td><td>sotto, anche con valore comparabile</td></tr>
+        <tr><td>Membership Ambrosetti Club</td><td>&euro;15-25k/anno</td><td>non comparable</td><td>club &ne; advisory</td></tr>
+        <tr><td>PE Advisory retainer Quadrivio</td><td>&euro;80-150k/anno per fondo</td><td>non comparable</td><td>retainer fondo &ne; retainer cliente</td></tr>
+      </table>
+
+      <h2>Strato 4 &middot; Pricing pressure 2027+</h2>
+      <div class="pricing-tier strato4">
+        <div class="label">Roadmap difensiva</div>
+        <h3>Difesa del pricing nei prossimi 3 anni</h3>
+        <p><strong>2026</strong> &middot; Finestra positiva: clienti Sprint Y0-Y1 entrano in fase di Compagnia, pricing dichiarato regge.</p>
+        <p><strong>2027</strong> &middot; Mid-cycle: ex-Partner singolo italiano si attrezza con tool AI, prima micro-pressione sul Light. Risposta: rafforzare positioning Comunit&agrave; Humai + simulation engine proprietario.</p>
+        <p><strong>2028</strong> &middot; Inizio commoditization: Big4 potrebbero lanciare retainer mid-market a &euro;60-100k/anno. Risposta: brand italiano-culturale + peer-to-peer reale.</p>
+        <p><strong>2029+</strong> &middot; Possibile lancio versione *Compagnia di Mestiere Lite* SaaS &euro;1-2k/mese per piccoli clienti senza Andrea/Diego. Da valutare se preserva il mestiere.</p>
+      </div>
+
+      <h2>Sconti dichiarati</h2>
+      <table>
+        <tr><th>Sconto</th><th>Light</th><th>Standard</th><th>Premium</th></tr>
+        <tr><td>Primo ciclo annuale (-10%)</td><td>&euro;54k</td><td>&euro;86,4k</td><td>&euro;129,6k</td></tr>
+        <tr><td>Secondo rinnovo annuale (-15% fedelt&agrave;)</td><td>&euro;51k</td><td>&euro;81,6k</td><td>&euro;122,4k</td></tr>
+        <tr><td>Ciclo semestrale standard (no sconto)</td><td>&euro;30k</td><td>&euro;48k</td><td>(raramente proposto)</td></tr>
+      </table>
+    </section>
+
+    <!-- 10 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">10 &middot; Posizionamento</div>
+      <h1>10 sales <span class="accent">objections</span></h1>
+      <p class="lead">Dieci obiezioni ricorrenti e risposte pronte. Le obiezioni sono raggruppate per cluster: pricing, tempo, alternative, perimetro, capacity.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 1 &middot; pricing</div>
+        <p class="domanda">"Costa troppo come retainer fisso. Preferisco fattura oraria, pago solo quando uso."</p>
+        <p class="risposta">Il fee fisso vale 10 ore di lavoro AI dietro le quinte per ogni ora di conversazione. La fattura oraria ti farebbe pagare le 2h di chiamata ma non le 8h di preparazione. Il dossier mensile, le micro-simulazioni, il monitoraggio settoriale: queste non si fatturano a ore. Inoltre il fee fisso ti libera dall'esitazione del *"chiamo? non chiamo?"* &mdash; chiami quando ti serve, le ore sono gi&agrave; pagate. <strong>Il modello fattura oraria ti porta a non chiamare abbastanza.</strong></p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 2 &middot; tempo</div>
+        <p class="domanda">"Non ho tempo per una chiamata mensile preparata. Va gi&agrave; stretto il calendario."</p>
+        <p class="risposta">La chiamata mensile &egrave; la *condizione* per non doverci essere chiamati al massimo dell'urgenza. Due ore al mese di conversazione preparata sostituiscono dieci ore di chiamate frammentate nel corso del mese. <strong>La cadenza dichiarata fa risparmiare tempo, non costare.</strong> Se in qualche mese capita di dover saltare, le ore vanno in carry-over.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 3 &middot; alternative</div>
+        <p class="domanda">"Ho gi&agrave; un ex-Partner senior con cui parlo ogni tanto, mi basta."</p>
+        <p class="risposta">L'ex-Partner senior porta esperienza ma non porta tooling. Quando capita la decisione strana, lui pu&ograve; darti la sua opinione esperta in 30 minuti. Noi possiamo darti probabilit&agrave; su 30 scenari in 48 ore con simulation engine. <strong>Lui resta utile per il *sparring veloce*; noi serviamo per quando vuoi *evidenza strutturata*.</strong> Possono coesistere.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 4 &middot; alternative</div>
+        <p class="domanda">"Non capisco la differenza con il coaching esecutivo."</p>
+        <p class="risposta">Il coaching esecutivo lavora sulla psicologia del decisore (*come decidi*, *come gestisci stress*). Noi lavoriamo sul mestiere della decisione (*cosa decidi*, *quali scenari simulo*, *quale documento porto al CdA*). Sono complementari, non concorrenti. <strong>Se ne fai uno solo: trasformazione personale → coach. Flusso decisionale ricorrente → noi.</strong></p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 5 &middot; pricing</div>
+        <p class="domanda">"Cosa faccio se non chiamo per due mesi? Ho buttato il fee."</p>
+        <p class="risposta">Il fee non &egrave; solo per la chiamata, &egrave; per il lavoro che facciamo in background &mdash; il dossier mensile arriva comunque, il monitoraggio settoriale prosegue, l'engine resta configurato. <strong>E le ore non usate vanno in carry-over fino al doppio della mensile.</strong> Se per due mesi non chiami, al terzo hai a disposizione tre ore di chiamata accumulate.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 6 &middot; capacity</div>
+        <p class="domanda">"Cosa succede se Andrea &egrave; in viaggio quando ho bisogno?"</p>
+        <p class="risposta">La coppia Andrea + Diego copre questo caso strutturalmente. Il tuo Strategic Lead assegnato &egrave; il primo punto di contatto. Il backup formale dell'altro Strategic Lead interviene entro 48h per i casi di indisponibilit&agrave;. <strong>Per emergenze reali &mdash; rare, attese meno di 2 volte/anno &mdash; il numero diretto &egrave; sempre attivo.</strong></p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 7 &middot; perimetro</div>
+        <p class="domanda">"Non sono sicuro di volermi committare 12 mesi. Posso fare 6 mesi e vedere?"</p>
+        <p class="risposta">S&igrave;, certamente. Il ciclo standard &egrave; 6 mesi rinnovabile. Il ciclo annuale ha sconto 10% per chi vuole prevedibilit&agrave;. <strong>Molti clienti firmano 6 mesi, vedono il valore, rinnovano a 12 mesi con sconto fedelt&agrave; 15%.</strong> &Egrave; un percorso normale.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 8 &middot; perimetro</div>
+        <p class="domanda">"Le micro-simulazioni MiroFish &mdash; cosa sono in concreto?"</p>
+        <p class="risposta">Sono simulazioni di scenario a single decision-point, 5-7 giorni lavorativi, output report 3-5 pagine + dati Excel. Esempio: *"cosa succede al mio EBITDA se competitor X taglia prezzi del 12%?"*. <strong>Restituiscono probabilit&agrave; su 5-8 scenari, non un'opinione esperta.</strong> Utili per decisioni che porti al CdA con tempi stretti.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 9 &middot; transizione</div>
+        <p class="domanda">"Cosa succede se cambio idea e voglio fare uno Sprint nuovo invece?"</p>
+        <p class="risposta">Succede regolarmente. La Compagnia *continua* in parallelo allo Sprint nuovo. Le ore della Compagnia in quel mese scendono leggermente (il Strategic Lead &egrave; impegnato sullo Sprint), le ore non consumate vanno in carry-over. <strong>Il fee Compagnia non si riduce, ma la cadenza si adatta.</strong> Pattern comune al 25-30% dei clienti.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10 &middot; perimetro Premium</div>
+        <p class="domanda">"Non sono sicuro che il *Decision Document* Premium sia equivalente a uno Sprint Decisione Strategica."</p>
+        <p class="risposta">Non lo &egrave;. Il Decision Document annuale Premium &egrave; un Decisione Strategica Plus a scope ristretto: 4 settimane, 30-40 pagine, 1 scenario macro vs 2 dello Sprint Plus standalone. <strong>Se la decisione richiede profondit&agrave; Premium completa, va proposto Sprint Decisione Strategica nuovo con riconoscimento del Decision Document gi&agrave; pagato come anticipo (30-50%).</strong> Te lo diciamo onestamente in scoping.</p>
+      </div>
+    </section>
+
+    <!-- 11 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">11 &middot; Posizionamento</div>
+      <h1>3 outreach <span class="accent">pronti</span></h1>
+      <p class="lead">Tre messaggi calibrati su tre momenti diversi del ciclo cliente. La Compagnia non si vende cold, ogni messaggio presuppone una relazione esistente.</p>
+
+      <div class="outreach-card">
+        <div class="num">OUTREACH 1 &middot; cross-sell post-Sprint</div>
+        <h4>Andrea/Diego al cliente Sprint chiuso da 30 giorni</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>Email diretta Strategic Lead</div>
+          <div><b>Destinatario</b>CEO PMI Sprint chiuso 4-8 settimane fa</div>
+          <div><b>Trigger</b>30 giorni post-workshop finale</div>
+          <div><b>CTA</b>Call 30 min senza pitch</div>
+        </div>
+        <div class="body">
+          <strong>Oggetto: Continuare la conversazione dopo lo Sprint</strong><br><br>
+          Caro Marco, sono passate sei settimane dal workshop finale di marzo, l'integrazione del bolt-on &egrave; partita... Lo Sprint che abbiamo chiuso ha lasciato in piedi una relazione di mestiere &mdash; vocabolario condiviso, mappa stakeholder, contesto noto. Lasciare svanire questa relazione e doverla ricostruire da capo ogni volta che capita una micro-decisione mi sembra uno spreco di entrambe le parti.<br><br>
+          Volevo proporti un formato che abbiamo costruito proprio per questa fase: Compagnia di Mestiere. <strong>Tier Standard, &euro;8k/mese, sei mesi rinnovabili.</strong> Una chiamata di 2h al mese, dossier mensile, email asincrone illimitate, 2 micro-simulazioni MiroFish a trimestre, sessione trimestrale di review 4h inclusa.<br><br>
+          Si propone solo a chi ha chiuso uno Sprint con noi. La fiducia non si costruisce da freddo... Se invece preferisci continuare in modalit&agrave; *re-engagement quando capita la cosa grossa*, ne riparliamo a fine anno senza problemi.<br><br>
+          ~350 parole &middot; tono peer-to-peer asciutto &middot; pricing trasparente
+        </div>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">OUTREACH 2 &middot; renewal proposal</div>
+        <h4>Bilancio del ciclo + 3 opzioni di rinnovo</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>Email diretta Strategic Lead</div>
+          <div><b>Destinatario</b>Cliente Compagnia in mese 4-5 del ciclo</div>
+          <div><b>Trigger</b>Pre-bilancio di mestiere</div>
+          <div><b>CTA</b>Tre opzioni di rinnovo</div>
+        </div>
+        <div class="body">
+          <strong>Oggetto: Bilancio del ciclo e proposta di rinnovo</strong><br><br>
+          Cara Chiara, siamo al mese 5 del nostro primo ciclo Compagnia di Mestiere semestrale...<br><br>
+          <strong>Bilancio sintetico</strong>: 6 decisioni portate al CdA con supporto Compagnia, 4 micro-simulazioni MiroFish, 2 sessioni trimestrali, 6 dossier mensili 100% on-time, 4 voci normative che hai riconosciuto come "non avrei intercettato senza voi".<br><br>
+          <strong>La proposta di rinnovo &middot; 3 opzioni</strong>:<br>
+          1. Ciclo annuale Standard &euro;86.400 (€8k × 12 con sconto 10%). Risparmio &euro;9.600 vs due cicli semestrali.<br>
+          2. Rinnovo semestrale standard &euro;48k. Flessibilit&agrave; di rivalutazione a gennaio 2027.<br>
+          3. Upgrade a Premium &euro;129.600 annuale &mdash; ti includerebbe Decision Document board-ready /anno. Risparmio dichiarato vs Decisione Strategica Plus standalone (~&euro;40k).<br><br>
+          Ne parliamo nella sessione di review di fine ciclo.<br><br>
+          ~430 parole &middot; tre opzioni mai una sola &middot; razionalizzazione esplicita per cliente specifico
+        </div>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">OUTREACH 3 &middot; referral via cliente esistente</div>
+        <h4>Strategic Lead al CEO peer referenziato &mdash; invita a Sprint, non a Compagnia</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>Email diretta Strategic Lead, cc cliente referente</div>
+          <div><b>Destinatario</b>Nuovo CEO peer presentato come referral</div>
+          <div><b>Trigger</b>Post-cena con cliente esistente</div>
+          <div><b>CTA</b>Discovery call 45 min per Sprint Decisione Strategica</div>
+        </div>
+        <div class="body">
+          <strong>Oggetto: Dopo la presentazione di Marco &mdash; i prossimi passi</strong><br><br>
+          Caro Stefano, ti scrivo dopo la cena di martedì sera con Marco... Marco ti avr&agrave; raccontato di Humai Studio e della relazione che abbiamo costruito nei 14 mesi che ci hanno tenuti al tavolo: lo Sprint Decisione Strategica di ottobre 2025 sul cambio rete agenti, e dopo la Compagnia di Mestiere che adesso lui ha appena rinnovato.<br><br>
+          Per la situazione che hai descritto &mdash; acquisizione di un competitor &euro;3-5M &mdash; il prodotto Humai giusto come <strong>ingresso</strong> &egrave; lo Sprint Decisione Strategica (6-8 settimane, &euro;45-90k). <strong>Non &egrave; la Compagnia che hai sentito da Marco &mdash; quella &egrave; il prodotto successivo</strong>, che eventualmente apriamo dopo lo Sprint chiuso.<br><br>
+          Range pricing per la situazione che descrivi: probabilmente Plus tier &euro;60-75k. Marco si &egrave; offerto di partecipare alla discovery call come peer di mestiere.<br><br>
+          cc Marco (per ricevuta della presentazione)<br><br>
+          ~480 parole &middot; distinzione netta Sprint (ingresso) vs Compagnia (post-Sprint) &middot; Marco come anchor di fiducia
+        </div>
+      </div>
+
+      <h2>Calendario suggerito Y1-Y2</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Cross-sell post-Sprint</th><th>Renewal</th><th>Referral</th></tr>
+        <tr><td>Q3 2026</td><td>4-5 messaggi</td><td>0</td><td>1-2 messaggi</td></tr>
+        <tr><td>Q4 2026</td><td>3-4 messaggi</td><td>1-2 messaggi</td><td>2-3 messaggi</td></tr>
+        <tr><td>Q1 2027</td><td>5-6 messaggi</td><td>3-4 messaggi</td><td>3-4 messaggi</td></tr>
+        <tr><td>Q2 2027</td><td>5-6 messaggi</td><td>4-5 messaggi</td><td>4-5 messaggi</td></tr>
+      </table>
+      <p style="font-size: 14px; font-style: italic;">Target conversione: cross-sell 35-40%, renewal 70%, referral 25-30% → discovery call. Pipeline naturale: 5-7 clienti Compagnia attivi a fine Y1, 10-12 a fine Y2.</p>
+    </section>
+
+    <!-- 12 OPERATIVO -->
+    <section class="page" id="operativo">
+      <div class="page-num">12 &middot; Operativo</div>
+      <h1>Modello operativo <span class="accent">mensile</span></h1>
+      <p class="lead">Il calendario di mestiere segue una cadenza ripetitiva mensile che genera la pratica riconoscibile del prodotto. Dichiarata in onboarding, si ripete per tutto il ciclo. Cambiano i contenuti, non il ritmo.</p>
+
+      <h2>Le quattro settimane del mese tipico</h2>
+      <table>
+        <tr><th>Settimana</th><th>Cosa succede</th><th>Chi lavora</th></tr>
+        <tr><td><strong>Sett. 4 mese precedente</strong></td><td>Preparazione dossier mensile + revisione Strategic Lead + invio cliente</td><td>Iori (3h) + Strategic Lead (1h) + Senior Associate (1h)</td></tr>
+        <tr><td><strong>Sett. 1</strong></td><td>Chiamata mensile 2h o 2x2h (Premium)</td><td>Strategic Lead + cliente</td></tr>
+        <tr><td><strong>Sett. 1-4</strong></td><td>Email asincrone + drafting note ad-hoc + ricerca contesto + micro-simulazioni on-demand</td><td>Strategic Lead + Iori (simulation) + Senior Associate</td></tr>
+        <tr><td><strong>Sett. 4</strong></td><td>Inizio prep dossier mese successivo</td><td>Iori + Strategic Lead</td></tr>
+      </table>
+
+      <h2>La sessione trimestrale di review strategica</h2>
+      <div class="info-banner">
+        <p><strong>Cadenza</strong>: ogni 3 mesi (mese 3, 6, 9, 12 del ciclo annuale). <strong>Durata</strong>: 4h Standard, 6h Premium. <strong>Modalit&agrave;</strong>: prima on-site, successive video. <strong>Output</strong>: documento review 5-8 pp impaginato Humai entro 7 giorni.</p>
+      </div>
+
+      <h2>Governance settimanale interna Humai</h2>
+      <div class="framework-card">
+        <div class="label">Luned&igrave; mattina &middot; standup interno (30 min)</div>
+        <h3>Andrea + Diego + Iori + Senior Associate</h3>
+        <p>Stato di tutti i clienti Compagnia attivi: chiamate del mese, micro-simulazioni in corso, alert di disengagement. Identificazione di clienti a rischio churn (no-show ricorrenti, calo utilizzo ore). Identificazione di clienti maturi per upgrade (Light esaurito → Standard, Standard con Decision Document → Premium).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Mercoled&igrave; pomeriggio &middot; revisione dossier in produzione (1h)</div>
+        <h3>Iori + 1 Strategic Lead (a rotazione settimanale)</h3>
+        <p>Quality check sui dossier in costruzione per il mese successivo. Identificazione di pattern trasversali tra clienti &mdash; materiale per Comunit&agrave; Humai (LinkedIn post, conversazioni con altri clienti).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Marted&igrave; mattina &middot; Mattino del mestiere Strategic Lead</div>
+        <h3>2-3h dedicate alla lettura di profondit&agrave;</h3>
+        <p>Lettura *con calma* dei dossier mensili dei clienti in carico, identificazione di pattern trasversali. Quando un pattern emerge (es. *"tre clienti contemporaneamente hanno l'agente AI che ha smesso di funzionare al primo customer escalation grosso"*), lo Strategic Lead lo nota come *materiale di Comunit&agrave;*.</p>
+      </div>
+
+      <h2>Le 5 emergenze mappate</h2>
+      <table>
+        <tr><th>Scenario</th><th>Risposta</th></tr>
+        <tr><td>Cliente annulla chiamata mensile all'ultimo</td><td>Riprogrammazione entro 7 giorni. Ore chiamata non vanno in carry-over (solo asincrone accumulano). 3 annullamenti consecutivi → conversazione esplicita.</td></tr>
+        <tr><td>Cliente chiede 30h in un mese unico</td><td>Concedere una volta nel ciclo. Setup sessione di consolidamento. Oltre → propone Sprint Officina AI separato.</td></tr>
+        <tr><td>Strategic Lead malato durante il mese</td><td>Backup subentra dopo 48h se urgenza. Chiamata riprogrammata di 1-2 settimane se non urgenza. Cliente informato con trasparenza.</td></tr>
+        <tr><td>Conflict-of-interest cliente A → cliente B</td><td>Notifica entrambi i clienti, dichiarazione non-conflict. La decisione specifica passa a terza parte di network.</td></tr>
+        <tr><td>Cliente chiede self-service piena al simulation engine</td><td>Non concesso entro Compagnia. Propone Sprint Officina AI dedicato per build interfaccia internalizzata (&euro;40-80k).</td></tr>
+      </table>
+
+      <h2>KPI operativi mensili</h2>
+      <table>
+        <tr><th>KPI</th><th>Target Standard</th><th>Target Premium</th></tr>
+        <tr><td>Dossier mensile on-time</td><td>100%</td><td>100%</td></tr>
+        <tr><td>Chiamata mensile tenuta (no-show &lt;10%)</td><td>&ge;90%</td><td>&ge;95%</td></tr>
+        <tr><td>Risposta email entro 48h lavorative</td><td>&ge;85%</td><td>&ge;90%</td></tr>
+        <tr><td>Micro-simulazioni entro SLA 5-7 gg</td><td>&ge;80%</td><td>&ge;85%</td></tr>
+        <tr><td>Minute consegnate entro 24h</td><td>&ge;90%</td><td>&ge;95%</td></tr>
+      </table>
+    </section>
+
+    <!-- 13 CARRYOVER -->
+    <section class="page" id="carryover">
+      <div class="page-num">13 &middot; Operativo</div>
+      <h1>Carry-over <span class="accent">+ renewal</span></h1>
+      <p class="lead">Il carry-over delle ore non usate &egrave; il principio operativo che rende il prodotto sostenibile per il cliente: "non sei obbligato a chiamare per giustificare il fee". &Egrave; il rovescio della promessa Humai sul fee fisso prevedibile.</p>
+
+      <h2>I tetti di carry-over per tier</h2>
+      <table>
+        <tr><th>Tier</th><th>Ore mensili</th><th>Tetto carry-over</th></tr>
+        <tr><td>Light</td><td>6h (2h chiamata + 4h asincrone)</td><td>12h (= doppio mensile)</td></tr>
+        <tr><td>Standard</td><td>12h (2h chiamata + 10h asincrone soft)</td><td>24h</td></tr>
+        <tr><td>Premium</td><td>20h (4h chiamata + 16h asincrone soft)</td><td>40h</td></tr>
+      </table>
+
+      <h2>Cosa va in carry-over &middot; cosa no</h2>
+      <div class="info-banner">
+        <p><strong>Vanno in carry-over</strong>: ore asincrone non usate (email, drafting, ricerca).</p>
+      </div>
+      <div class="info-banner dark">
+        <p><strong>NON vanno in carry-over</strong>: ore della chiamata mensile (la cadenza dichiarata &egrave; il prodotto). Sessione trimestrale review (se saltata oltre 30 giorni, va come 4h asincrone aggiuntive). Micro-simulazioni MiroFish.</p>
+      </div>
+
+      <h2>La meccanica del rinnovo &middot; 4 settimane prima della scadenza</h2>
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Settimana -4</div>
+          <h4>Setup conversazione</h4>
+          <p>Strategic Lead riceve dossier Senior Associate con dati del ciclo: ore utilizzate, decisioni emerse, micro-simulazioni, KPI esperienza.</p>
+          <p>Inizia drafting bilancio di mestiere 3-5 pp.</p>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Settimana -3</div>
+          <h4>Email con proposta rinnovo</h4>
+          <p>Bilancio di mestiere completato.</p>
+          <p>Email al cliente con 3 opzioni di rinnovo: rinnovo identico, upgrade tier, ciclo annuale con sconto.</p>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Settimana -2</div>
+          <h4>Conversazione di rinnovo</h4>
+          <p>Sessione trimestrale review strategica.</p>
+          <p>Walkthrough esplicito del bilancio. Discussione opzioni di rinnovo.</p>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Settimana -1</div>
+          <h4>Firma o transizione</h4>
+          <p>Cliente conferma scelta. Firma del nuovo contratto o transizione di chiusura.</p>
+        </div>
+      </div>
+
+      <h2>I quattro pattern di rinnovo</h2>
+
+      <div class="comp-card">
+        <div class="num">PATTERN 1 &middot; 35-40% dei casi</div>
+        <h3>Rinnovo identico</h3>
+        <p>Cliente al ciclo +1 stesso tier, stessa durata. Trigger: cliente soddisfatto, momento aziendale stabile, fee compatibile con budget.</p>
+        <div class="pricing">Sconto: -10% per ciclo annuale (primo rinnovo) &middot; -15% (secondo rinnovo e successivi)</div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">PATTERN 2 &middot; 15-25% dei casi</div>
+        <h3>Upgrade tier</h3>
+        <p>Cliente al ciclo +1 a tier superiore (Light → Standard, Standard → Premium). Trigger Light → Standard: ore esaurite ricorrenti. Trigger Standard → Premium: utilizzo del Decision Document add-on durante il ciclo.</p>
+        <div class="pricing">Nessuno sconto di upgrade. Pricing pieno del nuovo tier + eventuale sconto annuale 10%</div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">PATTERN 3 &middot; 25-30% dei casi</div>
+        <h3>Transizione a Sprint nuovo</h3>
+        <p>Cliente al ciclo +1 non rinnova Compagnia ma attiva uno Sprint nuovo. Trigger: emerge decisione catastrofica o progetto operativo grosso. Opzione A: Sprint in sostituzione della Compagnia. Opzione B: Sprint in parallelo (Compagnia continua come orchestrazione).</p>
+        <div class="pricing">Sconto: 5% sul fee Sprint nuovo come riconoscimento di fedelt&agrave;</div>
+      </div>
+
+      <div class="comp-card aspirational">
+        <div class="num">PATTERN 4 &middot; 10-15% dei casi</div>
+        <h3>Non-rinnovo esplicito</h3>
+        <p>Cliente non rinnova e non attiva Sprint nuovo. Trigger: cambio posizione CEO, cambio propriet&agrave; aziendale, insoddisfazione (raro &lt;5%), difficolt&agrave; economica.</p>
+        <div class="pricing">Pratica: bilancio consegnato, mailing dossier mensile gratuito stay-warm 6 mesi, riapertura proposta a fine 6 mesi</div>
+      </div>
+
+      <h2>Conversazione di carry-over a fine ciclo</h2>
+      <div class="info-banner">
+        <p>Cliente Standard ciclo annuale che a mese 11 ha 22h accumulate (~&euro;7.300 valore). <strong>Proposta esplicita</strong>: "hai &euro;Y di lavoro non utilizzato, vuoi consumarlo in una sessione intensiva nei primi 30 giorni del rinnovo?". Trasferimento al ciclo nuovo: <strong>solo se rinnova</strong>, fino al 50% delle ore residue, mai oltre il tetto del tier nuovo.</p>
+      </div>
+
+      <h2>Pratiche Y2-Y3 &middot; scalabilit&agrave; del rinnovo</h2>
+      <p><strong>Y2 &middot; bilancio di mestiere come materiale brand.</strong> Il bilancio anonimizzato &egrave; materiale per Comunit&agrave; Humai (LinkedIn post, conversazioni con altri clienti). Strategic Lead seleziona 2-3 pattern emersi nel ciclo.</p>
+      <p><strong>Y2 &middot; evento Comunit&agrave; Humai.</strong> Cena/conferenza una volta l'anno con clienti Compagnia attivi. 15-20 CEO, Andrea/Diego presentano framework annuale. Rafforza retention: chi partecipa ha tasso di rinnovo +20pt.</p>
+      <p><strong>Y3 &middot; differenziazione per anzianit&agrave;.</strong> Clienti al terzo ciclo annuale ricevono *Senior Compagnia Status*: priorit&agrave; su simulazioni complesse, accesso pre-release a contenuti framework, invito riservato a workshop. Pricing invariato, value aggiunto come retention reward.</p>
+    </section>
+
+    <!-- 14 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">14 &middot; Aperto</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Le domande aperte da chiudere prima del primo cliente Compagnia e nei primi 12 mesi di Y1.</p>
+
+      <h2>Domande da chiudere prima del primo cliente</h2>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; primo cliente Y0 H2</div>
+        <h4>Carry-over fino al doppio della mensile &middot; verifica con primi 3 clienti</h4>
+        <p>Tetto fino a 12h Light, 24h Standard, 40h Premium sembra coerente, ma da verificare con i primi 3 clienti reali. Rischio: se il cliente accumula troppo, il margine del mese si erode. Pattern di accumulo da osservare nei primi 6 mesi.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; backup formale Strategic Lead</div>
+        <h4>Chi risponde se Andrea &egrave; in viaggio e Diego no?</h4>
+        <p>Coppia rotation 50/50 oppure assegnazione fissa per cliente? Proposta: assegnazione fissa per cliente con backup formale dell'altro entro 48h. Da formalizzare nei primi 3 contratti.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; clausola contrattuale</div>
+        <h4>Cadenza minima della chiamata mensile saltabile?</h4>
+        <p>Il CEO pu&ograve; saltare un mese senza penalit&agrave;? Proposta: s&igrave; per Light (le ore vanno in carry-over), no per Standard e Premium (la sessione trimestrale &egrave; obbligatoria). Da chiarire in contratto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; perimetro micro-simulazione</div>
+        <h4>Cosa significa esattamente *una* micro-simulazione?</h4>
+        <p>Proposta: una simulazione di 1-2h di setup + 30-60 min di drafting findings, su un *single decision-point* del cliente con scope chiuso preventivamente definito. Da formalizzare nel template di contratto con esempi.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; modalit&agrave; review trimestrale</div>
+        <h4>On-site o video?</h4>
+        <p>La sessione trimestrale di review strategica deve essere on-site oppure pu&ograve; essere video? Proposta: la prima in apertura del ciclo on-site (Milano o sede cliente), le successive video con possibilit&agrave; on-site se concordata.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; tempistica Decision Document Premium</div>
+        <h4>Decision Document annuale &middot; il CEO sceglie quando?</h4>
+        <p>S&igrave;, ma con vincolo di scoping a 60 giorni dalla fine del ciclo (non a fine ciclo per non concentrare il lavoro nell'ultimo mese). Scoping deve partire entro il mese 9 del ciclo annuale.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Pre-firma &middot; coerenza accesso engine</div>
+        <h4>Accesso al simulation engine MiroFish &middot; Premium Sprint vs Premium Compagnia</h4>
+        <p>Il cliente Compagnia Premium ha accesso *in pi&ugrave;* rispetto al Limited License post-Decisione Strategica, o ha lo stesso accesso? Proposta: stesso accesso ma con priorit&agrave; di processing &mdash; i suoi job vanno in coda prioritaria.</p>
+      </div>
+
+      <h2>Domande Y1 da chiudere entro primo rinnovo</h2>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; conflict-of-interest</div>
+        <h4>Cliente Compagnia &harr; Cliente Compagnia su decisione di acquisizione</h4>
+        <p>Caso raro ma possibile. Protocollo NDA reciproco e clausola di astensione (Andrea/Diego non lavorano in quella decisione, passa a terza parte di network esterno). Da formalizzare clausola contratto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; sconto fedelt&agrave;</div>
+        <h4>15% dal secondo rinnovo annuale &middot; giusto livello o spingere a 20%?</h4>
+        <p>Proposta: 10% per primo ciclo annuale, 15% dal secondo (retention reward). Da verificare con primi 2 rinnovi annuali reali se 15% &egrave; sufficiente per retention o serve spingere a 20%.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; capacity Strategic Lead</div>
+        <h4>Andrea + Diego &middot; cap di clienti realistico</h4>
+        <p>Stima: 8-10 clienti Compagnia attivi simultaneamente per Strategic Lead, mix tier (peso medio &euro;8k/mese). Cap naturale revenue Y1-Y2: &euro;1,4-2M/anno. Da valutare se serve terzo Strategic Lead Y3 (profilo: ex-Big4 senior manager o ex-MBB principal).</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; mailing dossier stay-warm</div>
+        <h4>Contenuto e cadenza del mailing gratuito per cliente non rinnovato</h4>
+        <p>Proposta: 1 pagina mensile, sintesi del dossier-tipo Compagnia, mailing privato. Costo Iori: trascurabile (lavoro di riuso). Da definire template e cadenza esatta con primi 2-3 clienti non rinnovati.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; posizionamento sito</div>
+        <h4>Listing pubblico o by invitation only?</h4>
+        <p>Compagnia di Mestiere &egrave; listata pubblicamente nel sito Humai Studio o &egrave; *by invitation only*? Tensione tra brand premium (no listing) e generazione lead (s&igrave; listing). Proposta: listing minimale con CTA "disponibile per clienti che hanno completato uno Sprint Humai" &mdash; niente pricing pubblico, niente form esterno.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; garanzia di soddisfazione</div>
+        <h4>Refund pro-rata se al mese 3 il cliente dice "non sto traendo valore"</h4>
+        <p>Proposta: clausola di exit a fine trimestre con rimborso del trimestre seguente non fatturato. Da formalizzare nel contratto. Attesa attivazione &lt;5% dei casi se servizio &egrave; fatto bene.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; validazione finale Andrea/Diego</div>
+        <h4>Walkthrough completo con i due founder prima del 1&deg; cliente</h4>
+        <p>Tutta la costruzione Compagnia di Mestiere &egrave; stata documentata pre-validazione. <strong>Prima del 1&deg; cliente serve walkthrough completo</strong>: confermare lessico, pricing, positioning vs ex-Partner, promesse al cliente, protocollo dossier mensile, validare i 3 outreach pronti come tono e contenuto. Sessione di validazione da pianificare Q3 2026.</p>
+      </div>
+
+      <h2>Domande Y2+ &middot; evoluzione strategica</h2>
+      <ul>
+        <li><strong>Co-firma del Decision Document annuale Premium</strong>: lo firma Humai Studio + Strategic Lead in proprio o solo Humai Studio? Coerenza con scelta fatta su Decisione Strategica.</li>
+        <li><strong>Pricing pressure 2027+</strong>: floor Light potrebbe scendere a &euro;4k Y3? Coerenza con catalogo Famiglia 3.</li>
+        <li><strong>Versione SaaS *Compagnia Lite*</strong>: 2029+ valutare prodotto SaaS €1-2k/mese senza Andrea/Diego al telefono. Da valutare se preserva il mestiere o lo svaluta a chatbot.</li>
+        <li><strong>Evento Comunit&agrave; Humai annuale</strong>: cena/conferenza Y2+ con 15-20 CEO clienti Compagnia. Costo Humai &euro;15-30k. Beneficio: rafforzamento brand + retention.</li>
+        <li><strong>Differenziazione per anzianit&agrave; Y3+</strong>: *Senior Compagnia Status* per clienti al terzo ciclo annuale &mdash; priorit&agrave; simulazioni, pre-release contenuti, workshop riservati. Pricing invariato.</li>
+        <li><strong>Decision Document Premium &middot; firma</strong>: solo Humai Studio oppure co-firmato Strategic Lead in proprio? Proposta: firma Humai Studio + sigla Strategic Lead in cover.</li>
+        <li><strong>Materiale di pitch dedicato</strong>: mini-deck Compagnia autonomo (10 slide) o basta pitch verbale + proposta scritta? Proposta: brochure 4 pp + proposta scritta, no deck a s&eacute; stante.</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">Vendiamo mestiere ongoing, non coaching. Vendiamo cadenza dichiarata, non disponibilit&agrave; teorica. Vendiamo peer-to-peer con simulation engine alle spalle, non opinione esperta singola. Cultura della persona al centro, l'AI come sostenibilit&agrave; del mestiere.</div>
+        <div class="attr">Humai Studio &middot; Compagnia di Mestiere &middot; giugno 2026</div>
+      </div>
+
+      <h2>Riferimenti documentali &middot; i materiali Compagnia di Mestiere</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>08_COMPAGNIA_DI_MESTIERE/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_COMPAGNIA_DI_MESTIERE.md</strong> &middot; documento master</li>
+        <li><strong>scheda_prodotto.md</strong> &middot; scheda operativa master prodotto</li>
+        <li><strong>01_FRAMEWORK/</strong> &middot; modello retainer mensile + Multiplier ongoing</li>
+        <li><strong>02_CASI_USO/</strong> &middot; 7 casi post-Sprint (3 Decisione Strategica + 2 Officina AI + 2 Conformit&agrave;)</li>
+        <li><strong>03_COMPETITORS/</strong> &middot; 4 cluster (coaching esecutivo, advisory boutique italiane, membership club premium, PE advisory retainer)</li>
+        <li><strong>04_SW_PLAY/</strong> &middot; 3 cluster (Executive AI Tools, Advisory Platforms, MiroFish riusabile + layer Humai)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> &middot; UVP + 5 differenziatori + pricing 3-tier benchmark + 10 sales objections + 3 outreach pronti</li>
+        <li><strong>06_DELIVERY/</strong> &middot; modello operativo mensile giorno per giorno + carry-over &amp; renewal mechanics</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO &middot; Compagnia di Mestiere &middot; v1.0 &middot; giugno 2026 &middot; documento di lavoro interno &middot; si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

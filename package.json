@@ -1,0 +1,19 @@
+{
+  "name": "humai-studio-internal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sito interno Humai Studio · review decisioni founder team con commenti persistenti",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "basic-auth": "^2.0.1",
+    "express": "^4.19.2"
+  }
+}

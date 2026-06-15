@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Prova Generale · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .agent-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .agent-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .agent-card h3 { margin: 0 0 6px; }
+  .agent-card h3 .italian { color: var(--terracotta); font-style: italic; font-weight: 400; font-size: 0.85em; }
+  .agent-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .agent-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .week-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .week-card.fase1 { border-top-color: var(--blu); }
+  .week-card.fase2 { border-top-color: var(--verde); }
+  .week-card.fase3 { border-top-color: var(--giallo); }
+  .week-card.fase4 { border-top-color: var(--terracotta); }
+  .week-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .week-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .week-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .week-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-bottom: 12px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+  .outreach-card .body { font-size: 14px; line-height: 1.55; max-width: none; padding: 12px 0; border-top: 1px solid #ebe3d4; font-style: italic; color: #2a2a2a; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+  .fonte-link::after {
+    content: " \2197";
+    font-size: 0.78em;
+    opacity: 0.55;
+    margin-left: 1px;
+  }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .week-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Prova Generale</div>
+      <div class="version">v1.0 · giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa &middot; teatro d'opera</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>Cos'&egrave; &middot; 3 tier + add-on</button>
+      <div class="nav-section">Metodo</div>
+      <button class="nav-item" data-page="framework"><span class="num">03</span>Multiplier pre-firma</button>
+      <button class="nav-item" data-page="agenti"><span class="num">04</span>Protocollo 4 agenti</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="casi"><span class="num">05</span>12 casi d'uso</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">06</span>6 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">07</span>5 SW play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">08</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">09</span>Pricing 3 strati</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">10</span>12 sales objections</button>
+      <div class="nav-section">Mestiere</div>
+      <button class="nav-item" data-page="engine"><span class="num">11</span>MiroFish + layer Humai</button>
+      <button class="nav-item" data-page="metodologia"><span class="num">12</span>Metodologia 3-4 settimane</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="outreach"><span class="num">13</span>3 outreach pronti</button>
+      <button class="nav-item" data-page="aperto"><span class="num">14</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio · catalogo famiglia 3 · v1.0 · giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Prova <span class="accent">Generale</span></div>
+      <div class="sub">Tre-quattro settimane per provare una mossa gi&agrave; scelta prima di firmarla. War gaming multi-agente, peer-to-peer Andrea/Diego concentrato sul workshop finale, Findings Report board-leggibile. Il rodaggio della mossa prima della scena.</div>
+      <div class="tier-grid" style="max-width: 880px;">
+        <div class="tier-card">
+          <div class="name">LIGHT &middot; 3 SETT</div>
+          <h3>Mossa singola</h3>
+          <div class="price" style="font-size: 24px;">&euro;25-35k</div>
+          <p>25-30 scenari &middot; Findings Report 15 pp &middot; workshop 3h.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">STANDARD &middot; 4 SETT</div>
+          <h3>Mossa + 2 varianti</h3>
+          <div class="price" style="font-size: 24px;">&euro;35-45k</div>
+          <p>40-50 scenari &middot; Findings Report 20 pp + Decision Matrix &middot; workshop 4h.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">DEEP &middot; 4 SETT</div>
+          <h3>Mossa + 3 varianti + sensitivity</h3>
+          <div class="price" style="font-size: 24px;">&euro;45-55k</div>
+          <p>50+ scenari &middot; Findings 25 pp + Decision Matrix + scenario tree &middot; CdA opzionale +&euro;8k.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 15 sezioni dal menu a sinistra &middot; 00 &rarr; 14</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 · Premessa</div>
+      <h1>Premessa &middot; <span class="accent">la prova generale</span></h1>
+      <p class="lead">Prova Generale &egrave; il prodotto con cui Humai Studio entra nella stanza del CEO quando la decisione &egrave; gi&agrave; stata presa &mdash; o sta per essere presa &mdash; e il CEO vuole vederla all'opera prima di firmarla. Non vendiamo strategia, non vendiamo decisione. Vendiamo il rodaggio computazionale della mossa pre-firma.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Prima di andare in scena la sera della prima, la compagnia fa la prova generale. Stessa scena, stesso cast, stesse luci, ma con un giorno per aggiustare quello che non funziona. Non &egrave; la rappresentazione, &egrave; il rodaggio della rappresentazione."</div>
+        <div class="attr">La pratica italiana &middot; Scala, San Carlo, Fenice &middot; Settecento</div>
+      </div>
+
+      <p>La metafora va presa sul serio. Il teatro d'opera italiano fa la <em>prova generale</em> il giorno prima della prima rappresentazione: cast confermato, allestimento confermato, illuminazione confermata, ma con un giorno per aggiustare quello che non regge. &Egrave; un'invenzione del Settecento italiano, e d&agrave; il nome al prodotto. Per la decisione strategica vale lo stesso principio: <strong>quando la mossa &egrave; scelta ma non ancora firmata, esiste una finestra in cui il rodaggio si paga da solo</strong>.</p>
+
+      <p>Il prodotto vive nel territorio in cui <strong>Decisione Strategica &egrave; troppo</strong>: il cliente non ha bisogno di sei-otto settimane di pensiero perch&eacute; il pensiero &egrave; gi&agrave; fatto. E vive nel territorio in cui <strong>non fare niente &egrave; troppo poco</strong>: il rischio di firmare a una mossa che non &egrave; stata stressata in war gaming &egrave; il rischio reputazionale che il CEO PMI italiano non si pu&ograve; permettere. Prova Generale chiude questa forbice.</p>
+
+      <h2>Cinque pulizie metodologiche rispetto a Decisione Strategica</h2>
+
+      <div class="framework-card">
+        <div class="label">Pulizia 1 &middot; il momento del cliente</div>
+        <h3>Mossa scelta vs decisione aperta</h3>
+        <p>Decisione Strategica entra quando il CEO non sa cosa decidere. Prova Generale entra quando il CEO ha gi&agrave; scelto. La regola di scoping: se il CEO non sa rispondere a <em>"cosa hai deciso?"</em> in trenta secondi, &egrave; Decisione Strategica. Se risponde in trenta secondi e aggiunge <em>"ma c'&egrave; una cosa che mi tiene sveglio"</em>, &egrave; Prova Generale.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Pulizia 2 &middot; il deliverable</div>
+        <h3>Findings Report vs Decision Document</h3>
+        <p>Decisione Strategica produce un Decision Document board-ready, scritto per il CdA, 40-60 pp. Prova Generale produce un <strong>Findings Report tecnico</strong>, scritto per l'executive team, neutro nel framing, 15-25 pp. Il Findings Report dice <em>"la mossa regge se aggiusti X, Y, Z"</em>. Il Decision Document dice <em>"raccomandiamo questa opzione tra le tre considerate"</em>.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Pulizia 3 &middot; la sessione finale</div>
+        <h3>Workshop interpretazione vs sessione CdA</h3>
+        <p>Decisione Strategica include sessione formale di 2h al CdA condotta da Andrea/Diego con il CEO. Prova Generale include workshop di 3-4h con CEO + executive team, non al CdA. Il workshop CdA opzionale (+&euro;8k) &egrave; add-on tecnico da 2h, non sessione strategica.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Pulizia 4 &middot; la base di conoscenza</div>
+        <h3>KB leggera vs KB custom complessa</h3>
+        <p>Decisione Strategica costruisce KB custom di 200-500 documenti settoriali ingesta in Pinecone su misura. Prova Generale lavora con KB leggera di 40-100 documenti focalizzati sulla mossa specifica. Differenza: 1-2 settimane di setup AI Architect + &euro;5-8k di costo.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Pulizia 5 &middot; l'engine residuale</div>
+        <h3>No Limited License 12-18 mesi</h3>
+        <p>Decisione Strategica Premium consegna simulation engine al cliente con limited license 12 mesi. Prova Generale Deep offre solo add-on opzionale di accesso residuale 60 giorni (+&euro;5k), in modalit&agrave; dashboard read-only. La mossa &egrave; una sola, l'engine non serve oltre. Vincoli AGPL pi&ugrave; semplici da gestire.</p>
+      </div>
+
+      <h2>I quattro trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; lancio prodotto in finalizzazione.</strong> <em>"Lanciamo a settembre, abbiamo gi&agrave; investito &euro;800k in R&amp;D, il go-to-market &egrave; scritto. Ma il direttore commerciale mi dice che il competitor X potrebbe reagire con uno sconto del 15% e il mio CFO &egrave; preoccupato per la cannibalizzazione sul vecchio listino."</em></p>
+      <p><strong>Trigger 2 &middot; espansione mercato in valutazione.</strong> <em>"Apriamo la filiale DACH a Q1, partner identificato, budget allocato. Sono pronto a firmare ma c'&egrave; un'unica cosa che mi tiene sveglio: e se il partner non performa come promesso? E se il primo cliente entra in dodici mesi invece che in sei?"</em></p>
+      <p><strong>Trigger 3 &middot; M&amp;A bolt-on in chiusura.</strong> <em>"Stiamo per chiudere un'acquisizione da otto milioni. La due diligence finanziaria &egrave; ok, l'advisor M&amp;A ha negoziato il prezzo, l'avvocato ha letto il contratto. Voglio vedere come si comporta la settimana uno dopo il closing. I tre key account del target restano? Il key man se ne va?"</em></p>
+      <p><strong>Trigger 4 &middot; riorganizzazione interna in finalizzazione.</strong> <em>"Cambiamo modello commerciale: passiamo da rete agenti a rete diretta. Abbiamo gi&agrave; parlato con i sindacati. Prima del kick-off voglio simulare i primi tre mesi: quanti agenti restano, quanti clienti perdiamo, quanto velocemente recuperiamo."</em></p>
+
+      <p>I quattro trigger condividono un denominatore: il CEO ha <strong>una mossa gi&agrave; scelta</strong> e vuole <strong>stressarla prima della firma</strong>. Non vuole consigli, vuole vedere i numeri sotto pressione. Vuole sentire la voce del cliente che reagisce, del competitor che controattacca, del regolatore che alza il sopracciglio, dell'analista che valuta. Prova Generale &egrave; il prodotto che gli d&agrave; quelle quattro voci in tre-quattro settimane.</p>
+    </section>
+
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 · Mestiere</div>
+      <h1>Cos'&egrave; &middot; <span class="accent">3 tier + add-on</span></h1>
+      <p class="lead">Tre configurazioni costruite sulla complessit&agrave; della decisione e sulla profondit&agrave; del war gaming. Stessa struttura, profondit&agrave; diversa. Tre add-on opzionali a perimetro chiuso.</p>
+
+      <h2>Pricing pubblico Prova Generale</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Scenari</th><th>Varianti</th><th>Workshop</th><th>Output</th></tr>
+        <tr><td><strong>Light</strong></td><td>&euro;25-35k</td><td>3 sett</td><td>25-30</td><td>1 mossa singola</td><td>3h</td><td>Findings 15 pp</td></tr>
+        <tr class="hi"><td><strong>Standard</strong></td><td>&euro;35-45k</td><td>4 sett</td><td>40-50</td><td>1 + 2 varianti</td><td>4h</td><td>Findings 20 pp + Decision Matrix</td></tr>
+        <tr><td><strong>Deep</strong></td><td>&euro;45-55k</td><td>4 sett</td><td>50+</td><td>1 + 3 + sensitivity</td><td>4h</td><td>Findings 25 pp + scenario tree</td></tr>
+      </table>
+
+      <h3>Light &middot; &euro;25-35k &middot; 3 settimane &middot; mossa singola pulita</h3>
+      <p>Scope chiuso, perimetro definito. Esempi tipici: lancio prodotto con go-to-market gi&agrave; scritto, espansione in singolo mercato con partner identificato, riorganizzazione di una business unit. Team: Strategic Lead (Andrea o Diego) al 25%, Alessandro Iori al 50%, Senior Consultant al 90%. KB leggera 40-60 documenti. Findings Report 15 pp + appendice scenari. Workshop di interpretazione 3h. No Decision Matrix avanzata.</p>
+
+      <h3>Standard &middot; &euro;35-45k &middot; 4 settimane &middot; mossa con 2 varianti</h3>
+      <p>La decisione &egrave; singola ma con due varianti significative da stressare in parallelo. Esempi: M&amp;A bolt-on con due opzioni di struttura deal (full acquisition vs joint venture vs earn-out), espansione mercato con scelta tra due partner candidati, lancio prodotto con due opzioni di pricing. Senior Consultant al 100%, Strategic Lead al 35%, KB media 70-100 documenti. Findings Report 20 pp + Decision Matrix Excel completa. Workshop 4h.</p>
+
+      <h3>Deep &middot; &euro;45-55k &middot; 4 settimane &middot; mossa con 3 varianti + sensitivity</h3>
+      <p>La decisione &egrave; pesante e ha sensitivity multipla da stressare. Esempi: M&amp;A &euro;5-15M con tre opzioni di integrazione operativa, riorganizzazione strutturale con tre modelli organizzativi alternativi, cambio modello business con tre profili di transizione. Tre varianti complete + sensitivity sulle 4-6 variabili chiave. Findings Report 25 pp con scenario tree probabilistico. Workshop 4h. <strong>Workshop CdA opzionale</strong> (2h, +&euro;8k) per portare i findings al board del cliente.</p>
+
+      <h2>Add-on opzionali</h2>
+      <div class="info-banner">
+        <p><strong>Workshop CdA (+&euro;8k, solo Deep)</strong> &middot; 2h on-site con board del cliente. Andrea/Diego presentano findings tecnici al CdA con il CEO come sponsor. Margine 38%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Engine residuale 60 giorni (+&euro;5k, Standard e Deep)</strong> &middot; dashboard read-only su infra Humai per re-run scenari aggiuntivi nelle settimane post-Sprint. 5-10 re-run nei 60 giorni. Margine 50%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Follow-up a 30 giorni (+&euro;2k, tutti i tier)</strong> &middot; call di 1h con Strategic Lead per verifica esito della mossa firmata. Margine 60%.</p>
+      </div>
+
+      <h2>Le tre fasi operative dello Sprint</h2>
+      <p><strong>Fase 1 &middot; scoping & engine setup (Settimana 1)</strong> &middot; sessione di scoping con CEO + Strategic Lead (3h). Framing della mossa gi&agrave; scelta, identificazione del <em>delta dell'1%</em> post-decisione, configurazione 4 agenti, definizione varianti. Lavoro interno parallelo: ingestione KB leggera, calibrazione persona italiane. Output: Brief di scoping 5-7 pp firmato.</p>
+      <p><strong>Fase 2 &middot; simulation run & findings drafting (Settimane 2-3)</strong> &middot; run dei 25-50+ scenari su MiroFish + layer Humai. Sensitivity analysis. Drafting Findings Report v1 + Decision Matrix Excel. Checkpoint call CEO 30 min met&agrave; settimana 2. Output: Findings Report v1 + Decision Matrix v1 condivisi 3 giorni prima del workshop.</p>
+      <p><strong>Fase 3 &middot; workshop interpretazione & handover (Settimana 3 o 4)</strong> &middot; workshop di 3-4h con CEO + executive team. Apertura, presentazione findings, pausa caff&egrave;, stress-test live (executive challenge engine con domande emergenti, AI Architect rilancia simulation in 30-60 min), convergenza su conferma/aggiustamenti/smentita. Drafting finale post-workshop 3-5 giorni. Output: Findings Report finale + Decision Matrix + appendice + protocollo di firma.</p>
+
+      <h2>La regola del 30/30/40</h2>
+      <p>La metodologia Prova Generale segue una regola di allocazione del tempo che chiamiamo <strong>30/30/40</strong>: 30% scoping & setup, 30% simulation run & drafting, 40% workshop & finalizzazione. Regola inversa rispetto a Decisione Strategica (20/50/30): qui il peso sta sull'interpretazione finale, il workshop &egrave; il momento in cui la mossa viene rifinita.</p>
+
+      <h2>Ciclo di vendita atteso</h2>
+      <div class="info-banner dark">
+        <p><strong>2-3 settimane dalla prima telefonata alla Fase 1.</strong> Discovery call 30 min &rarr; scoping call 1h &rarr; proposta scritta 4-5 pp in 2-3 giorni &rarr; firma 1-2 settimane &rarr; partenza Sprint 5-7 giorni. Il CEO che ha una mossa in cantina con finestra stretta non ha tempo di consultare cinque fornitori. Ciclo pi&ugrave; breve di Decisione Strategica (4-6 settimane).</p>
+      </div>
+
+      <h2>Quattro pattern di ingresso</h2>
+      <p><strong>Pattern A &middot; entry product low-firma</strong> (50-60% deal Y1). Cliente che non ha mai lavorato con Humai e cerca un primo ingaggio senza impegno sulle sei-otto settimane di Decisione Strategica.</p>
+      <p><strong>Pattern B &middot; cross-sell post-Decisione Strategica</strong> (20-25%). Cliente che ha gi&agrave; chiuso una Decisione Strategica e affronta una decisione successiva pi&ugrave; ristretta. Pattern naturale del catalogo: la Decisione Strategica risolve la grande, Prova Generale rifinisce le piccole.</p>
+      <p><strong>Pattern C &middot; cross-sell post-Officina AI o post-Conformit&agrave;</strong> (15-20%). Cliente Famiglia 1 o Famiglia 2 che durante l'lavoro emerge avere una decisione operativa adiacente da stressare prima della firma.</p>
+      <p><strong>Pattern D &middot; standalone via network founders</strong> (10-15%). Cliente arrivato da telefonata diretta Andrea/Diego al CEO. Pattern minoritario rispetto a Decisione Strategica.</p>
+    </section>
+
+    <!-- 03 FRAMEWORK -->
+    <section class="page" id="framework">
+      <div class="page-num">03 · Metodo</div>
+      <h1>Multiplier <span class="accent">pre-firma</span></h1>
+      <p class="lead">La grammatica operativa di Prova Generale &egrave; la Multiplier Strategy&reg; di Andrea Denaro applicata allo stress-test pre-firma. Two-Curve Analysis, Pillar II Intelligent Hill, A.I.M. tarati sul rodaggio della mossa gi&agrave; scelta.</p>
+
+      <p>Prova Generale &egrave; la <strong>seconda applicazione completa</strong> del framework Multiplier al pensiero strategico, dopo Decisione Strategica. L&igrave; il framework guida la scelta della decisione, qui guida il rodaggio della mossa. Stessa grammatica, momento del cliente diverso.</p>
+
+      <h2>Two-Curve Analysis applicata al rodaggio</h2>
+      <div class="framework-card">
+        <div class="label">Strumento diagnostico &middot; pilastro Multiplier</div>
+        <h3>Curva inferiore (AI-driven) vs curva superiore (umana)</h3>
+        <p><strong>Curva inferiore &middot; lavoro di esecuzione (AI).</strong> Configurazione engine, ingestione KB, run dei 25-50+ scenari, sensitivity analysis, drafting tecnico Findings Report (60-70% del primo draft), compilazione Decision Matrix. Volume incomprimibile per umano in 3-4 settimane, naturale per stack MiroFish + Claude.</p>
+        <p><strong>Curva superiore &middot; lavoro di giudizio (umano).</strong> Framing della mossa in Fase 1 (capire cosa il cliente ha gi&agrave; deciso e quale parametro lo preoccupa), identificazione del <em>delta dell'1%</em>, interpretazione finale dei findings, conduzione del workshop, scrittura del protocollo di firma, conversazione con il CEO sull'aggiustamento. Performance umana che la macchina non sostituisce.</p>
+      </div>
+
+      <p>La regola di pulizia: ogni attivit&agrave; dello Sprint viene classificata esplicitamente sulle due curve. La macchina fa il 40% del lavoro, l'umano il 60%. <strong>Il cliente non paga la macchina (commodity), paga il giudizio amplificato &mdash; soprattutto sul workshop finale.</strong></p>
+
+      <h2>Pillar II &middot; Intelligent Hill applicato al post-decisione</h2>
+      <div class="framework-card">
+        <div class="label">Principio operativo &middot; il delta 1% post-decisione</div>
+        <h3>"Qual &egrave; il parametro pi&ugrave; piccolo che, se sbagliato, fa morire la mossa all'esecuzione?"</h3>
+        <p>In ogni mossa gi&agrave; scelta esiste un <em>1% delta</em> che, se identificato in Fase 1, diventa il fuoco di stress-test delle Fasi 2-3. <strong>M&amp;A bolt-on</strong>: <em>"il direttore commerciale del target con i due key account &middot; resta o se ne va?"</em>. <strong>Lancio prodotto premium</strong>: <em>"il top 10% dei clienti accetta il +35% di pricing?"</em>. <strong>Ingresso mercato</strong>: <em>"il primo cliente entra in sei mesi o in due anni?"</em>. <strong>Riorganizzazione commerciale</strong>: <em>"quanti agenti restano alla settimana otto post-passaggio?"</em>.</p>
+        <p>In Fase 1 lo scoping dedica 60-90 minuti all'identificazione del delta dell'1% post-decisione. L'engine viene configurato per stressare prioritariamente quella domanda. Senza delta dell'1%, lo Sprint disperde 4 settimane e non rifinisce niente. Con il delta dell'1%, lo Sprint converge sul parametro che pesa.</p>
+      </div>
+
+      <h2>A.I.M. applicato al war gaming &middot; Act, Input, Mission</h2>
+      <p>A.I.M. &egrave; l'architettura proprietaria Humai Studio per il design degli agenti AI, sviluppata da Alessandro Iori. Per Prova Generale gli Act sono quattro &mdash; gli stessi di Decisione Strategica, ma tarati su <strong>mossa imminente</strong> (non decisione aperta).</p>
+
+      <div class="framework-card">
+        <div class="label">A &middot; Act</div>
+        <h3>Il ruolo recitato dall'agente</h3>
+        <p>L'agente non &egrave; uno strumento, &egrave; un attore con un ruolo. <em>"Sono il direttore commerciale del target M&amp;A, ho 16 anni di storia con i due key account, sto decidendo se restare dopo il closing o accettare l'offerta del competitor che mi sta corteggiando da mesi."</em> Quattro Act standard: Customer, Competitor, Regulator, Analyst. Eventuali sub-agenti custom (Family Agent, Counterparty Agent, sub-agente AI Act) +&euro;3-5k.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">I &middot; Input</div>
+        <h3>Il contesto fornito all'agente</h3>
+        <p>Ogni agente riceve il dossier della mossa gi&agrave; scelta dal cliente (anonimizzato dove serve), lo scenario specifico da stressare con orizzonte 30/60/90 giorni post-firma, vincoli e fatti pubblici noti, storia decisionale del cliente, KB leggera settoriale (40-100 documenti).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">M &middot; Mission</div>
+        <h3>La domanda specifica da risolvere</h3>
+        <p>Ogni agente non risponde <em>in generale</em>. Customer Agent: <em>"Nei primi 30 giorni dalla firma della mossa, come reagisci? Resti, vai via, negozi? Nei primi 60-90 giorni, cosa cambia?"</em>. Output strutturato in 4 sezioni: scenario response, quantitative impact, probability, key uncertainty.</p>
+      </div>
+
+      <h2>La regola del Findings Report</h2>
+      <p>Il Findings Report ha una struttura fissa che vale per tutti e tre i tier (variano numero di pagine e profondit&agrave; dei capitoli, non la struttura).</p>
+      <table>
+        <tr><th>Capitolo</th><th>Light 15 pp</th><th>Standard 20 pp</th><th>Deep 25 pp</th></tr>
+        <tr><td>00 &middot; Cover + executive summary</td><td>1 pp</td><td>1 pp</td><td>2 pp</td></tr>
+        <tr><td>01 &middot; Mossa stressata (Decision Statement)</td><td>1 pp</td><td>1 pp</td><td>1 pp</td></tr>
+        <tr><td>02 &middot; Metodologia (4 agenti, scenari, KB, sensitivity)</td><td>1 pp</td><td>2 pp</td><td>2 pp</td></tr>
+        <tr><td>03 &middot; Findings per scenario</td><td>6 pp</td><td>8 pp</td><td>10 pp</td></tr>
+        <tr><td>04 &middot; Sintesi cross-scenario</td><td>2 pp</td><td>3 pp</td><td>3 pp</td></tr>
+        <tr><td>05 &middot; Raccomandazione (conferma/smentita/aggiustamenti)</td><td>2 pp</td><td>2 pp</td><td>3 pp</td></tr>
+        <tr><td>06 &middot; Protocollo di firma (indicatori 30/60/90 gg)</td><td>1 pp</td><td>2 pp</td><td>3 pp</td></tr>
+        <tr><td>07 &middot; Allegato tecnico</td><td>1 pp</td><td>1 pp</td><td>1 pp</td></tr>
+      </table>
+      <p>Tono del Findings Report: italiano colto asciutto, neutro, tecnico ma leggibile. Si scrive come <em>memo a un peer</em>, non come pitch n&eacute; come deck.</p>
+
+      <h2>Il protocollo di firma &middot; la pagina che il CEO porta in tasca</h2>
+      <p>Il protocollo di firma chiude lo Sprint. &Egrave; una pagina del Findings Report che contiene: <strong>decisione finale</strong> (conferma/aggiustamenti/smentita), <strong>aggiustamenti specifici</strong> (2-5 modifiche concrete), <strong>indicatori di monitoraggio</strong> nei primi 30/60/90 giorni post-firma, <strong>kill milestone</strong> (condizioni in cui il CEO dovrebbe fermare la mossa anche se firmata), <strong>follow-up call</strong> a 30 giorni inclusa.</p>
+
+      <h2>Letture di riferimento</h2>
+      <ul>
+        <li><strong>Gary Klein &middot; <em>Pre-Mortem method</em> (2007)</strong>. Prima di firmare, immaginare che la mossa sia fallita e ricostruire perch&eacute;. Prova Generale &egrave; il Pre-Mortem amplificato: invece di chiedere al team di immaginare i fallimenti, simuliamo gli scenari con agenti che recitano il ruolo degli attori.</li>
+        <li><strong>Daniel Kahneman &middot; <em>Thinking Fast and Slow</em> (2011)</strong>. Il CEO che ha gi&agrave; scelto una mossa &egrave; statisticamente over-confident: la sopravvaluta del 15-30%. L'engine non condivide l'over-confidence, simula gli attori che non lo conoscono e non ne hanno bisogno.</li>
+        <li><strong>Stuart Russell &middot; <em>Human Compatible</em> (2019)</strong>. L'engine deve dichiarare la propria incertezza, non nasconderla. Ogni output di Prova Generale ha key uncertainty esplicita.</li>
+        <li><strong>Accoto / Chiriatti &middot; <em>L'Incoscienza Artificiale</em> (2017)</strong>. La decisione resta umana, o non c'&egrave;. La macchina ha fatto il rodaggio, l'uomo firma.</li>
+        <li><strong>Roberto Calasso &middot; <em>La Folie Baudelaire</em> (2008)</strong>. Il valore del consigliere che dice la cosa che il committente non vuole sentire. Lo Strategic Lead deve avere la postura del peer che dice <em>"non lo fare cos&igrave;"</em> senza paura di perdere il cliente.</li>
+        <li><strong>Andrea Denaro &middot; Multiplier Strategy&reg; (2024)</strong>. Manuale interno della famiglia. Two-Curve, Pillar II Intelligent Hill, A.I.M., D.R.A.G. Prova Generale &egrave; la seconda applicazione completa al pensiero strategico.</li>
+        <li><strong>Pratica italiana storica &middot; la <em>prova generale</em> del teatro d'opera</strong>. Scala, San Carlo, Fenice. Il rodaggio prima della scena &egrave; italiano nel mestiere, non americano.</li>
+      </ul>
+    </section>
+
+    <!-- 04 AGENTI -->
+    <section class="page" id="agenti">
+      <div class="page-num">04 · Metodo</div>
+      <h1>Protocollo dei <span class="accent">4 agenti</span></h1>
+      <p class="lead">Quattro voci che il CEO solitamente non interroga <em>insieme</em> nella stessa stanza. Customer, Competitor, Regulator, Analyst, configurati per la mossa imminente del cliente e tarati su contesto italiano.</p>
+
+      <p>La scelta di lavorare con esattamente quattro agenti standard &egrave; ereditata da Decisione Strategica e validata anche per Prova Generale. <strong>Quattro &egrave; il numero minimo per coprire le voci che pesano sulla decisione strategica di una PMI italiana</strong> &middot; <strong>quattro &egrave; il numero massimo per mantenere coerenza interpretativa in un workshop di 3-4h</strong> &middot; <strong>quattro &egrave; il numero che la pipeline Humai sa configurare in una settimana di setup</strong>.</p>
+
+      <div class="agent-card">
+        <div class="num">Agente 01 &middot; Customer</div>
+        <h3>Customer Agent <span class="italian">&middot; il cliente target che reagisce alla mossa</span></h3>
+        <div class="cat">Direttore acquisti GDO, primario ospedaliero, COO PMI manifattura Brianza/Veneto/Emilia, consumatore italiano per fascia. 1-2 persona per Light, 3-4 per Deep.</div>
+        <p><strong>Mission Prova Generale:</strong> <em>"Nei primi 30 giorni dalla firma, come reagisci? Cambi qualcosa? Resti fermo? Negozi? Nei primi 60-90 giorni, cosa cambia?"</em></p>
+        <p><strong>Output:</strong> profilo di accettazione/abbandono per scenario, sensitivity su pricing e service level, quantitative impact 30/60/90 giorni.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 02 &middot; Competitor</div>
+        <h3>Competitor Agent <span class="italian">&middot; la contromossa probabile</span></h3>
+        <div class="cat">2-3 competitor principali del cliente, modellati come attori razionali con incentivi noti. Libreria Humai contiene profili strutturati di 60-80 competitor PMI italiane.</div>
+        <p><strong>Mission Prova Generale:</strong> <em>"Vedi la mossa imminente del cliente. Nei primi 30 giorni, fai contromossa? Quale? Con che probabilit&agrave;? Quali condizioni attiverebbero scorched earth?"</em></p>
+        <p><strong>Output:</strong> matrice reazione competitor &times; scenario, con tempistiche e probabilit&agrave;.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 03 &middot; Regulator</div>
+        <h3>Regulator Agent <span class="italian">&middot; il perimetro normativo</span></h3>
+        <div class="cat">AIFA, IVASS, Banca d'Italia, AGCM, AGCOM, ARERA per Italia. EMA, ESMA, AI Act EU per dimensione europea. Per espansioni: BfArM, ANSM, FDA. Check rapido (0,5gg) per mosse non regolate, analisi completa (2gg) per mosse regolate.</div>
+        <p><strong>Mission Prova Generale:</strong> <em>"La mossa attiva uno screening regolatorio? In che tempi? Con che probabilit&agrave; di blocco? Esiste un precedente decisionale simile nei 24 mesi?"</em></p>
+        <p><strong>Output:</strong> livello di rischio (basso/medio/alto/blocco), tempi processo regolatorio, key uncertainty.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 04 &middot; Analyst</div>
+        <h3>Analyst Agent <span class="italian">&middot; la lettura del mercato finanziario</span></h3>
+        <div class="cat">Analista equity research Mediobanca/Equita/Banca Akros per mid-market italiano, oppure analista PE di fondo per portfolio company, oppure analista rating bancario. Particolarmente rilevante per cliente PE-backed o con soci esterni.</div>
+        <p><strong>Mission Prova Generale:</strong> <em>"Come legge il mercato la mossa? Premium o discount sulla valutazione? Esistono transazioni comparable degli ultimi 24 mesi?"</em></p>
+        <p><strong>Output:</strong> lettura qualitativa (premium/neutrale/discount), range valutazione attesa, key drivers di rerating.</p>
+      </div>
+
+      <h2>Configurazione dell'engine per tier</h2>
+      <table>
+        <tr><th>Dimensione</th><th>Light</th><th>Standard</th><th>Deep</th></tr>
+        <tr><td>Customer Agent &middot; persona simulate</td><td>1-2</td><td>2-3</td><td>3-4</td></tr>
+        <tr><td>Competitor Agent &middot; competitor simulati</td><td>1-2</td><td>2-3</td><td>3</td></tr>
+        <tr><td>Regulator Agent &middot; profondit&agrave;</td><td>check rapido 0,5gg</td><td>analisi completa 1-1,5gg</td><td>analisi + precedenti 2gg</td></tr>
+        <tr><td>Analyst Agent &middot; scenari valutativi</td><td>1 (base)</td><td>2 (base + sensitivity)</td><td>3 (base + 2 sensitivity)</td></tr>
+        <tr><td>Sensitivity sui driver</td><td>no</td><td>3 driver &times; &plusmn;10/20%</td><td>4-6 driver &times; &plusmn;10/20/30%</td></tr>
+        <tr><td>Scenari totali simulati</td><td>25-30</td><td>40-50</td><td>50+</td></tr>
+        <tr><td>KB documenti</td><td>40-60</td><td>70-100</td><td>80-120</td></tr>
+      </table>
+
+      <h2>Il principio del <em>no contagio degli agenti</em></h2>
+      <p>Regola operativa critica: i 4 agenti <strong>non si parlano tra loro durante la simulazione</strong>. Ognuno risponde indipendentemente alla mission specifica nel proprio scenario. Solo nell'output cleaning + workshop di interpretazione le 4 voci vengono messe in dialogo.</p>
+      <p>Se gli agenti si parlassero, il Customer reagirebbe a quello che fa il Competitor che reagisce a quello che fa il Regulator: la simulazione diventerebbe <em>consensus chaining</em>, perdendo le voci dissonanti che sono il valore del rodaggio. Il workshop di interpretazione &egrave; il momento in cui le 4 voci si incontrano nella stanza, non nel sistema. Il valore sta precisamente nel mettere il CEO + executive team davanti a quattro voci dissonanti.</p>
+
+      <h2>Tre deroghe possibili allo standard</h2>
+      <p><strong>Deroga 1 &middot; M&amp;A complessa multi-controparte (+&euro;5k)</strong>. Quinto agente custom Counterparty Agent per la seconda controparte (es. acquisizione con co-investor PE).</p>
+      <p><strong>Deroga 2 &middot; AI System come mossa centrale (+&euro;3k)</strong>. Il Regulator si sdoppia in <em>Regulator settoriale</em> + <em>Regulator AI Act</em>. Tempo Alessandro +1gg.</p>
+      <p><strong>Deroga 3 &middot; Famiglia imprenditoriale come voce (+&euro;3k)</strong>. Sub-agente Family Agent per family business con dinamiche familiari rilevanti (es. cambio modello che divide i fratelli).</p>
+
+      <h2>La taratura italiana del protocollo</h2>
+      <p><strong>Persona italiane</strong>. La libreria Humai contiene archetipi specifici del tessuto industriale italiano: CdA PMI famiglia 2a-3a generazione, AD ex-Capgemini di servizi B2B, primario ospedaliero, COO Brianza/Veneto/Emilia, direttore acquisti GDO, consumatore italiano per fascia. Non sono traduzioni di template US, sono costruzioni dal mestiere.</p>
+      <p><strong>Regolatori italiani + EU</strong>. Priorit&agrave; per regolatori italiani (AIFA, IVASS, Banca d'Italia, AGCM, AGCOM, ARERA) + EU rilevante (EMA, ESMA, AI Act, Commissione).</p>
+      <p><strong>Comparable italiani</strong>. L'Analyst Agent ha priorit&agrave; per transazioni comparable italiane M&amp;A mid-market 2024-2026 raccolti via Mergermarket + S&amp;P Capital IQ + comunicati stampa. Multipli di settore italiani distinti.</p>
+      <p>Questa taratura &egrave; patrimonio Humai ereditato da Decisione Strategica. Per un competitor estero ricostruirla richiederebbe 4-6 mesi e accesso a fonti italiane non sempre pubbliche.</p>
+    </section>
+
+    <!-- 05 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">05 · Esempi</div>
+      <h1>12 casi d'uso <span class="accent">documentati</span></h1>
+      <p class="lead">PMI italiane plausibili che Andrea o Diego potrebbero incontrare gi&agrave; nel prossimo trimestre. Pricing medio &euro;41k. Mix tier Y1 indicativo: 25% Light, 45% Standard, 30% Deep.</p>
+
+      <h2>Tabella di sintesi &middot; 12 casi (4 tipologie &times; 3 settori)</h2>
+      <table>
+        <tr><th>#</th><th>Settore</th><th>Tipologia</th><th>Mossa stressata</th><th>Tier</th><th>Prezzo</th></tr>
+        <tr><td>1</td><td>Scaleup SaaS B2B Milano 95 dip</td><td>Lancio prodotto</td><td>Nuovo modulo verticale notai +35% pricing</td><td>Standard</td><td>&euro;40k</td></tr>
+        <tr><td>2</td><td>D2C food Veneto 65 dip</td><td>Lancio prodotto</td><td>Linea premium su 4 GDO +40% pricing</td><td>Light</td><td>&euro;30k</td></tr>
+        <tr><td>3</td><td>PMI Pharma OTC Emilia 140 dip</td><td>Lancio prodotto</td><td>OTC dermatologico psoriasi +50% pricing</td><td><strong>Deep</strong></td><td>&euro;52k</td></tr>
+        <tr><td>4</td><td>Manifattura Brianza 180 dip</td><td>Ingresso mercato</td><td>Espansione DACH con partner locale</td><td>Standard</td><td>&euro;42k</td></tr>
+        <tr><td>5</td><td>Scaleup SaaS B2B Torino 75 dip</td><td>Ingresso mercato</td><td>Ingresso US East Coast</td><td><strong>Deep</strong></td><td>&euro;50k</td></tr>
+        <tr><td>6</td><td>Food&amp;Beverage Emilia 120 dip</td><td>Ingresso mercato</td><td>MENA tramite distributore</td><td>Light</td><td>&euro;32k</td></tr>
+        <tr><td>7</td><td>Manifattura mid Veneto 165 dip</td><td>M&amp;A piccolo</td><td>Bolt-on &euro;8M concorrente regionale</td><td><strong>Deep</strong></td><td>&euro;50k</td></tr>
+        <tr><td>8</td><td>Scaleup AI Milano 60 dip</td><td>M&amp;A piccolo</td><td>Acqui-hire team francese &euro;3M</td><td>Standard</td><td>&euro;38k</td></tr>
+        <tr><td>9</td><td>Servizi B2B Roma 110 dip</td><td>M&amp;A piccolo</td><td>Joint venture &euro;5M con partner spagnolo</td><td>Standard</td><td>&euro;42k</td></tr>
+        <tr><td>10</td><td>Asset manager Milano 55 dip</td><td>Riorganizzazione</td><td>Cambio modello commerciale agenti &rarr; diretta</td><td>Standard</td><td>&euro;40k</td></tr>
+        <tr><td>11</td><td>Manifattura family Lombardia 200 dip</td><td>Riorganizzazione</td><td>Scorporo business unit non-core</td><td><strong>Deep</strong></td><td>&euro;48k</td></tr>
+        <tr><td>12</td><td>Retail mid Toscana 145 dip</td><td>Riorganizzazione</td><td>Transizione hub-and-spoke sui negozi</td><td>Light</td><td>&euro;30k</td></tr>
+      </table>
+
+      <h2>I quattro trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; lancio prodotto in finalizzazione</strong> (35-40% deal Y1 attesi). <em>"Lanciamo a settembre, abbiamo gi&agrave; investito &euro;800k in R&amp;D, il go-to-market &egrave; scritto. Ma il direttore commerciale mi dice che il competitor X potrebbe reagire con uno sconto del 15%."</em> Il momento "abbiamo gi&agrave; deciso il go-to-market, voglio vedere se regge" &egrave; il pi&ugrave; ricorrente nel network Andrea + Diego.</p>
+      <p><strong>Trigger 2 &middot; ingresso mercato in valutazione</strong>. <em>"Apriamo la filiale DACH a Q1, partner identificato, budget di ingresso allocato. Sono pronto a firmare ma c'&egrave; un'unica cosa che mi tiene sveglio."</em> Caso pi&ugrave; tecnico (richiede Regulator Agent specifico per il paese target).</p>
+      <p><strong>Trigger 3 &middot; M&amp;A bolt-on in chiusura</strong>. <em>"Stiamo per chiudere un'acquisizione da otto milioni. La due diligence finanziaria &egrave; ok. Voglio vedere come si comporta la settimana uno dopo il closing. I tre key account del target restano? Il key man se ne va?"</em> Caso a maggior valore: deal value &euro;3-20M attiva delta dell'1% con probabilit&agrave; di pesare &euro;500k-&euro;2M.</p>
+      <p><strong>Trigger 4 &middot; riorganizzazione interna in finalizzazione</strong>. <em>"Cambiamo modello commerciale, abbiamo gi&agrave; parlato con i sindacati. Prima del kick-off voglio simulare i primi tre mesi: quanti agenti restano, quanti clienti perdiamo nel passaggio."</em> Caso pi&ugrave; variabile: va da Light (transizione retail hub-and-spoke) a Deep (scorporo business unit).</p>
+
+      <h2>Pattern emergenti dai 12 casi</h2>
+      <p><strong>Pattern 1 &middot; lancio prodotto &egrave; il caso a maggior volume.</strong> 3 casi su 12, ma in pipeline reale si stima il 35-40% dei deal Prova Generale Y1.</p>
+      <p><strong>Pattern 2 &middot; M&amp;A piccolo &egrave; il caso a maggior valore.</strong> Deep o Standard alto. ROI Prova Generale qui &egrave; 10-20x sul cost-of-failure.</p>
+      <p><strong>Pattern 3 &middot; ingresso mercato &egrave; il caso pi&ugrave; tecnico.</strong> Richiede Regulator Agent specifico per il paese target (FDA per US, Sharia compliance per MENA, GmbH-Recht per DACH). KB pi&ugrave; articolata. Pricing tipicamente Standard o Deep.</p>
+      <p><strong>Pattern 4 &middot; cross-sell verso Decisione Strategica probabile su Deep.</strong> I 4 casi Deep (3, 5, 7, 11) hanno &gt;40% probabilit&agrave; di conversion verso Decisione Strategica entro 12 mesi.</p>
+      <p><strong>Pattern 5 &middot; cross-sell verso Compagnia di Mestiere probabile su Standard.</strong> I casi Standard hanno 15-20% probabilit&agrave; di conversion verso retainer continuativo. Il CEO che ha mossa singola da rifinire spesso ha pipeline di decisioni successive che richiedono peer-to-peer continuativo.</p>
+
+      <h2>Caso esemplificativo &middot; Caso 7 &middot; M&amp;A bolt-on Veneto</h2>
+      <div class="framework-card">
+        <div class="label">Profilo cliente &middot; manifattura mid Veneto 165 dip &middot; packaging alimentare &euro;52M</div>
+        <h3>Mossa scelta: acquisizione concorrente regionale &euro;8M, closing 90 gg</h3>
+        <p><strong>Incertezza residua:</strong> <em>"Il direttore commerciale del target ha 16 anni di storia con i due key account. Se quel direttore se ne va nei primi 6 mesi, l'acquisizione mi crolla. Non c'&egrave; due diligence che me lo dica."</em></p>
+        <p><strong>Stress-test 4 agenti:</strong> Customer (2 voci sui key account del target + 1 voce sul direttore commerciale come key man), Competitor (2 competitor regionali italiani non acquirenti), Regulator (verifica AGCM antitrust sotto soglia + packaging UE 2025), Analyst (analista PE-backed simulato).</p>
+        <p><strong>Output:</strong> 55 scenari simulati, sensitivity su 5 driver. Esito: acquisizione confermata con <strong>5 aggiustamenti</strong> &mdash; pacchetto retention key man &euro;180k (signing &euro;60k + bonus performance &euro;120k a 24 mesi), ruolo dedicato Country Director Italia con escalation diretta al CEO, earn-out &euro;500k al venditore su retention key account a 18 mesi, accelerazione closing -30gg, budget marketing difensivo &euro;200k sui top 12 clienti. Cost-of-failure stimato pre-Sprint: 25-35% probabilit&agrave; di perdere &euro;2-3M. Cost dello Sprint: &euro;50k. ROI: 10-20x.</p>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>Revenue stimato 10 progetti Y1 &middot; &euro;380-450k (cap capacity).</strong> Pricing medio nominal weighted &euro;41k. Mix Y1 indicativo: 25% Light + 45% Standard + 30% Deep. Cap soft revenue da Prova Generale: &euro;400-500k Y1, da gestire in calendario condiviso con i 8-10 Decisione Strategica (saturazione combinata Andrea+Diego al 80-100%).</p>
+      </div>
+    </section>
+
+    <!-- 06 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">06 · Concorrenza</div>
+      <h1>6 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Prova Generale vive nel margine tra strategy consulting tradizionale e risk modelling tecnico. Sei cluster tracciati a giugno 2026 &mdash; alcuni concorrenti, alcuni partner, alcuni in zone diverse.</p>
+
+      <div class="comp-card aspirational">
+        <div class="num">Cluster 1 &middot; aspirational reference</div>
+        <h3><a href="https://www.mckinsey.com" target="_blank" rel="noopener" class="fonte-link">McKinsey</a> &middot; <a href="https://www.bcg.com" target="_blank" rel="noopener" class="fonte-link">BCG</a> &middot; <a href="https://www.bain.com" target="_blank" rel="noopener" class="fonte-link">Bain</a> &middot; war gaming practice</h3>
+        <p>McKinsey Strategy + QuantumBlack (~300 Milano). BCG X + Center for Wargaming (~250 Milano). Bain Vector + Strategic Wargaming (~180 Milano). Le tre firm coprono il segmento <em>aspirational</em>: wargaming come capitolo dentro progetto strategy pi&ugrave; ampi 4-12 settimane. Difficilmente vendono standalone sotto i &euro;150k. Scope ricorrenti: stress-test M&amp;A &gt;&euro;50M, scenari crisi corporate, stress-test ingresso paese strategico.</p>
+        <div class="pricing">Wargaming standalone 2-4 settimane &euro;150-400k &middot; Partner &euro;5-8k/gg &middot; Manager &euro;2,5-3,5k/gg</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CEO PMI top tier &euro;100-250M fatturato, CdA composto da advisor finanziari abituati MBB, M&amp;A &gt;&euro;20M dove serve copertura board del brand globale</div>
+          <div><b>Quando vinciamo</b>Budget &euro;25-55k sotto soglia MBB, finestra 3-4 settimane, AI integrata nello stress-test, sensibilit&agrave; PMI italiana, peer-to-peer con Andrea/Diego invece di Manager 30enne</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 2 &middot; molto bassa sovrapposizione</div>
+        <h3>Defense + security wargaming &middot; <a href="https://www.rand.org" target="_blank" rel="noopener" class="fonte-link">RAND</a> &middot; JHU APL &middot; <a href="https://www.boozallen.com" target="_blank" rel="noopener" class="fonte-link">Booz Allen</a> &middot; MITRE</h3>
+        <p>Wargaming a Pentagono, NATO, MoD UK. Raramente in Italia (eccezione Leonardo). Metodologia eccellente ma context-bound a settore militare/governance. JHU APL GenWar (Johns Hopkins, ricerca pubblica 2024, LLM-based scenario generation per defense). Booz Allen ha capability commerciale ma rara in Italia.</p>
+        <div class="pricing">Workshop wargaming 2-4 settimane $80-500k progetto enterprise</div>
+        <div class="meta-row">
+          <div><b>Non competiamo</b>Settore completamente diverso (defense vs business strategy PMI). Solo overlap teorico su metodologia wargaming.</div>
+          <div><b>Possibili partnership</b>Casi enterprise security (es. cliente Pharma stressa scenario di crisi reputazionale): possibile referral cross 1-2/anno.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 &middot; sovrapposizione diretta alta</div>
+        <h3>Scenario planning boutiques italiane &middot; DGM Consulting &middot; Yellow Tech &middot; <a href="https://www.ambrosetti.eu" target="_blank" rel="noopener" class="fonte-link">Ambrosetti</a> &middot; Methodos</h3>
+        <p>DGM Consulting (Roberto Daverio, ~40 persone, retail/consumer scenario planning). Yellow Tech (derivata ex-Capgemini Italy, AI-augmented strategy in costruzione). Ambrosetti (~250 persone, brand storico Forum Cernobbio, workshop facilitazione). Methodos (~120 persone, facilitazione + executive coaching). Cluster diretto-competitor: applicano metodologia Shell scenario planning (Pierre Wack) in Italia. <strong>Nessuna usa multi-agent simulation reale</strong>.</p>
+        <div class="pricing">Workshop facilitato 1-2 giornate &euro;10-30k &middot; Progetto scenario planning 4-8 settimane &euro;30-120k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CEO vuole brand Ambrosetti per status nel CdA, componente istituzionale, relazione di lunga data con il founder boutique, distretto industriale con presa storica</div>
+          <div><b>Quando vinciamo</b>CEO vuole simulation reale (25-50+ scenari) vs scenario tree a mano + workshop, output operativo (Findings Report + Decision Matrix Excel) vs solo conversazione, AI multi-agente vs facilitazione</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 &middot; sovrapposizione media</div>
+        <h3>Big4 risk + simulation &middot; <a href="https://www.deloitte.com" target="_blank" rel="noopener" class="fonte-link">Deloitte AI Institute</a> &middot; <a href="https://www.pwc.com" target="_blank" rel="noopener" class="fonte-link">PwC Risk</a> &middot; <a href="https://www.ey.com" target="_blank" rel="noopener" class="fonte-link">EY Risk Modelling</a> &middot; KPMG Strategy</h3>
+        <p>Quattro divisioni risk + strategy Big4. Stanno costruendo offerte AI-powered (Deloitte AI Institute, PwC Risk Analytics, EY Risk Modelling, KPMG Strategy) ma con processi enterprise: 8-16 settimane di setup, governance interna pesante, team da 5-7 persone, audience corporate. Vincoli regolatori audit-independence. AI Institute &egrave; frame marketing pi&ugrave; che engine operativo nel singolo progetto.</p>
+        <div class="pricing">Stress-test scenari 6-10 settimane &euro;50-150k &middot; Partner &euro;3,5-5,5k/gg &middot; Manager &euro;1,8-2,8k/gg</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente con Big4 audit/tax esistente che vuole un fornitore solo, forte componente regolatoria/ESG cross-functional, CFO finance-driven che cerca rassicurazione</div>
+          <div><b>Quando vinciamo</b>Esperienza Big4 deludente (Manager junior, processo over-engineering), budget &euro;25-55k sotto soglia Big4 &euro;80k+, finestra 3-4 settimane vs 8-16 settimane, peer-to-peer Andrea/Diego</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 5 &middot; sovrapposizione alta</div>
+        <h3>Freelance ex-MBB senior &middot; ex-Partner indipendenti</h3>
+        <p>Singolo ex-Partner italiano 50-65 anni, ex-McKinsey/BCG/Bain/Roland Berger usciti per fondare studio personale o operare come consulente standalone. Network personale come sales engine. Discrezione assoluta. Bandwidth limitato (3-4 mandati paralleli), no tooling AI, no metodo formalizzato, scenario tree a mano in 20 slide.</p>
+        <div class="pricing">Day rate &euro;1.500-3.000/gg &middot; Progetto stress-test 4-8 settimane &euro;25-80k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CEO con relazione personale ventennale con ex-Partner specifico, decisione verticale dove ex-Partner ha track record (es. ex-McKinsey lusso + cliente lusso), vuole una persona non team</div>
+          <div><b>Quando vinciamo</b>Ex-Partner si &egrave; rivelato limitato (no quantitative depth, no tooling), decisione richiede simulation multi-agente esplicita, team strutturato vs single point of failure, framework codificato</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 6 &middot; sovrapposizione media</div>
+        <h3>AI startup simulation &middot; Strategy Bridge AI &middot; Ceriox &middot; Wisdom AI &middot; <a href="https://www.improbable.io" target="_blank" rel="noopener" class="fonte-link">Improbable Corporate</a></h3>
+        <p>Scaleup US/UK che vendono platform SaaS simulation per corporate strategy. Strategy Bridge AI (US, 2023, multi-agent platform). Ceriox (UK, 2024, scenario simulation enterprise). Wisdom AI (US, 2024, AI-augmented strategy planning). Improbable Corporate (UK, Morpheus engine multi-agent). Tooling tecnico avanzato ma poco peer-to-peer italiano. Wisdom AI atteso aprire Milano Q4 2026.</p>
+        <div class="pricing">Progetto $80-300k + SaaS license $30-200k/anno</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente scaleup tech con team data science interno che vuole solo tooling, audience corporate enterprise, budget &gt;&euro;100k disponibile</div>
+          <div><b>Quando vinciamo</b>PMI italiana 50-250 dip senza team data science, peer-to-peer italiano + framework Multiplier vs tooling US/UK, pricing 15-35% del loro, interpretazione strategica in italiano</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Il vero competitor non &egrave; MBB n&eacute; Big4 (enterprise). &Egrave; il cluster 3 (boutique italiane senza simulation) e il cluster 5 (freelance ex-MBB). Per quel segmento il nostro vantaggio &egrave; AI multi-agent + framework Multiplier codificato + team strutturato. Per i cluster 2 e 6 il posizionamento &egrave; <em>partnership opportunistica</em>. <strong>Lo spazio di mercato unico difendibile &egrave; AI-augmented + framework codificato + peer-to-peer ex-Capgemini VP + pricing PMI-compatible + scope ristretto pre-firma</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 07 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">07 · Concorrenza</div>
+      <h1>5 SW play &middot; <span class="accent">competitor + core engine</span></h1>
+      <p class="lead">Quattro famiglie di software che potrebbero sostituirci. Pi&ugrave; il quinto, che non &egrave; competitor ma &egrave; il <strong>core engine</strong> della nostra architettura simulation: MiroFish, ereditato da Decisione Strategica con adattamenti per Prova Generale.</p>
+
+      <div class="sw-section">
+        <h3>1 &middot; Simulation platforms (alternative tecniche per cliente con team data science)</h3>
+        <div class="player">
+          <h4><a href="https://www.anylogic.com" target="_blank" rel="noopener" class="fonte-link">AnyLogic</a></h4>
+          <p>Russia/USA, fondata 2000. Simulation modeling platform multi-method: discrete event, agent-based, system dynamics. Target ingegneri, ricerca, supply chain. Tooling potente ma richiede team data science 3-5 persone interno.</p>
+          <span class="price">$5-50k/anno per licenza &middot; self-service + training 2-3 settimane</span>
+        </div>
+        <div class="player">
+          <h4>PowerSim &middot; <a href="https://www.improbable.io" target="_blank" rel="noopener" class="fonte-link">Improbable</a></h4>
+          <p>PowerSim Norvegia, system dynamics modeling. Improbable UK 2012, Morpheus engine multi-agent distribuita, forte presenza in military wargaming + virtual worlds. Improbable Corporate Y2 atteso espandere mercato italiano.</p>
+          <span class="price">PowerSim $3-15k/licenza &middot; Improbable custom $50-500k/progetto enterprise</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> ha team data science 3-5 persone interno + 3-6 mesi + &euro;100k+ totale, use case ricorrente (annual scenario planning energia), vuole capability permanente.<br><strong>Quando viene da noi:</strong> no team data science (PMI 50-250 dip raramente ce l'ha), mossa una-tantum, vuole simulazione + interpretazione strategica, tempistica 3-4 settimane.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 &middot; Decision Intelligence Platforms (decisioni ricorrenti, non one-off)</h3>
+        <div class="player">
+          <h4><a href="https://www.tableau.com/products/pulse" target="_blank" rel="noopener" class="fonte-link">Tableau Pulse</a> &middot; <a href="https://www.coupa.com" target="_blank" rel="noopener" class="fonte-link">Coupa Decision Intelligence</a></h4>
+          <p>Salesforce Tableau Pulse: natural language analytics su dashboard, target enterprise. Coupa: decision intelligence per spend management + supply chain, target CPO/CFO enterprise.</p>
+          <span class="price">Tableau Pulse $15/user/mese + Tableau license &middot; Coupa $50-300k/anno enterprise</span>
+        </div>
+        <div class="player">
+          <h4>IBM watsonx Decision Intelligence &middot; Quantellia World Modeler&trade; &middot; Aera Technology</h4>
+          <p>Quantellia: Decision Engineering platform, niche enterprise risk & strategy. Aera Technology: Cognitive Operations / Decision Cloud, enterprise dominante retail/CPG.</p>
+          <span class="price">$50-200k/anno custom &middot; Aera $200-800k/anno</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Posizionamento:</strong> non sono competitor diretti (target overlap quasi zero). <em>"Decision intelligence platform = software per decisioni ricorrenti. Prova Generale = rodaggio computazionale per mossa una-tantum pre-firma"</em>.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 &middot; AI Strategic Chatbots (strumento, non processo)</h3>
+        <div class="player">
+          <h4><a href="https://openai.com/chatgpt/enterprise" target="_blank" rel="noopener" class="fonte-link">ChatGPT Enterprise</a> &middot; <a href="https://www.anthropic.com/claude/enterprise" target="_blank" rel="noopener" class="fonte-link">Claude Enterprise</a></h4>
+          <p>OpenAI GPT-5 + Custom GPTs. Anthropic Claude Opus 4 + Sonnet 4.5, Projects, Artifacts. Forte adozione Italia 2025-2026 per workflow analitici.</p>
+          <span class="price">ChatGPT Enterprise $60/user/mese &middot; Claude Enterprise $40-60/user/mese</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://www.microsoft.com/en-us/microsoft-copilot/business" target="_blank" rel="noopener" class="fonte-link">Microsoft Copilot for Strategy</a> &middot; Gemini Enterprise</h4>
+          <p>Microsoft 365 Copilot integrato in Excel, PowerPoint, Word. Forte penetrazione enterprise. Gemini Enterprise: Gemini 2.5+ in Workspace.</p>
+          <span class="price">Microsoft Copilot $30/user/mese &middot; Gemini $30/user/mese</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Cosa NON pu&ograve; fare un chatbot generalist su rodaggio pre-firma:</strong> simulare un Customer Agent con persona persistente sui primi 90 giorni post-firma con sensitivity su 4 driver, generare output strutturato in 30-50 scenari coerenti con Decision Matrix, simulazione orchestrata Customer+Competitor+Regulator+Analyst, interpretazione peer-to-peer italiana, output board-leggibile, workshop di stress-test live.<br><strong>Posizionamento:</strong> <em>"Claude Enterprise &egrave; eccellente per ragionare a turni singoli. Per simulare come reagisce il cliente target con persona persistente sui primi 90 giorni, serve un altro mestiere"</em>.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>4 &middot; Scenario Planning Tools (facilitazione, non simulation computazionale)</h3>
+        <div class="player">
+          <h4>Shaping Tomorrow &middot; Bridge of Light &middot; Future Today Institute methodology</h4>
+          <p>Tool di scenario planning long-horizon ispirati alla Shell methodology (Pierre Wack). Shaping Tomorrow: piattaforma collaborative scenario planning UK. Bridge of Light: futurist methodology US. Future Today Institute: ricerca tendenze + methodology Amy Webb.</p>
+          <span class="price">$1-15k/anno licenza tool + $20-80k workshop consultant</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Posizionamento:</strong> scope completamente diverso. Loro fanno scenario planning long-horizon (5-10 anni, esplorazione futuri possibili). Noi facciamo stress-test short-horizon (30/60/90 giorni post-firma, simulazione attori). <em>"Scenario planning = esplorazione del futuro. Prova Generale = rodaggio della mossa imminente"</em>.</p>
+      </div>
+
+      <div class="sw-section" style="border-left: 4px solid var(--terracotta); padding-left: 18px;">
+        <h3>5 &middot; Core engine open source &middot; <span style="color: var(--terracotta);">il nostro stack</span></h3>
+        <p style="font-size: 14px; margin-bottom: 14px; color: #555;"><em>Non &egrave; competitor: &egrave; il core engine del simulation layer Humai. Ereditato 1:1 da Decisione Strategica con cinque adattamenti specifici per Prova Generale.</em></p>
+        <div class="player">
+          <h4><a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noopener" class="fonte-link">MiroFish</a> &middot; powered by <a href="https://github.com/camel-ai/oasis" target="_blank" rel="noopener" class="fonte-link">OASIS (CAMEL-AI)</a></h4>
+          <p>Swarm intelligence engine open source AGPL-3.0. 60.9k stars / 9.5k fork / 260 commit. Backed da <strong>Shanda Group</strong> (gigante cinese gaming/internet). Workflow: estrazione seed cliente &rarr; GraphRAG + persona generation &rarr; simulazione multi-agente &rarr; ReportAgent. Stack: Python backend (uv) + Vue frontend + Claude API + Pinecone + Zep Cloud.</p>
+          <span class="price">Software gratuito (AGPL-3.0) &middot; LLM API costs &euro;1.200-4.000 per Sprint secondo tier</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Cinque adattamenti per Prova Generale</strong>: <strong>(1)</strong> KB pi&ugrave; leggera 40-100 documenti vs 200-500 di Decisione Strategica; <strong>(2)</strong> numero scenari ridotto 25-50+ vs 80-150 Premium; <strong>(3)</strong> sensitivity pi&ugrave; focalizzata 3-6 driver vs 5-8; <strong>(4)</strong> no Limited License residuale 12-18 mesi, solo add-on opzionale 60 giorni dashboard read-only; <strong>(5)</strong> workshop interpretation con stress-test live (engine preparato per rilanciare scenari extra durante l'incontro in 30-60 min).</p>
+        <p style="font-size: 13.5px; margin-top: 8px;"><strong>Costo stack per Sprint:</strong> Light &euro;2.000 (Claude API 1,2k + Pinecone 300 + hosting 400 + Zep 100). Standard &euro;3.900. Deep &euro;6.000. Confronto Decisione Strategica Premium &euro;25k: Prova Generale Deep &egrave; <strong>24%</strong> del costo infra Premium, coerente con scenari ridotti + KB leggera + no engine ongoing.</p>
+        <p style="font-size: 13.5px; margin-top: 8px;"><strong>Vincolo legale AGPL-3.0:</strong> modalit&agrave; unica scelta per Prova Generale &egrave; <em>engine ospitato Humai con cliente che riceve solo deliverable consumer (Findings Report PDF + Decision Matrix Excel + dashboard read-only)</em>. No deploy on-premise cliente. No licenza commerciale. Add-on engine residuale 60 giorni resta dentro la stessa modalit&agrave; (servizio limitato, non distribuzione). Vincoli AGPL <strong>pi&ugrave; semplici da gestire</strong> rispetto a Decisione Strategica Premium grazie all'assenza di Limited License residuale.</p>
+      </div>
+    </section>
+
+    <!-- 08 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">08 · Posizionamento</div>
+      <h1>UVP e <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">L'unico prodotto italiano che combina simulation multi-agente AI-augmented + peer-to-peer di un partner di livello senior + scope ristretto pre-firma + prezzo proporzionato alla finestra. Sotto questa configurazione non c'&egrave; prodotto italiano analogo a giugno 2026.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition &middot; Prova Generale &middot; v1.0</div>
+
+        <div class="uvp-block">
+          <span class="label">UVP completa <span class="sub">&middot; il manifesto</span></span>
+          <p class="promessa accent">"Il rodaggio computazionale italiano della mossa prima della firma. Tre-quattro settimane, peer-to-peer Andrea/Diego, simulation multi-agente con persona italiane, &euro;25-55k."</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Per chi</span>
+          <p>PMI italiane 50-250 dipendenti, fatturato &euro;15-100M. CEO o Strategy Director al timone, board attivo, executive team 4-6 persone. Settori: manifatturiero mid (Brianza, Veneto, Emilia), food &amp; beverage industriale, Pharma e Medical Device boutique, scaleup SaaS B2B post-Series A, retail mid italiano, servizi B2B premium. Decisione gi&agrave; scelta, consequence &euro;300k-5M, finestra di firma 4-8 settimane. Caratteristica chiave del decisore: <strong>decisionista</strong> &mdash; sa gi&agrave; cosa vuole fare ma vuole vederla all'opera prima.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Come lo proponiamo</span>
+          <p>Tre tier trasparenti &mdash; <strong>Light &euro;25-35k &middot; Standard &euro;35-45k &middot; Deep &euro;45-55k</strong>. Tre-quattro settimane. Andrea Denaro o Diego Chiavarelli come Strategic Lead unico (30-40% del tempo, concentrato sul workshop finale). MiroFish core + layer Humai. Sequenza entry product low-firma (50-60% Y1), cross-sell post-Decisione Strategica (20-25%), cross-sell post-Officina/Conformit&agrave; (15-20%), standalone network founders (10-15%).</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">UVP in una riga &middot; per metadati e payoff</span>
+          <p class="promessa">"Tre settimane per provare la decisione prima di firmarla. Il rodaggio della mossa prima della scena."</p>
+        </div>
+      </div>
+
+      <h2>I cinque differenziatori chiave</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">1</div>
+          <div>
+            <h4>Pulizia di scope rispetto a tutte le alternative</h4>
+            <p>Prova Generale fa una cosa sola: stressa una mossa gi&agrave; scelta pre-firma. Non fa strategia da capo (Decisione Strategica), non fa execution (Officina AI), non fa advisory continuativo (Compagnia di Mestiere), non fa workshop di facilitazione (boutique tradizionale), non fa decision intelligence ricorrente (Tableau/Coupa), non fa wargaming defense (Booz Allen), non fa scenario planning long-horizon (IFTF). Il cliente capisce subito cosa compra. Il deal si chiude in 2-3 settimane invece di 6.</p>
+            <span class="sales-line">"Tre-quattro settimane di rodaggio della mossa gi&agrave; scelta. Tutto qui. Non rifacciamo la decisione, la rifiniamo."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">2</div>
+          <div>
+            <h4>Multi-agent simulation con persona italiane</h4>
+            <p>MiroFish core + layer Humai. Quattro agenti con persona configurate per il contesto italiano: Customer (direttore acquisti GDO, primario ospedaliero, COO Brianza/Veneto/Emilia), Competitor (PMI italiana comparable da bilanci AIDA + intelligence Andrea/Diego), Regulator (AIFA, IVASS, Banca d'Italia, AGCM, AGCOM, ARERA, AI Act), Analyst (equity research Mediobanca/Equita o investor PE italiano). Le persona non sono traduzioni di template US, sono costruzioni dal mestiere.</p>
+            <span class="sales-line">"Il delta vs ChatGPT Enterprise e vs AnyLogic generica &egrave; netto. Quattro voci italiane che il CEO solitamente non interroga insieme nella stessa stanza."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">3</div>
+          <div>
+            <h4>Peer-to-peer puntuale ma concentrato</h4>
+            <p>Strategic Lead presente al 30-40% (vs 50-60% di Decisione Strategica), ma con presenza chiara nei momenti chiave: scoping iniziale 3h, supervisione interpretativa Fase 2 (4-8h spalmate), workshop finale 3-4h, eventuale workshop CdA add-on 2h. Andrea o Diego in persona &mdash; ex-VP Capgemini Italy, 22-25 anni di mestiere, brand riconoscibile nel circuito C-level italiano. Non Manager 30enne di Big4, non consulente AI startup US.</p>
+            <span class="sales-line">"Il workshop finale di 4 ore con Andrea o Diego al tavolo &egrave; il momento che il CEO ricorda e racconta ai colleghi. Il peer-to-peer puntuale giustifica il pricing &euro;40-50k per Standard/Deep."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">4</div>
+          <div>
+            <h4>Framework Multiplier Strategy&reg; applicato</h4>
+            <p>Seconda applicazione completa del framework Multiplier dopo Decisione Strategica. Two-Curve Analysis, Pillar II Intelligent Hill, A.I.M. (Act, Input, Mission), D.R.A.G. Engine: tutti e quattro i pilastri operativi in Prova Generale, applicati allo stress-test pre-firma. Multiplier Strategy&reg; <strong>non esiste in inglese</strong>: opera intellettuale italiana firmata, in pubblicazione. Non importabile dai competitor anglofoni. Non codificato dalle boutique italiane.</p>
+            <span class="sales-line">"Il CEO che chiede 'qual &egrave; la vostra metodologia?' riceve una risposta nominale (Multiplier + 4 agenti A.I.M.) che il competitor non pu&ograve; copiare in fase di pitch."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">5</div>
+          <div>
+            <h4>Brand italiano-culturale &middot; Olivetti + teatro d'opera</h4>
+            <p>Il brand Humai Studio &egrave; italiano-culturale contemporaneo, eredit&agrave; Olivetti come "cultura della persona nel tempo dell'AI". Nome del prodotto <strong>Prova Generale</strong> che richiama la pratica italiana del teatro d'opera (Scala, San Carlo, Fenice): la prova generale prima della prima rappresentazione &egrave; invenzione italiana del Settecento. Per il CEO PMI italiano questo &egrave; leggibile e accessibile. Il <em>wargaming</em> americano &egrave; straniero, il <em>risk modelling</em> Big4 &egrave; enterprise-sterile, la <em>boutique italiana</em> &egrave; senza tooling. Prova Generale &egrave; di casa.</p>
+            <span class="sales-line">"Il CEO racconta ai colleghi 'l'abbiamo provata prima di firmare', non 'abbiamo fatto un wargame'. La metafora italiana &egrave; memorabile + condivisibile + brandable."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Matrice differenziatori vs competitor</h2>
+      <table>
+        <tr><th>Differenziatore</th><th>Humai</th><th>MBB</th><th>Big4 Risk</th><th>Boutique IT</th><th>Freelance</th><th>AI Startup</th></tr>
+        <tr><td>Peer-to-peer reale fino al workshop</td><td class="hi"><strong>S&igrave;</strong></td><td>Nominale</td><td>No</td><td>S&igrave;</td><td>S&igrave;</td><td>No</td></tr>
+        <tr><td>Multi-agent AI simulation con persona italiane</td><td class="hi"><strong>S&igrave;</strong></td><td>Capability separata</td><td>Marketing</td><td>No</td><td>No</td><td>Generic US/UK</td></tr>
+        <tr><td>Framework proprietario italiano</td><td class="hi"><strong>Multiplier&reg;</strong></td><td>Anglosassone</td><td>Anglosassone</td><td>Parziale</td><td>No</td><td>No</td></tr>
+        <tr><td>Pricing PMI 50-250 dip &middot; mossa pre-firma</td><td class="hi"><strong>&euro;25-55k</strong></td><td>&euro;150-400k</td><td>&euro;50-150k</td><td>&euro;30-120k</td><td>&euro;25-80k</td><td>$80-300k</td></tr>
+        <tr><td>Scope ristretto 3-4 settimane</td><td class="hi"><strong>S&igrave;</strong></td><td>6-12 sett</td><td>8-16 sett</td><td>4-8 sett</td><td>4-8 sett</td><td>variable</td></tr>
+        <tr><td><strong>Score totale</strong></td><td class="hi"><strong>5/5</strong></td><td>1/5</td><td>0/5</td><td>1,5/5</td><td>1,5/5</td><td>1/5</td></tr>
+      </table>
+    </section>
+
+    <!-- 09 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">09 · Posizionamento</div>
+      <h1>Pricing &middot; <span class="accent">3 strati</span></h1>
+      <p class="lead">Tre strati di razionale per giustificare ogni euro. Cost-of-delivery, valore per il cliente, benchmark del mercato. Pi&ugrave; uno strato 4 di pricing pressure futuro 2026-2028.</p>
+
+      <h2>Sintesi pricing pubblico Prova Generale</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Scenari</th><th>Output extra</th></tr>
+        <tr><td><strong>Light</strong></td><td><strong>&euro;25-35k</strong></td><td>3 settimane</td><td>25-30 &middot; 1 mossa</td><td>Findings 15 pp + workshop 3h</td></tr>
+        <tr class="hi"><td><strong>Standard</strong></td><td><strong>&euro;35-45k</strong></td><td>4 settimane</td><td>40-50 &middot; 1 + 2 varianti</td><td>Findings 20 pp + Decision Matrix + workshop 4h</td></tr>
+        <tr><td><strong>Deep</strong></td><td><strong>&euro;45-55k</strong></td><td>4 settimane</td><td>50+ &middot; 1 + 3 + sensitivity</td><td>Findings 25 pp + scenario tree probabilistico</td></tr>
+        <tr><td>Workshop CdA add-on (solo Deep)</td><td>+&euro;8k</td><td>2h on-site</td><td>&mdash;</td><td>Andrea/Diego presentano findings al board</td></tr>
+        <tr><td>Engine residuale 60 giorni (Standard/Deep)</td><td>+&euro;5k</td><td>60 giorni</td><td>5-10 re-run</td><td>Dashboard read-only post-Sprint</td></tr>
+        <tr><td>Follow-up a 30 giorni (tutti i tier)</td><td>+&euro;2k</td><td>1h call</td><td>&mdash;</td><td>Strategic Lead verifica esito mossa</td></tr>
+      </table>
+
+      <div class="pricing-tier strato1">
+        <div class="label">Strato 1 &middot; Cost-of-delivery (la verit&agrave; interna)</div>
+        <h3>Y1 margini 0-27% &middot; Y2-Y3 margine 25-45%</h3>
+        <p><strong>Light &euro;25-35k &middot; 3 settimane.</strong> Andrea/Diego 5 gg-uomo &times; &euro;1.200 = &euro;6.000 + Senior consultant 13 gg &times; &euro;600 = &euro;7.800 + Alessandro 7 gg &times; &euro;1.000 = &euro;7.000 + LLM API + Pinecone + hosting + Zep &euro;2.000 + materiali &euro;1.500 + coordinamento &euro;1.200. <strong>Costo diretto ~&euro;25.500 &middot; margine Y1 15-27%</strong>. Y2-Y3 a regime con setup standardizzato: costi scendono a &euro;18-22k &rarr; margine 35-45%.</p>
+        <p><strong>Standard &euro;35-45k &middot; 4 settimane.</strong> Costo diretto ~&euro;40.500 &middot; margine Y1 0-11% (acquisition investment). Y2-Y3 a regime: &euro;30-32k costo &rarr; margine 25-35%.</p>
+        <p><strong>Deep &euro;45-55k &middot; 4 settimane.</strong> Costo diretto ~&euro;48.700 &middot; margine Y1 3-11%. Y2-Y3 a regime: &euro;36-40k costo &rarr; margine 28-35%. <strong>Strategia Y1: Light sostiene il margine, Standard/Deep sono acquisition investment per costruire portfolio + brand</strong>.</p>
+      </div>
+
+      <div class="pricing-tier strato2">
+        <div class="label">Strato 2 &middot; Value-based (la verit&agrave; del cliente)</div>
+        <h3>Sprint si paga 3-20x sul cost-of-failure atteso</h3>
+        <p>Il pricing &egrave; giustificabile in rapporto al <strong>cost-of-failure della mossa gi&agrave; scelta</strong>. Se la mossa fallisce all'esecuzione per un parametro che Prova Generale avrebbe fatto emergere, il danno &egrave; 15-40% del valore della mossa.</p>
+        <p><strong>Lancio prodotto B2B saaS &middot; &euro;350k investment + &euro;4M ARR target.</strong> Sprint Standard &euro;40k = 1% del fatturato target. Cost-of-failure (lancio sotto-conversion): 30-50% probabilit&agrave; &times; &euro;1,2M perdita stimata = &euro;360-600k atteso. <strong>ROI: 9-15x</strong>.</p>
+        <p><strong>M&amp;A bolt-on &middot; &euro;8M deal value.</strong> Sprint Deep &euro;50k = 0,6% del deal value. Cost-of-failure (key man esce, key account perso): 25-35% probabilit&agrave; &times; &euro;2-3M perdita stimata. <strong>ROI: 10-20x</strong>.</p>
+        <p><strong>Espansione DACH &middot; &euro;1,1M ingresso + &euro;4M revenue Y1.</strong> Sprint Standard &euro;42k. Cost-of-failure (partner sotto-performa): 40% probabilit&agrave; &times; &euro;800k perdita = &euro;320k atteso. <strong>ROI: 8x</strong>.</p>
+        <p><strong>Lancio OTC Pharma &middot; &euro;1,8M investment + &euro;15M revenue Y3.</strong> Sprint Deep &euro;52k = 0,35% del revenue target. Cost-of-failure (pricing premium non regge): 30-45% &times; &euro;1-2M = &euro;300-900k. <strong>ROI: 6-17x</strong>.</p>
+        <p style="font-style: italic; color: #555;">"La mossa che hai gi&agrave; scelto ha un cost-of-failure stimato del 15-40% del valore. Prova Generale costa l'1-3% del valore. Se la simulazione conferma la mossa, hai dormito meglio per &euro;40k. Se ti fa aggiustare, hai recuperato &euro;200-700k che avresti perso."</p>
+      </div>
+
+      <div class="pricing-tier strato3">
+        <div class="label">Strato 3 &middot; Benchmark competitor (la verit&agrave; del mercato)</div>
+        <h3>Range Italia 2026 per "stress-test pre-decisione boutique"</h3>
+        <table>
+          <tr><th>Competitor</th><th>Pricing tipico</th><th>Posizionamento Humai</th></tr>
+          <tr><td><strong>MBB war gaming</strong> (McKinsey, BCG, Bain) Italia</td><td>&euro;150-400k per 4-8 settimane</td><td><strong>15-30%</strong> del prezzo, in 3-4 sett</td></tr>
+          <tr><td><strong>Big4 risk + simulation</strong> (Deloitte AI Institute, PwC, EY, KPMG)</td><td>&euro;50-150k per 8-16 settimane</td><td><strong>35-50%</strong> del prezzo, in 3-4 sett</td></tr>
+          <tr><td><strong>Scenario planning boutique italiane</strong> (DGM, Yellow Tech, Ambrosetti, Methodos)</td><td>&euro;30-120k workshop 4-8 sett</td><td>Range sovrapposto, vinciamo su AI multi-agente</td></tr>
+          <tr><td><strong>Freelance ex-MBB senior</strong></td><td>&euro;25-80k progetto &middot; &euro;1,5-3k/gg</td><td>Range comparable, vinciamo su tooling + team</td></tr>
+          <tr><td><strong>AI startup simulation</strong> (Strategy Bridge AI, Wisdom AI, Improbable)</td><td>$80-300k progetto + SaaS</td><td><strong>15-35%</strong> del prezzo, italiani peer-to-peer</td></tr>
+          <tr><td><strong>Wargaming US consultant ex-MBB freelance</strong></td><td>$50-200k workshop 2-4 sett</td><td><strong>25-40%</strong> del prezzo, in italiano</td></tr>
+          <tr><td><strong>AI chatbots strategic</strong> (ChatGPT, Claude Enterprise)</td><td>&euro;30-60/user/mese</td><td>Strumento, non processo decisionale</td></tr>
+          <tr><td><strong>Decision intelligence platforms</strong></td><td>$30k-1M/anno SaaS</td><td>Decisioni ricorrenti &middot; non competitor</td></tr>
+          <tr><td><strong>Simulation platforms</strong> (AnyLogic, Improbable)</td><td>$5-500k tool + consultant</td><td>Capability vs servizio &middot; non competitor</td></tr>
+          <tr class="hi"><td><strong>Humai Prova Generale</strong></td><td><strong>&euro;25-55k</strong> tutto incluso</td><td><strong>Slot di mercato unico</strong></td></tr>
+        </table>
+        <p style="margin-top: 14px;">Posizionamento esplicito: <strong>"il rodaggio computazionale italiano della mossa pre-firma, al prezzo di una boutique italiana ma con tooling che le boutique italiane non hanno"</strong>. Sotto MBB + AI startup, sotto Big4, in range con scenario planning boutique e freelance ex-MBB (differenziazione su AI + team), sopra workshop facilitato puro.</p>
+      </div>
+
+      <div class="pricing-tier strato4">
+        <div class="label">Strato 4 &middot; Pricing pressure futuro (la verit&agrave; del tempo)</div>
+        <h3>2026-2028 &middot; finestra commerciale + evoluzione</h3>
+        <p><strong>2026 &middot; Panic Window AI</strong>. CEO PMI cercano chi sa portare AI in decisione operativa pre-firma. Pochi player italiani strutturati su segmento Prova-Generale-like &rarr; pricing regge. Premium si paga su brand Humai emergente + framework Multiplier codificato. <strong>Pricing potere alto su Standard/Deep, medio su Light</strong>. Discount max -15% su referral, mai sotto cost-of-delivery.</p>
+        <p><strong>2027 &middot; Mid-cycle</strong>. Big4 Italia (Deloitte AI Institute) potrebbero lanciare offerta sotto i &euro;60k. Wisdom AI apre Milano Q4 2026. Nascono 2-3 boutique italiane AI-augmented simili. Cliente diventa pi&ugrave; sofisticato, chiede comparazione. <strong>Pricing Light subir&agrave; pressione</strong> (sceso a &euro;22-25k?); Standard e Deep reggono.</p>
+        <p><strong>2028 &middot; Late-cycle</strong>. Stress-test commodity emerging su tier Light. Standard/Deep concentrati su mosse complesse + framework Multiplier riconosciuto. Mercato a due velocit&agrave;: low-cost commodity &euro;15-25k vs Prova Generale Humai &euro;30-50k+ (con peer-to-peer Andrea/Diego). La difensibilit&agrave; sta nel founder al tavolo. <strong>Strategia: spostare baricentro verso Standard/Deep, ridurre dipendenza da Light come acquisition product</strong>.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Note operative per closing.</strong> Discount policy Y1 max -15% (referral CEO-to-CEO o bundle multi-prodotto). Mai sotto cost-of-delivery (&euro;25k Light, &euro;36k Standard, &euro;45k Deep). Bundle discount -10% se cliente acquista Conformit&agrave; AI Act, Officina AI, o Decisione Strategica nei 12 mesi successivi. Referral discount 20% al referrer (CEO gi&agrave; cliente) se referral chiuso entro 6 mesi. Senior Advisor referral 20-30% revenue share se progetto sourced da Senior Advisor partner. Fondo PE master agreement -10% per fondo con minimo 2 portfolio company committed/anno.</p>
+      </div>
+    </section>
+
+    <!-- 10 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">10 · Sales</div>
+      <h1>12 sales <span class="accent">objections</span></h1>
+      <p class="lead">Dodici obiezioni preparate per il discovery call e la fase di proposta. Risposte sintetiche, peer-to-peer, mai difensive.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01 &middot; pricing</div>
+        <p class="domanda">"&euro;30k &egrave; caro per 3 settimane di stress-test."</p>
+        <p class="risposta">McKinsey ti propone wargaming standalone a &euro;150k+ per 4-8 settimane. Noi facciamo l'80% del valore al 20% del prezzo. Il delta non &egrave; qualit&agrave;, &egrave; scala del team &mdash; e tu non hai bisogno di 5-7 persone MBB su una mossa che hai gi&agrave; scelto, hai bisogno di rodaggio focalizzato in 3 settimane. &euro;30k &egrave; il costo di 4 mesi di un junior interno che non saprebbe fare il 15% di questo lavoro.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02 &middot; brand</div>
+        <p class="domanda">"Vado direttamente con McKinsey/BCG wargaming practice."</p>
+        <p class="risposta">Ottima scelta se hai budget &euro;150-400k e finestra 4-8 settimane. McKinsey ti dar&agrave; Manager 30-anni che lavorano sotto un Partner che vedi 2 volte. Noi ti offriamo Andrea (ex-Capgemini Italy VP, 25 anni) o Diego (ex-Capgemini Italy senior leader, 22 anni) peer-to-peer al workshop finale concentrato. Pi&ugrave; simulation engine multi-agente che McKinsey integra come capitolo a parte. Pi&ugrave; 1/5 del prezzo. Pi&ugrave; 1/2 del tempo.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03 &middot; Big4</div>
+        <p class="domanda">"Big4 Risk Modelling ci darebbe stress-test a &euro;80k."</p>
+        <p class="risposta">Big4 lavorano con processi enterprise per audience corporate. Per PMI 50-250 dip., il processo &egrave; over-engineering: 8-16 settimane di setup, governance interna pesante, Manager 30enne. Noi facciamo lo stesso rigore quantitativo in 3-4 settimane a &euro;40-50k con peer-to-peer Andrea/Diego. Diverso prodotto per diversa scala.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04 &middot; chatbot</div>
+        <p class="domanda">"Abbiamo gi&agrave; Claude Enterprise, facciamo da soli con un offsite."</p>
+        <p class="risposta">Claude Enterprise &egrave; eccellente per ragionare a turni singoli. Per simulare come reagisce un cliente target con persona persistente sui primi 90 giorni post-firma, con sensitivity su 4 driver, output strutturato in 30-50 scenari + Decision Matrix Excel, serve un altro mestiere. L'offsite con executive produce allineamento + opinioni interne, non simulazione di attori esterni. Sono cose complementari.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05 &middot; boutique italiane</div>
+        <p class="domanda">"Ambrosetti/DGM ci farebbe workshop facilitato a &euro;25k."</p>
+        <p class="risposta">Ambrosetti/DGM &egrave; eccellente per facilitazione + scenario planning classico (Shell methodology). Noi siamo AI-augmented con simulation multi-agente reale (25-50+ scenari simulati). Loro ti danno 3 scenari scritti a mano + workshop. Noi ti diamo Findings Report + Decision Matrix Excel + protocollo di firma monitorabile 30/60/90 giorni. Prezzo simile su tier Light, capability molto diversa.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06 &middot; Yellow Tech / TESL</div>
+        <p class="domanda">"Yellow Tech / TESL ci darebbero AI-augmented strategy italiana."</p>
+        <p class="risposta">Yellow Tech e TESL stanno costruendo capability. Hanno 12-24 mesi di ritardo su MiroFish + layer Humai operativo. Quando saranno operativi (Y2-Y3), la nostra finestra di vantaggio sar&agrave; chiusa. Oggi &egrave; il momento di scegliere chi &egrave; gi&agrave; pronto. Inoltre noi abbiamo Multiplier Strategy&reg; codificato (Andrea Denaro), loro hanno metodologie non-codificate.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07 &middot; AI startup tooling</div>
+        <p class="domanda">"Strategy Bridge AI / Wisdom AI hanno tooling pi&ugrave; avanzato."</p>
+        <p class="risposta">Strategy Bridge AI e Wisdom AI sono scaleup US/UK con &euro;70-280k pricing per progetto. Ottimi per enterprise corporate. Per PMI 50-250 dip. italiana, il delta di tooling &egrave; marginale (noi usiamo MiroFish 60.9k stars + Claude API + layer Humai con persona italiane), il delta di pricing &egrave; 3-5x, il delta di velocit&agrave; &egrave; 2-3x. Pi&ugrave; importante: noi abbiamo peer-to-peer in italiano + framework Multiplier italiano. Loro no.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08 &middot; solo report</div>
+        <p class="domanda">"Vogliamo solo il Findings Report, non il workshop."</p>
+        <p class="risposta">Il Findings Report da solo non ha la convergenza interpretativa. Quando l'executive team legge il Report senza il workshop, ognuno legge cose diverse e la decisione si frammenta. Il workshop di 4 ore con Andrea/Diego al tavolo &egrave; il momento di sintesi: stress-test live + convergenza sul protocollo di firma. Il workshop <em>&egrave;</em> il prodotto, non un add-on.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09 &middot; freelance Andrea/Diego</div>
+        <p class="domanda">"Andrea o Diego possono farlo come freelance, fuori da Humai."</p>
+        <p class="risposta">No. Prova Generale include Multiplier Strategy&reg; (IP Humai Studio), engine MiroFish + layer Humai proprietario, libreria persona italiane, libreria regulator italiano, framework codificato dei 4 agenti A.I.M. Andrea o Diego individualmente non hanno questo bench. Il prodotto &egrave; Humai Studio, non il consulente singolo.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10 &middot; pi&ugrave; tempo</div>
+        <p class="domanda">"3 settimane sono poche, vorremmo pi&ugrave; approfondimento."</p>
+        <p class="risposta">Per pi&ugrave; approfondimento c'&egrave; Decisione Strategica (6-8 settimane, &euro;45-90k, ti rifa la decisione da capo). Prova Generale &egrave; il prodotto per chi ha gi&agrave; deciso e vuole rifinire la mossa in finestra stretta. Se la finestra di firma &egrave; 8+ settimane e non hai ancora deciso, Decisione Strategica &egrave; la scelta giusta. Se hai deciso e ti serve rodaggio, 3-4 settimane &egrave; la profondit&agrave; giusta.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 11 &middot; engine ongoing</div>
+        <p class="domanda">"Vogliamo engine residuale ongoing, non 60 giorni."</p>
+        <p class="risposta">Per accesso ongoing al simulation engine c'&egrave; Decisione Strategica Premium (limited license 12 mesi) o Compagnia di Mestiere (retainer continuativo con accesso engine). Prova Generale &egrave; prodotto puntuale: 60 giorni residuali bastano per re-run scenari aggiuntivi nelle settimane post-firma, oltre va ripensato il modello.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 12 &middot; output tecnico</div>
+        <p class="domanda">"Non capiamo cosa esce dalla simulazione multi-agente."</p>
+        <p class="risposta">L'output &egrave; interpretabile, non report tecnico criptico. Per ogni scenario: outcome economico atteso + probabilit&agrave; + driver chiave + sensitivity analysis. Il Findings Report &egrave; scritto in italiano colto leggibile, il workshop di interpretazione fa convergere su conferma/aggiustamenti/smentita. La Decision Matrix Excel ha tab strutturate con istruzioni di lettura. La complessit&agrave; tecnica resta nel back-end nostro.</p>
+      </div>
+    </section>
+
+    <!-- 11 ENGINE -->
+    <section class="page" id="engine">
+      <div class="page-num">11 · Mestiere</div>
+      <h1>Architettura tecnica &middot; <span class="accent">MiroFish + layer Humai</span></h1>
+      <p class="lead">L'engine di Prova Generale &egrave; ereditato 1:1 da Decisione Strategica con cinque adattamenti specifici di scope. L'investimento di 8-11 settimane fatto da Alessandro Iori per Decisione Strategica &egrave; patrimonio comune della Famiglia 3.</p>
+
+      <h2>Architettura ad alto livello &middot; 4 strati impilati</h2>
+
+      <div class="framework-card">
+        <div class="label">Strato 4 &middot; interfaccia cliente</div>
+        <h3>Cosa il cliente vede</h3>
+        <p>Dashboard read-only durante Settimana 3-4 (preview output scenari, no editing, no codice esposto). Engine residuale 60 giorni come add-on opzionale (+&euro;5k, Standard e Deep, 5-10 re-run). Findings Report PDF + Decision Matrix Excel + appendice scenari PDF come deliverable finali.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Strato 3 &middot; layer Humai proprietario</div>
+        <h3>Il moat tecnologico</h3>
+        <p>Libreria persona italiane 60+ archetipi (CdA PMI famiglia 2a-3a gen, AD Brianza/Veneto/Emilia, direttore acquisti GDO, primario ospedaliero, COO manifattura, key man, family imprenditoriale). Libreria regulator italiani + EU (AIFA, IVASS, Banca d'Italia, AGCM, AGCOM, ARERA, EMA, ESMA, AI Act). Libreria competitor italiani 60-80 profili da bilanci AIDA + intelligence Andrea/Diego. Framework Multiplier codificato (A.I.M. prompt-architecture, Pillar II check, D.R.A.G. pipeline). Report templating italiano. Workshop interpretation script.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Strato 2 &middot; MiroFish core engine (AGPL-3.0)</div>
+        <h3>Open source backed Shanda Group</h3>
+        <p>Multi-agent orchestration + GraphRAG knowledge base + persona generation + long-term memory (Zep Cloud) + ReportAgent for output assembly + dual-platform parallel simulation. 60.9k stars community-validated. Stack Python backend (uv) + Vue frontend, porte 3000/5001.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Strato 1 &middot; infrastructure</div>
+        <h3>Claude API + Pinecone + Zep + cloud isolato</h3>
+        <p>Claude API (Anthropic): Sonnet 4.5 per agenti standard, Opus 4 per agenti complessi. Pinecone vector store: KB cliente indicizzata, namespace dedicato per cliente. Zep Cloud: long-term memory agenti. Hosting AWS/GCP: istanze isolate per cliente, log audit completo, segregazione dati GDPR-compliant. Docker compose orchestration.</p>
+      </div>
+
+      <h2>Cinque adattamenti per Prova Generale</h2>
+      <p><strong>Adattamento 1 &middot; KB pi&ugrave; leggera</strong>. Decisione Strategica: 200-500 documenti. Prova Generale: 40-100 documenti. Setup AI Architect -50% effort. Costo storage Pinecone -60% per progetto.</p>
+      <p><strong>Adattamento 2 &middot; numero scenari ridotto</strong>. Decisione Strategica: 80-150 scenari Premium. Prova Generale: 25-50+ secondo tier. Costo LLM API -30/40% per progetto. Tempo run engine -30/50%.</p>
+      <p><strong>Adattamento 3 &middot; sensitivity pi&ugrave; focalizzata</strong>. Decisione Strategica: 5-8 driver con scenario tree probabilistico esteso. Prova Generale: 3-6 driver, scenario tree solo nel Deep. Decision Matrix -30% complessit&agrave;.</p>
+      <p><strong>Adattamento 4 &middot; no Limited License residuale 12-18 mesi</strong>. Decisione Strategica Premium: simulation engine residuale al cliente per 12 mesi con Limited License. Prova Generale: add-on opzionale 60 giorni dashboard read-only (+&euro;5k). Vincoli AGPL pi&ugrave; semplici. No formazione cliente 4h Alessandro.</p>
+      <p><strong>Adattamento 5 &middot; workshop interpretation con stress-test live</strong>. Engine va preparato per rilanciare scenari extra durante il workshop su domande emergenti dell'executive team. Tempo di risposta sotto 30-60 minuti. Setup tecnico pi&ugrave; leggero ma pi&ugrave; reactive.</p>
+
+      <h2>Costo stack per Sprint</h2>
+      <table>
+        <tr><th>Voce</th><th>Light &euro;30k</th><th>Standard &euro;40k</th><th>Deep &euro;50k</th></tr>
+        <tr><td>Claude API (Sonnet 4.5 + Opus)</td><td>&euro;1.200</td><td>&euro;2.500</td><td>&euro;4.000</td></tr>
+        <tr><td>Pinecone vector store</td><td>&euro;300</td><td>&euro;500</td><td>&euro;700</td></tr>
+        <tr><td>MiroFish hosting (AWS/GCP isolato)</td><td>&euro;400</td><td>&euro;700</td><td>&euro;1.000</td></tr>
+        <tr><td>Zep Cloud (long-term memory)</td><td>&euro;100</td><td>&euro;200</td><td>&euro;300</td></tr>
+        <tr class="hi"><td><strong>Totale LLM + infra</strong></td><td><strong>&euro;2.000</strong></td><td><strong>&euro;3.900</strong></td><td><strong>&euro;6.000</strong></td></tr>
+      </table>
+      <p>Confronto Decisione Strategica Premium &euro;82k tier: costo LLM + infra &euro;25k. Prova Generale Deep &egrave; <strong>24%</strong> del costo Premium sull'infrastruttura. Coerente con scenari ridotti + KB leggera + no engine ongoing.</p>
+
+      <h2>Gestione AGPL-3.0 per Prova Generale</h2>
+      <div class="info-banner dark">
+        <p><strong>Modalit&agrave; unica:</strong> engine ospitato Humai &middot; cliente riceve solo deliverable consumer. Durante Sprint: engine gira su infra Humai, cliente riceve dashboard read-only + Findings Report PDF + Decision Matrix Excel + appendice scenari PDF. Add-on engine residuale 60 giorni: dashboard read-only estesa, no on-premise, no codice esposto. Oltre 60 giorni nessun accesso &mdash; eventuale conversione a Decisione Strategica Premium o Compagnia di Mestiere o Officina AI.</p>
+      </div>
+      <p>Vincoli AGPL rispettati: cliente accede a deliverable + dashboard read-only non a istanza esposta come servizio network. Nessuna distribuzione del software. Nessun deploy on-premise. Mai licenza commerciale al cliente. Custom prompts e config non sono modifiche al codice MiroFish, sono dati di configurazione.</p>
+      <p><strong>Vincoli pi&ugrave; semplici rispetto a Decisione Strategica Premium</strong> grazie all'assenza di Limited License 12 mesi e di formazione cliente sull'engine.</p>
+
+      <h2>Sicurezza e GDPR</h2>
+      <p><strong>Isolamento per cliente.</strong> KB Pinecone segregata con namespace dedicato. Persona configuration salvata in tenant separato. Log audit completo per cliente. Credenziali API LLM separate per major progetto.</p>
+      <p><strong>GDPR.</strong> Dati cliente trattati come Data Processor (Humai) per conto del Data Controller (cliente). DPA firmato in Settimana 1 prima dell'ingestione KB. Conservazione dati 60 giorni post-Sprint per default, cancellazione automatica fine 90 giorni. Add-on engine residuale estende a 60 giorni dalla fine dell'accesso. Right to forget: cliente pu&ograve; richiedere cancellazione anticipata.</p>
+      <p><strong>Riservatezza Andrea/Diego.</strong> Per cliente PE-backed: NDA reciproco firmato che copre anche partner Quadrivio se sourcing via Quadrivio. Per cliente M&amp;A: dichiarazione di non-conflict di interessi su entrambe le parti del deal.</p>
+
+      <h2>Difensibilit&agrave; del layer Humai</h2>
+      <p>Il moat tecnologico di Prova Generale <strong>non &egrave; MiroFish</strong> (open source, accessibile a tutti). Il moat &egrave; il <strong>layer Humai costruito sopra</strong>. Un competitor che volesse replicare Prova Generale dovrebbe: ricostruire le 6 librerie/framework (~6-9 mesi di lavoro per Alessandro-equivalente), avere relazione Andrea/Diego per credibilit&agrave; peer-to-peer (irreplicabile in tempi brevi), avere brand Humai Studio + Multiplier Strategy&reg; italiani (irreplicabile). Il moat &egrave; significativo ma non sufficiente da solo &mdash; combinato con peer-to-peer + brand + framework codificato, &egrave; difensibile per Y1-Y3.</p>
+    </section>
+
+    <!-- 12 METODOLOGIA -->
+    <section class="page" id="metodologia">
+      <div class="page-num">12 · Mestiere</div>
+      <h1>Metodologia &middot; <span class="accent">3-4 settimane</span></h1>
+      <p class="lead">Le settimane operative dello Sprint Standard/Deep in dettaglio. Per Light (3 settimane) si comprime Settimana 2+3 in una sola. Ogni settimana ha attivit&agrave;, deliverable intermedio, decision gate e kill metrics.</p>
+
+      <div class="week-grid">
+
+        <div class="week-card fase1">
+          <div class="w">Settimana 1 &middot; Fase 1</div>
+          <h4>Scoping &amp; engine setup</h4>
+          <p><strong>Cliente: 8h.</strong> Scoping session 3h (CEO + Strategic Lead) + 2 sessioni 1:1 stakeholder 2,5h (CFO + key executive).</p>
+          <p><strong>Humai interno: 28h.</strong> Internal framing session 4h. Framing Decision Statement, identificazione delta dell'1% post-decisione, configurazione 4 agenti A.I.M., decisione varianti da stressare. Raccolta KB seed: bilanci 3 anni, brief mossa, piano go-to-market o integration o transizione.</p>
+          <p><strong>Decision gate:</strong> Brief di scoping 5-7 pp firmato. Senza non si procede.</p>
+          <p><strong>Kill metrics:</strong> mossa non pi&ugrave; reale (refund 70%); decisione non scelta (refund 60% + redirect Decisione Strategica con anticipo 50%); consequence &lt;&euro;200k (refund 70% + suggerimento strumento interno).</p>
+          <span class="deliv">Output &middot; Brief di scoping 5-7 pp + setup interno framework</span>
+        </div>
+
+        <div class="week-card fase2">
+          <div class="w">Settimana 2 &middot; Fase 2</div>
+          <h4>KB + scenario seed generation</h4>
+          <p><strong>Cliente: 2h.</strong> Raccolta documenti finali + 1 call allineamento 30 min.</p>
+          <p><strong>Humai interno: 26h.</strong> Ingestione KB leggera 40-100 documenti, vector indexing Pinecone, configurazione 4 agenti A.I.M. per il caso (Customer + Competitor + Regulator + Analyst), eventuali sub-agenti custom. Scenario seed generation: prima generazione 10-15 scenari candidati via Claude Opus + prompt strutturato Multiplier. Test 2-3 scenari pilot.</p>
+          <p><strong>Decision gate:</strong> CEO conferma scenari seed coprono le varianti decise + persona plausibili. Pu&ograve; richiedere +1-2 scenari extra.</p>
+          <p><strong>Kill metrics:</strong> KB cliente troppo povera (revised timeline +5gg o downgrade Standard&rarr;Light); informazione che cambia la mossa a monte (refund 40%).</p>
+          <span class="deliv">Output &middot; Engine setup report 3-4 pp interno + agenti configurati</span>
+        </div>
+
+        <div class="week-card fase2">
+          <div class="w">Settimana 3 &middot; Fase 2</div>
+          <h4>Simulation run + drafting Findings</h4>
+          <p><strong>Cliente: 0,5h.</strong> Checkpoint call 30 min met&agrave; settimana.</p>
+          <p><strong>Humai interno: 32h.</strong> Simulation run completo dei 25-50+ scenari. Ogni scenario gira su 4 agenti &times; 8-12 turni. Output cleaning + categorizzazione (favorevole/sfavorevole/ambiguo). Sensitivity analysis (Standard e Deep): driver chiave &times; &plusmn;10/20/30%. Drafting Findings Report v1 + prima versione Decision Matrix Excel + appendice scenari.</p>
+          <p><strong>Decision gate:</strong> cliente conferma di aver letto Findings Report v1 e di voler procedere al workshop.</p>
+          <p><strong>Kill metrics:</strong> simulation converge su "mossa sbagliata da capo" &rarr; conversazione trasparente: chiudere Prova Generale come smentita motivata (refund 30%) o ripartire come Decisione Strategica con anticipo 50%.</p>
+          <span class="deliv">Output &middot; Findings Report v1 + Decision Matrix v1 + appendice condivisi 3gg prima del workshop</span>
+        </div>
+
+        <div class="week-card fase3">
+          <div class="w">Settimana 4 &middot; Fase 3</div>
+          <h4>Workshop interpretazione + handover</h4>
+          <p><strong>Cliente: 6h.</strong> Preparazione 1,5h + workshop 3-4h + handover 0,5h.</p>
+          <p><strong>Humai interno: 22h.</strong> Pre-workshop briefing interno 2h sera prima. Workshop on-site presso cliente: apertura 15 min, presentazione findings 90-120 min, pausa caff&egrave; 15 min, stress-test live 60-90 min (executive challenge engine, AI Architect rilancia scenari extra in 30-60 min), convergenza 30-45 min (3 domande secche: conferma / aggiustamenti / smentita), chiusura 15 min (protocollo di firma + follow-up).</p>
+          <p><strong>Drafting finale post-workshop 3-5 giorni:</strong> Findings Report v2, Decision Matrix finale (tab 06-10), protocollo di firma 1 pp.</p>
+          <p><strong>Kill metrics:</strong> executive team si divide nettamente (framework decisionale chiaro, CEO porta al CdA in autonomia); CEO dice "non ho imparato niente" (rating workshop, se &gt;70% refund 30% o carry-over 40% su Sprint successivo).</p>
+          <span class="deliv">Output finale &middot; Findings Report finale + Decision Matrix + appendice + protocollo + eventuale workshop CdA</span>
+        </div>
+
+      </div>
+
+      <h2>Riepilogo ore totali</h2>
+      <table>
+        <tr><th>Settimana</th><th>Ore cliente</th><th>Ore Humai interno</th></tr>
+        <tr><td>1 &middot; Scoping & setup</td><td>8</td><td>28</td></tr>
+        <tr><td>2 &middot; KB + scenario seed</td><td>2</td><td>26</td></tr>
+        <tr><td>3 &middot; Simulation + drafting</td><td>0,5</td><td>32</td></tr>
+        <tr><td>4 &middot; Workshop + handover</td><td>6</td><td>22</td></tr>
+        <tr class="hi"><td><strong>Totale Standard</strong></td><td><strong>16,5h</strong></td><td><strong>108h</strong></td></tr>
+      </table>
+      <p><strong>Ore cliente totali:</strong> ~2 gg-uomo cliente full-time equivalente sul CEO + CFO + executive team. Spalmati su 4 settimane = ~0,5 gg/settimana. Compatibile con CEO operativo. <strong>Ore Humai interno:</strong> 108h = ~13,5 gg-uomo blended. Per Light (3 settimane) comprimere Settimana 2+3: ore Humai ~75h (~9,5 gg-uomo). Per Deep ore Humai ~125-130h (~16 gg-uomo) con sensitivity estesa + sub-agenti custom.</p>
+
+      <h2>Il workshop di interpretazione &middot; script operativo</h2>
+      <p>Il workshop finale &egrave; il momento centrale di Prova Generale. &Egrave; dove il prodotto vive o muore davanti al cliente.</p>
+      <p><strong>Apertura (15 min).</strong> Strategic Lead apre con riassunto della mossa stressata e dell'incertezza residua identificata in Fase 1. Setting: <em>"oggi non ridiscutiamo se fare la mossa o no, ridiscutiamo come farla &mdash; confermare, smentire, aggiustare."</em></p>
+      <p><strong>Presentazione findings (90-120 min).</strong> Scenario per scenario, presentazione strutturata: cosa abbiamo simulato, cosa &egrave; uscito, quale livello di confidenza. Domande di chiarimento dall'executive team (no obiezioni, solo chiarimenti). Quattro angolature Customer, Competitor, Regulator, Analyst.</p>
+      <p><strong>Pausa caff&egrave; (15 min).</strong> Conversazione informale, l'executive team digerisce.</p>
+      <p><strong>Stress-test live (60-90 min).</strong> L'executive team challenge l'engine con 1-3 domande emergenti. L'AI Architect rilancia simulation su 1-2 scenari extra. Risposta in 30-60 minuti. <strong>Questa &egrave; la parte che il cliente ricorda</strong>. Vedere la macchina rispondere a una domanda nuova in tempo reale rende tangibile la differenza tra Prova Generale e workshop di facilitazione.</p>
+      <p><strong>Convergenza (30-45 min).</strong> Strategic Lead chiude con 3 domande secche al CEO + executive team: <em>"la mossa va firmata come &egrave;? La mossa va firmata con questi 2-4 aggiustamenti? La mossa va rinviata o riformulata?"</em>. Convergenza esplicita su uno dei tre output.</p>
+      <p><strong>Chiusura (15 min).</strong> Definizione protocollo di firma: cosa monitorare nei primi 30-60-90 giorni post-firma. Definizione del follow-up: Strategic Lead richiama il CEO a 30 giorni.</p>
+    </section>
+
+    <!-- 13 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">13 · Sales</div>
+      <h1>3 outreach <span class="accent">pronti</span></h1>
+      <p class="lead">Tre messaggi pronti per copy-paste, calibrati su tre profili ICP e tre momenti commerciali. Tono Humai: italiano colto asciutto, mai grida, peer-to-peer.</p>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 01 &middot; Andrea email diretta</div>
+        <h4>CEO PMI caldo &middot; cross-sell post-Officina AI gi&agrave; attivo</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>email diretta da Andrea</div>
+          <div><b>Profilo</b>CEO PMI manifatturiero/food &euro;30-80M, gi&agrave; cliente Officina AI</div>
+          <div><b>Trigger</b>mossa adiacente emersa durante l'Officina</div>
+          <div><b>Tier proposto</b>Standard &euro;40k &middot; 4 settimane</div>
+        </div>
+        <p class="body">"Caro Stefano, l'Officina sta chiudendo bene, la consegna dell'agente customer service &egrave; prevista per met&agrave; luglio come previsto. Volevo aprirti una conversazione separata. Durante l'ultimo working group del 21 maggio, hai accennato due volte alla mossa di settembre &mdash; il lancio della linea premium su GDO con il pricing +35%. Hai detto, con le parole esatte, <em>'siamo pronti ma c'&egrave; una cosa che mi tiene sveglio'</em>. Mi ricordo la frase perch&eacute; l'ho sentita altre volte da CEO che avevano la mossa giusta ma un parametro residuo non stressato. Ho un prodotto separato per quel momento specifico. Si chiama Prova Generale, &egrave; il rodaggio computazionale della mossa pre-firma. In tre-quattro settimane stressiamo la tua mossa con simulazione multi-agente &mdash; il buyer Esselunga e Eataly che reagiscono al pricing +35%, il competitor Galderma/Bionike che reagisce, il regolatore packaging UE 2025, il buyer category che ti d&agrave; rotazione attesa &mdash; e ti consegniamo un Findings Report di 20 pagine + Decision Matrix Excel + workshop di interpretazione finale di 4 ore con il tuo executive team. Per il tuo caso io vedrei un tier Standard a &euro;40k, durata 4 settimane. Partenza possibile la settimana del 7 luglio, consegna entro il 4 agosto. Non &egrave; una versione lite di Decisione Strategica e non &egrave; una continuazione di Officina. &Egrave; un altro prodotto, scope ristretto sulla mossa specifica. Se ti interessa, ti mando una nota di 3 pagine con scoping e tempistiche entro 48 ore. Un caro saluto, Andrea."</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 02 &middot; Diego email diretta</div>
+        <h4>CEO PMI freddo &middot; entry product low-firma via Quadrivio</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>email diretta da Diego</div>
+          <div><b>Profilo</b>CEO PMI Pharma/MD o FS boutique &euro;25-60M, portfolio company PE</div>
+          <div><b>Trigger</b>Quadrivio segnala M&amp;A imminente entro 6-10 settimane</div>
+          <div><b>Tier proposto</b>Deep &euro;50k + workshop CdA opzionale +&euro;8k</div>
+        </div>
+        <p class="body">"Caro Dottoressa Bianchi, mi presento: sono Diego Chiavarelli, ex-Capgemini Italia Life Sciences e co-fondatore di Humai Studio. Mi scrive su introduzione di Marco Quadrivio, con cui collaboriamo su decisioni di portfolio company. Marco mi ha accennato che entro settembre dovreste firmare la LOI sull'acquisizione di [Target Company] e che il deal &egrave; in chiusura sul piano negoziale. Vi scrivo per proporvi una conversazione separata su un prodotto specifico che facciamo per questo momento esatto &mdash; quando la mossa &egrave; scelta e la firma &egrave; imminente. Il prodotto si chiama Prova Generale. In tre-quattro settimane stressiamo l'M&amp;A in simulazione multi-agente: simuliamo come reagiscono i due key account del target nei primi 90 giorni post-closing, come si comporta il key man del target sulla retention 18 mesi, come reagisce il competitor regionale nella finestra di integrazione, come legge la mossa il vostro stakeholder finanziario. Cinquanta scenari simulati con probabilit&agrave;, Findings Report di 25 pagine con conferma/smentita/aggiustamenti, Decision Matrix Excel con scenario tree probabilistico, workshop di interpretazione finale di 4 ore con voi e il vostro executive team. Per un M&amp;A da &euro;8M il tier giusto &egrave; Deep, &euro;50k. Add-on opzionale workshop CdA 2h (+&euro;8k) se vi serve copertura formale. Tre aspetti che ci differenzieranno: non &egrave; due diligence finanziaria, non &egrave; advisory M&amp;A transazionale, non &egrave; seconda opinione veloce. Stressiamo la mossa che avete gi&agrave; scelto, prima della firma. La chiamiamo Prova Generale come la prova generale del teatro d'opera: stesso cast, stessa scena, ma un giorno per aggiustare quello che non funziona. Resto a disposizione, Diego Chiavarelli, Humai Studio."</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 03 &middot; Andrea LinkedIn post long-form</div>
+        <h4>Inbound qualificato &middot; case anonimizzato + posizionamento</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>post LinkedIn pubblico di Andrea</div>
+          <div><b>Profilo lettori</b>CEO/AD PMI 50-250 dip, CDO/CFO, soci fondi PE</div>
+          <div><b>Trigger</b>posizionamento per lead self-identifying</div>
+          <div><b>Lunghezza</b>~1.100 parole, sweet spot LinkedIn 2026</div>
+        </div>
+        <p class="body">"Un caso recente. Un CEO di una PMI veneta &mdash; chiamiamolo Pietro, sui 51 anni, packaging alimentare &euro;52M, 195 dipendenti, family business 2a generazione &mdash; mi telefona a marzo. Ha sul tavolo una mossa: acquisizione di un concorrente regionale per &euro;8M. La decisione &egrave; presa. La LOI &egrave; gi&agrave; firmata. Il closing &egrave; previsto a 90 giorni. Il problema: Pietro non dorme. Non perch&eacute; abbia dubbi sulla decisione. Il problema &egrave; un parametro residuo: <em>'il direttore commerciale del target ha 16 anni di storia con i loro due key account. Se quel direttore se ne va nei primi 6 mesi, l'acquisizione mi crolla'</em>. Pietro non aveva bisogno di un altro consulente strategico. Aveva gi&agrave; deciso. Aveva bisogno di vedere la mossa all'opera prima della firma. C'&egrave; un'asimmetria tipica del CEO italiano. Quando deve scegliere cosa decidere, prende tempo. Quando ha gi&agrave; scelto, accelera: vuole firmare. Ma in mezzo c'&egrave; uno spazio di due-quattro settimane prima della firma in cui sarebbe utile rodare la mossa scelta. La maggior parte dei CEO PMI salta questo passaggio perch&eacute; non sa a chi chiederlo. Non &egrave; il commercialista, non &egrave; l'avvocato, non &egrave; l'advisor M&amp;A, non &egrave; il consulente strategico storico (che ti rifa la decisione da capo, costa &euro;60-150k, 8-12 settimane). Non &egrave; ChatGPT da solo (genera testo, non simulazione di attori). Non &egrave; un offsite executive (produce opinioni interne). &Egrave; un altro mestiere. Cosa abbiamo fatto per Pietro. Sprint di 4 settimane. Andrea io stesso Strategic Lead. Alessandro Iori configura l'engine multi-agente con persona italiane per il caso: 2 voci sui key account del target, 1 voce sul direttore commerciale, 2 voci sui competitor regionali, 1 voce sul Family Agent del CdA, 1 voce sull'analista PE. Cinquantacinque scenari. Sensitivity su 5 driver. Findings Report di 25 pagine. Workshop di interpretazione di 4 ore con Pietro + fratello + advisor. Output: l'acquisizione va confermata, ma con cinque aggiustamenti che Pietro non aveva considerato. Pacchetto retention key man &euro;180k. Ruolo Country Director Italia con escalation diretta. Earn-out &euro;500k al venditore su retention 18 mesi. Accelerazione closing -30gg. Budget marketing difensivo &euro;200k sui top 12 clienti. La mossa &egrave; la stessa. Il rodaggio l'ha rifinita. Cost-of-failure pre-Sprint: 25-35% probabilit&agrave; di perdere &euro;2-3M. Cost dello Sprint: &euro;50k. ROI: 10-20x. L'AI non sostituisce la decisione. Pietro ha deciso lui di fare l'acquisizione, prima di chiamarmi. Lo Sprint non ha rifatto la decisione, l'ha rifinita. L'AI fa il 40% del lavoro, il 60% resta umano. Cultura della persona al centro. Per chi &egrave; Prova Generale. Per il CEO PMI 50-250 dip italiano con una mossa gi&agrave; scelta e finestra stretta 4-8 settimane. Tre-quattro settimane di Sprint, &euro;25-55k, Strategic Lead Andrea o Diego al workshop finale. Non vi sto vendendo nulla. Vi sto raccontando un mestiere. DM se volete una conversazione di 30 minuti. Andrea Denaro."</p>
+      </div>
+
+      <h2>Calendario suggerito outreach Y1 H2 2026</h2>
+      <table>
+        <tr><th>Mese</th><th>Andrea (LinkedIn + email)</th><th>Diego (email Quadrivio + altri PE)</th></tr>
+        <tr><td>Luglio 2026</td><td>1 post LinkedIn + 4 messaggi tipo 1</td><td>4 messaggi tipo 2 (via Quadrivio + altri fondi)</td></tr>
+        <tr><td>Settembre 2026</td><td>6 messaggi tipo 1 + 1 post LinkedIn</td><td>5 messaggi tipo 2</td></tr>
+        <tr><td>Ottobre 2026</td><td>1 post LinkedIn + 5 messaggi tipo 1</td><td>4 messaggi tipo 2</td></tr>
+        <tr><td>Novembre 2026</td><td>6 messaggi tipo 1</td><td>4 messaggi tipo 2</td></tr>
+        <tr><td>Dicembre 2026</td><td>recap clienti chiusi + 3 messaggi tipo 1</td><td>2 messaggi tipo 2</td></tr>
+      </table>
+      <p><strong>Target conversione:</strong> 8% messaggio 1 (cliente Officina caldo) &rarr; caff&egrave;, 4% messaggio 2 (PE network) &rarr; caff&egrave;, 35% caff&egrave; &rarr; quote, 50% quote &rarr; closing. <strong>Totale Y1 H2 da outreach diretto: 3-4 clienti chiusi</strong>. I restanti per arrivare a 8-10 totali Y1 arrivano da inbound LinkedIn + cross-sell post-Decisione Strategica.</p>
+    </section>
+
+    <!-- 14 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">14 · Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Cinque decisioni critiche da chiudere prima del 5&deg; cliente. Assegnazione Strategic Lead, capacity combinata, floor pricing Light, struttura del Workshop CdA, validazione finale founder.</p>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; assegnazione operativa</div>
+        <h4>Andrea o Diego come Strategic Lead &middot; chi assegniamo?</h4>
+        <p>Per Decisione Strategica c'&egrave; una distinzione di settore (Andrea su lancio prodotto / mercato / riorganizzazione, Diego su M&amp;A / exit / capital markets / PE-related). Per Prova Generale la distinzione regge sullo Standard e Deep ma sul Light la capacity diventa il criterio dominante. Proposta: <strong>distinzione di settore per Standard e Deep, assegnazione per capacity per Light</strong>. Da formalizzare e validare nei primi 4 deal &mdash; possibile evoluzione Y2 verso Andrea prevalentemente Prova Generale e Diego prevalentemente Decisione Strategica per ridurre cross-rotazione.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; capacity combinata</div>
+        <h4>Capacity Andrea + Diego &middot; Decisione Strategica + Prova Generale insieme</h4>
+        <p>Cap soft combinato: 50-60% del tempo su Decisione Strategica + 30-40% su Prova Generale = 80-100% saturazione. Calendario condiviso obbligatorio gestito da coordinamento operativo. <strong>Cap Prova Generale Y1: 10-12 progetti (5-6 ciascuno) &middot; revenue &euro;350-500k da Prova Generale + &euro;500-700k da Decisione Strategica = totale &euro;850k-1,2M Famiglia 3 diretti</strong>. Y2 valutare se Diego prende prevalentemente Decisione Strategica e Andrea prende prevalentemente Prova Generale, oppure rotazione 50/50. Decisione da prendere dopo i primi 6-8 deal Y1 sulla base di feedback cliente e bandwidth reale.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; floor pricing Light</div>
+        <h4>Light &euro;25k vs &euro;28k &middot; soglia di sostenibilit&agrave;?</h4>
+        <p>Sotto la soglia di &euro;25k il margine collassa al primo extra-effort imprevisto. Stima cost-of-delivery Light Y1: &euro;25.500. Margine a &euro;25k = -2%, a &euro;28k = +9%, a &euro;30k = +15%. Verificare con costi reali sui primi due piloti Y1 H2 2026. <strong>Se il Light a &euro;25k risulta non sostenibile, alzare floor a &euro;28k</strong>. Implicazione narrativa catalogo: il floor Decisione Strategica sale a &euro;55k Y2, il floor Light Prova Generale resta &euro;25-28k Y1. Da pianificare coerenza catalogo Famiglia 3.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; struttura Workshop CdA</div>
+        <h4>Workshop CdA opzionale (+&euro;8k) &middot; add-on o tier ulteriore?</h4>
+        <p>Workshop CdA 2h presentazione findings al board del cliente, oggi nel listino come add-on Deep (+&euro;8k). Domanda: tenerlo come add-on per non confondere il listino oppure trasformarlo in tier ulteriore "Deep Plus" (es. &euro;55-65k tutto incluso)? Proposta: <strong>tenere come add-on</strong>, ma chiarire in contratto che la presenza Andrea/Diego al CdA &egrave; limitata a 2h tecnico-presentative e non sostituisce la sessione formale di Decisione Strategica (rischio diluzione del posizionamento). Scope clausola da scrivere prima del 1&deg; cliente Deep.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; validazione finale</div>
+        <h4>Validazione finale Andrea/Diego &middot; il prodotto vivibile per la coppia di founder</h4>
+        <p>Tutta la costruzione Prova Generale (panoramica, scheda prodotto, framework, casi d'uso, competitor, SW play, posizionamento, delivery, outreach) &egrave; stata documentata pre-validazione con Andrea + Diego. <strong>Prima del 1&deg; cliente serve walkthrough completo con i due founder</strong>: confermare lessico, confermare pricing, confermare positioning vs Decisione Strategica, confermare promesse al cliente, confermare protocollo workshop, validare i 3 outreach pronti come tono e contenuto. Sessione di validazione da pianificare Q3 2026. In assenza, partire con primo pilota interno come dry-run.</p>
+      </div>
+
+      <h2>Altre domande aperte da chiudere prima del 5&deg; cliente</h2>
+      <ul>
+        <li><strong>Soglia di scoping vs Decisione Strategica</strong>: cliente che durante discovery rivela di non avere ancora una decisione scelta &rarr; re-scoping verso Decisione Strategica con riconoscimento 50% del fee Prova Generale come anticipo. Formalizzare clausola contratto.</li>
+        <li><strong>Engine residuale 60 giorni &middot; finestra coerente?</strong> 60 giorni post-Sprint. Le decisioni si chiudono in genere entro 30 giorni, oltre i 60 il contesto cambia. Verificare con casi pilota Y1.</li>
+        <li><strong>Confine con Officina AI sull'add-on engine</strong>: se cliente vuole engine residuale come strumento ongoing, conversione a Officina AI. Famiglia 3 fino a 60 giorni post-Sprint, oltre va riformulato come progetto Officina con scoping nuovo.</li>
+        <li><strong>Conflict-of-interest se cliente arriva via Decisione Strategica</strong>: CEO che ha lavorato con Andrea/Diego su Decisione Strategica potrebbe pretendere sconto su Prova Generale successiva. Proposta: -10% massimo, mai sotto floor di cost-of-delivery.</li>
+        <li><strong>Findings Report &middot; firma</strong>: solo Humai Studio oppure co-firmato Strategic Lead in proprio? Proposta: firma Humai Studio + sigla Strategic Lead in cover, no co-firma in proprio (riservata a Decisione Strategica).</li>
+        <li><strong>Confidenzialit&agrave; su decisioni in fase di firma</strong>: Findings Report contiene la mossa pre-firma altamente confidenziale. NDA reciproco da formalizzare.</li>
+        <li><strong>Garanzia di soddisfazione</strong>: se al workshop il CEO dice <em>"non ho imparato niente"</em>, refund 30% se &gt;70% dei findings risulta "questo lo sapevo gi&agrave;" su rating compilato in workshop. Da scrivere clausola.</li>
+        <li><strong>Decision Matrix Excel</strong>: file editabile dal cliente o protetto? Proposta: editabile (cliente co-autore), copyright Humai Studio in footer.</li>
+        <li><strong>Materiale di pitch dedicato</strong>: mini-deck Prova Generale autonomo (10 slide) o basta pitch verbale + proposta scritta? Proposta: mini-deck per discovery call, no deck a s&eacute; stante per inbound.</li>
+        <li><strong>Pricing pressure 2027+</strong>: floor Light potrebbe scendere a &euro;20-22k Y3. Coerenza catalogo Famiglia 3 da pianificare.</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">L'AI fa il 40% del lavoro del rodaggio &mdash; configurazione engine, run scenari, sensitivity, drafting tecnico. Il 60% &mdash; interpretazione, workshop, scelta finale degli aggiustamenti, presentazione al CdA &mdash; resta umano. Cultura della persona al centro, l'AI come strumento del rodaggio.</div>
+        <div class="attr">Humai Studio &middot; Prova Generale &middot; giugno 2026</div>
+      </div>
+
+      <h2>Cosa NON facciamo</h2>
+      <ul>
+        <li><strong>Non rifacciamo la decisione da capo</strong>. Se durante lo Sprint emerge che la mossa va completamente ripensata, si chiude Prova Generale al 50% e si propone Decisione Strategica con riconoscimento del 50% del fee come anticipo.</li>
+        <li><strong>Non produciamo Decision Document board-ready in stile Decisione Strategica</strong>. Findings Report &egrave; tecnico, non politico. Per portare la decisione al CdA con presentazione formale, va add-on Workshop CdA o si passa a Decisione Strategica.</li>
+        <li><strong>Non facciamo advisory ongoing post-Sprint</strong>. Quello &egrave; Compagnia di Mestiere.</li>
+        <li><strong>Non costruiamo KB custom complessa</strong> (200-500 documenti). Qui KB leggera 40-100. Per KB pi&ugrave; ampia, va Decisione Strategica.</li>
+        <li><strong>Non consegniamo Limited License simulation engine 12-18 mesi</strong>. Solo add-on opzionale 60 giorni dashboard read-only.</li>
+        <li><strong>Non sostituiamo due diligence finanziaria</strong> &rarr; commercialista o revisore del cliente.</li>
+        <li><strong>Non sostituiamo advisory legale</strong> sulla decisione &rarr; legale del cliente.</li>
+        <li><strong>Non sostituiamo trattative M&amp;A</strong> con la controparte &rarr; advisor M&amp;A.</li>
+        <li><strong>Non scendiamo sotto i &euro;25k Light</strong> (eventualmente &euro;28k post-validazione). Sotto questa soglia il margine collassa e il brand si svaluta.</li>
+      </ul>
+
+      <h2>Riferimenti documentali &middot; i materiali Prova Generale</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>07_PROVA_GENERALE/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_PROVA_GENERALE.md</strong> &middot; documento master</li>
+        <li><strong>scheda_prodotto.md</strong> &middot; scheda operativa master prodotto</li>
+        <li><strong>01_FRAMEWORK/</strong> &middot; metodologia war gaming, Multiplier applicato, protocollo 4 agenti</li>
+        <li><strong>02_CASI_USO/</strong> &middot; 12 casi d'uso (4 tipologie &times; 3 settori italiani)</li>
+        <li><strong>03_COMPETITORS/</strong> &middot; 6 cluster (MBB wargaming, defense, scenario planning boutique, Big4 risk, freelance ex-MBB, AI startup simulation)</li>
+        <li><strong>04_SW_PLAY/</strong> &middot; 5 cluster SW (simulation platforms, decision intelligence, AI chatbots, scenario planning tools, <strong>MiroFish core engine</strong>)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> &middot; UVP + 5 differenziatori + pricing 3 strati + 12 sales objections + 3 outreach</li>
+        <li><strong>06_DELIVERY/</strong> &middot; metodologia settimana per settimana + architettura tecnica riuso MiroFish</li>
+        <li><strong>00_SUMMARY_LAVORO.md</strong> &middot; sintesi del progetto Prova Generale completato giugno 2026</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO &middot; Prova Generale &middot; v1.0 &middot; giugno 2026 &middot; documento di lavoro interno &middot; si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

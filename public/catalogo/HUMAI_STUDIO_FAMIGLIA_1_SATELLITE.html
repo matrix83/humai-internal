@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Famiglia 1 · Satellite · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul, .page ol { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  .recitabile { background: #fff; padding: 40px 48px; border: 1px solid #d8d2c4; margin: 24px 0; max-width: 900px; }
+  .recitabile p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.65; max-width: 100%; }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin: 24px 0; max-width: 1100px; }
+  .product-card { background: #fff; padding: 26px 28px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .product-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .product-card h3 { margin: 0 0 4px; }
+  .product-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .product-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .product-card ul { padding-left: 18px; margin: 6px 0; }
+  .product-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .product-card.mattino { border-top-color: var(--blu); }
+  .product-card.mattino .price { color: var(--blu); }
+  .product-card.inventario { border-top-color: var(--terracotta); }
+  .product-card.cultura { border-top-color: var(--verde); }
+  .product-card.cultura .price { color: var(--verde); }
+
+  .scheda-card { background: #fff; padding: 32px 38px; margin: 20px 0; border-left: 6px solid var(--terracotta); max-width: 1000px; }
+  .scheda-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .scheda-card .tagline { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; line-height: 1.4; color: var(--ink); margin: 6px 0 14px; max-width: none; }
+  .scheda-card h3 { margin: 0 0 8px; }
+
+  .pitch-block { background: var(--crema); padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pitch-block .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .pitch-block p { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 15.5px; line-height: 1.55; color: #2a2a2a; max-width: none; margin: 0 0 6px; }
+
+  .risorse-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0; max-width: 1000px; }
+  .risorsa-card { background: #fff; padding: 22px 26px; border-left: 4px solid var(--bruno); }
+  .risorsa-card h4 { margin: 0 0 6px; font-size: 16px; }
+  .risorsa-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 8px; }
+  .risorsa-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 6px; }
+  .risorsa-card ul { padding-left: 18px; margin: 6px 0; }
+  .risorsa-card li { font-size: 13.5px; line-height: 1.55; margin-bottom: 4px; }
+
+  .set-card { background: #fff; padding: 26px 30px; margin: 18px 0; border-left: 6px solid var(--verde); max-width: 1000px; }
+  .set-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--verde); margin-bottom: 6px; }
+  .set-card h3 { margin: 0 0 10px; color: var(--ink); }
+  .set-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .set-card ul { padding-left: 20px; }
+  .set-card li { font-size: 14px; line-height: 1.5; margin-bottom: 5px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .dialogo { background: #fff; padding: 28px 32px; margin: 18px 0; border-left: 4px solid var(--terracotta); max-width: 920px; }
+  .dialogo .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 10px; }
+  .dialogo .battuta { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 8px 0; }
+  .dialogo .battuta + .battuta { border-top: 1px solid #ebe3d4; margin-top: 10px; padding-top: 14px; }
+  .dialogo .speaker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: #888; padding-top: 4px; }
+  .dialogo .speaker.studio { color: var(--terracotta); }
+  .dialogo .testo { font-family: 'Source Serif Pro', serif; font-size: 15.5px; line-height: 1.55; }
+  .dialogo .battuta.cliente .testo { font-style: italic; color: #2a2a2a; }
+  .dialogo .battuta.studio .testo { font-style: normal; color: var(--ink); }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+  .fonte-link::after {
+    content: " \2197";
+    font-size: 0.78em;
+    opacity: 0.55;
+    margin-left: 1px;
+  }
+
+  .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; max-width: 1100px; }
+  .cal-card { background: #fff; padding: 22px 24px; border-top: 5px solid var(--terracotta); }
+  .cal-card .q { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .cal-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .cal-card ul { padding-left: 16px; margin: 6px 0; }
+  .cal-card li { font-size: 12.5px; line-height: 1.5; margin-bottom: 4px; }
+
+  .map-block { background: var(--ink); color: var(--latte); padding: 32px 38px; margin: 24px 0; border-left: 6px solid var(--giallo); max-width: 1000px; }
+  .map-block h3 { color: var(--giallo); margin: 0 0 14px; font-size: 18px; }
+  .map-block p { color: #e8e1d2; font-size: 15px; line-height: 1.6; max-width: none; margin: 0 0 8px; }
+  .map-block strong { color: var(--latte); }
+  .map-block em { color: var(--giallo); font-style: italic; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .modulo-card { background: var(--crema); padding: 20px 26px; margin: 10px 0; border-left: 4px solid var(--verde); max-width: 1000px; }
+  .modulo-card.b5 { border-left-color: var(--terracotta); background: #fff; }
+  .modulo-card .code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--terracotta); margin-bottom: 4px; }
+  .modulo-card h4 { margin: 0 0 6px; font-size: 16px; }
+  .modulo-card h4 .star { color: var(--terracotta); font-weight: 700; }
+  .modulo-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #555; margin-bottom: 8px; }
+  .modulo-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .product-grid, .calendar-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .dialogo .battuta { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Famiglia 1 · Satellite</div>
+      <div class="version">v1.0 · giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Cornice</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa</button>
+      <button class="nav-item" data-page="quadro"><span class="num">02</span>I tre prodotti</button>
+      <div class="nav-section">Schede</div>
+      <button class="nav-item" data-page="mattino"><span class="num">03</span>Mattino AI</button>
+      <button class="nav-item" data-page="inventario"><span class="num">04</span>Inventario AI</button>
+      <button class="nav-item" data-page="cultura"><span class="num">05</span>Cultura AI · 5 Moduli</button>
+      <div class="nav-section">Mestiere</div>
+      <button class="nav-item" data-page="risorse"><span class="num">06</span>Risorse esistenti</button>
+      <button class="nav-item" data-page="set"><span class="num">07</span>Set Humai</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="pricing"><span class="num">08</span>Pricing + benchmark</button>
+      <button class="nav-item" data-page="sales"><span class="num">09</span>Sales motion + funnel</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">10</span>8 sales objections</button>
+      <div class="nav-section">Voce</div>
+      <button class="nav-item" data-page="dialogo"><span class="num">11</span>Dialogo cliente · Humai</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="calendario"><span class="num">12</span>Calendario Y1</button>
+      <button class="nav-item" data-page="crosssell"><span class="num">13</span>Cross-sell catalogo</button>
+      <button class="nav-item" data-page="aperto"><span class="num">14</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio · catalogo famiglia 1 satellite · v1.0 · giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Famiglia 1 · <span class="accent">Satellite</span></div>
+      <div class="sub">Tre prodotti gateway intorno al pacchetto Conformità AI Act — Inventario, Mattino, Cultura. Tre porte d'ingresso al mestiere Humai, ognuna con scope autonomo e margine proprio.</div>
+      <div class="hint">Naviga le 15 sezioni dal menu a sinistra · 00 → 14</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 · Cornice</div>
+      <h1>Premessa</h1>
+      <p class="lead">Tre prodotti orbitano intorno al pacchetto Sprint AI Act. Non sono versioni light, non sono sconti: hanno scope autonomo, deliverable propri e margine positivo. Sono porte d'ingresso al mestiere Humai.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Crediamo che la cultura della persona venga prima del modello. Si entra nella Conformità AI Act dalla porta più adatta — un mattino, una settimana, un percorso formativo — e si trova un mestiere, non un servizio."</div>
+        <div class="attr">Humai Studio · manifesto satellite · giugno 2026</div>
+      </div>
+
+      <p>La Famiglia 1 di Humai Studio ruota intorno alla <strong>Conformità all'AI Act</strong>. Il prodotto cardine è lo <em>Sprint AI Act</em> a partire da €15.500, trattato in autonomia nella cartella <code>03_CONFORMITA_AI_ACT/</code>. Intorno allo Sprint costruiamo qui tre prodotti satellite: <strong>Mattino AI</strong> (workshop diagnostico di mezza giornata), <strong>Inventario AI</strong> (mappatura sistemi in cinque giorni), <strong>Cultura AI · 5 Moduli</strong> (formazione AI Literacy Art. 4 in tre settimane). Servono tre funzioni distinte: abbassano la soglia d'ingresso, generano conversione verso lo Sprint completo, offrono un'opzione formativa autonoma per chi vuole solo coprire l'Art. 4.</p>
+
+      <p>Non sono <em>sub-pacchetti scontati</em>. Sono prodotti standalone, con deliverable scritti, processo documentato, margine positivo (48-65%). Il satellite paga il proprio costo di delivery e contribuisce al margine. Il fatto che funzioni anche come <strong>acquisition</strong> non lo rende meno serio: rende serio il funnel.</p>
+
+      <p>Il buyer journey tipico è semplice. Il cliente entra con un Mattino AI quando non sa ancora se è esposto, passa all'Inventario AI quando vuole quantificare prima di firmare, chiude con lo Sprint AI Act quando ha deciso di muoversi. Cultura AI corre in parallelo: vendibile in qualsiasi punto del percorso, anche standalone, anche al cliente che non firmerà mai uno Sprint. Il funnel Y1 atteso è ~80-100 progetti satellite venduti — di cui 30-50% convertirà allo Sprint entro 9 mesi.</p>
+
+      <p>Il lessico è quello di Humai Studio: italiano colto asciutto. Nessuna grida, nessun esclamativo. Sì <em>Comunità</em>, <em>mestiere</em>, <em>cultura del lavoro</em>, <em>Multiplier Strategy®</em> di Andrea Denaro come grammatica, <em>A.I.M.</em> e <em>D.R.A.G.</em> come strumenti di riferimento. Eredità Olivetti come bussola. Le 15 sezioni si leggono nell'ordine — dal quadro alle schede ai dialoghi — o si navigano per indice.</p>
+
+      <div class="product-grid">
+        <div class="product-card mattino">
+          <div class="name">SATELLITE 1 · gateway leggerissimo</div>
+          <h3>Mattino AI</h3>
+          <div class="price">€2.500</div>
+          <p>4 ore on-site. 2h formazione + 2h diagnosi guidata. Slide deck personalizzato per settore, checklist diagnostica, roadmap one-pager. Per il cliente che non sa ancora se è esposto.</p>
+        </div>
+        <div class="product-card inventario">
+          <div class="name">SATELLITE 2 · gateway pagato</div>
+          <h3>Inventario AI</h3>
+          <div class="price">€5.000</div>
+          <p>5 giorni. Interviste IT, HR, Operations, DPO. AI Inventory <code>.xlsx</code> 16 colonne, classificazione preliminare Annex III, mappa visiva di rischio, one-pager raccomandazione next step.</p>
+        </div>
+        <div class="product-card cultura">
+          <div class="name">SATELLITE 3 · formazione autonoma</div>
+          <h3>Cultura AI · 5 Moduli</h3>
+          <div class="price">€4-8k</div>
+          <p>2-3 settimane. Cinque moduli LMS (B1-B5 con B5 proprietario), quiz, attestati, 1-2 sessioni live, quaderno di riflessione cartaceo. Soddisfa l'Art. 4 AI Act senza pacchetto compliance pieno.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 QUADRO -->
+    <section class="page" id="quadro">
+      <div class="page-num">02 · Cornice</div>
+      <h1>I tre prodotti in un <span class="accent">quadro</span></h1>
+      <p class="lead">Tre porte, una sola famiglia. Il cliente entra dalla porta più adatta e non è obbligato a passare per tutte. Quel che converte, converte; quel che resta, paga comunque.</p>
+
+      <h2>Sequenza commerciale tipica</h2>
+      <p>La sequenza ideale dal contatto alla firma piena è semplice. Il Mattino apre, l'Inventario qualifica, lo Sprint chiude. Cultura AI corre in parallelo: vendibile in qualsiasi punto, anche al cliente che non firmerà mai uno Sprint.</p>
+
+      <div class="map-block">
+        <h3>Il telaio del funnel</h3>
+        <p><strong>Mattino AI</strong> · 4 ore · €2.500 · diagnosi rapida<br>
+        &darr; <em>50% converte entro 90gg</em><br>
+        <strong>Inventario AI</strong> · 5 giorni · €5.000 · mappatura sistemi<br>
+        &darr; <em>70-75% converte entro 60gg</em><br>
+        <strong>Sprint AI Act</strong> · 4-6 settimane · €15.500-24.500 · compliance completa</p>
+        <p style="margin-top:14px;">In parallelo · <strong>Cultura AI · 5 Moduli</strong> · 2-3 settimane · €4-8k · vendibile in qualsiasi punto, anche standalone. <em>25-35% converte allo Sprint completo entro 6-9 mesi.</em></p>
+      </div>
+
+      <h2>Combinazioni reali del buyer journey</h2>
+      <ul>
+        <li><strong>Mattino AI → Sprint AI Act diretto</strong> · ~50% dei clienti Mattino. Saltano l'Inventario perché la diagnosi del mezzo mattino li ha convinti.</li>
+        <li><strong>Mattino AI → Inventario AI → Sprint AI Act</strong> · ~15-20% dei clienti Mattino. Il percorso più lungo, anche il più consapevole.</li>
+        <li><strong>Inventario AI → Sprint AI Act diretto</strong> · ~70-75% dei clienti Inventario. Ingresso più qualificato, conversione più alta.</li>
+        <li><strong>Cultura AI · 5 Moduli come prodotto unico</strong> · cliente che vuole solo Art. 4 chiuso, ha compliance interna o studio legale per il resto.</li>
+        <li><strong>Sprint AI Act diretto</strong> · cliente referenziato, salta tutto il funnel satellite.</li>
+      </ul>
+
+      <h2>Funnel target Y1</h2>
+      <table>
+        <tr><th>Prodotto</th><th>Volume Y1</th><th>Ricavo lordo Y1</th><th>Conversione attesa</th><th>Sprint generati</th></tr>
+        <tr><td><strong>Mattino AI</strong></td><td>30-50 sessioni</td><td>€75-125k</td><td>50% entro 90gg</td><td>15-25</td></tr>
+        <tr><td class="hi"><strong>Inventario AI</strong></td><td class="hi">20-30 progetti</td><td class="hi">€100-150k</td><td class="hi">70-75% entro 60gg</td><td class="hi">14-22</td></tr>
+        <tr><td><strong>Cultura AI</strong></td><td>20-30 progetti</td><td>€100-200k</td><td>25-35% entro 9 mesi</td><td>5-10</td></tr>
+        <tr><td><strong>Totale satelliti</strong></td><td><strong>70-110</strong></td><td><strong>€275-475k</strong></td><td>—</td><td><strong>34-57 potenziali</strong></td></tr>
+        <tr><td>Sprint AI Act (Y1)</td><td>12-18 firmati</td><td>€230-440k</td><td>—</td><td>—</td></tr>
+      </table>
+      <p>Il numero di Sprint potenziali generati dai satelliti (34-57) supera nettamente il target Sprint reale (12-18). Questo è voluto: non tutti convertiranno nello stesso anno, alcuni slitteranno 6-12 mesi, alcuni non convertiranno mai. Va bene. Il satellite è un prodotto che paga anche senza conversione e mantiene la pipeline calda per Y2.</p>
+
+      <h2>Vincoli di delivery condivisi</h2>
+      <p>I tre satelliti sono progettati per essere delivery-efficienti nei primi 12 mesi, quando il team Humai è limitato (4 founder + 1 Project Coordinator Y2). Mattino AI ~1.5 gg-uomo, Inventario AI ~4-5 gg-uomo, Cultura AI ~4 gg-uomo. La saturazione settimanale media è gestibile: 70-110 progetti satellite più 12-18 Sprint richiedono ~600-800 gg-uomo totali, ovvero ~150-200 gg-uomo a testa su 200 lavorabili. Stretti ma fattibili.</p>
+
+      <div class="info-banner dark">
+        <p><strong>Cosa NON sono questi tre prodotti.</strong> Non sono sub-pacchetti scontati dello Sprint (hanno scope autonomo). Non sono prodotti free o loss-leader (margine 48-65%). Non sono trial della consulenza Humai (deliverable scritti, processo documentato). Non sono surrogati del Briefing CdA (che è dentro lo Sprint, D9). Non sono il Patto di Comunità (offerta continuativa post-Sprint, famiglia trasversale). Sono prodotti finiti, con risultati misurabili.</p>
+      </div>
+    </section>
+
+    <!-- 03 MATTINO -->
+    <section class="page" id="mattino">
+      <div class="page-num">03 · Schede</div>
+      <h1>Mattino <span class="accent">AI</span></h1>
+      <p class="lead">Un mattino on-site per capire dove siete sull'AI Act e cosa portare al CdA. Quattro ore, una persona Humai, materiali brandizzati. Il punto di ingresso più leggero del catalogo.</p>
+
+      <div class="scheda-card">
+        <div class="label">SATELLITE 1 · gateway leggerissimo · MAT-AI-4H</div>
+        <div class="tagline">"Un mattino on-site per capire dove siete sull'AI Act e cosa portare al CdA."</div>
+        <h3>4 ore · €2.500 + IVA · margine ~64% · 1.5 gg-uomo</h3>
+      </div>
+
+      <h2>ICP esplicito</h2>
+      <ul>
+        <li><strong>PMI italiana 50-250 dipendenti</strong>, tutti i settori, cliente in fase di scoping interno</li>
+        <li><strong>Decisore primario</strong>: HR Director, DPO interno, CFO, COO</li>
+        <li>Spesso uno <strong>sponsor che vuole convincere il CdA</strong> della necessità di intervenire</li>
+        <li><strong>Trigger psicologico</strong>: <em>"Non so se sono esposto, voglio mezza giornata con un esperto per capire."</em></li>
+        <li><strong>Origine lead tipica</strong>: workshop Confindustria, articolo stampa, newsletter, raccomandazione advisor, LinkedIn Andrea/Giorgio</li>
+      </ul>
+
+      <h2>Il problema risolto · non è l'AI Act, è il CdA</h2>
+      <p>Il decisore intermedio (HR, DPO, CFO) sa che dovrebbe iniziare a muoversi. Ma deve convincere il CdA, l'AD o il socio di maggioranza che il tema esiste, riguarda la loro azienda, vale un investimento. Senza qualcuno <em>esterno</em> che porti competenza, lo sponsor interno fa fatica a essere preso sul serio. Solo il <strong>7% delle PMI italiane</strong> ha avviato un percorso di adeguamento (Polimi 2025-2026); il <strong>47% degli sponsor</strong> dichiara che la principale difficoltà è convincere il CdA (Federprivacy 2025). Mattino AI dà allo sponsor due cose: <em>contenuti</em> da portare in sala (slide, checklist, roadmap) e <em>legittimità</em> (qualcuno di esterno è venuto, ha guardato, ha detto).</p>
+
+      <h2>Scope · le 4 ore on-site</h2>
+      <table>
+        <tr><th>Tempo</th><th>Attività</th><th>Output</th></tr>
+        <tr><td>09:00-09:30</td><td>Apertura + check-in</td><td>Walkthrough partecipanti, scoping aspettative</td></tr>
+        <tr><td class="hi">09:30-11:00</td><td class="hi">Sessione formativa "AI Act in 90 minuti"</td><td class="hi">Quadro regolatorio condiviso</td></tr>
+        <tr><td>11:00-11:15</td><td>Pausa caffè</td><td>—</td></tr>
+        <tr><td class="hi">11:15-12:30</td><td class="hi">Diagnosi guidata + esercizio in sala</td><td class="hi">Lista sistemi AI + classificazione iniziale</td></tr>
+        <tr><td>12:30-13:00</td><td>Chiusura + roadmap one-pager</td><td>Roadmap discussa + commitment next step</td></tr>
+      </table>
+
+      <h2>Cosa il cliente riceve</h2>
+      <ul>
+        <li><strong>Slide deck personalizzato sul settore cliente</strong> · 30 slide brand Humai (versioni Pharma+MD / Financial Services / Manufacturing)</li>
+        <li><strong>Checklist diagnostica</strong> · 15 domande su 4 assi (sistemi, governance, formazione, contratti)</li>
+        <li><strong>Roadmap one-pager</strong> · 3 opzioni next step con tempi e investimenti</li>
+        <li><strong>Allegato bibliografico</strong> · <em>Quattro letture italiane essenziali per il CdA</em> — Chiriatti, Floridi, Faggin, Pasquinelli</li>
+      </ul>
+
+      <h2>Pricing + razionale</h2>
+      <table>
+        <tr><th>Voce</th><th>Valore</th></tr>
+        <tr><td>Prezzo di listino</td><td><strong>€2.500 + IVA</strong></td></tr>
+        <tr><td>Cost-of-delivery (1.5 gg-uomo × €600 blended)</td><td>€900</td></tr>
+        <tr><td>Viaggio + materiali (incluso se &lt;150 km)</td><td>€0-200</td></tr>
+        <tr><td class="hi">Margine lordo</td><td class="hi"><strong>€1.400-1.600 · ~64%</strong></td></tr>
+        <tr><td>Vs giornata Big4 (€15-25k)</td><td>10-17% del prezzo</td></tr>
+        <tr><td>Vs workshop AI Academy / Talent Garden (€1.5-3k)</td><td>Premium giustificato da focus AI Act + personalizzazione settoriale</td></tr>
+      </table>
+
+      <h2>Pitch a tre lunghezze</h2>
+
+      <div class="pitch-block">
+        <div class="label">30 secondi · in conferenza</div>
+        <p>"Facciamo Mattino AI: mezza giornata on-site con il vostro team per capire dove siete sull'AI Act. Spieghiamo la norma in novanta minuti, facciamo una diagnosi guidata sui vostri sistemi, vi consegniamo una roadmap. Duemilacinquecento euro, materiali brandizzati per il vostro CdA. È il primo passo per chi vuole capire prima di muoversi."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">2 minuti · a un HR Director in coffee chat</div>
+        <p>"L'AI Act è entrato in vigore in modo progressivo. Le sanzioni per i sistemi ad alto rischio arrivano a quindici milioni. Ma il problema concreto della maggior parte delle aziende non è la sanzione: è che lo sponsor interno fa fatica a convincere il CdA che il tema è prioritario. Mattino AI risolve questo. Veniamo da Lei in mezza giornata: novanta minuti di formazione strutturata sul quadro AI Act con esempi del vostro settore, poi novanta minuti di diagnosi guidata con il vostro team su sistemi che già usate. Le consegniamo uno slide deck per il CdA, una checklist diagnostica, una roadmap a tre opzioni. Duemilacinquecento euro più IVA. Dopo il Mattino, il cinquanta per cento dei clienti decide di procedere con un Inventario AI o direttamente con lo Sprint AI Act."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">5 minuti · proposta scritta a CFO</div>
+        <p>"Vi propongo il Mattino AI di Humai Studio. È il punto di ingresso più leggero del nostro percorso di Conformità AI Act, costruito per aziende come la vostra in fase di scoping iniziale. Mezza giornata on-site, quattro ore. Le prime due sono formazione strutturata: spieghiamo l'AI Act in modo operativo con esempi del vostro settore (Pharma+MD, Financial Services, Manufacturing — adattiamo il deck preventivamente). Le seconde due sono diagnosi guidata: il vostro team si divide in piccoli gruppi, ciascuno classifica due-tre sistemi del proprio reparto usando un albero decisionale. Walkthrough collettivo, identifichiamo i due-tre sistemi a rischio prioritario, mappa preliminare sulla lavagna. Vi consegniamo: uno slide deck di trenta slide brand Humai personalizzato (potete usarlo al CdA), una checklist diagnostica di quindici domande, una roadmap one-pager con tre opzioni (Inventario AI, Sprint AI Act Standard, Sprint AI Act Standard+). Duemilacinquecento euro più IVA. Cosa non è incluso, perché preferiamo essere chiari: non è un AI Inventory completo, non è uno Sprint, non è formazione completa. Mattino AI è disegnato per darvi materiale per portare la decisione al CdA. Buon lavoro."</p>
+      </div>
+
+      <h2>Conversion target</h2>
+      <p>NPS post-Mattino ≥ 8/10. <strong>50% degli sponsor</strong> porta i materiali al CdA entro 30 giorni. <strong>50% conversione verso Sprint AI Act</strong> completo entro 90 giorni (oppure conversione verso Inventario AI come passo intermedio).</p>
+    </section>
+
+    <!-- 04 INVENTARIO -->
+    <section class="page" id="inventario">
+      <div class="page-num">04 · Schede</div>
+      <h1>Inventario <span class="accent">AI</span></h1>
+      <p class="lead">In cinque giorni sai quali sistemi AI hai, quali sono ad alto rischio, cosa fare nei prossimi novanta giorni. Il primo prodotto pagato che molti clienti acquistano da Humai.</p>
+
+      <div class="scheda-card">
+        <div class="label">SATELLITE 2 · gateway pagato · INV-AI-5GG</div>
+        <div class="tagline">"In cinque giorni sai quali sistemi AI hai, quali sono ad alto rischio, cosa fare nei prossimi novanta giorni."</div>
+        <h3>5 giorni · €5.000 + IVA · margine 48% · 4-5 gg-uomo</h3>
+      </div>
+
+      <h2>ICP esplicito</h2>
+      <ul>
+        <li><strong>PMI italiana 50-250 dipendenti</strong>, tutti i settori (gateway diagnostico trasversale)</li>
+        <li><strong>Almeno 5-8 sistemi AI</strong> già operativi o in fase di adozione</li>
+        <li><strong>Decisore primario</strong>: CFO, CIO, o DPO interno · secondario: HR Director</li>
+        <li><strong>Trigger psicologico</strong>: <em>"Voglio capire la situazione prima di firmare un pacchetto pieno."</em></li>
+        <li>Cliente razionale, cauto, vuole la mappa prima della spedizione. Non in panico (vende Sprint diretto), non curioso (vende Mattino)</li>
+      </ul>
+
+      <h2>Il problema risolto</h2>
+      <p>Il CFO/CIO di una PMI media non sa con precisione quali sistemi AI siano in produzione nei reparti operativi: HR (selezione), Marketing (generazione contenuti), Operations (forecasting), Customer Service (chatbot), Qualità (visual inspection). Il <strong>68%</strong> dei knowledge worker italiani usa AI senza autorizzazione formale (Microsoft Work Trend Index 2025, fenomeno <em>shadow AI</em>). L'AI Act prevede sanzioni fino a <strong>€15M o 3% del fatturato globale</strong> per violazioni su sistemi ad alto rischio (Annex III). Senza inventario non è possibile quantificare l'esposizione. Un inventario manuale interno (DPO + IT) richiede mediamente 6-9 mesi per arrivare a uno stato comparabile al nostro output di 5 giorni. Alternativa Big4: progetto di mappatura iniziale <strong>€80-120k</strong>.</p>
+
+      <h2>Scope · i 5 giorni</h2>
+      <table>
+        <tr><th>Giorno</th><th>Attività</th><th>Output</th></tr>
+        <tr><td><strong>Settimana 0</strong></td><td>Questionario preliminare a carico cliente</td><td>Lista reparti + responsabili + sistemi noti</td></tr>
+        <tr><td><strong>Giorno 1</strong></td><td>Kick-off sponsor + intervista IT 2h + mappatura preliminare</td><td>Inventario template Humai avviato</td></tr>
+        <tr><td><strong>Giorno 2</strong></td><td>Intervista HR Director + recruiter + analisi vendor HR-tech</td><td>Sezione HR template (ATS, performance, LMS)</td></tr>
+        <tr><td><strong>Giorno 3</strong></td><td>Intervista Operations + Customer Service + Finance/Marketing flash</td><td>Sezione Operations + CS template</td></tr>
+        <tr><td><strong>Giorno 4</strong></td><td>Intervista DPO + analisi shadow AI (log proxy + survey)</td><td>Sezione DPO + classificazione preliminare Annex III</td></tr>
+        <tr><td class="hi"><strong>Giorno 5</strong></td><td class="hi">Classificazione finale + sessione 2h sponsor</td><td class="hi">Walkthrough + mappa rischio + one-pager raccomandazione</td></tr>
+      </table>
+
+      <h2>Cosa il cliente riceve</h2>
+      <ol>
+        <li><strong>AI Inventory <code>.xlsx</code></strong> · ~10-15 sistemi mappati, 16 colonne strutturate</li>
+        <li><strong>Classificazione preliminare Annex III</strong> · proibito / alto / limitato / minimo (Art. 5-6)</li>
+        <li><strong>Mappa visiva di rischio aziendale</strong> · 1 A4 brand Humai, distribuzione sistemi per area × livello rischio</li>
+        <li><strong>One-pager <code>.pdf</code> raccomandazione</strong> · 3 opzioni next step (Sprint Standard €15.5k / Standard+ €19.5k / Standard++ €24.5k)</li>
+        <li><strong>Sessione di chiusura 2 ore</strong> con sponsor + referenti operativi</li>
+      </ol>
+
+      <h2>Pricing + razionale</h2>
+      <table>
+        <tr><th>Voce</th><th>Valore</th></tr>
+        <tr><td>Prezzo di listino</td><td><strong>€5.000 + IVA</strong></td></tr>
+        <tr><td>Cost-of-delivery (4 gg-uomo × €600 blended)</td><td>€2.400</td></tr>
+        <tr><td>Materiali, licenze tool, viaggio</td><td>€200</td></tr>
+        <tr><td class="hi">Margine lordo</td><td class="hi"><strong>€2.400 · 48%</strong></td></tr>
+        <tr><td>Vs Big4 (€80-120k per scope equivalente)</td><td><strong>4-6% del prezzo Big4</strong></td></tr>
+        <tr><td>Vs inventario interno (6-9 mesi DPO + IT)</td><td>Costo opportunità interno €30-60k</td></tr>
+      </table>
+      <p>Il margine 48% è inferiore al target Humai (60-65%) ma giustificato dalla funzione <em>acquisition</em>: l'Inventario paga il proprio costo di delivery, produce margine, e la sua principale ragione economica è generare conversione al Sprint dove il margine è 65%+.</p>
+
+      <h2>Pitch a tre lunghezze</h2>
+
+      <div class="pitch-block">
+        <div class="label">30 secondi · in evento</div>
+        <p>"Facciamo l'Inventario AI per PMI italiane. In cinque giorni mappiamo tutti i sistemi AI che hai in casa e ti diciamo quali sono ad alto rischio secondo l'AI Act. Cinquemila euro, sessione finale con il management, raccomandazione su cosa fare nei prossimi novanta giorni. È un prodotto, non una proposta su misura."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">2 minuti · a un decisore CFO</div>
+        <p>"L'AI Act entra in vigore in modo progressivo fino al 2026. Le sanzioni per i sistemi ad alto rischio arrivano a quindici milioni. Il problema della maggior parte delle PMI non è la sanzione: è che non sanno quali sistemi AI hanno in casa. Il sessantotto per cento dei dipendenti usa AI senza autorizzazione. HR usa scoring automatico nei CV, Operations ha modelli di forecasting, Customer Service ha chatbot che escono dai loro confini. Noi facciamo l'Inventario AI in cinque giorni. Intervistiamo IT, HR, Operations, DPO. Mappiamo sistema per sistema, fornitore, area aziendale, livello di rischio. Consegniamo un foglio Excel con sedici colonne, una mappa visiva, un one-pager con la raccomandazione. Cinquemila euro fissi. Dopo l'Inventario, il settanta per cento dei clienti procede con il pacchetto Sprint AI Act completo. È un gateway. Serve a capire prima di impegnarsi."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">5 minuti · proposta formale a CIO</div>
+        <p>"Vi propongo l'Inventario AI di Humai Studio. È il primo passo del nostro percorso di conformità all'AI Act. Il problema concreto della vostra azienda non è l'incertezza sulla norma — esiste, è scritta, è chiara. Il problema è che non sapete con precisione quali sistemi AI siano operativi nei vostri reparti. Vi proponiamo cinque giorni di lavoro con voi. Un Compliance Lead Humai entra in azienda lunedì mattina, fa il kick-off con voi, intervista IT in giornata. Martedì HR. Mercoledì Operations e Customer Service. Giovedì DPO e analisi shadow AI. Venerdì classificazione preliminare e sessione di chiusura di due ore con voi e il vostro team. Vi consegniamo: un AI Inventory in formato Excel con sedici colonne per ogni sistema, una mappa visiva del rischio aziendale, un one-pager con la raccomandazione sui prossimi novanta giorni. Cinquemila euro più IVA, pagamento metà al kick-off e metà alla consegna. Cosa non è incluso, perché preferiamo essere chiari: non è una FRIA completa, non è un Risk Register operativo, non è un Policy Pack, non è la formazione dipendenti. Tutti questi sono dentro il nostro pacchetto Sprint AI Act, quattro-sei settimane, quindici-venticinquemila euro, che è il passo successivo se la mappa del rischio lo richiede. L'Inventario AI è disegnato per darvi la mappa. Niente di più, niente di meno. Decidete voi se procedere oltre."</p>
+      </div>
+
+      <h2>Conversion target</h2>
+      <p><strong>100% sistemi mappati</strong> entro fine settimana 1. <strong>100% sistemi classificati</strong> preliminarmente (Art. 5-6). NPS post-Inventario ≥ 8/10. <strong>70-75% conversione</strong> verso Sprint AI Act completo entro 60 giorni.</p>
+    </section>
+
+    <!-- 05 CULTURA -->
+    <section class="page" id="cultura">
+      <div class="page-num">05 · Schede</div>
+      <h1>Cultura AI · <span class="accent">5 Moduli</span></h1>
+      <p class="lead">Cinque moduli per la Comunità del tuo lavoro. Soddisfano l'Art. 4 AI Act in venti giorni. Il prodotto satellite più <em>laterale</em> del portafoglio — vendibile in qualsiasi punto, anche al cliente che non firmerà mai uno Sprint.</p>
+
+      <div class="scheda-card">
+        <div class="label">SATELLITE 3 · formazione standalone · CULT-AI-5M</div>
+        <div class="tagline">"Cinque moduli per la Comunità del tuo lavoro · soddisfano l'Art. 4 AI Act in venti giorni."</div>
+        <h3>2-3 settimane · €4.000 / €6.000 / €8.000 + IVA · margine 50-65% · 4 gg-uomo</h3>
+      </div>
+
+      <h2>ICP esplicito · tre profili, un trigger</h2>
+      <ul>
+        <li><strong>Profilo A · cliente che vuole solo AI Literacy</strong> · PMI 30-250 dip., non ha ancora AI Inventory, vuole un primo passo che chiuda l'obbligo Art. 4</li>
+        <li><strong>Profilo B · grande azienda con compliance interna</strong> · 250-1.000 dip., team legale e DPO interni, cerca fornitore esterno per la sola parte formativa</li>
+        <li><strong>Profilo C · PMI con DPO esterno</strong> · 100-250 dip., DPO che si occupa della parte documentale e consiglia un fornitore terzo per la formativa</li>
+        <li><strong>Trigger psicologico</strong>: <em>"Voglio formare i miei dipendenti sull'AI Act senza fare un pacchetto compliance pieno."</em></li>
+      </ul>
+
+      <h2>Il problema risolto · Art. 4 AI Literacy</h2>
+      <p>L'Art. 4 dell'AI Act richiede che ogni fornitore o utilizzatore di sistemi di AI assicuri un livello sufficiente di alfabetizzazione AI al proprio personale. L'obbligo è in vigore dal <strong>2 febbraio 2025</strong>. Il quadro reale: il <strong>68%</strong> dei knowledge worker italiani usa AI senza autorizzazione formale (shadow AI); solo il <strong>7% delle PMI</strong> ha avviato un programma strutturato (Polimi 2025-2026); il 93% è scoperto. La sanzione massima arriva fino a €15M o 3% del fatturato mondiale. L'Art. 4 è la prima riga da cui parte un'ispezione.</p>
+
+      <h2>I cinque moduli</h2>
+
+      <div class="modulo-card">
+        <div class="code">B1</div>
+        <h4>Cos'è l'AI Act e perché ti riguarda</h4>
+        <div class="meta">60 minuti · tutti i dipendenti</div>
+        <p>Linguaggio diretto, no giuridichese. Esempi italiani concreti tratti da settori PMI reali. Riferimento esplicito a Chiriatti per la parte <em>cosa fa davvero un modello</em>.</p>
+      </div>
+
+      <div class="modulo-card">
+        <div class="code">B2</div>
+        <h4>Uso responsabile di AI generativa al lavoro</h4>
+        <div class="meta">45 minuti · knowledge workers</div>
+        <p>Catalogo dei comportamenti rischiosi (shadow AI, dati personali, output non verificati) costruito su casi italiani 2024-2025.</p>
+      </div>
+
+      <div class="modulo-card">
+        <div class="code">B3</div>
+        <h4>Riconoscere pratiche proibite e sistemi ad alto rischio</h4>
+        <div class="meta">60 minuti · decision maker</div>
+        <p>Mappa visiva dei sistemi proibiti + alto rischio specifica per PMI italiane. Riferimento a Stuart Russell per il quadro internazionale.</p>
+      </div>
+
+      <div class="modulo-card">
+        <div class="code">B4</div>
+        <h4>Prompt engineering e qualità dell'output</h4>
+        <div class="meta">90 minuti · knowledge workers</div>
+        <p>Cinque esercizi pratici di riscrittura del prompt con valutazione peer-review. Niente trucchi virali, mestiere.</p>
+      </div>
+
+      <div class="modulo-card b5">
+        <div class="code">B5 <span style="color:var(--terracotta);">★ MODULO PROPRIETARIO HUMAI</span></div>
+        <h4>Cultura del lavoro nell'era dell'AI <span class="star">★</span></h4>
+        <div class="meta">60 minuti · leadership</div>
+        <p>Modulo costruito su sette voci filosofiche: <strong>Olivetti, Chiriatti, Faggin, Floridi, Russell, Stiegler, Pasquinelli</strong>. Esercizio finale: la lettera del CEO ai propri dipendenti sull'integrazione dell'AI nel mestiere comune. Non esiste niente di simile in Italia. È il pezzo che giustifica il premium di prezzo.</p>
+      </div>
+
+      <h2>Cosa il cliente riceve</h2>
+      <ul>
+        <li>I cinque moduli in formato slide + video on-demand + quiz di verifica</li>
+        <li>Tracciamento partecipazione automatico via LMS Humai</li>
+        <li>Attestato individuale brandizzato per ogni dipendente che completa il percorso</li>
+        <li>Una o due sessioni live in presenza (leadership con esercizio B5 + Q&A collettiva)</li>
+        <li><strong>Quaderno di riflessione cartaceo brand Humai</strong> per la leadership · 24 pagine A5 · oggetto fisico, memorabile</li>
+        <li>Opzionale · modulo settoriale aggiuntivo (Pharma+MD, Financial Services, HR) +€4-6k</li>
+      </ul>
+
+      <h2>Pricing per tier</h2>
+      <table>
+        <tr><th>Tier</th><th>Dipendenti</th><th>Prezzo</th><th>Cost-of-delivery</th><th>Margine %</th></tr>
+        <tr><td><strong>PMI piccola</strong></td><td>30-100</td><td><strong>€4.000</strong></td><td>€2.500</td><td>~50%</td></tr>
+        <tr><td class="hi"><strong>PMI media</strong></td><td class="hi">100-250</td><td class="hi"><strong>€6.000</strong></td><td class="hi">€2.500</td><td class="hi">~58%</td></tr>
+        <tr><td><strong>PMI grande</strong></td><td>250-500</td><td><strong>€8.000</strong></td><td>€2.700</td><td>~65%</td></tr>
+        <tr><td>Add-on settoriale</td><td>qualsiasi tier</td><td>+€4.000-6.000</td><td>+€1.200</td><td>~70%</td></tr>
+      </table>
+
+      <h2>Pitch a tre lunghezze</h2>
+
+      <div class="pitch-block">
+        <div class="label">30 secondi</div>
+        <p>"L'Art. 4 dell'AI Act ti obbliga a formare i tuoi dipendenti sull'uso responsabile dell'intelligenza artificiale. Cultura AI è il percorso che chiude quell'obbligo in venti giorni: cinque moduli, attestati individuali, una sessione live per la leadership. Costa tra quattro e ottomila euro e parte la settimana che lo decidi."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">2 minuti · a un HR Director</div>
+        <p>"Quando un'azienda mette davanti ai propri dipendenti uno strumento di AI generativa, l'AI Act le chiede una cosa precisa: assicurarsi che quelle persone sappiano cosa stanno facendo. Si chiama Art. 4, in vigore dal 2 febbraio 2025. Il problema è che oggi in Italia il 68% dei knowledge worker usa AI senza un quadro formativo, e solo il 7% delle PMI ha avviato un programma strutturato. Quando arriva un controllo, l'Art. 4 è la prima riga. Cultura AI è cinque moduli — dall'introduzione all'AI Act, all'uso responsabile della generativa, al riconoscimento delle pratiche proibite, al prompt engineering, fino al modulo proprietario sulla cultura del lavoro nell'era dell'AI. Cinque ore e quindici minuti di contenuto, erogati su LMS dedicato in due o tre settimane, con una o due sessioni live in presenza. Ogni dipendente riceve l'attestato. La leadership riceve il quaderno di riflessione brand Humai. Costa quattromila euro per le PMI fino a cento dipendenti, sale a ottomila per le aziende fino a cinquecento. Lo offriamo come prodotto autonomo perché molti clienti vogliono partire dalla formazione e decidere dopo se aprire il pacchetto compliance completo. Quando lo fanno — e ci risulta che lo facciano nel 25-35% dei casi entro nove mesi — noi siamo già dentro."</p>
+      </div>
+
+      <div class="pitch-block">
+        <div class="label">5 minuti · proposta formale</div>
+        <p>"Espansione del pitch da due minuti con storia cliente tipo (PMI manifatturiera 120 dipendenti, CEO che ha letto un articolo sull'AI Act, HR che cerca un fornitore serio, DPO esterno che approva la scelta), confronto operativo con AI Academy (stesso formato, niente modulo proprietario), Talent Garden (più hype, meno mestiere) e Big4 (più caro di un fattore tre o quattro, troppo legato alla compliance documentale), posizionamento del modulo B5 con le sette voci e l'esercizio della lettera, e cosa succede dopo — il colloquio di follow-up a sei mesi, l'offerta Sprint AI Act completo, la possibilità di mantenimento via Comunità Continua, l'evoluzione annuale dei moduli per i dipendenti nuovi."</p>
+      </div>
+
+      <h2>Conversion target</h2>
+      <p><strong>100% dipendenti coperti</strong> per ruolo. <strong>80%+ attestati conseguiti</strong>. NPS leadership ≥ 8/10 sulla sessione live B5. Tempo medio completamento ≤ 3 settimane. <strong>25-35% conversione</strong> verso Sprint AI Act completo entro 6-9 mesi.</p>
+    </section>
+
+    <!-- 06 RISORSE -->
+    <section class="page" id="risorse">
+      <div class="page-num">06 · Mestiere</div>
+      <h1>Le risorse <span class="accent">esistenti</span></h1>
+      <p class="lead">Mappa di ciò che già esiste sul mercato — pubblico, premium, accademico — che Humai cita, integra, orchestra. Il valore aggiunto è il giudizio del Compliance Lead, non la riscrittura di un checklist già scritto.</p>
+
+      <h2>Per Inventario AI</h2>
+      <p>Tre cluster di risorse: tool pubblici di compliance check, vendor enterprise di AI Inventory continuo, letture accademiche italiane di riferimento.</p>
+
+      <div class="risorse-grid">
+        <div class="risorsa-card">
+          <div class="cat">A · 8 tool pubblici / gratuiti</div>
+          <h4>Compliance checker e tassonomie ufficiali</h4>
+          <ul>
+            <li><a class="fonte-link" href="https://ai-act-service-desk.ec.europa.eu/en/eu-ai-act-compliance-checker" target="_blank" rel="noopener">EU AI Act Compliance Checker</a> · checker ufficiale Commissione UE, validazione finale classificazione</li>
+            <li><a class="fonte-link" href="https://auditone.io" target="_blank" rel="noopener">AuditOne</a> · assessment freemium AI Act, utile in pre-vendita Mattino</li>
+            <li><a class="fonte-link" href="https://aqua-cloud.io/eu-ai-act-compliance-checker/" target="_blank" rel="noopener">aqua-cloud.io Risk Assessment</a> · focus testing/QA per componente software</li>
+            <li><a class="fonte-link" href="https://securiti.ai/eu-ai-act/assessments/" target="_blank" rel="noopener">Securiti EU AI Act</a> · valuta applicabilità per ruolo (provider/deployer/importatore)</li>
+            <li>AI Act Service Desk (Commissione UE) · hub Q&A, FAQ ufficiali, linee guida</li>
+            <li>Tassonomia Annex III bozza Commissione UE (19 maggio 2026) · riferimento per classificazione preliminare</li>
+            <li>Linee guida AgID classificazione sistemi AI · principi applicabili al privato</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">B · 7 tool premium / vendor enterprise</div>
+          <h4>Benchmark di posizionamento</h4>
+          <ul>
+            <li><a class="fonte-link" href="https://www.modulos.ai" target="_blank" rel="noopener">Modulos</a> · SaaS AI Inventory continuo, €15-30k/anno · complementare (post-Inventario)</li>
+            <li><a class="fonte-link" href="https://www.credo.ai" target="_blank" rel="noopener">Credo AI</a> · governance enterprise USD 40-100k/anno · target &gt;500 dip.</li>
+            <li><a class="fonte-link" href="https://www.holisticai.com" target="_blank" rel="noopener">Holistic AI</a> · valutazione tecnica modelli (bias, fairness) · complementare, non competitivo</li>
+            <li><a class="fonte-link" href="https://www.trustible.ai" target="_blank" rel="noopener">Trustible</a> · modulo AI Act USD 25-60k/anno · richiede team interno</li>
+            <li><a class="fonte-link" href="https://aicomplyonline.it" target="_blank" rel="noopener">AIComplyOnline</a> · italiano · self-service, target PMI piccola</li>
+            <li><a class="fonte-link" href="https://aptus.ai" target="_blank" rel="noopener">Aptus.AI</a> · italiano per studi legali · possibile partnership</li>
+            <li><a class="fonte-link" href="https://www.itland.it/servizi/ai-act/" target="_blank" rel="noopener">ITland</a> · boutique consulenziale italiana · competitor diretto su consulting completo</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">C · 6 materiali accademici / normativi</div>
+          <h4>Letture per il Compliance Lead</h4>
+          <ul>
+            <li>Linee guida Commissione UE su Art. 5 (pratiche proibite) — febbraio 2025</li>
+            <li>Linee guida Art. 4 AI Literacy — febbraio 2025</li>
+            <li><a class="fonte-link" href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10241537" target="_blank" rel="noopener">Garante Privacy provvedimento 17 aprile 2026</a> · integrazione AI Act + GDPR + FRIA/DPIA</li>
+            <li>ISO/IEC 42001:2023 · standard AI Management System certificabile</li>
+            <li>Tesi Unipd su integrazione DPIA + FRIA · approfondimento metodologico</li>
+            <li>Articoli RIID (Rivista Italiana Informatica e Diritto, CNR) · legittima il discorso italiano</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Per Mattino AI</h2>
+
+      <div class="risorse-grid">
+        <div class="risorsa-card">
+          <div class="cat">A · 6 materiali pubblici per la sessione formativa</div>
+          <h4>Slide e linee guida ufficiali</h4>
+          <ul>
+            <li>Slide Commissione UE su AI Act (italiano) · fonte primaria per la struttura logica</li>
+            <li>Presentazione "Garante Privacy in 90 minuti AI Act" · autorevolezza italiana</li>
+            <li><a class="fonte-link" href="https://www.pok.polimi.it/course/view.php?id=229" target="_blank" rel="noopener">Polimi POK · AI Questioni legali</a> · materiale di approfondimento post-workshop</li>
+            <li>Cheat sheet AgID "Cosa è AI Act" · distribuibile come materiale partecipante</li>
+            <li><a class="fonte-link" href="https://www.federprivacy.org" target="_blank" rel="noopener">Federprivacy</a> webinar AI Act per imprese · autorevolezza community DPO</li>
+            <li><a class="fonte-link" href="https://aipolicy.it" target="_blank" rel="noopener">aipolicy.it</a> articolo Digital Omnibus · aggiornamento Compliance Lead</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">B · 4 tool diagnostici per la sessione 2h</div>
+          <h4>Strumenti utilizzabili live in sala</h4>
+          <ul>
+            <li>AI Act Compliance Checker ufficiale UE · proiettato live, effetto didattico forte</li>
+            <li>Checklist diagnostica AuditOne · esempio di scoping automatizzato</li>
+            <li>Worksheet Castaldo Solutions · riferimento di struttura</li>
+            <li>Quiz <a class="fonte-link" href="https://aipolicy.it" target="_blank" rel="noopener">aipolicy.it</a> · linkabile dal sito Humai come gateway gratuito</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">C · 4 format workshop di riferimento</div>
+          <h4>Posizionamento per differenza</h4>
+          <ul>
+            <li>Deloitte AI Foundation course mezza giornata · €15-25k · generalista AI</li>
+            <li><a class="fonte-link" href="https://aiacademy.it" target="_blank" rel="noopener">AI Academy</a> "AI in Azienda · 90 minuti" · €1.5-3k · formazione pura</li>
+            <li><a class="fonte-link" href="https://www.talentgarden.com/it/innovation-school/master/ai-academy" target="_blank" rel="noopener">Talent Garden</a> "Introduzione AI per Manager" · €500-1.500/partecipante</li>
+            <li><a class="fonte-link" href="https://www.cafoscarichallengeschool.it/formazione/ai-act-compliance-politiche-obiettivi-opportunita-e-rischi-associati-allintelligenza-artificiale-edizione-2026/" target="_blank" rel="noopener">Ca' Foscari Challenge School</a> modulo introduttivo · format universitario</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Per Cultura AI · 5 Moduli</h2>
+
+      <div class="risorse-grid">
+        <div class="risorsa-card">
+          <div class="cat">A · Polimi POK + UE · gratuiti integrabili</div>
+          <h4>Risorse pubbliche di alta qualità</h4>
+          <ul>
+            <li><a class="fonte-link" href="https://www.pok.polimi.it/course/view.php?id=229" target="_blank" rel="noopener">Polimi POK · AI Questioni legali</a> · da citare in B1 e B3</li>
+            <li><a class="fonte-link" href="https://www.pok.polimi.it/course/view.php?id=179" target="_blank" rel="noopener">Polimi POK · AI Creatività</a> · da citare in B5</li>
+            <li>Linee guida UE Art. 4 AI Literacy · base normativa B1</li>
+            <li>Wired Italia · serie <em>AI per non addetti</em> · reading list B1-B2</li>
+            <li><a class="fonte-link" href="https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/Riferimenti-normativi-GenAI" target="_blank" rel="noopener">Università di Bologna · GenAI</a> · paper accademici post-B4</li>
+            <li><a class="fonte-link" href="https://nexa.polito.it/" target="_blank" rel="noopener">Centro Nexa Politecnico Torino</a> · seminari aperti follow-up B5</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">B · 7 libri italiani di riferimento</div>
+          <h4>Costruiscono il filone culturale proprietario</h4>
+          <ul>
+            <li>Massimo Chiriatti · <em>Incoscienza Artificiale</em> (Luiss UP, 2021) · base B1, B3</li>
+            <li>Luciano Floridi · <em>Etica dell'Intelligenza Artificiale</em> (Cortina, 2022) · voce B5</li>
+            <li>Federico Faggin · <em>Silicio</em> + <em>Irriducibile</em> (Mondadori) · voce B5</li>
+            <li>Matteo Pasquinelli · <em>The Eye of the Master</em> (Verso, 2023) · voce critica B5</li>
+            <li>Bernard Stiegler · <em>La technique et le temps</em> · riferimento accademico B5</li>
+            <li>Adriano Olivetti · <em>Città dell'Uomo</em> · eredità di marca B5</li>
+            <li>Stuart Russell · <em>Human Compatible</em> (Viking, 2019) · riferimento B3</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">C · 5 podcast italiani · reading list fine percorso</div>
+          <h4>Per il dipendente che vuole continuare</h4>
+          <ul>
+            <li><a class="fonte-link" href="https://privacyitaliana.com" target="_blank" rel="noopener">Privacy Italiana</a> podcast · approccio operativo dopo B3</li>
+            <li><a class="fonte-link" href="https://aipolicy.it" target="_blank" rel="noopener">aipolicy.it</a> podcast · politiche pubbliche dell'AI · leadership</li>
+            <li>Festival Internazionale del Giornalismo · sezione AI · dopo B5</li>
+            <li>Wired Italia · podcast serie AI · knowledge worker</li>
+            <li><a class="fonte-link" href="https://www.federprivacy.org" target="_blank" rel="noopener">Federprivacy</a> podcast · compliance puro · DPO interni</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">D · 5 programmi accademici · tier superiore</div>
+          <h4>Da segnalare a fine percorso</h4>
+          <ul>
+            <li>Politecnico di Milano POK · gratuiti, primo livello</li>
+            <li><a class="fonte-link" href="https://www.cafoscarichallengeschool.it/formazione/ai-act-compliance-politiche-obiettivi-opportunita-e-rischi-associati-allintelligenza-artificiale-edizione-2026/" target="_blank" rel="noopener">Ca' Foscari Challenge School · AI Act Compliance 2026</a></li>
+            <li><a class="fonte-link" href="https://www.polimi.it/en/education/specializing-masters-and-postgraduate-programmes/master-detail/445" target="_blank" rel="noopener">Polimi Master AI nella PA</a> · settore pubblico</li>
+            <li><a class="fonte-link" href="https://www.gsom.polimi.it/course/ai-ambito-pubblico/" target="_blank" rel="noopener">Polimi GSoM corso intensivo AI per il management</a></li>
+            <li><a class="fonte-link" href="https://nexa.polito.it/" target="_blank" rel="noopener">Centro Nexa</a> · seminari periodici</li>
+          </ul>
+        </div>
+
+        <div class="risorsa-card">
+          <div class="cat">E · 5 partnership formative possibili Y1-Y2</div>
+          <h4>Soggetti commerciali · cross-referral</h4>
+          <ul>
+            <li><a class="fonte-link" href="https://aiacademy.it" target="_blank" rel="noopener">AI Academy</a> · cross-referral, conversazione Y1 Q3</li>
+            <li><a class="fonte-link" href="https://www.talentgarden.com/it/innovation-school/master/ai-academy" target="_blank" rel="noopener">Talent Garden AI Academy</a> · sedi + cross-promo, Y1 Q4</li>
+            <li>Strategyz · concorrente diretto PMI grande · monitorare</li>
+            <li><a class="fonte-link" href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic Italy Education Program</a> · partner strategico Y2, conversazione Y1 Q4</li>
+            <li>ANITEC-ASSINFORM · canale Confindustria, contatti Andrea</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 SET HUMAI -->
+    <section class="page" id="set">
+      <div class="page-num">07 · Mestiere</div>
+      <h1>Set Humai · cosa <span class="accent">costruiamo noi</span></h1>
+      <p class="lead">Le risorse pubbliche sono terreno comune. Quello che differenzia Humai sta nei materiali di delivery, nelle sessioni live, negli oggetti fisici, nei moduli proprietari. Senza questo livello, ogni satellite è un altro corso. Con questo livello, è il modo Humai di affrontare l'Art. 4.</p>
+
+      <div class="set-card">
+        <div class="label">Set Humai per Inventario AI · 6 elementi proprietari</div>
+        <h3>Inventario AI</h3>
+        <ul>
+          <li><strong>Template AI Inventory <code>.xlsx</code></strong> · 16 colonne strutturate (nome, fornitore, tipo fornitura, funzione, area, utenti, deployment, dati GDPR, base giuridica, classificazione preliminare AI Act, Annex III, gap, priorità, doc fornitore, note Compliance Lead) — focus organizzativo + giuridico + decisionale, non solo tecnico</li>
+          <li><strong>Workflow di intervista strutturata</strong> · 5 interviste tipo (IT 2h · HR 3h · Operations+CS 4h · DPO 2h · sessione finale 2h) con copioni e domande chiave</li>
+          <li><strong>Albero decisionale Art. 6 AI Act</strong> · 5 domande per classificare ogni sistema (Art. 5 proibite → Annex III → componente sicurezza → interazione persone → riconoscibilità AI)</li>
+          <li><strong>Mappa visiva di rischio</strong> · template grafico A4 brand Humai (palette Latte/Ink/Terracotta), bolle per sistema, riquadri laterali aggregati — è quel che finisce in slide CdA</li>
+          <li><strong>One-pager raccomandazione next step</strong> · template <code>.pdf</code> con sintesi situazione, tre opzioni Sprint, raccomandazione Humai, prossimi 14 giorni</li>
+          <li><strong>Manifesto Inventario AI</strong> · 1 pagina di apertura culturale · cita Chiriatti (<em>l'AI si applica ma non sa cosa fa</em>) e Floridi · "L'AI è un mestiere nuovo. Si costruisce con la cultura del lavoro che ogni Comunità custodisce."</li>
+        </ul>
+      </div>
+
+      <div class="set-card">
+        <div class="label">Set Humai per Mattino AI · 5 elementi proprietari</div>
+        <h3>Mattino AI</h3>
+        <ul>
+          <li><strong>Slide deck personalizzato per settore</strong> · 30 slide brand Humai in 3 versioni preconfezionate (Pharma+MD / Financial Services / Manufacturing) · le 4 slide settoriali sono il punto di personalizzazione (esempi reali, MDR/EBA/Direttiva Macchine, casi distretti italiani)</li>
+          <li><strong>Checklist diagnostica <code>.pdf</code></strong> · 15 domande su 4 assi (sistemi AI in casa · governance · formazione + AI Literacy · documentazione + audit) con sezione punteggio finale</li>
+          <li><strong>Roadmap one-pager</strong> · template A4 brand Humai con 3 opzioni next step (Inventario AI · Sprint Standard · Sprint Standard+) e raccomandazione firmata Compliance Lead</li>
+          <li><strong>Esercizio guidato in sala 30 min</strong> · cartoncino A4 brand Humai, gruppi di 4-5 persone classificano 3 sistemi del proprio reparto con albero decisionale stampato sul retro, walkthrough collettivo</li>
+          <li><strong>Allegato finale · <em>Quattro letture italiane essenziali per il CdA</em></strong> · mini-bibliografia commentata: Chiriatti (<em>Incoscienza Artificiale</em>), Floridi (<em>Etica dell'IA</em>), Faggin (<em>Irriducibile</em>), Pasquinelli (<em>The Eye of the Master</em>) — tempo lettura indicato, perché ogni voce serva al CdA</li>
+        </ul>
+      </div>
+
+      <div class="set-card">
+        <div class="label">Set Humai per Cultura AI · 7 livelli proprietari</div>
+        <h3>Cultura AI · 5 Moduli</h3>
+        <ul>
+          <li><strong>5 moduli proprietari Track B</strong> (B1-B5) già esistenti come MD + PDF brandizzati · <code>03_CONFORMITA_AI_ACT/06_FORMAZIONE/02_TRACK_B_CLIENTE/</code> · totale ~76 KB MD + ~794 KB PDF</li>
+          <li><strong>Quiz finale per modulo</strong> · 10 domande a scelta multipla, verifica automatica via LMS, soglia 70%, due domande di applicazione (non solo memorizzazione)</li>
+          <li><strong>Attestato individuale brand Humai</strong> · template <code>.pdf</code> palette Latte/Ink/Terracotta + Bricolage Grotesque · codice univoco di verifica · riferimento esplicito Art. 4 AI Act · esibibile in ispezione</li>
+          <li><strong>Esercizio finale B5 · lettera del CEO ai dipendenti</strong> · 30 min durante sessione live · Humai fornisce traccia, esempi, citazioni · è l'esercizio di leadership più potente del prodotto</li>
+          <li><strong>Quaderno di riflessione cartaceo brand Humai</strong> · brochure A5 24 pagine · citazioni delle sette voci di B5 organizzate per tema (mestiere, tempo, comunità, cura, responsabilità, limite, futuro) · oggetto fisico memorabile</li>
+          <li><strong>LMS Humai custom</strong> · piattaforma leggera Notion-based Y1, dominio brandizzato per cliente (es. <code>cliente.humai.studio/cultura-ai</code>), dashboard sponsor, Q&A asincrono, reminder automatici</li>
+          <li><strong>Sessione live B5 · Cultura del lavoro</strong> · 90 minuti, leadership cliente, conduce Giorgio o Andrea · lettura manifesto + sette voci + esercizio lettera + debrief · è l'esperienza che il cliente racconta dopo</li>
+        </ul>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>I file pronti del Track B sono in:</strong> <code>/03_CONFORMITA_AI_ACT/06_FORMAZIONE/02_TRACK_B_CLIENTE/</code> — B1 (13 KB MD + 159 KB PDF), B2 (10+140 KB), B3 (16+168 KB), B4 (18+170 KB), B5 (19+157 KB). Sono il cuore del prodotto Cultura AI e già operativi dal primo cliente.</p>
+      </div>
+    </section>
+
+    <!-- 08 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">08 · Posizionamento</div>
+      <h1>Pricing comparato + <span class="accent">benchmark</span></h1>
+      <p class="lead">Tre prodotti, tre prezzi-soglia, tre alternative di mercato. Il satellite paga sempre il proprio costo di delivery. Il volume converte allo Sprint dove il margine raddoppia.</p>
+
+      <h2>I tre prodotti · pricing + cost-of-delivery + margine</h2>
+      <table>
+        <tr><th>Prodotto</th><th>Prezzo</th><th>Cost-of-delivery</th><th>Margine €</th><th>Margine %</th><th>Durata</th></tr>
+        <tr><td><strong>Mattino AI</strong></td><td>€2.500</td><td>€900-1.100</td><td>€1.400-1.600</td><td><strong>~64%</strong></td><td>1.5 gg-uomo</td></tr>
+        <tr><td class="hi"><strong>Inventario AI</strong></td><td class="hi">€5.000</td><td class="hi">€2.600</td><td class="hi">€2.400</td><td class="hi"><strong>48%</strong></td><td class="hi">4-5 gg-uomo</td></tr>
+        <tr><td><strong>Cultura AI · piccola</strong></td><td>€4.000</td><td>€2.500</td><td>€1.500</td><td>~50%</td><td>4 gg-uomo</td></tr>
+        <tr><td><strong>Cultura AI · media</strong></td><td>€6.000</td><td>€2.500</td><td>€3.500</td><td>~58%</td><td>4 gg-uomo</td></tr>
+        <tr><td><strong>Cultura AI · grande</strong></td><td>€8.000</td><td>€2.700</td><td>€5.300</td><td>~65%</td><td>4 gg-uomo</td></tr>
+      </table>
+
+      <h2>Benchmark vs alternative di mercato</h2>
+      <table>
+        <tr><th>Confronto</th><th>Mattino AI</th><th>Inventario AI</th><th>Cultura AI</th></tr>
+        <tr><td><strong>Big4</strong> (Deloitte, KPMG, EY, PwC)</td><td>Giornata €15-25k · Mattino = 10-17%</td><td>Mapping €80-120k · Inventario = <strong>4-6%</strong></td><td>Programma €15-30k · Cultura = 27-53%</td></tr>
+        <tr><td><strong>AI Academy / Talent Garden</strong></td><td>Workshop €1.5-3k · premium giustificato AI Act focus</td><td>—</td><td>Formato €2-6k · premium 30-50% per B5 proprietario</td></tr>
+        <tr><td><strong>Boutique italiane</strong></td><td>ITland, AIComplyOnline · pacchetti larghi</td><td>Pacchetti €30-80k · Inventario è chirurgico €5k</td><td>Strategyz €5-15k · concorrente diretto PMI grande</td></tr>
+        <tr><td><strong>DIY interno</strong></td><td>Sponsor DPO impossibile vs CdA · sblocco €15k</td><td>6-9 mesi DPO+IT · costo opportunità €30-60k</td><td>DPO + IT + LMS setup ~€20-30k · Cultura = 25-40%</td></tr>
+      </table>
+
+      <h2>Tre vantaggi competitivi</h2>
+      <div class="set-card">
+        <div class="label">VANTAGGIO 1 · contro i Big4</div>
+        <h3>Da 4-17% del prezzo loro, con stesso scope operativo</h3>
+        <p>Per la PMI italiana 50-250 dip., il Big4 è sovradimensionato. Un mapping €80-120k si replica in 5 giorni a €5k con stesso output operativo. Più formalismo, più tempo, stessa mappa. Humai vince per <em>scope adatto alla taglia</em>.</p>
+      </div>
+
+      <div class="set-card">
+        <div class="label">VANTAGGIO 2 · contro AI Academy e Talent Garden</div>
+        <h3>Premium 30-50% giustificato da B5 proprietario</h3>
+        <p>AI Academy e Talent Garden offrono formazione AI generica a €2-6k. Cultura AI parte da €4k ma include il modulo proprietario <em>Cultura del lavoro nell'era dell'AI</em> con sette voci filosofiche italiane. Non esiste niente di simile in Italia. Il quaderno cartaceo, gli attestati brandizzati, l'esercizio della lettera del CEO sono cose che <em>nessun altro fornitore mette insieme così</em>.</p>
+      </div>
+
+      <div class="set-card">
+        <div class="label">VANTAGGIO 3 · contro il DIY interno</div>
+        <h3>25-40% del costo opportunità interno</h3>
+        <p>Un'azienda media che prova a fare l'Inventario AI in casa impegna DPO + IT per 6-9 mesi (costo opportunità €30-60k) con risultato disomogeneo. Cultura AI fatta internamente significa DPO + IT + LMS setup ~€20-30k senza modulo proprietario, senza brand, senza quaderno cartaceo. Humai costa una frazione e arriva con un prodotto finito.</p>
+      </div>
+    </section>
+
+    <!-- 09 SALES -->
+    <section class="page" id="sales">
+      <div class="page-num">09 · Posizionamento</div>
+      <h1>Sales motion · canali + funnel <span class="accent">Y1</span></h1>
+      <p class="lead">Canali diversi per prodotto, responsabilità di lead esplicite per founder, funnel cumulativo Y1 trasparente. La conversione si misura, non si spera.</p>
+
+      <h2>Canali primari per prodotto</h2>
+      <table>
+        <tr><th>Prodotto</th><th>Canale primario</th><th>Responsabile lead</th><th>Delivery</th></tr>
+        <tr><td><strong>Mattino AI</strong></td><td>Workshop Confindustria territoriali · LinkedIn outreach Andrea + Giorgio · newsletter aipolicy.it · referral DPO esterni</td><td>Andrea (rete Capgemini + Confindustria)</td><td>Andrea o Senior Partner</td></tr>
+        <tr><td class="hi"><strong>Inventario AI</strong></td><td class="hi">LinkedIn outreach diretto CFO/CIO/DPO · post-Mattino · partnership studi legali italiani · referral rete Diego (Quadrivio AI Fund)</td><td class="hi">Andrea + Giorgio (LinkedIn outreach)</td><td class="hi">Compliance Lead (Andrea o referente Senior)</td></tr>
+        <tr><td><strong>Cultura AI</strong></td><td>Partnership AI Academy / Talent Garden · outreach diretto HR Director · workshop Confindustria · cross-referral DPO esterni · ANITEC-ASSINFORM</td><td>Giorgio (partnership formative) + Diego (rete PE/M&A)</td><td>Giorgio (B5) + Compliance Lead (B1-B4)</td></tr>
+      </table>
+
+      <h2>Funnel target Y1 cumulativo</h2>
+      <table>
+        <tr><th>Voce</th><th>Q3 2026</th><th>Q4 2026</th><th>Q1 2027</th><th>Q2 2027</th><th>Totale Y1</th></tr>
+        <tr><td>Mattino AI venduti</td><td>5-8</td><td>8-12</td><td>10-15</td><td>10-15</td><td><strong>30-50</strong></td></tr>
+        <tr><td>Inventario AI venduti</td><td>2-3</td><td>4-6</td><td>6-10</td><td>8-11</td><td><strong>20-30</strong></td></tr>
+        <tr><td>Cultura AI venduti</td><td>2-4</td><td>5-8</td><td>6-9</td><td>7-9</td><td><strong>20-30</strong></td></tr>
+        <tr><td class="hi"><strong>Totale satelliti Q</strong></td><td class="hi">9-15</td><td class="hi">17-26</td><td class="hi">22-34</td><td class="hi">25-35</td><td class="hi"><strong>70-110</strong></td></tr>
+        <tr><td>Sprint AI Act convertiti</td><td>1-2</td><td>3-4</td><td>4-6</td><td>4-6</td><td><strong>12-18</strong></td></tr>
+        <tr><td>Ricavo lordo Q</td><td>€45-80k</td><td>€80-130k</td><td>€110-170k</td><td>€120-180k</td><td><strong>€355-560k</strong></td></tr>
+      </table>
+
+      <h2>Calendario commerciale Q3 2026 - Q2 2027</h2>
+      <ul>
+        <li><strong>Q3 2026</strong> · attivazione pilot Mattino + Inventario · 2-3 workshop Confindustria territoriali (Lombardia, Veneto, Emilia) · partnership AI Academy avviata · LMS Notion-based brandizzato pronto</li>
+        <li><strong>Q4 2026</strong> · pricing standard live su tutti i satelliti · primi 3-5 clienti Cultura AI standalone · Talent Garden conversazione partnership · sito Humai con CTA "prenota Mattino AI"</li>
+        <li><strong>Q1 2027</strong> · scaling LinkedIn outreach (~100 messaggi/mese) · primi 3-4 clienti Cross-Mattino→Sprint · Anthropic Italy Education Program conversazione · ANITEC-ASSINFORM accesso</li>
+        <li><strong>Q2 2027</strong> · capacity team +1 Senior Partner se richiesto · pricing review post 8-10 satelliti · primo modulo settoriale Pharma+MD da costruire su cliente reale · cross-sell Cultura AI a clienti Sprint già firmati</li>
+      </ul>
+
+      <div class="info-banner dark">
+        <p><strong>Volume e conversion target.</strong> 70-110 progetti satellite Y1 generano potenzialmente 34-57 conversioni Sprint. Il target reale è 12-18 Sprint firmati (slittamento 6-12 mesi sui restanti). La logica economica regge: ogni satellite paga il proprio costo e contribuisce al margine, indipendentemente dalla conversione. Il funnel resta caldo per Y2.</p>
+      </div>
+    </section>
+
+    <!-- 10 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">10 · Posizionamento</div>
+      <h1>8 sales objections <span class="accent">preparate</span></h1>
+      <p class="lead">Otto obiezioni reali raccolte sul campo nelle prime call e nei primi workshop. Otto risposte preparate, asciutte, numericamente argomentate. Il Compliance Lead le impara a memoria.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01 · pricing Mattino</div>
+        <div class="domanda">"€2.500 per mezza giornata è caro. Posso fare un workshop AI Academy a €1.500."</div>
+        <div class="risposta">AI Academy fa formazione AI generica. Il Mattino AI è specifico AI Act: 90 min di norma con esempi del vostro settore (Pharma+MD, Financial Services o Manufacturing — adattiamo il deck preventivamente), 90 min di diagnosi guidata sui vostri sistemi reali, roadmap one-pager con tre opzioni. Vi consegniamo materiali brandizzati che il vostro sponsor porterà al CdA. Il valore non è la sessione: è il <em>kit per il CdA</em>. AI Academy non lo dà. Big4 fa lo stesso scoping a €15-25k. Siamo il 10-17% del Big4 con focus AI Act dedicato.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02 · scope Inventario</div>
+        <div class="domanda">"€5.000 per fare solo un inventario, non costruite niente?"</div>
+        <div class="risposta">L'Inventario AI non costruisce, sì. È volutamente diagnostico. In cinque giorni mappiamo 10-15 sistemi, classifichiamo Annex III, vi diamo la mappa di rischio e una raccomandazione su tre opzioni. Costruire la conformità (FRIA, Policy Pack, Risk Register, Pathway ISO 42001, formazione) è lo Sprint AI Act completo, €15.500-24.500 in 4-6 settimane. L'Inventario è il <em>gateway pagato</em>: vi serve per decidere se firmare lo Sprint con cognizione di causa. Big4 vi fa lo stesso scope a €80-120k. Siamo il 4-6% del Big4.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03 · concorrenza Cultura</div>
+        <div class="domanda">"AI Academy fa la stessa formazione a €2.000."</div>
+        <div class="risposta">AI Academy fa cinque moduli di formazione AI generica. Cultura AI è cinque moduli di AI Literacy Art. 4 specifici, costruiti come prodotto Humai brand-coerente. La differenza concreta sta in tre cose. Primo: il modulo B5 <em>Cultura del lavoro nell'era dell'AI</em> con sette voci filosofiche italiane (Olivetti, Chiriatti, Faggin, Floridi, Russell, Stiegler, Pasquinelli) — non esiste niente di simile in Italia. Secondo: il quaderno di riflessione cartaceo brand Humai 24 pagine — oggetto fisico, regalabile, memorabile. Terzo: l'esercizio della lettera del CEO ai dipendenti — esperienza di leadership che il cliente racconta per mesi. Il premium 30-50% è giustificato da quello.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04 · alternativa freelance</div>
+        <div class="domanda">"Possiamo fare il Mattino AI gratis con un consulente freelance del nostro DPO."</div>
+        <div class="risposta">Potete. Sappiate che cosa vi perdete. Slide deck brand Humai personalizzato sul vostro settore (3 versioni preconfezionate). Checklist diagnostica strutturata 15 domande su 4 assi con sezione punteggio. Roadmap one-pager firmata Compliance Lead. Allegato bibliografico <em>Quattro letture italiane essenziali per il CdA</em> (Chiriatti, Floridi, Faggin, Pasquinelli). Esercizio guidato in sala 30 min con cartoncino brand. Il freelance del DPO vi farà un buon workshop. Non vi darà un kit per il CdA. Sono due prodotti diversi.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05 · DPO interno</div>
+        <div class="domanda">"Il mio DPO interno può fare l'inventario."</div>
+        <div class="risposta">Sì. In 6-9 mesi. Il costo opportunità del DPO che si dedica esclusivamente all'AI Inventory è €30-60k in tempo personale (4 ore/giorno × 120 giornate × costo blended DPO senior). Senza considerare le interviste dei reparti operativi, l'analisi shadow AI, la classificazione preliminare Annex III — competenze che il DPO ha sulla GDPR ma deve costruirsi sull'AI Act. Noi facciamo lo stesso lavoro in 5 giorni a €5.000 con Compliance Lead già formato e template proprietario. Il vostro DPO resta per le sue priorità GDPR continue, dove serve di più.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06 · formazione interna</div>
+        <div class="domanda">"La formazione AI Literacy la facciamo internamente con HR."</div>
+        <div class="risposta">Internamente potete fare i moduli B1-B4 (norma, uso generativa, pratiche proibite, prompt engineering) con qualche fatica e qualche aggiornamento. Non potete fare B5 (<em>Cultura del lavoro nell'era dell'AI</em>) perché richiede un punto di vista costruito su sette voci filosofiche e un esercizio guidato di leadership. Non potete fare l'LMS brandizzato, gli attestati esibibili in ispezione, il quaderno cartaceo. Costo interno equivalente (DPO + HR + IT + LMS setup + contenuti): €20-30k. Cultura AI: €4-8k. È il 25-40% del costo interno con un prodotto finito e un modulo proprietario che non potete replicare.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07 · funnel sospetto</div>
+        <div class="domanda">"Voi convertite tutti al Sprint completo, è una tattica commerciale."</div>
+        <div class="risposta">È una statistica osservata, non una tattica. Il 50% dei clienti Mattino converte allo Sprint entro 90 giorni. Il 70-75% dei clienti Inventario converte entro 60. Il 25-35% dei clienti Cultura converte entro 9 mesi. Ci sono anche scenari di <em>no-action argomentato</em>: ~5-10% dei clienti Inventario riceve da noi la raccomandazione esplicita di non firmare lo Sprint perché il rischio è minimo. Quel caso, per noi, è quello che più rafforza la reputazione: dimostra che non vendiamo a tutti. Se il vostro profilo dirà <em>no-action</em>, ve lo diremo.</div>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08 · valore B5</div>
+        <div class="domanda">"Cultura del lavoro non è formazione tecnica, perché B5 è importante?"</div>
+        <div class="risposta">Perché l'AI Act non è solo un regolamento tecnico: è una norma che mette al centro la <em>persona</em> davanti al modello. L'Art. 4 chiede <em>livello adeguato di alfabetizzazione</em>: non solo saper usare il tool, ma capire cosa fa, cosa non fa, dove sbaglia, perché. B5 dà alla leadership cliente il vocabolario per parlare di AI ai propri dipendenti senza retorica vuota. Le sette voci (Olivetti per la cultura industriale, Chiriatti per i limiti dei modelli, Faggin per la coscienza, Floridi per l'etica, Russell per il controllo, Stiegler e Pasquinelli per le radici storiche e politiche) costruiscono il quadro. L'esercizio della lettera del CEO è il momento in cui quel quadro diventa pratica: chi scrive la lettera cambia il modo in cui parla del progetto AI internamente. È quello che il cliente racconta tre mesi dopo.</div>
+      </div>
+    </section>
+
+    <!-- 11 DIALOGO -->
+    <section class="page" id="dialogo">
+      <div class="page-num">11 · Voce</div>
+      <h1>Dialogo cliente · <span class="accent">Humai Studio</span></h1>
+      <p class="lead">Otto micro-dialoghi tra il cliente e Humai. Stile italiano colto-asciutto, frasi brevi, niente esclamativi. È così che si chiude un satellite, è così che si chiude la fiducia.</p>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 01 · pricing Mattino vs gratuito</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Perché dovrei pagare €2.500 per un mattino quando posso leggere aipolicy.it gratis?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">aipolicy.it è una fonte ottima. Continui a seguirla, comunque. Quello che il Mattino le dà che il blog non dà è un esperto in sala con il suo team. Spieghiamo l'AI Act calato sul vostro settore, facciamo una diagnosi guidata sui vostri sistemi reali, le consegniamo materiali brandizzati per il CdA. La differenza è tra leggere e <em>capire dove siete</em>. Aipolicy.it vale zero — perché è gratuito. Il Mattino vale duemilacinquecento — perché esce un kit per il CdA dalla sessione.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 02 · Inventario vs alternative</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"L'AI Inventory a €5k è meno della metà di Yellow Tech. Ma Big4 me lo fa a €80k. Dov'è il trucco?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Nessun trucco. Big4 le aggiunge formalismo, project manager, settimane di review interna, branding. Lo scope operativo che riceve è lo stesso. Yellow Tech le vende un pacchetto software continuo. Noi le vendiamo un progetto chiuso in cinque giorni: stesso output operativo del Big4, senza la sovrastruttura. Sappia che dopo l'Inventario il 70% dei nostri clienti firma lo Sprint AI Act completo a €15.500-24.500. Lì il margine cresce per noi e il valore cresce per voi. L'Inventario è la porta giusta per decidere con cognizione.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 03 · cosa rende B5 proprietario</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Cosa significa che il modulo B5 è proprietario? Anche AI Academy dice di avere moduli unici."</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Significa che B5 è costruito intorno a sette voci filosofiche italiane ed europee: Olivetti, Chiriatti, Faggin, Floridi, Russell, Stiegler, Pasquinelli. Nessuno le mette insieme così. Significa che il quaderno cartaceo brand Humai è un oggetto fisico, 24 pagine A5, che resta in azienda anche tre anni dopo. Significa che l'esercizio della lettera del CEO ai dipendenti è un'esperienza di leadership che ho visto raccontare a clienti sei mesi dopo. <em>Proprietario</em> non vuol dire <em>marchio sopra</em>: vuol dire <em>nessun altro lo fa così</em>.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 04 · funnel commerciale</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Il Mattino AI è un funnel di vendita verso il Sprint, no?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Sì. Anche. Glielo dichiariamo nel pitch: dopo il Mattino il 50% dei clienti decide di procedere — Inventario o Sprint diretto. Il 50% no. Il 50% che non procede però resta con uno slide deck per il CdA, una checklist diagnostica, una roadmap one-pager. Per duemilacinquecento euro. Se per lei il valore commerciale c'è anche senza Sprint, il Mattino è un acquisto sensato. Se non c'è, non lo compri. La domanda non è <em>è un funnel?</em>, è <em>il prodotto vale anche da solo?</em>. Sì. Vale.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 05 · standalone Cultura</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Se prendo Cultura AI ma poi non faccio il Sprint, sono inutilizzabili?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">No. Cultura AI è un prodotto autonomo che chiude un obbligo autonomo: l'Art. 4 AI Literacy. Se i suoi dipendenti completano i cinque moduli e ricevono l'attestato brand Humai, lei è in regola con l'Art. 4. Punto. Se vuole poi affrontare il resto dell'AI Act (FRIA, Policy Pack, Risk Register, Pathway ISO 42001), c'è lo Sprint. Se non lo vuole, Cultura AI resta valida. Il 65-75% dei nostri clienti Cultura non firma uno Sprint nei primi 9 mesi. Va benissimo. Il prodotto è disegnato anche per quel caso.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 06 · referente delivery</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Possiamo fare il Mattino AI direttamente con Andrea?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Sì, nella maggior parte dei casi. Andrea conduce direttamente i Mattini Y1 sui clienti che arrivano dalla sua rete Confindustria. Su volumi più alti, in Y2, entrerà un Senior Partner Humai con stessa metodologia, stessi materiali, stesso lessico. Il Mattino è metodologia industrializzata: cambia la voce, non il valore del prodotto. Se per lei è importante avere Andrea, glielo confermo prima di firmare.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 07 · sistema vietato emerso</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Cosa succede se durante l'Inventario emerge un sistema vietato Art. 5?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Glielo segnaliamo il Giorno 4. Sospensione immediata raccomandata, by-the-book. Documentazione del processo nel deliverable Inventario, con riferimento normativo Art. 5 + linee guida Commissione UE febbraio 2025. Affianchiamo nella comunicazione interna verso lo sponsor cliente — è il momento più delicato. Se serve advisory legale puro per la dismissione, ci avvaliamo del partner studio legale Humai. È raro ma succede. Nei nostri primi 12 mesi prevediamo 1-2 casi su 20-30 Inventari. È esattamente il motivo per cui esiste l'Inventario AI.</div>
+        </div>
+      </div>
+
+      <div class="dialogo">
+        <div class="num">Dialogo 08 · valore filosofico vs operativo</div>
+        <div class="battuta cliente">
+          <div class="speaker">Cliente</div>
+          <div class="testo">"Le 7 voci filosofiche del B5 servono davvero ai miei dipendenti o sono marketing?"</div>
+        </div>
+        <div class="battuta studio">
+          <div class="speaker studio">Humai Studio</div>
+          <div class="testo">Domanda giusta. Le sette voci non servono ai suoi dipendenti che usano ChatGPT per riscrivere un'email — per loro c'è B2 e B4, lavoro operativo puro. Le sette voci servono alla sua <em>leadership</em>: CEO, COO, HR Director, Direttore Generale. È a loro che B5 è destinato. È a loro che il quaderno cartaceo va in mano. È loro a fare l'esercizio della lettera. Quando il CEO scrive una lettera ai suoi dipendenti sull'integrazione dell'AI nel mestiere comune, il modo in cui parla del progetto AI cambia. Non è marketing: è quello che osserviamo dopo i primi tre pilot. Se per lei non vale, B5 non vale: ma allora forse non è cliente per Cultura AI integrale — può prendere solo B1-B4. Glielo proporremo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 CALENDARIO -->
+    <section class="page" id="calendario">
+      <div class="page-num">12 · Operativo</div>
+      <h1>Calendario commerciale <span class="accent">Y1</span></h1>
+      <p class="lead">Quattro trimestri, una sola tesi temporale: 70-110 prodotti satellite venduti entro Q2 2027 alimentano 12-18 Sprint AI Act convertiti. Pipeline calda per Y2.</p>
+
+      <div class="calendar-grid">
+        <div class="cal-card">
+          <div class="q">Q3 2026 · luglio-settembre</div>
+          <h4>Attivazione pilot</h4>
+          <ul>
+            <li>5-8 Mattino AI · workshop Confindustria</li>
+            <li>2-3 Inventario AI · primi pilot</li>
+            <li>2-4 Cultura AI · primi standalone</li>
+            <li>Sprint convertiti: 1-2</li>
+            <li>Partnership AI Academy avviata</li>
+            <li>LMS Notion-based brandizzato pronto</li>
+            <li>Target revenue · €45-80k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q4 2026 · ottobre-dicembre</div>
+          <h4>Pricing standard live</h4>
+          <ul>
+            <li>8-12 Mattino AI · scaling LinkedIn</li>
+            <li>4-6 Inventario AI</li>
+            <li>5-8 Cultura AI · post-pilot</li>
+            <li>Sprint convertiti: 3-4</li>
+            <li>Talent Garden conversazione partnership</li>
+            <li>Sito Humai · CTA "prenota Mattino AI"</li>
+            <li>Target revenue · €80-130k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q1 2027 · gennaio-marzo</div>
+          <h4>Scaling</h4>
+          <ul>
+            <li>10-15 Mattino AI</li>
+            <li>6-10 Inventario AI · referral attivi</li>
+            <li>6-9 Cultura AI</li>
+            <li>Sprint convertiti: 4-6</li>
+            <li>Anthropic Italy Education conversazione</li>
+            <li>ANITEC-ASSINFORM accesso</li>
+            <li>Target revenue · €110-170k</li>
+          </ul>
+        </div>
+        <div class="cal-card">
+          <div class="q">Q2 2027 · aprile-giugno</div>
+          <h4>Refinement + verticali</h4>
+          <ul>
+            <li>10-15 Mattino AI</li>
+            <li>8-11 Inventario AI · seconda ondata</li>
+            <li>7-9 Cultura AI</li>
+            <li>Sprint convertiti: 4-6</li>
+            <li>Primo modulo settoriale Pharma+MD</li>
+            <li>Pricing review post 8-10 satelliti</li>
+            <li>Target revenue · €120-180k</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Banner totale Y1.</strong> 70-110 prodotti satellite venduti · 12-18 Sprint AI Act convertiti (di cui ~6-8 da Mattino, ~6-8 da Inventario, ~2-4 da Cultura) · revenue lordo cumulato €355-560k · margine medio satellite ~55% · pipeline residua a Y2 di 22-39 conversioni Sprint potenziali in slittamento.</p>
+      </div>
+
+      <h2>Sequenza operativa per founder</h2>
+      <table>
+        <tr><th>Founder</th><th>Ruolo lead</th><th>Saturazione Y1 attesa</th><th>Prodotti delivery</th></tr>
+        <tr><td><strong>Andrea Denaro</strong></td><td>Compliance Lead · Confindustria</td><td>~150 gg-uomo</td><td>Mattino AI · Inventario AI · sessioni live Cultura B1-B4</td></tr>
+        <tr><td class="hi"><strong>Giorgio Manno</strong></td><td>Cultura advisor · partnership formative</td><td class="hi">~120 gg-uomo</td><td class="hi">Sessione B5 · LMS setup · outreach LinkedIn</td></tr>
+        <tr><td><strong>Diego Chiavarelli</strong></td><td>Rete PE/M&A · referral CFO</td><td>~80 gg-uomo</td><td>Lead generation Inventario AI · referral Cultura AI</td></tr>
+        <tr><td><strong>Alessandro Iori</strong></td><td>AI Architect · supporto tecnico</td><td>~50 gg-uomo</td><td>Supporto Inventario su sistemi complessi · non porta lead Y1</td></tr>
+      </table>
+    </section>
+
+    <!-- 13 CROSSSELL -->
+    <section class="page" id="crosssell">
+      <div class="page-num">13 · Operativo</div>
+      <h1>Cross-sell verso il <span class="accent">resto del catalogo</span></h1>
+      <p class="lead">I tre satelliti non sono il punto d'arrivo. Sono il punto d'ingresso. Il satellite Y1 diventa Sprint Y1, lo Sprint Y2 diventa Officina, l'Officina Y3 diventa Famiglia 3 Pensiero. Il LTV cresce per stratificazione.</p>
+
+      <h2>La mappa di stratificazione</h2>
+      <div class="map-block">
+        <h3>Il telaio del catalogo Humai Studio</h3>
+        <p><strong>Famiglia 1 satellite</strong> · Mattino · Inventario · Cultura<br>
+        &darr; <em>50% / 70-75% / 25-35% converte</em><br>
+        <strong>Famiglia 1 completa</strong> · Sprint AI Act €15.5-24.5k<br>
+        &darr; <em>40-60% Officina entro 18 mesi</em><br>
+        <strong>Famiglia 2</strong> · Officina AI · Studio Fattibilità €10k + Costruzione Agenti Certificati €45-110k<br>
+        &darr; <em>cross-sell post-progetto</em><br>
+        <strong>Famiglia 3</strong> · Pensiero AI · contenuti, manifesto, voce continua<br>
+        <strong>Trasversale</strong> · Patto di Comunità · €2-6.5k/mese di mantenimento</p>
+      </div>
+
+      <h2>Le percentuali di conversione attese</h2>
+      <table>
+        <tr><th>Da</th><th>A</th><th>Tempo</th><th>Tasso atteso</th><th>Trigger</th></tr>
+        <tr><td>Mattino AI</td><td>Sprint AI Act</td><td>90 gg</td><td><strong>50%</strong></td><td>Sponsor ha portato roadmap al CdA</td></tr>
+        <tr><td>Mattino AI</td><td>Inventario AI</td><td>60 gg</td><td>30-35%</td><td>Cliente vuole mappa prima di firmare Sprint</td></tr>
+        <tr><td class="hi">Inventario AI</td><td class="hi">Sprint AI Act</td><td class="hi">60 gg</td><td class="hi"><strong>70-75%</strong></td><td class="hi">Mappa rischio mostra ≥3 sistemi Annex III</td></tr>
+        <tr><td>Cultura AI</td><td>Sprint AI Act</td><td>6-9 mesi</td><td><strong>25-35%</strong></td><td>Cliente capisce di avere problema più largo</td></tr>
+        <tr><td>Cultura AI</td><td>Patto di Comunità</td><td>12 mesi</td><td>15-20%</td><td>Cliente che non passa allo Sprint vuole mantenimento</td></tr>
+        <tr><td>Sprint AI Act</td><td>Officina AI · Costruzione</td><td>18 mesi</td><td><strong>40-60%</strong></td><td>Conformità chiusa → costruire agenti certificati</td></tr>
+        <tr><td>Sprint AI Act</td><td>Patto di Comunità</td><td>3 mesi post-D9</td><td>35-45%</td><td>Mantenimento conformità continuativo</td></tr>
+        <tr><td>Officina · Costruzione</td><td>Secondo progetto Officina</td><td>12 mesi</td><td>50-65%</td><td>Cliente espande a secondo agente</td></tr>
+      </table>
+
+      <h2>LTV cliente medio Y1+Y2 con funnel completo</h2>
+      <div class="set-card">
+        <div class="label">Esempio · cliente entrato da Mattino AI Q3 2026</div>
+        <h3>LTV stratificato a 24 mesi</h3>
+        <ul>
+          <li>Mattino AI · €2.500 (Q3 2026)</li>
+          <li>Inventario AI · €5.000 (Q4 2026, 50% probabilità)</li>
+          <li>Sprint AI Act Standard+ · €19.500 (Q1 2027, 60% probabilità da Inventario)</li>
+          <li>Cultura AI · 5 Moduli · €6.000 (Q2 2027, 30% probabilità cross-sell)</li>
+          <li>Patto di Comunità · €4.000/mese × 12 mesi = €48.000 (Q3 2027, 40% probabilità)</li>
+          <li>Officina AI · Studio Fattibilità · €10.000 (Q1 2028, 30% probabilità)</li>
+          <li>Officina AI · Costruzione Base · €45.000 (Q2 2028, 25% probabilità)</li>
+        </ul>
+        <p style="margin-top:14px;"><strong>LTV ponderato atteso Y1+Y2 · €45-65k per cliente Mattino AI.</strong> Il Mattino, prodotto da €2.500, ancora il funnel da cui può uscire un cliente da €45-65k a 24 mesi. Per questo il satellite non è un'iniziativa accessoria: è il <em>punto d'ingresso strategico</em> del catalogo Humai.</p>
+      </div>
+
+      <h2>La sequenza operativa del cross-sell</h2>
+      <p>Dopo ogni satellite venduto, il follow-up è codificato: <strong>30 giorni</strong> email di check-in (NPS + uso materiali), <strong>60 giorni</strong> call breve con sponsor (stato decisione interna), <strong>90 giorni</strong> proposta formale next step se segnali positivi (Inventario post-Mattino, Sprint post-Inventario, Patto di Comunità post-Cultura). Per i clienti che non procedono, <strong>nurturing trimestrale</strong> via newsletter Humai e check-in semestrale del Compliance Lead. Il database CRM traccia ogni satellite venduto con un campo "conversione attesa entro" che il founder responsabile rivede ogni mese.</p>
+    </section>
+
+    <!-- 14 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">14 · Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Cinque nodi da chiudere nei prossimi sei-dodici mesi. Refinement post-pilot, decisioni strutturali, primi MoU, primo modulo settoriale. La cartografia che resta da riempire.</p>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 · post primi 3 pilot di ciascun prodotto</div>
+        <h4>Refinement pricing dopo i primi 9-15 satelliti venduti</h4>
+        <p>I primi 3 pilot Mattino + 3 Inventario + 3 Cultura sono il primo banco di prova del pricing reale. Win rate per prodotto, durata effettiva di delivery, costo blended reale per giornata, margine osservato. Calibrare i prezzi sui dati reali. Se Mattino converte &gt;60% al Sprint alziamo di €500. Se Inventario margina sotto il 45% lavoriamo sull'efficienza di processo prima di toccare il prezzo. Se Cultura tier medio (€6k) ha NPS &gt;8.5 valutare premium 10-15% Y2.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 - Q1 2027 · decisione strutturale</div>
+        <h4>LMS Humai · scelta finale del tool</h4>
+        <p>Decidere tra tre opzioni per Cultura AI: <strong>Notion-based</strong> brandizzato (Y1, basso costo €3-5k setup, scala a 20-30 clienti), <strong>LearnDash</strong> (WordPress-based, €8-12k setup, maggiore flessibilità tracking + attestati), <strong>piattaforma custom</strong> (Y2-Y3, €30-50k investimento, asset proprietario integrato con futura Piattaforma Operativa Humai). Proposta: Notion-based per Y1, valutazione LearnDash Q2 2027 dopo 15-20 clienti, custom da Y2 se volume giustifica.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q3 2026 - Q1 2027 · partnership commerciali</div>
+        <h4>Primi MoU con AI Academy + Talent Garden</h4>
+        <p>Avviare conversazione con <a class="fonte-link" href="https://aiacademy.it" target="_blank" rel="noopener">AI Academy</a> entro Q3 2026 su cross-referral: loro ci mandano clienti che chiedono modulo proprietario e brand serio, noi mandiamo loro clienti che vogliono on-demand puro a €2k. Con <a class="fonte-link" href="https://www.talentgarden.com/it/innovation-school/master/ai-academy" target="_blank" rel="noopener">Talent Garden</a> entro Q4 2026 su due fronti: ospitare nostre sessioni live B5 nelle loro sedi (Milano, Roma, Bologna) e cross-promo via newsletter reciproca. MoU firmato target Q1 2027. <a class="fonte-link" href="https://www.anthropic.com" target="_blank" rel="noopener">Anthropic Italy Education Program</a> · conversazione separata Y2.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q1-Q2 2027 · primo modulo settoriale</div>
+        <h4>Modulo Pharma + Medical Device · da costruire su primo cliente reale</h4>
+        <p>Il modulo settoriale Pharma+MD (60 minuti, +€4-6k add-on) va costruito su un primo cliente reale del distretto bio-medicale (Veneto, Lombardia o Emilia). Diego ha contatti utili dal fondo Quadrivio. Scope modulo: sovrapposizione AI Act + MDR/IVDR + GDPR sanitario, casi reali sistemi AI in diagnostica + supporto decisionale clinico + dati paziente, riferimenti EMA e AIFA. Stimato 4-5 gg-uomo Compliance Lead + 2 gg-uomo advisor pharma. Asset poi riusabile su tutti i clienti pharma successivi. Marginalità Y2: 70%+ per il riuso.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 + revisione Y2 · decisione strategica</div>
+        <h4>Tool software interno · piattaforma operativa Humai</h4>
+        <p>Decidere se sviluppare un tool proprietario di orchestrazione del catalogo (dashboard interna che gestisce i progetti satellite + Sprint + Officina, l'Agent Library, gli stati di certificazione, i dossier in versionamento, il monitoring CRR sui clienti attivi, l'LMS Humai integrato). Vedi sezione 14 di Conformità AI Act e sezione 15 di Officina AI per coordinamento. Pro: efficienza interna + asset proprietario. Contro: distrazione dal mestiere commerciale Y1. Proposta: prototipo interno (dogfooding) entro dicembre, decisione prodotto formale Q2 2027.</p>
+      </div>
+
+      <div class="manifesto-block">
+        <div class="quote">Il satellite non è un'iniziativa accessoria. È la porta da cui il cliente entra nel mestiere Humai. La porta deve essere bella, sobria, leggibile in trenta secondi — e quel che c'è dietro deve valere il viaggio.</div>
+        <div class="attr">Humai Studio · Famiglia 1 satellite · giugno 2026</div>
+      </div>
+
+      <h2>Cosa NON facciamo nel prossimo trimestre</h2>
+      <ul>
+        <li><strong>Non scendiamo sotto i €2.500 sul Mattino e i €5.000 sull'Inventario.</strong> Sotto questa soglia il margine collassa e il brand si svaluta. Meglio non vendere il satellite a quel prezzo.</li>
+        <li><strong>Non vendiamo Cultura AI come modulo singolo (solo B5 o solo B4).</strong> Il prodotto è il <em>set</em> dei cinque moduli con attestato. Spezzettarlo distrugge il valore percepito.</li>
+        <li><strong>Non confondiamo Cultura AI con il Patto di Comunità.</strong> Cultura AI è formazione contenuta (2-3 settimane). Patto di Comunità è mantenimento continuo (€2-6.5k/mese). Sono prodotti diversi.</li>
+        <li><strong>Non promettiamo conversione allo Sprint nel pitch satellite.</strong> Dichiariamo il tasso osservato. Mai un commitment commerciale verso il prodotto successivo: ucciderebbe la fiducia.</li>
+        <li><strong>Non vendiamo i tre satelliti a clienti fuori ICP.</strong> Niente microimprese &lt;30 dip., niente multinazionali &gt;1.000 dip. con Big4 retainer attivo.</li>
+      </ul>
+
+      <h2>Riferimenti documentali · i materiali Famiglia 1 satellite</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>05_FAMIGLIA_1_SATELLITE/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_FAMIGLIA_1_SATELLITE.md</strong> · documento master</li>
+        <li><strong>01_INVENTARIO_AI/</strong> · 01_scheda_prodotto.md · 02_risorse_esistenti.md · 03_set_humai.md</li>
+        <li><strong>02_MATTINO_AI/</strong> · 01_scheda_prodotto.md · 02_risorse_esistenti.md · 03_set_humai.md</li>
+        <li><strong>03_CULTURA_AI/</strong> · 01_scheda_prodotto.md · 02_risorse_esistenti.md · 03_set_humai.md</li>
+        <li><strong>Curriculum Track B</strong> · cartella <code>03_CONFORMITA_AI_ACT/06_FORMAZIONE/02_TRACK_B_CLIENTE/</code> · B1-B5 MD + PDF brandizzati</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO · Famiglia 1 satellite · v1.0 · giugno 2026 · documento di lavoro interno · si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

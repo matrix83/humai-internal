@@ -1,0 +1,12 @@
+node_modules/
+data/
+.env
+.DS_Store
+*.log
+*.bak
+.fuse_hidden*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vscode/
+.idea/

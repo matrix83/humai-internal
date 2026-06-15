@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Pronto agli Agenti · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 720px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .agent-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .agent-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .agent-card h3 { margin: 0 0 6px; }
+  .agent-card h3 .italian { color: var(--terracotta); font-style: italic; font-weight: 400; font-size: 0.85em; }
+  .agent-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .agent-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .week-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .week-card.fase1 { border-top-color: var(--blu); }
+  .week-card.fase2 { border-top-color: var(--verde); }
+  .week-card.fase3 { border-top-color: var(--giallo); }
+  .week-card.fase4 { border-top-color: var(--terracotta); }
+  .week-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .week-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .week-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .week-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-bottom: 12px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+  .outreach-card .body { font-size: 14px; line-height: 1.55; max-width: none; padding: 12px 0; border-top: 1px solid #ebe3d4; font-style: italic; color: #2a2a2a; white-space: pre-wrap; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .dim-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .dim-card.clusterA { border-left-color: var(--blu); }
+  .dim-card.clusterB { border-left-color: var(--verde); }
+  .dim-card.clusterC { border-left-color: var(--giallo); }
+  .dim-card.clusterD { border-left-color: var(--terracotta); }
+  .dim-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .dim-card .cluster { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .dim-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .week-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Pronto agli Agenti</div>
+      <div class="version">v1.0 &middot; giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Il fenomeno B2A 2026-2027</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>3 tier &middot; Diagnostico/Adattamento/Allenamento</button>
+      <div class="nav-section">Metodo</div>
+      <button class="nav-item" data-page="metodologia3"><span class="num">03</span>Metodologia 3 step</button>
+      <button class="nav-item" data-page="multiplier"><span class="num">04</span>Multiplier Pillar IV applicato</button>
+      <button class="nav-item" data-page="audit"><span class="num">05</span>15 dimensioni audit</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="casi"><span class="num">06</span>10 casi d&apos;uso</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">07</span>5 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">08</span>5 SW play + MiroFish</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">09</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">10</span>Pricing 3 tier + benchmark</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">11</span>10 sales objections</button>
+      <button class="nav-item" data-page="outreach"><span class="num">12</span>3 outreach pronti</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="settimane"><span class="num">13</span>Metodologia 4-6 settimane</button>
+      <button class="nav-item" data-page="simulazioni"><span class="num">14</span>Protocollo simulazioni B2A</button>
+      <button class="nav-item" data-page="aperto"><span class="num">15</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo famiglia 4 &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Pronto agli <span class="accent">Agenti</span></div>
+      <div class="sub">Quando il cliente &egrave; un agente AI, la bottega si organizza. Prepara la PMI italiana a essere interrogata da agenti AI esterni &mdash; clienti, fornitori, PA &mdash; con audit B2A, adattamento tecnico, allenamento del team commerciale.</div>
+      <div class="tier-grid" style="max-width: 880px;">
+        <div class="tier-card">
+          <div class="name">DIAGNOSTICO &middot; 4 SETT</div>
+          <h3>Audit + roadmap</h3>
+          <div class="price" style="font-size: 24px;">&euro;20k</div>
+          <p>15 dimensioni scoring &middot; report 30 pp &middot; roadmap 12 mesi &middot; workshop restituzione 3h.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">ADATTAMENTO &middot; 6 SETT</div>
+          <h3>+ Implementazione tecnica</h3>
+          <div class="price" style="font-size: 24px;">&euro;30k</div>
+          <p>Sito + 3 endpoint API hosted 12 mesi + KB 40-80 Q&amp;A + 2 simulazioni B2A live.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">ALLENAMENTO &middot; 6 SETT</div>
+          <h3>+ Workshop team commerciale</h3>
+          <div class="price" style="font-size: 24px;">&euro;35k</div>
+          <p>Workshop 2 giornate &middot; 6 simulazioni su scenari reali &middot; playbook 10 RFP &middot; manuale interno.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 16 sezioni dal menu a sinistra &middot; 00 &rarr; 15</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 &middot; Premessa</div>
+      <h1>Il fenomeno <span class="accent">B2A 2026-2027</span></h1>
+      <p class="lead">Pronto agli Agenti &egrave; il prodotto con cui Humai Studio prepara la PMI italiana al mondo in cui le controparti commerciali &mdash; clienti, fornitori, PA &mdash; useranno agenti AI invece di umani per parlare con lei. Non automazione interna, non chatbot, non SEO. La bottega si organizza per ricevere un nuovo tipo di cliente.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"La bottega settecentesca apriva la porta a chi arrivava a piedi. Poi &egrave; arrivata la carrozza, e ha messo lo stallo per i cavalli. Poi l'auto, e ha fatto il parcheggio. Adesso arrivano gli agenti, e la bottega prepara la sua versione agent-friendly senza rinunciare a niente di quello che &egrave;."</div>
+        <div class="attr">La pratica italiana &middot; continuit&agrave; del mestiere &middot; adattamento del modo di ricevere</div>
+      </div>
+
+      <h2>Le tre dinamiche convergenti</h2>
+
+      <div class="framework-card">
+        <div class="label">Dinamica 1 &middot; procurement automation grandi gruppi</div>
+        <h3>Eni, Enel, Leonardo, Ferrari, Luxottica, Prada, Generali</h3>
+        <p>Tutti hanno team interni di automazione procurement attivi nel 2025-2026. Le RFP standardizzate escono in formato strutturato che presuppone risposta strutturata. Il fornitore PMI che risponde in PDF non strutturato viene filtrato fuori. Non perch&eacute; sia peggiore, ma perch&eacute; l'agente non sa leggerlo.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Dinamica 2 &middot; PA italiana e gare CONSIP</div>
+        <h3>Codice Appalti 2023 + linee guida AI 2025</h3>
+        <p>CONSIP, ANAS, Regioni, AUSL hanno avviato pilot di pre-screening fornitori basati su AI nel 2025. Nel 2026 il pre-screening passa in produzione su categorie merceologiche pilota (IT services SPC Cloud, sicurezza, sanit&agrave;, energia). Il fornitore con sito vetrina del 2018 non viene qualificato &mdash; &egrave; filtrato prima ancora di arrivare al RUP.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Dinamica 3 &middot; customer support B2B agentificato</div>
+        <h3>Stellantis, Iveco, Magna, pharma top 5</h3>
+        <p>Le aziende manifatturiere italiane che vendono componenti ai loro clienti enterprise hanno cominciato a ricevere ticket di assistenza generati da agenti AI dei clienti. Il customer support del fornitore risponde in modo umano corretto ma non machine-parseable. L'agente del cliente segnala <em>follow-up needed</em>. Il fornitore perde service level senza sapere perch&eacute;.</p>
+      </div>
+
+      <h2>Perch&eacute; ora &middot; la finestra del first mover</h2>
+      <p><strong>2026-2027</strong> &middot; arco in cui il fornitore italiano ha tempo di prepararsi senza pagare costi reputazionali. L'agente del cliente trova la sua impreparazione <em>insieme</em> a quella di tutti gli altri, ed &egrave; ancora tollerata come parte della transizione.</p>
+      <p><strong>2028 in poi</strong> &middot; l'impreparazione diventa il discriminante. Chi si prepara nel 2026 vince posizioni che oggi non sa di rischiare. Chi aspetta il 2028 paga la prontezza al prezzo del recupero.</p>
+
+      <h2>Differenza vs Conformit&agrave; AI Act &middot; non sono lo stesso problema</h2>
+      <div class="info-banner dark">
+        <p><strong>Conformit&agrave; AI Act</strong> prepara la PMI come <strong>producer di AI</strong>: come uso l'AI in regola? Perimetro interno, rischio regolatorio, interlocutore Autorit&agrave;.<br><strong>Pronto agli Agenti</strong> prepara la PMI come <strong>receiver di AI altrui</strong>: come mi faccio interrogare da un'AI che non &egrave; mia? Perimetro esterno, rischio commerciale, interlocutore sistema cliente/fornitore. Problemi paralleli, non sequenziali, non sovrapposti.</p>
+      </div>
+    </section>
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 &middot; Mestiere</div>
+      <h1>3 tier &middot; <span class="accent">Diagnostico, Adattamento, Allenamento</span></h1>
+      <p class="lead">Tre configurazioni costruite sulla profondit&agrave; dell'intervento. Stessa fase di audit per tutti, profondit&agrave; diversa di adattamento e allenamento. Quattro add-on opzionali a perimetro chiuso.</p>
+
+      <h2>Pricing pubblico Pronto agli Agenti</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Audit</th><th>Adattamento sito</th><th>API</th><th>Simulazioni B2A</th><th>Workshop team</th></tr>
+        <tr><td><strong>Diagnostico</strong></td><td>&euro;20k</td><td>4 sett</td><td>15 dim + report 30 pp</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>restituzione 3h</td></tr>
+        <tr class="hi"><td><strong>Adattamento</strong></td><td>&euro;30k</td><td>6 sett</td><td>incluso</td><td>s&igrave;</td><td>3 endpoint</td><td>2 live</td><td>chiusura 4h</td></tr>
+        <tr><td><strong>Allenamento</strong></td><td>&euro;35k</td><td>6 sett</td><td>incluso</td><td>s&igrave;</td><td>3 endpoint</td><td>6 su scenari reali</td><td>2 giornate + playbook</td></tr>
+      </table>
+
+      <h3>Diagnostico &middot; &euro;20k &middot; 4 settimane &middot; audit completo</h3>
+      <p>Audit completo della prontezza B2A su 15 dimensioni con scoring 0-5, benchmark settoriale italiano dove disponibile. Report 30 pp con findings dettagliati, esempi reali di interrogazione, fotografia oggettiva dello stato. Roadmap 6-12 mesi con priorit&agrave;, stima effort, dipendenze IT. Team: Strategic Lead 15%, AI Architect 40%, Senior Consultant 70%. Workshop di restituzione 3h con CEO + direzione commerciale + CIO.</p>
+
+      <h3>Adattamento &middot; &euro;30k &middot; 6 settimane &middot; diagnostico + implementazione</h3>
+      <p>Include il Diagnostico. Aggiunge: ridisegno del sito con semantic markup completo (schema.org, JSON-LD, Open Graph esteso, sitemap, robots agent-aware), una agent-facing API REST minimal con 3 endpoint (catalogo, listini, disponibilit&agrave;) in JSON-LD hosted su infra Humai per 12 mesi, knowledge base agent-readable 40-80 Q&amp;A strutturate, 2 simulazioni B2A live con MiroFish. Workshop chiusura 4h.</p>
+
+      <h3>Allenamento &middot; &euro;35k &middot; 6 settimane &middot; adattamento + workshop + simulazioni full + playbook</h3>
+      <p>Include Adattamento. Aggiunge: workshop di 2 giornate con team commerciale e customer support sul fenomeno B2A + regola del doppio destinatario, 6 simulazioni B2A su scenari reali del cliente (agente procurement cliente Alpha, bot CONSIP categoria reale, agente CS pharma Beta, agente sourcing nuovo cliente potenziale, agente rinegoziazione, agente compliance ESG/AI Act), playbook risposta automatizzata a 10 RFP standardizzate del settore deployabile sul CRM, manuale interno permanente 40 pp.</p>
+
+      <h2>Add-on opzionali</h2>
+      <div class="info-banner">
+        <p><strong>Hosting agent-facing API 12 mesi extra (+&euro;4k/anno)</strong> &middot; estensione oltre il primo anno incluso. Margine 80%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Endpoint API aggiuntivo (+&euro;3k)</strong> &middot; ogni endpoint oltre i 3 base. Margine 60%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Knowledge base ampliata a 150 Q&amp;A (+&euro;4k)</strong> &middot; per cataloghi prodotto complessi. Margine 40%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Audit annuale di re-verifica (+&euro;8k)</strong> &middot; ricontrollo delle 15 dimensioni a 12 mesi + aggiornamento roadmap. Margine 40%.</p>
+      </div>
+
+      <h2>Ciclo di vendita atteso</h2>
+      <div class="info-banner dark">
+        <p><strong>3-4 settimane dalla prima telefonata alla Settimana 1.</strong> Discovery call 30 min &rarr; mini-audit gratuito 1h &rarr; scoping call 1h &rarr; proposta scritta 4-5 pp in 2-3 giorni &rarr; firma 2-3 settimane &rarr; partenza Sprint 5-10 giorni. Il CEO che ha notato il segnale debole lo riconosce in 30 minuti.</p>
+      </div>
+
+      <h2>Quattro pattern di ingresso</h2>
+      <p><strong>Pattern A &middot; standalone via outreach diretto su trigger osservato</strong> (50-60% deal Y1). Andrea o Diego identifica un settore o cliente con fenomeno B2A documentato e fa scouting di 8-12 CEO target con telefonata diretta.</p>
+      <p><strong>Pattern B &middot; cross-sell post-Officina AI</strong> (20-25%). Cliente Officina AI con agenti interni vuole anche essere pronto a interagire con agenti esterni.</p>
+      <p><strong>Pattern C &middot; cross-sell post-Conformit&agrave; AI Act</strong> (10-15%). Cliente Famiglia 1 che capisce di dover lavorare anche sul lato receiver.</p>
+      <p><strong>Pattern D &middot; entry product pre-Decisione Strategica</strong> (15-20%). CEO PMI che vuole testare Humai prima di impegnarsi su Decisione Strategica.</p>
+    </section>
+
+    <!-- 03 METODOLOGIA 3 STEP -->
+    <section class="page" id="metodologia3">
+      <div class="page-num">03 &middot; Metodo</div>
+      <h1>Metodologia <span class="accent">3 step</span></h1>
+      <p class="lead">La sequenza Audit &rarr; Adattamento &rarr; Allenamento non &egrave; arbitraria. Senza audit, l'adattamento &egrave; generico. Senza adattamento, l'allenamento &egrave; teorico. Senza allenamento, l'adattamento &egrave; inerte.</p>
+
+      <h2>Step 1 &middot; Audit B2A readiness</h2>
+      <div class="framework-card">
+        <div class="label">Fase 1.1 &middot; kick-off 3h on-site</div>
+        <h3>Framing del momento aziendale + mappatura controparti</h3>
+        <p>Quali RFP ricevute, quali gare perse, quali ticket strani al customer support. Identificazione delle 3-5 controparti commerciali principali. Mappatura dei punti di contatto agent-exposed. Output: brief di audit 4 pp firmato.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Fase 1.2 &middot; crawling tecnico</div>
+        <h3>Semantic analysis del sito esistente</h3>
+        <p>Schema.org Validator, Google Rich Results Test, sitemap, robots.txt, esposizione endpoint pubblici. Analisi brochure PDF, listini, materiali tecnici per leggibilit&agrave; da macchina.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Fase 1.3 &middot; mistery shopping agent</div>
+        <h3>5 interrogazioni tipo con MiroFish + persona italiane</h3>
+        <p>Procurement officer grande gruppo, RUP CONSIP, customer support OEM, sourcing nuovo cliente. 8 interrogazioni totali su cliente + 3-5 competitor settoriali italiani per benchmark.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Fase 1.4 &middot; scoring + benchmark + report</div>
+        <h3>15 dimensioni con scoring 0-5 + benchmark + roadmap</h3>
+        <p>Scoring totale su 75, posizionamento percentile vs settore italiano. Report 30 pp con findings dettagliati, esempi citati di interrogazione, roadmap 6-12 mesi priorit&agrave; ordinate.</p>
+      </div>
+
+      <h2>Step 2 &middot; Adattamento tecnico</h2>
+      <div class="framework-card">
+        <div class="label">Componente 2.1 &middot; ridisegno semantico del sito</div>
+        <h3>Senza ridisegno grafico</h3>
+        <p>Schema.org completo (Organization, Product, Service, Offer, Person, Place, ContactPoint). JSON-LD nelle pagine prodotto. Open Graph esteso. Sitemap strutturata. Robots.txt agent-aware. Pagine prodotto riscritte in versione machine-readable parallela a quella umana.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 2.2 &middot; agent-facing API minimal</div>
+        <h3>3 endpoint REST in JSON-LD</h3>
+        <p>GET /catalog (catalogo prodotti/servizi), GET /pricing (listini per partner autenticati), GET /availability/{sku} (disponibilit&agrave; real-time). Hosting infra Humai 12 mesi su <code>agent-api.&lt;cliente&gt;.it</code>. OpenAPI 3.1 + rate limiting + API key + dashboard log.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 2.3 &middot; knowledge base Q&amp;A</div>
+        <h3>40-80 Q&amp;A co-creata col cliente</h3>
+        <p>Schema.org FAQPage + endpoint <code>/kb/qa</code> + sezione FAQ del sito. 60-70% delle interrogazioni agent standard risposte automatiche, lascia gli umani sulle interazioni di giudizio.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 2.4 &middot; 2 simulazioni B2A live</div>
+        <h3>Sessione 2h con CEO + Direttore Commerciale</h3>
+        <p>Agente procurement grande gruppo + agente customer support cliente enterprise. Identificazione colli di bottiglia residui post-adattamento, roadmap residuale.</p>
+      </div>
+
+      <h2>Step 3 &middot; Allenamento del team</h2>
+      <div class="framework-card">
+        <div class="label">Componente 3.1 &middot; workshop 2 giornate</div>
+        <h3>Giornata 1: capire B2A &middot; Giornata 2: imparare a rispondere</h3>
+        <p>Giorno 1: il fenomeno B2A nei settori italiani, riconoscere un interlocutore-agente, esercitazioni su email reali dei 6 mesi precedenti. Giorno 2: scrivere risposte machine-readable mantenendo postura italiana (regola del doppio destinatario), decision tree umano-agente.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 3.2 &middot; 6 simulazioni B2A su scenari reali</div>
+        <h3>Non scenari generici. Scenari su controparti commerciali reali del cliente</h3>
+        <p>Agente procurement cliente Alpha realmente cliente + bot CONSIP gara realmente aperta + agente CS cliente farma Beta + agente sourcing nuovo cliente Gamma + agente rinegoziazione contratto + agente compliance ESG/AI Act.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 3.3 &middot; playbook 10 RFP standardizzate</div>
+        <h3>Sul tono e linguaggio del cliente, CRM-deployable</h3>
+        <p>10 RFP tipo del settore, scritte sul tono dell'azienda, con campi variabili (prezzo, tempi, sku). Decision tree: quando automatico, quando validazione, quando escalation.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Componente 3.4 &middot; manuale interno permanente</div>
+        <h3>40 pp con branding cliente</h3>
+        <p>Per onboarding di nuovi assunti del team commerciale. Contiene: il fenomeno B2A, le 15 dimensioni, la regola del doppio destinatario, i 10 template, il decision tree, l'escalation matrix.</p>
+      </div>
+
+      <h2>La regola del doppio destinatario</h2>
+      <div class="info-banner">
+        <p>Ogni risposta commerciale del team del cliente, dopo l'adattamento, deve essere leggibile da <strong>due interlocutori</strong>: l'agente AI che processa la risposta strutturalmente, e l'umano dietro l'agente che riceve l'output finale e forma giudizio sul fornitore. Tre livelli: <em>structuredness</em> (dati numerici, riferimenti incrociati, categorie standardizzate), <em>factuality</em> (verificabilit&agrave; e tracciabilit&agrave;), <em>postura italiana</em> (tono di relazione mantenuto).</p>
+      </div>
+    </section>
+
+    <!-- 04 MULTIPLIER PILLAR IV -->
+    <section class="page" id="multiplier">
+      <div class="page-num">04 &middot; Metodo</div>
+      <h1>Multiplier <span class="accent">Pillar IV</span> applicato</h1>
+      <p class="lead">Pronto agli Agenti &egrave; la prima applicazione completa del Pillar IV &mdash; Intelligent Fool al catalogo Humai Studio. Inaugura la Famiglia 4 &mdash; Avanguardia, dedicata ai prodotti che prefigurano il mercato di domani per la PMI italiana di oggi.</p>
+
+      <h2>Cos'&egrave; Pillar IV &middot; Intelligent Fool</h2>
+      <p>Il <strong>Pillar IV &mdash; Intelligent Fool</strong> &egrave; il quarto pilastro della Multiplier Strategy&reg; di Andrea Denaro. L'arco dei quattro pilastri va da Intelligent Eye (vedere il mercato presente) a Intelligent Hill (identificare il delta 1%) a Intelligent Mind (decidere bene) a Intelligent Fool (<strong>prefigurare un futuro non ancora visibile</strong>).</p>
+      <p>L'aggettivazione <em>fool</em> non &egrave; derisione. &Egrave; riferimento al fool di King Lear, l'unico personaggio autorizzato a dire la verit&agrave; al re. Nel framework Multiplier <strong>l'Intelligent Fool &egrave; il consigliere che propone la mossa che oggi sembra prematura e domani sar&agrave; ovvia</strong>.</p>
+
+      <h2>Le tre regole operative del Pillar IV</h2>
+      <div class="framework-card">
+        <div class="label">Regola 1</div>
+        <h3>Vedere prima il mercato</h3>
+        <p>Identificare un segnale debole 18-30 mesi prima che diventi mainstream. La regola di soglia: il fenomeno &egrave; osservabile in 3-5 casi concreti italiani, non solo in articoli accademici.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Regola 2</div>
+        <h3>Costruire la cosa che sembra prematura</h3>
+        <p>Il consulente Pillar IV non si limita a dire <em>"prepara il futuro"</em>. Costruisce il prodotto che oggi sembra avanguardistico, lo offre al cliente come finestra di vantaggio di posizione, dimostra con casi concreti che la prefigurazione &egrave; gi&agrave; consigliabile.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Regola 3</div>
+        <h3>Proteggere la posizione di first mover</h3>
+        <p>Tramite (a) accumulo di asset proprietari (benchmark settoriale, libreria persona, KB Q&amp;A riusabili), (b) brand di autorevolezza in anticipo (white paper, talk, casi documentati), (c) network di clienti che diventano testimoni naturali del valore della prefigurazione.</p>
+      </div>
+
+      <h2>Le tre prove che validano l'avanguardia (Pronto agli Agenti le supera tutte)</h2>
+      <p><strong>Prova 1 &middot; il fenomeno &egrave; documentato in casi italiani concreti.</strong> Procurement automation di Eni (comunicato stampa CIO 2025 + SAP Italia Forum 2025), pilot AI CONSIP (linee guida Q2 2026), customer support agentificato di Generali e Intesa Sanpaolo verso fornitori IT tier 1 (trade press 2025-2026).</p>
+      <p><strong>Prova 2 &middot; il time horizon di adozione mainstream &egrave; 24-36 mesi.</strong> Curva di adozione tipica di una tecnologia procurement enterprise nel mid-market italiano (storico: e-procurement 2010-2012, supplier portal 2015-2018, blockchain di filiera 2020-2023) + pressione regolatoria europea (AI Act, Data Act) + prossima ondata di rinegoziazione contratti enterprise 2027-2028.</p>
+      <p><strong>Prova 3 &middot; il prodotto ha valore standalone anche se il fenomeno tarda.</strong> Sito con semantic markup migliora SEO Google laterale. API REST apre integrazioni con partner umani. KB Q&amp;A serve per onboarding nuovo personale. Workshop forma team pi&ugrave; attento alla strutturazione. Downside risk limitato.</p>
+
+      <h2>Confine vs Pillar III &middot; perch&eacute; Conformit&agrave; AI Act non &egrave; Pillar IV</h2>
+      <div class="info-banner dark">
+        <p><strong>Pillar III &mdash; Intelligent Mind</strong> &egrave; il pilastro del giudizio strutturato in perimetro chiaro. Conformit&agrave; AI Act ha un perimetro normativo obbligato (Reg. UE 2024/1689) e una finestra di adeguamento obbligata. Il cliente <em>deve</em> adeguarsi, il consulente ottimizza il <em>come</em>.<br><strong>Pillar IV &mdash; Intelligent Fool</strong> &egrave; il pilastro della prefigurazione. Pronto agli Agenti non ha perimetro obbligato; ha perimetro di mercato in evoluzione, in cui il cliente <em>pu&ograve;</em> o <em>non pu&ograve;</em> prepararsi. Due pilastri diversi, due value proposition diverse.</p>
+      </div>
+    </section>
+
+    <!-- 05 PROTOCOLLO AUDIT -->
+    <section class="page" id="audit">
+      <div class="page-num">05 &middot; Metodo</div>
+      <h1>15 dimensioni <span class="accent">B2A readiness</span></h1>
+      <p class="lead">Quindici dimensioni quantitative con scoring 0-5. Totale massimo 75. Il benchmark settoriale italiano osservato a giugno 2026 varia tra 12 e 28 punti, media 18.</p>
+
+      <h2>Cluster A &middot; presenza web agent-readable</h2>
+      <div class="dim-card clusterA">
+        <div class="cluster">Dimensione 1</div>
+        <h4>Schema.org markup di base</h4>
+        <p>Organization, Person, ContactPoint, Place. Verifica con Google Rich Results Test + Schema Markup Validator. Scoring 0 (nessun markup) &rarr; 5 (tag estesi sameAs/knowsAbout + verifica automatizzata in deployment).</p>
+      </div>
+      <div class="dim-card clusterA">
+        <div class="cluster">Dimensione 2</div>
+        <h4>Schema.org markup di prodotto/servizio</h4>
+        <p>Product, Service, Offer, AggregateOffer nelle pagine catalogo. Cruciale per essere trovati da agenti di sourcing. Scoring 0 (nessun markup di prodotto) &rarr; 5 (cross-reference a standard ECLASS/UNSPSC per categorizzazione automatica).</p>
+      </div>
+      <div class="dim-card clusterA">
+        <div class="cluster">Dimensione 3</div>
+        <h4>JSON-LD embedded</h4>
+        <p>Formato preferito da Claude/GPT/Gemini. Scoring 0 (nessun JSON-LD) &rarr; 5 (JSON-LD validato e monitorato con alerting).</p>
+      </div>
+      <div class="dim-card clusterA">
+        <div class="cluster">Dimensione 4</div>
+        <h4>Open Graph e Twitter Card estesi</h4>
+        <p>Fallback quando manca schema.org puro. Scoring 0 (nessun OG/TC) &rarr; 5 (OG dinamici lato server con personalizzazione per agent user-agent).</p>
+      </div>
+
+      <h2>Cluster B &middot; esposizione strutturata dati</h2>
+      <div class="dim-card clusterB">
+        <div class="cluster">Dimensione 5</div>
+        <h4>Agent-facing API pubblica</h4>
+        <p>REST/GraphQL pubblica per catalogo, listini, disponibilit&agrave;. Scoring 0 (nessuna API) &rarr; 5 (API agent-optimized con response JSON-LD nativo + rate-limit agent-friendly).</p>
+      </div>
+      <div class="dim-card clusterB">
+        <div class="cluster">Dimensione 6</div>
+        <h4>Knowledge base agent-readable</h4>
+        <p>Q&amp;A strutturate o documentazione tecnica leggibile da agenti. Scoring 0 (nessuna KB) &rarr; 5 (KB con embeddings vettoriali pubblici per agent search).</p>
+      </div>
+      <div class="dim-card clusterB">
+        <div class="cluster">Dimensione 7</div>
+        <h4>Catalogo prodotto/servizio in formato standard</h4>
+        <p>CSV, XML, JSON-LD, GDSN per food, ATA per automotive. Scoring 0 (catalogo solo PDF non strutturato) &rarr; 5 (catalogo via API real-time + standard di settore).</p>
+      </div>
+      <div class="dim-card clusterB">
+        <div class="cluster">Dimensione 8</div>
+        <h4>Listini e prezzi accessibili</h4>
+        <p>Modalit&agrave; consumabili senza intervento umano. Scoring 0 (prezzi solo <em>"contatta commerciale"</em>) &rarr; 5 (prezzi via API real-time con tier per agent autenticato).</p>
+      </div>
+
+      <h2>Cluster C &middot; processi commerciali agent-ready</h2>
+      <div class="dim-card clusterC">
+        <div class="cluster">Dimensione 9</div>
+        <h4>Risposta a RFP standardizzate</h4>
+        <p>Scoring 0 (PDF testuale libero) &rarr; 5 (motore di risposta automatizzata con override umano per casi non standard).</p>
+      </div>
+      <div class="dim-card clusterC">
+        <div class="cluster">Dimensione 10</div>
+        <h4>Customer support B2B agent-ready</h4>
+        <p>Scoring 0 (solo mail/telefono umano) &rarr; 5 (customer support agentificato lato fornitore che dialoga con agenti dei clienti).</p>
+      </div>
+      <div class="dim-card clusterC">
+        <div class="cluster">Dimensione 11</div>
+        <h4>Qualifica fornitore strutturata</h4>
+        <p>Scoring 0 (nessuna documentazione strutturata) &rarr; 5 (API qualifica con dati machine-readable real-time + verifica blockchain certificazioni).</p>
+      </div>
+      <div class="dim-card clusterC">
+        <div class="cluster">Dimensione 12</div>
+        <h4>Mailing in uscita strutturato</h4>
+        <p>Scoring 0 (HTML free-form) &rarr; 5 (mailing in canali multipli HTML + plain + structured CSV selezionati dal destinatario).</p>
+      </div>
+
+      <h2>Cluster D &middot; governance e tracciabilit&agrave;</h2>
+      <div class="dim-card clusterD">
+        <div class="cluster">Dimensione 13</div>
+        <h4>Tracciabilit&agrave; interazioni agent</h4>
+        <p>Scoring 0 (nessuna) &rarr; 5 (governance attiva con policy e alerting su anomalie).</p>
+      </div>
+      <div class="dim-card clusterD">
+        <div class="cluster">Dimensione 14</div>
+        <h4>Decision tree umano-agente</h4>
+        <p>Protocollo documentato che definisce quando automatico, quando validazione, quando escalation. Scoring 0 (nessun protocollo) &rarr; 5 (integrato nel CRM con feedback loop continuo).</p>
+      </div>
+      <div class="dim-card clusterD">
+        <div class="cluster">Dimensione 15</div>
+        <h4>Postura italiana del doppio destinatario</h4>
+        <p>Capacit&agrave; del team commerciale di mantenere identit&agrave; italiana nella risposta machine-readable. Scoring 0 (nessuna consapevolezza) &rarr; 5 (postura modellata attivamente anche nelle risposte automatizzate).</p>
+      </div>
+
+      <h2>Benchmark settoriale italiano (giugno 2026)</h2>
+      <table>
+        <tr><th>Settore</th><th>Media</th><th>1&deg; quartile</th><th>3&deg; quartile</th><th>Top 5%</th></tr>
+        <tr><td>Manifattura componenti</td><td>16</td><td>12</td><td>21</td><td>32</td></tr>
+        <tr class="hi"><td>Pharma B2B / medical device</td><td>22</td><td>18</td><td>27</td><td>38</td></tr>
+        <tr><td>Food B2B / ingredientistica</td><td>14</td><td>10</td><td>19</td><td>28</td></tr>
+        <tr><td>Distribuzione / wholesale</td><td>17</td><td>13</td><td>22</td><td>33</td></tr>
+        <tr><td>Servizi B2B specialistici</td><td>19</td><td>14</td><td>24</td><td>35</td></tr>
+        <tr><td>Fornitori CONSIP/PA</td><td>18</td><td>14</td><td>23</td><td>34</td></tr>
+      </table>
+    </section>
+
+    <!-- 06 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">06 &middot; Esempi</div>
+      <h1>10 casi d'uso <span class="accent">documentati</span></h1>
+      <p class="lead">PMI italiane plausibili che Andrea o Diego potrebbero incontrare gi&agrave; nel prossimo trimestre. 4 cluster, 10 casi. Pricing medio &euro;32k. Mix tier Y1: 30% Diagnostico, 35% Adattamento, 35% Allenamento.</p>
+
+      <h2>Tabella di sintesi &middot; 10 casi (4 cluster &times; settori italiani)</h2>
+      <table>
+        <tr><th>#</th><th>Settore</th><th>Trigger</th><th>Mossa</th><th>Tier</th><th>Prezzo</th></tr>
+        <tr><td>1</td><td>Manifattura componenti Brianza 95 dip</td><td>Leonardo L-Procure 2.0</td><td>Adattamento sito + API qualifica</td><td>Adattamento</td><td>&euro;30k</td></tr>
+        <tr><td>2</td><td>Engineering services Lombardia 60 dip</td><td>Eni Procurement Excellence 2026</td><td>Allenamento team + agent-facing API</td><td><strong>Allenamento</strong></td><td>&euro;35k</td></tr>
+        <tr><td>3</td><td>Pelletteria componentistica Veneto 75 dip</td><td>Luxottica L-Source vendor portal</td><td>Adattamento KB + risposta RFP</td><td>Adattamento</td><td>&euro;30k</td></tr>
+        <tr><td>4</td><td>IT services Roma 80 dip</td><td>CONSIP pre-screening SPC Cloud</td><td>Allenamento + playbook 10 RFP CONSIP</td><td><strong>Allenamento</strong></td><td>&euro;35k</td></tr>
+        <tr><td>5</td><td>Costruzioni stradali Emilia 110 dip</td><td>ANAS Vendor 2030</td><td>Adattamento qualifica + tracciabilit&agrave;</td><td>Adattamento</td><td>&euro;30k</td></tr>
+        <tr><td>6</td><td>Forniture sanitarie Lombardia 90 dip</td><td>Regione Lombardia Procurement Sanitario 4.0</td><td>Diagnostico + roadmap 12 mesi</td><td>Diagnostico</td><td>&euro;20k</td></tr>
+        <tr><td>7</td><td>Distribuzione horeca Emilia 130 dip</td><td>Catene horeca con sourcing AI</td><td>Allenamento team + KB Q&amp;A</td><td><strong>Allenamento</strong></td><td>&euro;35k</td></tr>
+        <tr><td>8</td><td>Distribuzione farmaceutica Lazio 105 dip</td><td>Farmacie indipendenti con bot ordine</td><td>Adattamento API + KB</td><td>Adattamento</td><td>&euro;30k</td></tr>
+        <tr><td>9</td><td>Componentistica auto Piemonte 140 dip</td><td>Stellantis/Iveco customer support agentificato</td><td>Allenamento workshop + 6 simulazioni</td><td><strong>Allenamento</strong></td><td>&euro;35k</td></tr>
+        <tr><td>10</td><td>Farma B2B specialty Lazio 70 dip</td><td>Pharma top 5 italiana customer support AI</td><td>Allenamento + audit annuale anticipato</td><td><strong>Allenamento+</strong></td><td>&euro;43k</td></tr>
+      </table>
+
+      <h2>I 4 cluster di trigger</h2>
+      <p><strong>Cluster 1 &middot; fornitori B2B grandi gruppi italiani</strong> (3 casi). Procurement automation di Eni, Enel, Leonardo, Ferrari, Luxottica, Generali. Trigger: il fornitore tier 2-3 riceve RFP strutturate o subisce de-qualifica dal vendor portal.</p>
+      <p><strong>Cluster 2 &middot; fornitori PA / CONSIP</strong> (3 casi). CONSIP, ANAS, Regioni, AUSL. Trigger: il fornitore PA partecipa a gare con pre-screening agentificato.</p>
+      <p><strong>Cluster 3 &middot; distributori e wholesale</strong> (2 casi). Trigger: i clienti catene/farmacie hanno avviato ordini ricorrenti automatizzati che il distributore PMI gestisce manualmente perdendo SLA.</p>
+      <p><strong>Cluster 4 &middot; customer support B2B</strong> (2 casi). Trigger: i clienti enterprise (OEM automotive, pharma top 5) hanno avviato CS agentificato e segnalano il fornitore PMI come <em>follow-up needed</em> in modo crescente.</p>
+
+      <h2>Caso esemplificativo &middot; Caso 1 &middot; Manifattura componenti Brianza</h2>
+      <div class="framework-card">
+        <div class="label">Profilo &middot; PMI manifattura componenti meccanici Lecco 95 dip &middot; &euro;18M</div>
+        <h3>Fornitore tier 2 Leonardo dal 2014 + 3 OEM automotive italiani</h3>
+        <p><strong>Trigger commerciale:</strong> Leonardo ha lanciato Q1 2026 vendor portal <em>L-Procure 2.0</em> con qualifica fornitori parzialmente agentificata. Il fornitore ha risposto a 2 RFP in PDF non strutturato, entrambe classificate <em>incomplete</em> dall'agente, una persa contro competitor tedesco con risposta strutturata.</p>
+        <p><strong>Scope:</strong> Adattamento &euro;30k, 6 settimane. Audit iniziale 13/75 (sotto media manifattura 16, 1&deg; quartile 12).</p>
+        <p><strong>Output:</strong> sito con markup completo su WordPress esistente, 3 endpoint API (/catalog JSON-LD compatibile schema Leonardo, /pricing, /certifications ISO 9001+EN 9100+IATF 16949 real-time), KB 50 Q&amp;A aerospace + automotive, 2 simulazioni B2A live.</p>
+        <p><strong>Scoring post-adattamento (a 8 sett):</strong> 28/75, passa al 75&deg; percentile manifattura italiana.</p>
+        <p><strong>Esito a 6 mesi:</strong> 3 RFP Leonardo successive tutte <em>complete</em>, 1 vinta (deal &euro;380k), 1 nuovo OEM DACH acquisito via search agent-augmented Octopart. ROI: cost-of-failure evitato &euro;450-700k, investimento &euro;30k.</p>
+      </div>
+
+      <div class="info-banner dark">
+        <p><strong>Revenue stimato 8-12 progetti Y1 &middot; &euro;230-360k.</strong> Pricing medio nominal weighted &euro;32k. Mix Y1 indicativo: 30% Diagnostico + 35% Adattamento + 35% Allenamento. Cap soft revenue da Pronto agli Agenti Y1: &euro;240-400k.</p>
+      </div>
+    </section>
+
+    <!-- 07 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">07 &middot; Concorrenza</div>
+      <h1>5 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Pronto agli Agenti vive in uno spazio non ancora presidiato da competitor diretti in Italia. Il rischio competitivo viene da 5 cluster adiacenti che potrebbero entrare spostando l'offerta dal loro perimetro al nostro.</p>
+
+      <div class="comp-card aspirational">
+        <div class="num">Cluster 1 &middot; sovrapposizione alta a 18-24 mesi</div>
+        <h3>Web agency classiche italiane &middot; <a href="https://www.h-farm.com" target="_blank" rel="noopener" style="color: var(--terracotta);">H-Farm Digital</a> &middot; <a href="https://www.doing.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Doing</a> &middot; Webpunto &middot; <a href="https://www.doxee.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Doxee</a></h3>
+        <p>Boutique digital italiane. Capacity tecnica per schema.org base e API. Nessuna ha attualmente come prodotto specifico l'agent-readiness. Probabili candidate a lanciare offering dedicato entro 2027.</p>
+        <div class="pricing">Sito + semantic markup &euro;15-150k &middot; Custom API &euro;25-300k &middot; Customer portal &euro;40-500k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente con relazione di lunga data con web agency che ha sviluppato il sito originale. Sito + markup base come servizio aggiuntivo nello stesso progetto sito.</div>
+          <div><b>Quando vinciamo</b>Cliente non ha bisogno di rifare il sito ma di adattarlo. Vuole sapere strategico Pillar IV + simulazione B2A + allenamento team commerciale + benchmark settoriale italiano che la web agency non costruisce.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 2 &middot; sovrapposizione media a 12-18 mesi</div>
+        <h3>SEO agency italiane &middot; <a href="https://www.searchon.it" target="_blank" rel="noopener" style="color: var(--terracotta);">Search On</a> &middot; SiteVision &middot; <a href="https://www.iquii.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Iquii</a></h3>
+        <p>SEO + GEO (Generative Engine Optimization) per essere citati da AI consumer (ChatGPT, Perplexity, Google AI Overview). Salto concettuale verso agent SEO B2B-procurement richiede 12-18 mesi.</p>
+        <div class="pricing">SEO audit &euro;8-80k &middot; SEO ongoing &euro;1.500-25.000/mese &middot; GEO setup &euro;5-40k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente confonde "agent SEO" con "GEO" e pensa siano lo stesso. SEO agency in retainer che propone "ottimizzazione AI" come servizio aggiuntivo.</div>
+          <div><b>Quando vinciamo</b>Cliente capisce GEO = essere <em>citato</em> da AI consumer, B2A readiness = essere <em>interrogato</em> da agenti enterprise procurement. Due perimetri, due metodi.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 &middot; sovrapposizione bassa &middot; perimetro opposto</div>
+        <h3>B2B marketing automation &middot; <a href="https://business.adobe.com/products/marketo/adobe-marketo.html" target="_blank" rel="noopener" style="color: var(--terracotta);">Adobe Marketo</a> &middot; <a href="https://www.salesforce.com/products/marketing-cloud" target="_blank" rel="noopener" style="color: var(--terracotta);">Salesforce MC</a> &middot; <a href="https://www.hubspot.com" target="_blank" rel="noopener" style="color: var(--terracotta);">HubSpot Enterprise</a></h3>
+        <p>Automatizzano il lato <strong>uscente</strong> (email sequence, nurturing, scoring). Pronto agli Agenti lavora sul lato <strong>ricevente</strong>. Complementari, non sostitutivi. HubSpot pi&ugrave; rilevante per ICP PMI.</p>
+        <div class="pricing">Marketo &euro;30-200k/anno + impl &euro;40-300k &middot; Salesforce MC &euro;25-150k/anno + impl &euro;30-250k &middot; HubSpot Enterprise &euro;15-80k/anno + impl &euro;15-60k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente alloca budget annuale a marketing automation ricorrente vs Pronto agli Agenti one-shot. CMO che vede tutto come <em>marketing</em>.</div>
+          <div><b>Quando vinciamo</b>Cliente capisce distinzione outbound vs inbound. PMI con HubSpot &egrave; cliente ideale: gi&agrave; CRM dove deployare il playbook RFP.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 &middot; sovrapposizione media &middot; SaaS internazionale</div>
+        <h3>AI SEO emergenti &middot; <a href="https://surferseo.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Surfer SEO</a> &middot; <a href="https://www.frase.io" target="_blank" rel="noopener" style="color: var(--terracotta);">Frase</a> &middot; Scalenut &middot; <a href="https://www.clearscope.io" target="_blank" rel="noopener" style="color: var(--terracotta);">ClearScope</a></h3>
+        <p>Ottimizzazione contenuto editoriale per essere <strong>citati</strong> da AI consumer. Perimetro adiacente ma diverso: il target dell'agente &egrave; consumer, non enterprise procurement/CS.</p>
+        <div class="pricing">$39-$1.250/mese SaaS &middot; Total cost cliente PMI italiana &euro;600-15.000/anno</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>CMO sofisticato gi&agrave; ha Surfer SEO o ClearScope e crede che la categoria "AI SEO" copra anche B2A. Cliente che ha budget solo per SaaS subscription.</div>
+          <div><b>Quando vinciamo</b>Cliente capisce distinzione consumer vs enterprise. Cliente B2B enterprise/PA dove B2A readiness &egrave; strategicamente pi&ugrave; rilevante. Cliente vuole strategia + adattamento + allenamento, non solo tool.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 5 &middot; sovrapposizione bassa &middot; perimetro opposto</div>
+        <h3>Agent-to-agent startup &middot; <a href="https://www.langchain.com" target="_blank" rel="noopener" style="color: var(--terracotta);">LangChain</a> &middot; <a href="https://www.voiceflow.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Voiceflow</a> &middot; <a href="https://botpress.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Botpress</a> &middot; CrewAI</h3>
+        <p>Strumenti per fare agenti. Vendono ai <strong>producer</strong> di agenti AI (aziende che vogliono automatizzare CS/sales/sourcing). Perimetro opposto a Pronto agli Agenti che lavora sul lato <strong>receiver</strong>. Complementare con Officina AI Humai.</p>
+        <div class="pricing">LangChain free + LangSmith $39-199/mese &middot; Voiceflow $50-800/mese &middot; Botpress free + $79-1.495/mese</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente confonde producer vs receiver. CIO che pensa <em>"costruisco un mio agente che parla con gli agenti dei clienti"</em>.</div>
+          <div><b>Quando vinciamo</b>Cliente capisce: per essere interrogato bene serve prima essere strutturato per essere interrogato. Cliente senza team data science. Cliente che vuole copertura completa producer+receiver con Humai Studio (Officina AI + Pronto agli Agenti).</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Il vero competitor non sono le agent-to-agent startup (cluster 5, perimetro opposto). Sono le <strong>web agency italiane (cluster 1)</strong> e le <strong>SEO agency italiane (cluster 2)</strong> che hanno la base clienti italiana e la capacity tecnica per adiacenza. La protezione di lungo periodo sta in tre asset accumulati: <strong>benchmark settoriale italiano</strong>, <strong>libreria persona MiroFish</strong> dei buyer enterprise italiani, <strong>brand di autorevolezza pubblica</strong> (white paper Q4 2026, talk, casi documentati).</p>
+      </div>
+    </section>
+
+    <!-- 08 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">08 &middot; Concorrenza</div>
+      <h1>5 SW play &middot; <span class="accent">stack + core engine</span></h1>
+      <p class="lead">Quattro famiglie di software che usiamo come stack interno. Pi&ugrave; il quinto, che &egrave; il <strong>core engine proprietario</strong> della simulazione B2A: MiroFish + layer Humai con 5 adattamenti specifici per agent-to-agent.</p>
+
+      <div class="sw-section">
+        <h3>1 &middot; Schema markup tools (validazione + generazione)</h3>
+        <div class="player">
+          <h4>Schema App &middot; Merkle Schema Generator</h4>
+          <p>Tool web-based per generare markup schema.org da template. Usati nelle fasi audit + adattamento. Costo &euro;0-50/progetto.</p>
+          <span class="price">Free + $20-200/mese versione pro</span>
+        </div>
+        <div class="player">
+          <h4>Google Rich Results Test &middot; Schema Markup Validator</h4>
+          <p>Tool gratuiti del consorzio Schema.org per testare e validare. Standard di settore.</p>
+          <span class="price">Free</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Quando cliente sceglie loro:</strong> CIO interno tecnico pu&ograve; usarli per implementare schema.org base in 2-4 settimane.<br><strong>Quando viene da noi:</strong> non sa quali dimensioni prioritizzare, non ha benchmark settoriale, non costruisce API + KB + simulazione.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 &middot; API management (costruzione + hosting agent-facing API)</h3>
+        <div class="player">
+          <h4><a href="https://www.postman.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Postman</a> &middot; <a href="https://stoplight.io" target="_blank" rel="noopener" style="color: var(--terracotta);">Stoplight</a></h4>
+          <p>Design + test + documentazione API. Usati per disegnare e testare i 3 endpoint REST in OpenAPI 3.1. Stack interno Humai.</p>
+          <span class="price">Postman &euro;420/anno team plan &middot; Stoplight &euro;1.180/anno team plan</span>
+        </div>
+        <div class="player">
+          <h4>AWS API Gateway + Lambda + Cognito</h4>
+          <p>Hosting su infra Humai per 12 mesi inclusi. Sottodominio <code>agent-api.&lt;cliente&gt;.it</code>. Costo infra ~&euro;50-150/mese per progetto.</p>
+          <span class="price">Pay-per-use &euro;600-2.600/anno per progetto in produzione</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Punto forte differenziante</strong>: una web agency italiana sa fare il sito, raramente sa progettare agent-facing API JSON-LD + hosting + dashboard analytics. Capability tecnica patrimonio Humai (Alessandro Iori ex-Filo).</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 &middot; Semantic web tools (KB strutturata, ontologie)</h3>
+        <div class="player">
+          <h4><a href="https://neo4j.com" target="_blank" rel="noopener" style="color: var(--terracotta);">Neo4j</a> &middot; <a href="https://www.ontotext.com/products/graphdb" target="_blank" rel="noopener" style="color: var(--terracotta);">GraphDB</a></h4>
+          <p>Knowledge graph platform. Usati solo per 20-30% dei progetti con KB complessa (es. automotive con 5.000+ SKU + compatibilit&agrave; veicolo). Per la maggior parte basta schema.org FAQPage.</p>
+          <span class="price">Community editions free &middot; Aura Pro &euro;780-2.400/anno per progetto</span>
+        </div>
+        <div class="player">
+          <h4>RDFox &middot; Stardog (non usati &middot; overkill)</h4>
+          <p>Knowledge graph enterprise. Pricing &euro;30-200k/anno. Non usati: Pronto agli Agenti non si propone come knowledge graph specialist, &egrave; integratore selettivo quando serve.</p>
+          <span class="price">Non in stack Humai</span>
+        </div>
+      </div>
+
+      <div class="sw-section">
+        <h3>4 &middot; Agent testing platforms (test interazione agent)</h3>
+        <div class="player">
+          <h4>Anthropic Workbench (Claude Sonnet 4.5) + <a href="https://www.langchain.com/langsmith" target="_blank" rel="noopener" style="color: var(--terracotta);">LangSmith</a></h4>
+          <p>Stack interno Humai per orchestrare persona + multi-turn agent interaction. Mistery shopping agent nella fase di audit + simulazioni multi-turn complesse.</p>
+          <span class="price">Anthropic pay-per-use &euro;200-800/progetto &middot; LangSmith Team &euro;1.200/anno</span>
+        </div>
+        <div class="player">
+          <h4>Voiceflow Test &middot; Botium &middot; Cyara (non usati)</h4>
+          <p>Tool QA chatbot esistenti. Non direttamente alternativi al mistery shopping agent di Pronto agli Agenti.</p>
+          <span class="price">Non in stack Humai</span>
+        </div>
+      </div>
+
+      <div class="sw-section" style="border-left-color: var(--terracotta); border-left-width: 6px;">
+        <h3>5 &middot; MiroFish + layer Humai (CORE ENGINE PROPRIETARIO)</h3>
+        <p style="margin: 0 0 12px;"><strong>MiroFish</strong> (open source AGPL-3.0, repository <a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noopener" style="color: var(--terracotta);">666ghj/MiroFish</a>, ~60.9k stars giugno 2026, backed da Shanda Group). Powered by OASIS (CAMEL-AI). Ereditato da Decisione Strategica.</p>
+        <h4 style="margin-top: 18px;">I 5 adattamenti specifici per Pronto agli Agenti</h4>
+        <div class="player">
+          <h4>Adattamento 1 &middot; persona archetipiche di buyer enterprise italiani</h4>
+          <p>Procurement Officer Eni, RUP CONSIP categoria IT, vendor portal Luxottica L-Source, customer support OEM automotive, sourcing officer pharma top 5, bot ordine farmacia, procurement automation manifattura tier 1 europea. Y2 target 12-15 persona. Asset proprietario non replicabile da estero.</p>
+        </div>
+        <div class="player">
+          <h4>Adattamento 2 &middot; agent-to-web e agent-to-API</h4>
+          <p>Web browsing strutturato (Playwright integrato in OASIS) + parsing structured data (schema.org, JSON-LD, OpenAPI) + invio REST request + log strutturati. Sviluppo Q3 2026 ~2 sett Alessandro.</p>
+        </div>
+        <div class="player">
+          <h4>Adattamento 3 &middot; output strutturato per audit 15 dim</h4>
+          <p>Output automatizzato per ogni dimensione: scoring + esempi citabili + gap rilevati. Templating report 60-70%. Senior Consultant + AI Architect rifiniscono 30-40%.</p>
+        </div>
+        <div class="player">
+          <h4>Adattamento 4 &middot; modalit&agrave; "live simulation" per workshop</h4>
+          <p>Frontend Vue brand UI Humai presenta in tempo reale agente + sito + API durante workshop di 2 giornate Allenamento. AI Architect controlla parametri persona in tempo reale. Sviluppo Q3-Q4 2026 ~3 sett.</p>
+        </div>
+        <div class="player">
+          <h4>Adattamento 5 &middot; integrazione benchmark settoriale crescente</h4>
+          <p>Ogni progetto contribuisce con scoring anonimizzato al benchmark settoriale italiano. Esposto al cliente come percentile. Asset proprietario crescente: Y1 3-4 settori, Y2 7-9, Y3 10-12 settori.</p>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Costo delivery con MiroFish per progetto</strong>: Diagnostico &euro;250 &middot; Adattamento &euro;560 &middot; Allenamento &euro;890. Investimento sviluppo dei 5 adattamenti (~6-8 sett Alessandro + 2 sett freelance frontend) coperto dai primi 2-3 progetti Y1.</p>
+      </div>
+    </section>
+
+    <!-- 09 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">09 &middot; Posizionamento</div>
+      <h1>UVP + <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">Pronto agli Agenti vende posizione di vantaggio in un mercato che nessun fornitore italiano sta presidiando a giugno 2026. UVP scomposta in 4 elementi + 5 differenziatori chiave.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">UVP &middot; Unique Value Proposition</div>
+        <div class="uvp-block">
+          <span class="label">L'UVP <span class="sub">in una frase</span></span>
+          <p class="promessa accent">"Pronto agli Agenti &egrave; il primo prodotto italiano che prepara la PMI a essere interrogata da agenti AI esterni &mdash; clienti, fornitori, PA &mdash; invece di adeguarsi al fenomeno B2A in ritardo come tutti gli altri."</p>
+          <p style="margin-top: 16px;"><strong>Elemento 1 &middot; primo prodotto italiano.</strong> Nessun fornitore italiano sta presidiando il B2A readiness come prodotto specifico. Web agency fanno siti per umani, SEO per Google, marketing automation per workflow uscenti.</p>
+          <p><strong>Elemento 2 &middot; target PMI italiana 30-150 dip.</strong> Dimensionato per la PMI del distretto. Non per il top corporate (Accenture), non per la micro-impresa (non ha il problema).</p>
+          <p><strong>Elemento 3 &middot; preparazione vs adeguamento in ritardo.</strong> Vende posizione di vantaggio (Pillar IV). Chi si prepara nel 2026 vince qualifiche e opportunit&agrave; che chi aspetta il 2028 paga al prezzo del recupero.</p>
+          <p><strong>Elemento 4 &middot; tre interlocutori &mdash; clienti, fornitori, PA.</strong> Trasversale ai tre canali del fenomeno B2A italiano. Non solo enterprise, non solo PA, non solo CS: i tre insieme.</p>
+        </div>
+      </div>
+
+      <h2>5 differenziatori chiave</h2>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">1</div>
+          <div>
+            <h4>vs Web Design / UX classico</h4>
+            <p>Web agency italiane fanno siti per umani. Pronto agli Agenti rende il sito <strong>leggibile da agenti</strong>: semantic web, schema.org+, JSON-LD, OpenAPI 3.1.</p>
+            <span class="sales-line">"Non vendiamo siti pi&ugrave; belli. Vendiamo siti che una macchina sa interrogare e da cui sa estrarre quello che cerca."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">2</div>
+          <div>
+            <h4>vs Digital Marketing / SEO Italia</h4>
+            <p>SEO agency fanno SEO per Google. Pronto agli Agenti fa <strong>Agent SEO B2B</strong>: essere ranked dall'agente di procurement, non dal motore di ricerca consumer.</p>
+            <span class="sales-line">"SEO Google lavora per essere trovato da un consumatore. Agent SEO lavora per essere qualificato da un'agente di procurement enterprise. Due perimetri, due metodi."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">3</div>
+          <div>
+            <h4>vs Salesforce / HubSpot Enterprise</h4>
+            <p>Piattaforme B2B marketing automation automatizzano il <strong>vostro</strong> lato. Pronto agli Agenti vi prepara a interagire con automazioni <strong>degli altri</strong>.</p>
+            <span class="sales-line">"HubSpot vi insegna a parlare con i clienti. Pronto agli Agenti vi insegna a farvi parlare bene dai loro agenti."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">4</div>
+          <div>
+            <h4>vs AI Act readiness consultants</h4>
+            <p>Loro vi rendono compliant come <strong>producer</strong> di AI. Pronto agli Agenti vi rende pronti come <strong>receiver</strong> di AI altrui. Problema parallelo, non lo stesso.</p>
+            <span class="sales-line">"AI Act ti mette in regola come chi fa l'AI. Pronto agli Agenti ti mette in posizione come chi la riceve. Due cose diverse, due prodotti complementari."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">5</div>
+          <div>
+            <h4>vs Custom build (CIO interno + tool open source)</h4>
+            <p>Il CIO sa costruire le API. Manca il quadro strategico (Pillar IV), il benchmark settoriale, la libreria persona italiane MiroFish, il workshop di allenamento del team.</p>
+            <span class="sales-line">"Il vostro CIO sa costruire le API. Non sa quali costruire prima e quali clienti enterprise italiani le interrogheranno per primi. Quel sapere ce l'abbiamo noi, perch&eacute; &egrave; il nostro lavoro."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Sintesi della doppia copertura Humai Studio</h2>
+      <div class="info-banner dark">
+        <p>La PMI italiana che vuole essere preparata sia come produttore di AI interna sia come ricevente di AI esterna ha Humai Studio come fornitore unico. <strong>Officina AI</strong> copre il lato <em>producer</em>. <strong>Pronto agli Agenti</strong> copre il lato <em>receiver</em>. Nessun altro fornitore italiano copre entrambi i lati con prodotti dedicati e proporzionati alla PMI.</p>
+      </div>
+    </section>
+
+    <!-- 10 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">10 &middot; Posizionamento</div>
+      <h1>Pricing 3 tier + <span class="accent">benchmark</span></h1>
+      <p class="lead">Pricing costruito su quattro strati: cost-of-delivery, value-based, benchmark competitor, pricing pressure futuro.</p>
+
+      <h2>Strato 1 &middot; cost-of-delivery</h2>
+      <table>
+        <tr><th>Voce</th><th>Diagnostico &euro;20k</th><th>Adattamento &euro;30k</th><th>Allenamento &euro;35k</th></tr>
+        <tr><td>Strategic Lead (15-25%)</td><td>&euro;3k</td><td>&euro;4k</td><td>&euro;5k</td></tr>
+        <tr><td>AI Architect (40-50%)</td><td>&euro;4k</td><td>&euro;7k</td><td>&euro;8k</td></tr>
+        <tr><td>Senior Consultant (70-90%)</td><td>&euro;5k</td><td>&euro;8k</td><td>&euro;11k</td></tr>
+        <tr><td>Sviluppatore freelance</td><td>&mdash;</td><td>&euro;5k</td><td>&euro;5k</td></tr>
+        <tr><td>Hosting + LLM + tools</td><td>&euro;1k</td><td>&euro;3k</td><td>&euro;3k</td></tr>
+        <tr><td>Coordinamento + materiali</td><td>&euro;1k</td><td>&euro;1k</td><td>&euro;1k</td></tr>
+        <tr class="hi"><td><strong>Totale cost</strong></td><td><strong>&euro;14k</strong></td><td><strong>&euro;28k</strong></td><td><strong>&euro;33k</strong></td></tr>
+        <tr><td><strong>Margine lordo</strong></td><td>30%</td><td>7%</td><td>6%</td></tr>
+      </table>
+      <p>Diagnostico ha margine 30% come <strong>entry product</strong> per essere amo solido sul cross-sell. Adattamento e Allenamento Y1 margine basso 5-10%, ma da Y2 sale di 12-18 punti grazie a riuso template + costo marginale infra ridotto + KB Q&amp;A settoriali parzialmente riusabili.</p>
+
+      <h2>Strato 2 &middot; value-based pricing (cost-of-failure)</h2>
+      <div class="pricing-tier strato2">
+        <div class="label">PMI &euro;10M fatturato</div>
+        <h3>2 clienti enterprise + 1 partecipazione CONSIP</h3>
+        <p>Cost-of-failure 24 mesi <strong>&euro;150-400k</strong>. Diagnostico &euro;20k = 5-13% del valore evitabile. <strong>ROI 8-20x</strong>.</p>
+      </div>
+      <div class="pricing-tier strato2">
+        <div class="label">PMI &euro;25M fatturato</div>
+        <h3>4 clienti enterprise + 2 gare CONSIP</h3>
+        <p>Cost-of-failure 24 mesi <strong>&euro;400-1.200k</strong>. Allenamento &euro;35k = 3-9% del valore. <strong>ROI 11-34x</strong>.</p>
+      </div>
+      <div class="pricing-tier strato2">
+        <div class="label">PMI &euro;50M fatturato</div>
+        <h3>8+ clienti enterprise</h3>
+        <p>Cost-of-failure 24 mesi <strong>&euro;1-3M</strong>. Allenamento + audit annuale &euro;43k = 1-4%. <strong>ROI 23-70x</strong>.</p>
+      </div>
+
+      <h2>Strato 3 &middot; benchmark competitor</h2>
+      <table>
+        <tr><th>Categoria</th><th>Range tipico</th><th>Pronto agli Agenti</th></tr>
+        <tr><td>Web agency italiana (sito + qualche markup)</td><td>&euro;15-40k</td><td>Range comparable + simulazione + sapere strategico</td></tr>
+        <tr><td>SEO agency (SEO + GEO setup)</td><td>&euro;10-25k + retainer</td><td>30-50% pi&ugrave; caro, perimetro diverso</td></tr>
+        <tr><td>HubSpot Enterprise setup</td><td>&euro;30-140k Y1</td><td>25-30% del loro Y1, perimetro complementare</td></tr>
+        <tr><td>AI SEO SaaS internazionale</td><td>&euro;600-15k/anno</td><td>3-5x pi&ugrave; caro ma con strategia + adattamento + allenamento</td></tr>
+        <tr><td>AI consulting firm grande (Accenture, Capgemini)</td><td>&euro;150-400k</td><td>10-25% del loro prezzo</td></tr>
+        <tr><td>CIO interno + tool open source</td><td>&euro;15-30k costo lordo</td><td>30-50% pi&ugrave; caro, ma con quadro strategico + benchmark + workshop</td></tr>
+      </table>
+
+      <h2>Strato 4 &middot; pricing pressure futuro</h2>
+      <div class="pricing-tier strato1">
+        <div class="label">2026</div>
+        <h3>Finestra first mover</h3>
+        <p>Nessun fornitore italiano sta presidiando il problema. Pricing libero, possibilit&agrave; di tenere &euro;20-35k.</p>
+      </div>
+      <div class="pricing-tier strato3">
+        <div class="label">2027</div>
+        <h3>Web e SEO agency aggiungono semantic</h3>
+        <p>Pressione sull'Adattamento, floor &euro;27k. Allenamento difeso dal valore formativo + simulazione MiroFish.</p>
+      </div>
+      <div class="pricing-tier strato4">
+        <div class="label">2028-2029</div>
+        <h3>Commoditization parziale lato tecnico</h3>
+        <p>Floor Diagnostico &euro;17-18k, Adattamento &euro;24-26k. Allenamento difeso da brand + peer-to-peer (&euro;32-35k).</p>
+      </div>
+      <div class="pricing-tier strato4">
+        <div class="label">2029-2030</div>
+        <h3>Due velocit&agrave;</h3>
+        <p>B2A readiness commodity &euro;10-15k (tool-driven) vs Pronto agli Agenti Humai &euro;25-35k (peer-to-peer + simulazione + benchmark settoriale). Difensibilit&agrave; nel benchmark settoriale aggregato (asset proprietario crescente).</p>
+      </div>
+    </section>
+
+    <!-- 11 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">11 &middot; Posizionamento</div>
+      <h1>10 sales <span class="accent">objections</span></h1>
+      <p class="lead">Dieci obiezioni ricorrenti e la risposta strutturata. Tono asciutto, riferimento a numeri, mai difensivo.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01</div>
+        <p class="domanda">"Non vediamo ancora il problema in casa nostra."</p>
+        <p class="risposta">&Egrave; il momento giusto. Il fenomeno B2A &egrave; documentato nei pilot di Eni, Enel, Leonardo, CONSIP, catene horeca italiane gi&agrave; nel 2026. Quando il problema sar&agrave; visibile in casa vostra, sar&agrave; gi&agrave; tardi per il valore pieno. Posso proporvi il <strong>Diagnostico (&euro;20k, 4 settimane)</strong> come fotografia oggettiva &mdash; se uscirete con scoring sopra la media settoriale, vi diremo che potete aspettare. Se uscirete sotto, sapete cosa fare.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02</div>
+        <p class="domanda">"Non &egrave; il momento, abbiamo altre priorit&agrave; di trasformazione digitale."</p>
+        <p class="risposta">Pronto agli Agenti non &egrave; un progetto di trasformazione (parola che non usiamo nel nostro lessico). &Egrave; un adattamento mirato di 4-6 settimane su perimetro chiaro. Il costo opportunit&agrave; di rinviare &egrave; quantificabile: una PMI da &euro;15M con 3 clienti enterprise perde &euro;100-300k nel solo 2026 per impreparazione B2A, curva ripida. Le altre priorit&agrave; possono aspettare 4-6 settimane. Questa no.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03</div>
+        <p class="domanda">"Possiamo farlo internamente, abbiamo un CIO competente."</p>
+        <p class="risposta">Il vostro CIO sa costruire le API. Non sa da solo quali endpoint sono prioritari per il vostro settore, quali pattern di interrogazione dei vostri clienti specifici, quale benchmark settoriale italiano d&agrave; l'ordine di priorit&agrave;. Non ha il workshop strutturato per il team commerciale. Posso proporvi un Diagnostico come pre-step: CIO lo riceve, decide cosa fare in proprio e cosa farci fare a noi. Spesso il Diagnostico &egrave; il modo per allineare CEO + CIO + Direttore Commerciale su priorit&agrave; e responsabilit&agrave;.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04</div>
+        <p class="domanda">"&euro;30-35k &egrave; troppo per noi, siamo PMI."</p>
+        <p class="risposta">Il Diagnostico parte da &euro;20k, 4 settimane, e include report 30 pp + roadmap 12 mesi + workshop. La maggior parte dei clienti che parte da Diagnostico decide poi di fare Adattamento o Allenamento entro 6 mesi, con evidenza di ROI dal report. Il costo opportunit&agrave; di NON farlo &egrave; tipicamente 5-10x il prezzo del Diagnostico in cost-of-failure entro 24 mesi. Posso mandarvi il caso pilota anonimizzato di una PMI di Lecco da &euro;18M con ROI 15-20x in 6 mesi.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05</div>
+        <p class="domanda">"La nostra web agency ci propone semantic markup come componente nel nuovo sito a &euro;30k all-in."</p>
+        <p class="risposta">Buona offerta tecnica, ma copre il 30% di Pronto agli Agenti. Il 30% &egrave; schema.org + JSON-LD. Il restante 70% &egrave;: agent-facing API REST 3 endpoint hosted 12 mesi, KB Q&amp;A specifica del settore, simulazioni B2A con MiroFish, workshop di allenamento team commerciale, playbook 10 RFP. Posso proporre una formula: web agency 30% per &euro;15k (markup nel sito nuovo), noi 70% per &euro;25k (Adattamento ridotto coordinato). Total &euro;40k, scope completo.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06</div>
+        <p class="domanda">"Non abbiamo clienti enterprise, vendiamo a PMI come noi."</p>
+        <p class="risposta">Quanti dei vostri clienti hanno integrato AI nei processi commerciali nel 2025-2026? Tipicamente il 15-25% delle PMI con 50+ dipendenti ha gi&agrave; sistemi agent-augmented (anche solo HubSpot AI o bot ordini). Inoltre: state pensando ai clienti attuali. Quanti nuovi clienti potenziali avete perso negli ultimi 12 mesi senza saperlo perch&eacute; un loro agente di sourcing non vi ha trovato? Se siete piccoli ma con ambizione di crescita, B2A readiness &egrave; leva.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07</div>
+        <p class="domanda">"Abbiamo gi&agrave; fatto SEO e GEO con un'altra agenzia. Non serve di nuovo."</p>
+        <p class="risposta">SEO ottimizza per essere trovati da consumatori. GEO ottimizza per essere citati da ChatGPT/Perplexity. Pronto agli Agenti prepara la struttura tecnica + l'API + il team commerciale per essere <em>interrogati strutturalmente</em> da agenti AI enterprise procurement o customer support. Tre cose distinte. Cliente con SEO + GEO &egrave; coperto sul lato visibility consumer, resta scoperto sul lato qualifica B2B. Posso fare un mini-audit gratuito di 1h sui 5 dimensioni pi&ugrave; rilevanti.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08</div>
+        <p class="domanda">"Cosa succede se il fenomeno B2A tarda 2-3 anni? Avremo pagato per niente."</p>
+        <p class="risposta">Rischio limitato. Pronto agli Agenti produce valore anche se il fenomeno tarda 12-18 mesi. Sito con semantic markup migliora SEO Google (effetto laterale). API aprono integrazioni con partner umani che non avevano l'API. KB Q&amp;A serve per formazione nuovo personale. Workshop forma team pi&ugrave; attento alla strutturazione. Downside risk: timing di 6-12 mesi anticipato, non perdita totale. Upside 5-10x in vantaggio di posizione quando il fenomeno passa in mainstream.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09</div>
+        <p class="domanda">"Vorrei prima un caso italiano documentato dello stesso settore."</p>
+        <p class="risposta">Posso condividere 2-3 casi anonimizzati pilota Y1 nel vostro settore o adiacenti. Quello che condividiamo: trigger commerciale identificato, scope dell'adattamento, scoring before/after, esito a 6 mesi. Quello che non condividiamo: identit&agrave; del cliente (NDA reciproco). Se il vostro settore non &egrave; ancora coperto, vi offriamo il Diagnostico e diventate il primo caso documentato del settore, con storyteller priority Y2.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10</div>
+        <p class="domanda">"Vorrei prima sentire il parere del mio consulente strategico."</p>
+        <p class="risposta">Perfetto, &egrave; la cosa da fare. Posso prepararvi un brief tecnico di 5 pagine per il vostro consulente con: fenomeno B2A italiano, 5 casi pilota, posizione di Pronto agli Agenti nel catalogo Humai Studio, framework Pillar IV applicato. Il consulente lo legge, vi consiglia. Se vi consiglia di proseguire, ne parliamo. Se di no, vorrei capire le obiezioni: il feedback del consulente strategico ci aiuta a calibrare il pitch. Posso anche chiamarlo direttamente, tra pari, se autorizzate.</p>
+      </div>
+    </section>
+
+    <!-- 12 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">12 &middot; Operativo</div>
+      <h1>3 outreach <span class="accent">pronti</span></h1>
+      <p class="lead">Tre messaggi modello per i tre pattern di ingresso. Italiano colto asciutto, riferimenti concreti a settori/clienti italiani, proposta operativa chiusa.</p>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 01 &middot; cross-sell post-Officina AI</div>
+        <h4>Email + WhatsApp follow-up &middot; cliente esistente</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>Email + WA</div>
+          <div><b>Tono</b>Cordiale + simmetria producer/receiver</div>
+          <div><b>Lunghezza</b>~350 parole</div>
+          <div><b>Discount applicato</b>10% Adattamento/Allenamento</div>
+        </div>
+        <div class="body">Gentile [Nome],
+
+ci siamo lasciati a marzo con il go-live dei due agenti interni che Officina AI ha costruito per voi (sourcing fornitori + customer support primo livello). Tre mesi dopo, i numeri di maggio confermano il trend buono: 38% tempo di gestione ticket in meno, 22% lead qualificati in pi&ugrave; sul canale inbound.
+
+Ti scrivo per una domanda sul <strong>lato opposto</strong> del problema agenti AI, che probabilmente sta gi&agrave; accadendo in casa vostra senza che ce ne accorgiamo.
+
+Mentre voi avete costruito agenti che parlano con i vostri clienti, <strong>i vostri clienti enterprise stanno costruendo agenti che parlano con voi</strong>. Eni, Enel, Leonardo, Luxottica, Ferrari, Generali, CONSIP — tutti hanno programmi di procurement automation attivi nel 2025-2026.
+
+Tre domande concrete: nei tuoi ultimi 6-12 mesi avete notato (a) RFP da clienti grandi in formato pi&ugrave; strutturato? (b) Gare PA dove il pre-screening sembra fatto da una macchina? (c) Customer support con ticket scritti in modo strano, con riferimenti precisi a SLA?
+
+Se la risposta &egrave; s&igrave; anche per uno dei tre, vale 30 minuti di telefonata. Stiamo lanciando <strong>Pronto agli Agenti</strong>, che fa la cosa simmetrica di Officina AI. Tre tier: Diagnostico &euro;20k, Adattamento &euro;30k, Allenamento &euro;35k. Per voi 10% di sconto.
+
+Gioved&igrave; 21 ore 9 oppure venerd&igrave; 22 ore 16?
+
+Andrea</div>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 02 &middot; cliente nuovo &middot; gare PA / CONSIP</div>
+        <h4>LinkedIn InMail + email follow-up &middot; trigger CONSIP pre-screening</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>LinkedIn + email</div>
+          <div><b>Tono</b>Diretto + riferimento documentato</div>
+          <div><b>Lunghezza</b>~400 parole</div>
+          <div><b>Gancio</b>Mini-audit gratuito 1h</div>
+        </div>
+        <div class="body">Gentile [Nome],
+
+ti scrivo perch&eacute; operate nella categoria [X] CONSIP e questa &egrave; una delle 4 categorie pilota del programma di pre-screening fornitori agent-augmented che CONSIP ha avviato a Q2 2026. Ho il documento operativo dell'agente di pre-screening &mdash; pubblico ma poco diffuso, te lo allego.
+
+Il punto pratico: il pre-screening interroga via portale strutturato su 120 campi (certificazioni, capacit&agrave;, copertura geografica, requisiti AI Act, ESG). Risposte non strutturate finiscono in revisione manuale 30-60 giorni, e statisticamente al primo round bocciano il 35% dei fornitori che hanno gareggiato bene in 2024-2025.
+
+Ho parlato con 4 CEO PMI del vostro settore: <em>"non sapevamo di essere in pericolo, pensavamo che il pre-screening fosse formale"</em>. Non lo &egrave;.
+
+Pochi giorni fa ho chiuso il primo audit per una PMI di Roma nella vostra categoria. Scoring iniziale 19/75 (sotto media 22). Dopo 6 settimane: 44/75 (top 5%), superato pre-screening del nuovo bando senza richieste integrazione. Deal vinto: &euro;380k.
+
+Ti propongo un <strong>mini-audit gratuito di 1h</strong>: il mio AI Architect fa pre-scoring di 5 delle 15 dimensioni sul vostro sito, in mezz'ora ti consegno un risultato indicativo. Se sopra media: ti dico di non muoverti. Se sotto: ti propongo il Diagnostico (&euro;20k, 4 settimane).
+
+Il prodotto si chiama <strong>Pronto agli Agenti</strong>. Catalogo Humai Studio (studio strategico italiano fondato da me, Diego Chiavarelli ex-VP Capgemini e altri).
+
+Una mattina di questa o prossima settimana?
+
+Andrea Denaro</div>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 03 &middot; cliente nuovo &middot; fornitore grande gruppo</div>
+        <h4>Email diretta + telefono follow-up &middot; trigger Leonardo / Eni / Luxottica</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>Email + telefono</div>
+          <div><b>Tono</b>Pari di mestiere + taglio operativo</div>
+          <div><b>Lunghezza</b>~500 parole</div>
+          <div><b>Riferimento</b>Caso pilota settore</div>
+        </div>
+        <div class="body">Gentile [Nome],
+
+ho letto che siete fornitori storici di [Leonardo/Eni/Luxottica] sulla linea [componenti X]. Vi scrivo perch&eacute; [Leonardo/Eni/Luxottica] ha lanciato a [Q3 2025/Q1 2026] il nuovo vendor portal agentificato [L-Procure 2.0 / Procurement Excellence 2026 / L-Source] che cambia come i fornitori vengono interrogati.
+
+Punto pratico: il portal integra agenti AI di pre-qualifica + sourcing + customer support. Fornitori che rispondono con materiale non machine-readable (PDF, sito vetrina senza markup, listini su richiesta) finiscono in coda manuale che statisticamente costa 1-2 punti di qualifica e 14-30 giorni di lag.
+
+Sto lavorando con 3-4 PMI italiane fornitrici tier 2 di grandi gruppi simili a voi. Pattern ricorrente: nessuno se ne accorge fino alla prima RFP persa, a quel punto si recupera con difficolt&agrave;. Chi si prepara nel 2026 vince qualifiche e share of wallet nel 2027.
+
+Abbiamo costruito un prodotto nel catalogo Humai Studio dedicato: <strong>Pronto agli Agenti</strong>, 3 tier:
+
+&middot; <strong>Diagnostico</strong> &euro;20k, 4 settimane: audit B2A readiness 15 dimensioni + benchmark settoriale italiano + roadmap 12 mesi.
+&middot; <strong>Adattamento</strong> &euro;30k, 6 settimane: include Diagnostico + adattamento sito semantic + 3 endpoint API REST hosted 12 mesi + KB Q&amp;A + 2 simulazioni B2A live.
+&middot; <strong>Allenamento</strong> &euro;35k, 6 settimane: include Adattamento + workshop 2 giornate team commerciale + 6 simulazioni su scenari reali dei vostri clienti + playbook 10 RFP standardizzate del settore.
+
+Il primo caso pilota nel settore [componenti meccanici/engineering/pelletteria luxury] &egrave; chiuso da 8 settimane: qualifica vendor portal mantenuta, 1 RFP vinta su 3, &euro;380k cumulativi. Caso anonimizzato condivisibile.
+
+Ti propongo 30 minuti di telefonata per capire se il prodotto fa per voi o va calibrato. Posso passare un gioved&igrave; mattina a [citt&agrave;] &mdash; sono in zona ogni 3-4 settimane.
+
+Riferimenti rapidi: Andrea Denaro, ex-VP Capgemini Italy fino al 2024, autore Multiplier Strategy&reg;. Co-founder Humai Studio con Diego Chiavarelli (ex-VP Capgemini M&amp;C, Senior Advisor Quadrivio AI).
+
+Aspetto tue,
+Andrea</div>
+      </div>
+
+      <h2>Linee guida tono outreach</h2>
+      <ul>
+        <li>Italiano colto asciutto, no esclamativi.</li>
+        <li>No glossario vietato (no trasformazione, no engagement, no insight, no leva strategica, no end-to-end, no AI etica).</li>
+        <li>Riferimenti concreti a numeri, settori, clienti grandi citati (sempre verificabili).</li>
+        <li>Andrea/Diego con curriculum sintetico 1 riga, senza titoli pomposi.</li>
+        <li>Chiude con proposta operativa (telefono / mini-audit gratuito / caso anonimizzato) &mdash; mai con CTA generico tipo "fammi sapere".</li>
+        <li>Lunghezza: 300-450 parole standard, 500-650 per outreach con trigger specifico.</li>
+        <li>Lingua: italiano sempre, anche per LinkedIn InMail.</li>
+      </ul>
+    </section>
+
+    <!-- 13 SETTIMANE -->
+    <section class="page" id="settimane">
+      <div class="page-num">13 &middot; Operativo</div>
+      <h1>Metodologia <span class="accent">settimana per settimana</span></h1>
+      <p class="lead">Diagnostico 4 sett. Adattamento e Allenamento 6 sett (con sovrapposizione Step 2/3 nella seconda met&agrave;). Sotto: piano per Allenamento.</p>
+
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Settimana 1</div>
+          <h4>Scoping + crawling + mistery shopping</h4>
+          <p>Luned&igrave; kick-off 3h on-site con CEO + Direttore Commerciale + Strategic Lead. Marted&igrave;-mercoled&igrave; crawling tecnico Alessandro. Mercoled&igrave;-gioved&igrave; mistery shopping agent + benchmark 3-5 competitor.</p>
+          <span class="deliv">Output: brief audit 4 pp + scoring iniziale 15 dim</span>
+        </div>
+        <div class="week-card fase1">
+          <div class="w">Settimana 2</div>
+          <h4>Scoring + drafting report + revisione</h4>
+          <p>Drafting completo report 30 pp con findings per dimensione, esempi citati, scoring + percentile. Revisione Strategic Lead. Definizione roadmap 6-12 mesi prioritizzata.</p>
+          <span class="deliv">Output: report 30 pp + roadmap 12 mesi (Diagnostico chiude qui)</span>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Settimana 3</div>
+          <h4>Adattamento sito e API · prima fase</h4>
+          <p>Luned&igrave;-marted&igrave; design API (3 endpoint OpenAPI 3.1) + setup AWS API Gateway + Cognito + sottodominio. Mercoled&igrave;-venerd&igrave; sviluppo API in JSON-LD + semantic markup sito con freelance senior.</p>
+          <span class="deliv">Output: API live in staging + sito con markup in staging</span>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Settimana 4</div>
+          <h4>Adattamento KB + simulazioni + go-live</h4>
+          <p>Luned&igrave;-marted&igrave; KB Q&amp;A co-creazione con team commerciale. Mercoled&igrave;-venerd&igrave; sviluppo endpoint /kb/qa + pubblicazione FAQ + 2 simulazioni B2A live (Adattamento chiude qui) o inizio sovrapposizione Step 3 (solo Allenamento).</p>
+          <span class="deliv">Output: API + KB + sito completi + log simulazioni</span>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Settimana 5</div>
+          <h4>Workshop 2 giornate team commerciale</h4>
+          <p>Mercoled&igrave; G1: il fenomeno B2A nel settore, riconoscere interlocutore-agente, esercitazioni su 30 email reali. Gioved&igrave; G2: regola del doppio destinatario, riscrittura risposte tipiche, decision tree umano-agente. Venerd&igrave; drafting playbook + manuale.</p>
+          <span class="deliv">Output: workshop chiuso + draft playbook + draft manuale</span>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Settimana 6</div>
+          <h4>6 simulazioni B2A + playbook + chiusura</h4>
+          <p>Luned&igrave;-mercoled&igrave; 6 simulazioni B2A su scenari reali del cliente in 3 sessioni 90 min. Mercoled&igrave;-gioved&igrave; finalizzazione playbook 10 RFP CRM-deployable + manuale interno 40 pp. Venerd&igrave; workshop chiusura 4h.</p>
+          <span class="deliv">Output: deliverable consegnati + account in transizione a follow-up 30gg</span>
+        </div>
+      </div>
+
+      <h2>Allocazione team per settimana (Allenamento, ~30 gg-uomo)</h2>
+      <table>
+        <tr><th>Settimana</th><th>Strategic Lead</th><th>AI Architect</th><th>Senior Consultant</th><th>Freelance</th></tr>
+        <tr><td>1</td><td>0.5 gg</td><td>4 gg</td><td>4 gg</td><td>&mdash;</td></tr>
+        <tr><td>2</td><td>0.5 gg</td><td>2 gg</td><td>4 gg</td><td>&mdash;</td></tr>
+        <tr><td>3</td><td>0.3 gg</td><td>4 gg</td><td>2 gg</td><td>2 gg</td></tr>
+        <tr><td>4</td><td>0.3 gg</td><td>3 gg</td><td>4 gg</td><td>3 gg</td></tr>
+        <tr class="hi"><td>5 (workshop)</td><td>1 gg</td><td>1 gg</td><td>4 gg</td><td>&mdash;</td></tr>
+        <tr><td>6 (workshop chiusura)</td><td>0.5 gg</td><td>3 gg</td><td>4 gg</td><td>&mdash;</td></tr>
+        <tr class="hi"><td><strong>Totale</strong></td><td><strong>3.1 gg</strong></td><td><strong>17 gg</strong></td><td><strong>22 gg</strong></td><td><strong>5 gg</strong></td></tr>
+      </table>
+      <p>Total effort ~47 gg-uomo per Allenamento. Capacity Y1 Andrea+Diego combinata: 8-12 progetti Pronto agli Agenti, cap revenue Y1 &euro;240-400k.</p>
+
+      <h2>Follow-up post-Sprint</h2>
+      <div class="info-banner">
+        <p><strong>Follow-up obbligatorio a 30 giorni</strong> (incluso) &middot; call 1h Senior Consultant con direttore commerciale. Verifica adozione playbook + decision tree, identificazione blockers, primi dati di esito (RFP gestite, ticket, posizionamento).</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Audit annuale di re-verifica a 12 mesi</strong> (add-on &euro;8k) &middot; 5-7 giornate (AI Architect + Senior Consultant) di re-audit completo su 15 dimensioni. Nuovo scoring + delta vs iniziale, benchmark aggiornato, roadmap per i prossimi 12 mesi, workshop restituzione 2h.</p>
+      </div>
+    </section>
+
+    <!-- 14 SIMULAZIONI -->
+    <section class="page" id="simulazioni">
+      <div class="page-num">14 &middot; Operativo</div>
+      <h1>Protocollo <span class="accent">simulazioni B2A live</span></h1>
+      <p class="lead">Le simulazioni B2A sono il momento in cui il cliente <strong>vede</strong> il fenomeno applicato alla propria azienda. Non &egrave; teoria, &egrave; un agente AI simulato che interroga in tempo reale il sito + l'API + la KB del cliente.</p>
+
+      <h2>Le tre funzioni delle simulazioni</h2>
+      <div class="framework-card">
+        <div class="label">Funzione 1</div>
+        <h3>Validare l'adattamento tecnico</h3>
+        <p>Funziona davvero? Risponde correttamente alle interrogazioni standard del settore? La simulazione &egrave; il QA cliente-visibile dello Step 2.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Funzione 2</div>
+        <h3>Mostrare al cliente il valore del lavoro fatto</h3>
+        <p>Il prima/dopo &egrave; osservabile a occhio nudo. Il cliente vede che la sua azienda risponde diversamente di come rispondeva 6 settimane prima.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Funzione 3</div>
+        <h3>Allenare il team commerciale</h3>
+        <p>Vedere agenti AI in azione cambia la percezione del problema. La simulazione &egrave; il momento didattico cruciale del workshop.</p>
+      </div>
+
+      <h2>Le 5 dimensioni di costruzione di una simulazione</h2>
+      <ul>
+        <li><strong>Persona</strong> (dalla libreria Humai) &mdash; scelta in base al settore + ai 3-5 clienti enterprise principali del cliente.</li>
+        <li><strong>Scenario di interrogazione</strong> &mdash; cosa l'agente sta cercando di ottenere (preventivo, qualifica, ticket CS, scouting nuovo).</li>
+        <li><strong>Canale di interrogazione</strong> &mdash; sito + API + KB, oppure direttamente API REST.</li>
+        <li><strong>Profondit&agrave; multi-turn</strong> &mdash; single (1 turn), light (3-5 turn), deep (8-15 turn per scenari complessi).</li>
+        <li><strong>Output strutturato per workshop</strong> &mdash; transcript completo, scoring real-time, screenshot/video, debrief con team.</li>
+      </ul>
+
+      <h2>Le 2 simulazioni per Adattamento</h2>
+      <p>Sessione live 2h fine Settimana 4 con CEO + Direttore Commerciale + AI Architect + Senior Consultant.</p>
+      <div class="agent-card">
+        <div class="num">Simulazione 1 &middot; 60 min</div>
+        <h3>Agente procurement grande gruppo del settore</h3>
+        <p>Persona dalla libreria (Procurement Officer Eni / Vendor Portal Luxottica / ecc.). Scenario: scouting iniziale + qualifica + richiesta preventivo. Multi-turn light 4-6 turn.</p>
+      </div>
+      <div class="agent-card">
+        <div class="num">Simulazione 2 &middot; 60 min</div>
+        <h3>Agente customer support cliente enterprise</h3>
+        <p>Persona customer support OEM/grande cliente del settore. Scenario: apertura ticket su anomalia consegna o non conformit&agrave;. Multi-turn light 3-5 turn.</p>
+      </div>
+
+      <h2>Le 6 simulazioni per Allenamento</h2>
+      <p>3 sessioni di 90 min nella Settimana 6 con CEO + team commerciale + customer support + AI Architect + Senior Consultant.</p>
+
+      <div class="agent-card">
+        <div class="num">Sessione 1 marted&igrave; mattina &middot; scouting e qualifica</div>
+        <h3>Simulazione 1: agente sourcing cliente Alpha &middot; Simulazione 2: bot CONSIP gara reale aperta</h3>
+        <p>Procurement officer di cliente enterprise <em>reale</em> del cliente. Scouting per nuovo materiale in pipeline reale. + Bot CONSIP qualifica per gara <em>reale</em> aperta in categoria del cliente.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Sessione 2 marted&igrave; pomeriggio &middot; customer support</div>
+        <h3>Simulazione 3: agente CS cliente Beta &middot; Simulazione 4: agente compliance ESG/AI Act</h3>
+        <p>Customer support agentificato di cliente farma Beta reale. Ticket su componente <em>realmente</em> fornito. + Agente compliance settore: audit ESG + requisiti AI Act applicabili. Multi-turn deep 6-8 turn.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Sessione 3 mercoled&igrave; mattina &middot; acquisizione e rinegoziazione</div>
+        <h3>Simulazione 5: agente sourcing nuovo cliente Gamma &middot; Simulazione 6: agente rinegoziazione</h3>
+        <p>Procurement officer di grande gruppo che il cliente <em>non ha mai servito</em>. Scouting fornitore tier 2 per categoria adiacente. + Agente rinegoziazione contratto con disputa aperta su penali. Multi-turn deep.</p>
+      </div>
+
+      <p style="margin-top: 18px;"><strong>Sessione di chiusura mercoled&igrave; pomeriggio (90 min)</strong>: debrief 6 simulazioni + identificazione pattern + apprendimenti per ogni membro del team + roadmap 30/60/90 giorni post-Sprint.</p>
+
+      <h2>Logistica della simulazione live</h2>
+      <ul>
+        <li><strong>Setup tecnico</strong>: laptop tecnico AI Architect con dual screen. Schermo 1 dashboard MiroFish, Schermo 2 response sito + API. Webcam per registrare.</li>
+        <li><strong>Setup logistico</strong>: on-site, sala riunioni con videoproiettore o smart TV. Wifi stabile. Tavolo rotondo (favorisce discussione vs frontale).</li>
+        <li><strong>Setup umano</strong>: AI Architect (regia tecnica), Senior Consultant (moderatore + facilitatore debrief), Strategic Lead Andrea/Diego (apertura prima sessione + chiusura ultima). Cliente: CEO + Direttore Commerciale + 3-6 team commerciale + CS + qualit&agrave;.</li>
+        <li><strong>Durata sessioni</strong>: 90 min totali. 2&times; 45 min interazione + 15-20 min debrief. Pausa caff&egrave; 15 min tra le due.</li>
+      </ul>
+
+      <h2>Il debrief &middot; come strutturarlo</h2>
+      <div class="info-banner">
+        <p>Format 15-20 min Senior Consultant: (1) <em>Cosa avete osservato?</em> 5 min &middot; (2) <em>Dove sito + API hanno risposto bene?</em> 3 min &middot; (3) <em>Dove i colli di bottiglia residui?</em> 5 min &middot; (4) <em>Come avreste risposto in modalit&agrave; doppio destinatario?</em> 5 min &middot; (5) <em>Cosa portate via di concreto?</em> 2-3 min round chiusura. <strong>Regola: ogni membro del team commerciale parla almeno una volta nel debrief.</strong></p>
+      </div>
+
+      <h2>5 pre-condizioni per simulazioni di qualit&agrave;</h2>
+      <ul>
+        <li>Adattamento Step 2 completato e testato (sito + API + KB in produzione).</li>
+        <li>Scenari concordati con direttore commerciale 2 settimane prima.</li>
+        <li>Team commerciale presente <strong>fisicamente</strong>, non via teams.</li>
+        <li>Mezza giornata sgombra per sessione (3h buffer prima/dopo).</li>
+        <li>Direttore commerciale del cliente co-responsabile della qualit&agrave; del debrief.</li>
+      </ul>
+
+      <h2>Output e archiviazione</h2>
+      <p>Per ogni simulazione, cliente riceve: transcript .md, video .mp4 (90 min), scoring report .pdf 4 pp, note debrief .md. Archiviazione interna Humai (anonimizzata): log strutturato performance, replica persona validata o sharpened, lesson learned di processo.</p>
+    </section>
+
+    <!-- 15 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">15 &middot; Resta aperto</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Domande aperte da chiudere prima dei primi clienti + validazione mercato Y1 + posizionamento first mover.</p>
+
+      <div class="open-card">
+        <div class="when">Q3 2026 &middot; pricing</div>
+        <h4>1. Hosting agent-facing API &middot; 12 mesi o 24?</h4>
+        <p>12 mesi inclusi e poi &euro;4k/anno &egrave; la giusta finestra, oppure 24 mesi inclusi nel tier Allenamento (+&euro;2k cost margine 70%) per aumentare gancio ricorrente? Da testare nel pilot.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q3 2026 &middot; legal</div>
+        <h4>2. Knowledge base agent-readable &middot; propriet&agrave;</h4>
+        <p>Q&amp;A co-creata col cliente. Resta propriet&agrave; cliente, oppure Humai mantiene diritto di anonimizzare e riusare? <strong>Proposta:</strong> cliente proprietario, Humai diritto di estrarre pattern aggregati anonimi per benchmark settoriale.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 &middot; canale</div>
+        <h4>3. Partnership con web agency italiane (H-Farm, Doing) come implementation partner?</h4>
+        <p>Pro: amplificazione canale Y2. Contro: rischio banalizzazione del posizionamento avanguardistico. Da decidere con prima evidenza traction.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q4 2026 &middot; brand</div>
+        <h4>4. White paper 15 dimensioni &middot; pubblicare o tenere riservato?</h4>
+        <p>Framework di scoring 15 dimensioni come asset di brand (white paper) o metodo proprietario? <strong>Proposta:</strong> pubblicare le 15 dimensioni con scoring 0-5, tenere riservato il benchmark settoriale italiano (asset proprietario crescente).</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; mercato</div>
+        <h4>5. Posizionamento first mover &middot; come comunicarlo senza essere hyperbolico?</h4>
+        <p><strong>Proposta:</strong> dichiarare la posizione come asserzione neutra e dimostrarla con due casi pubblici Y1 di clienti che ottengono qualifica CONSIP grazie all'adattamento. Validazione mercato Y1: 8-12 deal target.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; ICP</div>
+        <h4>6. Settorialit&agrave; verticale Y2 &middot; orizzontale o verticali codificati?</h4>
+        <p>Y1 orizzontale con tre casi verticali documentati. Y2 valutare due verticali codificati (es. Pronto agli Agenti per CONSIP, per pharma B2B) se traction &egrave; chiara.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; scoping</div>
+        <h4>7. Distinzione netta vs Conformit&agrave; AI Act in pitch</h4>
+        <p>Confondibilit&agrave; nei primi 30 secondi di conversazione. <strong>Proposta:</strong> scoping question univoca: <em>"l'AI di cui parli &egrave; dentro la tua azienda o sta dalla parte dei tuoi clienti?"</em> &mdash; risposta univoca apre il prodotto giusto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y2 &middot; pricing</div>
+        <h4>8. Pricing pressure 2027+ &middot; floor Diagnostico a &euro;15-17k?</h4>
+        <p>Web agency e SEO agency cominciano ad aggiungere semantic markup come servizio. Diagnostico bandiera di accessibilit&agrave; nel funnel: il floor pi&ugrave; basso ci serve.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Q3-Q4 2026 &middot; tech</div>
+        <h4>9. MiroFish persona italiane di procurement &middot; investimento 3-4 settimane</h4>
+        <p>Costruire 5-7 persona archetipiche dei buyer enterprise italiani (procurement officer Eni, RUP CONSIP, buyer Ferrari) come asset proprietario. Da pianificare in coordinamento con Decisione Strategica.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; capacity</div>
+        <h4>10. Capacity Andrea + Diego combinata su Famiglia 3-4</h4>
+        <p>Decisione Strategica + Prova Generale + Pronto agli Agenti = saturazione Y1 100% nominale. Y2 valutare distribuzione: Diego prevalentemente Decisione Strategica, Andrea prevalentemente Pronto agli Agenti + Prova Generale.</p>
+      </div>
+
+      <h2>KPI Y1 attesi</h2>
+      <div class="info-banner dark">
+        <p><strong>8-12 Sprint Pronto agli Agenti chiusi.</strong> Mix tier indicativo: 30% Diagnostico, 35% Adattamento, 35% Allenamento. Revenue Y1: &euro;230-360k. NPS medio &ge; 8. Almeno 2 cross-sell attivati. Almeno 1 referral CEO-to-CEO chiuso. Almeno 1 caso pubblico documentato di qualifica CONSIP ottenuta grazie all'adattamento.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const tgt = document.getElementById(target);
+      if (tgt) {
+        tgt.classList.add('active');
+        document.querySelector('.main').scrollTo({ top: 0, behavior: 'instant' });
+      }
+    });
+  });
+</script>
+
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

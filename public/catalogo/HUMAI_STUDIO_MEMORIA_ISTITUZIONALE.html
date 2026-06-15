@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Memoria Istituzionale · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 720px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .agent-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .agent-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .agent-card h3 { margin: 0 0 6px; }
+  .agent-card h3 .italian { color: var(--terracotta); font-style: italic; font-weight: 400; font-size: 0.85em; }
+  .agent-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .agent-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .phase-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .phase-card.fase1 { border-top-color: var(--blu); }
+  .phase-card.fase2 { border-top-color: var(--verde); }
+  .phase-card.fase3 { border-top-color: var(--giallo); }
+  .phase-card.fase4 { border-top-color: var(--terracotta); }
+  .phase-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .phase-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .phase-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .phase-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .case-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .case-card.deep { border-left-color: var(--terracotta); border-left-width: 6px; background: var(--crema); }
+  .case-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .case-card h4 { margin: 0 0 4px; font-size: 16px; }
+  .case-card p { font-size: 13.5px; line-height: 1.55; max-width: none; margin: 0 0 6px; }
+  .case-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-top: 8px; color: var(--ink); background: var(--crema); padding: 6px 10px; }
+  .case-card.deep .meta { background: #fff; }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-bottom: 12px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+  .outreach-card .body { font-size: 14px; line-height: 1.55; max-width: none; padding: 12px 0; border-top: 1px solid #ebe3d4; font-style: italic; color: #2a2a2a; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .ethic-card { background: var(--ink); color: var(--latte); padding: 26px 32px; margin: 14px 0; border-left: 6px solid var(--giallo); max-width: 1000px; }
+  .ethic-card h3 { color: var(--giallo); margin: 0 0 10px; }
+  .ethic-card p { color: #ddd; font-size: 14.5px; line-height: 1.6; max-width: none; margin-bottom: 8px; }
+  .ethic-card strong { color: var(--giallo); }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+  .fonte-link::after {
+    content: " \2197";
+    font-size: 0.78em;
+    opacity: 0.55;
+    margin-left: 1px;
+  }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .phase-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Memoria Istituzionale</div>
+      <div class="version">v1.0 · giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Cos&apos;&egrave; &middot; archivio vivo</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>3 tier &middot; Capostipite/Famiglia/Patrimonio</button>
+      <div class="nav-section">Metodo</div>
+      <button class="nav-item" data-page="metodologia4"><span class="num">03</span>Metodologia 4 fasi</button>
+      <button class="nav-item" data-page="multiplier"><span class="num">04</span>Multiplier Pillar III</button>
+      <button class="nav-item" data-page="estrazione"><span class="num">05</span>Protocollo estrazione tacito</button>
+      <button class="nav-item" data-page="architettura"><span class="num">06</span>Architettura KB + 4 agenti</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="casi"><span class="num">07</span>10 casi italiani</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">08</span>6 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">09</span>5 SW play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">10</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">11</span>Pricing 3 tier</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">12</span>12 sales objections</button>
+      <button class="nav-item" data-page="outreach"><span class="num">13</span>3 outreach pronti</button>
+      <div class="nav-section">Delivery</div>
+      <button class="nav-item" data-page="settimane"><span class="num">14</span>Settimana per settimana</button>
+      <button class="nav-item" data-page="etica"><span class="num">15</span>Protocollo etico</button>
+      <button class="nav-item" data-page="governance"><span class="num">16</span>Governance evoluzione KB</button>
+      <div class="nav-section">Operativo</div>
+      <button class="nav-item" data-page="aperto"><span class="num">17</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo famiglia 3 &middot; pillar III Intelligent Gym &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Memoria <span class="accent">Istituzionale</span></div>
+      <div class="sub">La memoria della casa, viva, interrogabile. Cattura il sapere tacito del fondatore prima che esca dall&apos;azienda, lo organizza in una base di conoscenza con quattro agenti AI custom, lo trasmette al successore con governance trentennale.</div>
+      <div class="tier-grid" style="max-width: 920px;">
+        <div class="tier-card">
+          <div class="name">CAPOSTIPITE &middot; 16-20 SETT</div>
+          <h3>1 key person &middot; 1 ambito</h3>
+          <div class="price" style="font-size: 24px;">&euro;100-130k</div>
+          <p>20-25 interviste &middot; 5-8 osservazioni &middot; 100-200 documenti.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">FAMIGLIA &middot; 20-24 SETT</div>
+          <h3>2-3 key person &middot; 2-3 ambiti</h3>
+          <div class="price" style="font-size: 24px;">&euro;140-180k</div>
+          <p>35-45 interviste &middot; 10-12 osservazioni &middot; 200-400 documenti.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">PATRIMONIO &middot; 24-32 SETT</div>
+          <h3>4+ key person &middot; tutti gli ambiti</h3>
+          <div class="price" style="font-size: 24px;">&euro;200-250k</div>
+          <p>50-70 interviste &middot; 12-15 osservazioni &middot; 400-700 documenti + Atto di Memoria stampato rilegato.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 18 sezioni dal menu a sinistra &middot; 00 &rarr; 17</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 &middot; Premessa</div>
+      <h1>Cos&apos;&egrave; &middot; <span class="accent">l&apos;archivio vivo della casa</span></h1>
+      <p class="lead">Memoria Istituzionale &egrave; il prodotto con cui Humai Studio si siede al tavolo della famiglia industriale italiana quando il fondatore comincia a contare gli anni che gli restano in azienda. Non vendiamo gestione documentale, non vendiamo libri celebrativi. Vendiamo la memoria della casa, viva, interrogabile.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"La memoria della casa industriale italiana non &egrave; nei documenti, &egrave; nelle teste. Nel passaggio generazionale, le teste escono. Memoria Istituzionale &egrave; il prodotto che cattura la sapienza del fondatore prima che si spenga la luce dello studio."</div>
+        <div class="attr">Humai Studio &middot; Memoria Istituzionale &middot; giugno 2026</div>
+      </div>
+
+      <p>Il prodotto vive nel territorio in cui non esiste, oggi, un&apos;industria definita. Il knowledge management classico (Microsoft Viva, Notion AI Enterprise, Glean, Confluence) indicizza i documenti che la PMI ha gi&agrave; prodotto: un PDF morto resta un PDF morto, anche se ben indicizzato. Le boutique internazionali di cognitive equity ticketano &euro;500k-2M con bench McKinsey-grade incompatibili con la cultura familiare italiana. Gli archivi storici aziendali producono un libro celebrativo per il sessantesimo: bellissimo per il salotto, inutile la mattina del luned&igrave;.</p>
+
+      <p>Memoria Istituzionale &egrave; quel <em>servizio mancante</em>: cattura il <em>non scritto</em> attraverso interviste strutturate a profondit&agrave; progressiva, osservazione sul campo etnografica, raccolta dei documenti storici, triangolazione delle fonti. Costruisce una base di conoscenza viva con architettura GraphRAG, ontologia personalizzata della casa industriale italiana, quattro agenti AI custom. Trasmette al successore con workshop e governance trentennale. Chiude con un Atto di Memoria firmato dal fondatore, dal successore, da Humai.</p>
+
+      <h2>Tre trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; "Mio padre ha settantotto anni e non ha mai scritto niente."</strong> <em>"Mia madre mi ha fatto promettere di passare pi&ugrave; tempo con lui, e io penso a tutte le cose che mi sta dicendo a cena la sera, e mi rendo conto che nessuno le ha mai messe per iscritto. Lui le sa, e basta. Quando non ci sar&agrave;, quelle cose non ci saranno pi&ugrave;."</em></p>
+      <p><strong>Trigger 2 &middot; "Sto facendo Decisione Strategica con voi e mi accorgo che la base non c&apos;&egrave;."</strong> <em>"Stiamo decidendo se aprire la filiale tedesca, voi mi state aiutando a vedere gli scenari, ma quando arriviamo a parlare dei clienti tedeschi che mio padre seguiva direttamente, mi accorgo che la storia &egrave; solo nella sua testa."</em></p>
+      <p><strong>Trigger 3 &middot; "Il Direttore Tecnico ha sessantacinque anni e va in pensione tra diciotto mesi."</strong> <em>"Lo abbiamo cercato di affiancare a un quarantenne ma il quarantenne non sta imparando abbastanza in fretta. Il Direttore Tecnico ha quarant&apos;anni di mestiere su una tecnologia specifica che noi non troviamo in nessun manuale."</em></p>
+
+      <h2>Posizionamento culturale &middot; gli archivi storici delle grandi case</h2>
+      <p>Riferimenti culturali: <strong>Archivio Storico Olivetti</strong> di Ivrea, <strong>Archivio Pirelli</strong>, <strong>Archivio Falck</strong>. Sono stati costruiti <em>dopo</em> la fase eroica delle famiglie, in modalit&agrave; riparatoria. Memoria Istituzionale &egrave; il pattern <em>anticipatorio</em>: si costruisce <em>prima</em> che il fondatore esca, mentre &egrave; ancora interrogabile. Brand culturale italiano inimitabile da boutique non italiane.</p>
+
+      <h2>Capacity Y1 vincolante</h2>
+      <div class="info-banner dark">
+        <p><strong>2-3 progetti totali Y1.</strong> Allocazione 60% Strategic Lead (Andrea o Diego) + 40% Alessandro AI Architect + 30% Senior Consultant + 1 Junior Researcher dedicato. Saturazione capacity Y1 = 1 progetto Memoria Istituzionale in corso continuativo per Strategic Lead, combinabile con Decisione Strategica leggera. <strong>Y2 servir&agrave; terzo Strategic Lead</strong> per scalare a 4-6 progetti/anno.</p>
+      </div>
+    </section>
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 &middot; Mestiere</div>
+      <h1>Cos&apos;&egrave; &middot; <span class="accent">3 tier</span></h1>
+      <p class="lead">Tre configurazioni costruite sul numero di key person da intervistare e sul numero di ambiti da coprire. Tutti i tier hanno la stessa metodologia a 4 fasi, variano profondit&agrave; ed estensione.</p>
+
+      <h2>Pricing pubblico Memoria Istituzionale</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Key person</th><th>Ambiti</th><th>Interviste</th><th>Documenti</th></tr>
+        <tr><td><strong>Capostipite</strong></td><td>&euro;100-130k</td><td>16-20 sett</td><td>1</td><td>1</td><td>20-25</td><td>100-200</td></tr>
+        <tr class="hi"><td><strong>Famiglia</strong></td><td>&euro;140-180k</td><td>20-24 sett</td><td>2-3</td><td>2-3</td><td>35-45</td><td>200-400</td></tr>
+        <tr><td><strong>Patrimonio</strong></td><td>&euro;200-250k</td><td>24-32 sett</td><td>4+</td><td>tutti</td><td>50-70</td><td>400-700</td></tr>
+      </table>
+
+      <h3>Capostipite &middot; &euro;100-130k &middot; 16-20 settimane</h3>
+      <p>Configurazione mirata su una singola figura cardine e su un singolo ambito di sapere tacito. Esempi tipici: il fondatore 78enne sulle relazioni con i clienti storici (manifattura strumentale Brianza), il Direttore Tecnico 65enne sul processo produttivo unico (plastica tecnica veneta), il Maestro Pasticcere 72enne sul ricettario non scritto. KB con GraphRAG su dominio singolo. 4 agenti AI custom (Interprete del fondatore, Storico aziendale, Consigliere del successore, Custode dei segreti tecnici), profondit&agrave; verticale.</p>
+
+      <h3>Famiglia &middot; &euro;140-180k &middot; 20-24 settimane</h3>
+      <p>Configurazione che cattura il nucleo familiare della memoria: fondatore + AD + Direttore Tecnico, 2-3 ambiti correlati. Esempi: il fondatore + il fratello commerciale + il Direttore Tecnico (food artigianale emiliano), il fondatore + la sorella qualit&agrave; + il Direttore Produzione (pharma OTC toscana). KB con ontologia trasversale, agenti con profondit&agrave; incrociata.</p>
+
+      <h3>Patrimonio &middot; &euro;200-250k &middot; 24-32 settimane</h3>
+      <p>Configurazione patrimoniale: l&apos;intero consiglio di famiglia + key staff senior. Esempi: il fondatore + 3 figli + DT + Capo Officina (manifattura lombarda), intera famiglia food (7 persone) + DT + Maestro (cioccolato emiliano), consiglio di famiglia di distretto tessile toscano. KB con ontologia completa, governance strutturata per evoluzione decennale, Atto di Memoria <strong>stampato in copie famiglia rilegate</strong>, cerimonia solenne.</p>
+
+      <h2>4 fasi standard (variano profondit&agrave;, non struttura)</h2>
+      <div class="phase-grid">
+        <div class="phase-card fase1">
+          <div class="w">FASE 1 &middot; 3-4 sett</div>
+          <h4>Discovery</h4>
+          <p>Mapping key person + ambiti + materiali esistenti. Sessione consiglio di famiglia. Firma protocollo etico. Identificazione delta dell&apos;1% generazionale.</p>
+          <span class="deliv">OUT: Memorandum di Discovery</span>
+        </div>
+        <div class="phase-card fase2">
+          <div class="w">FASE 2 &middot; 8-16 sett</div>
+          <h4>Estrazione</h4>
+          <p>20-70 interviste 2-3h ciascuna. 5-15 osservazioni sul campo. Raccolta 100-700 documenti. Triangolazione delle fonti.</p>
+          <span class="deliv">OUT: Dossier di estrazione</span>
+        </div>
+        <div class="phase-card fase3">
+          <div class="w">FASE 3 &middot; 4-6 sett</div>
+          <h4>Architettura</h4>
+          <p>KB con GraphRAG + ontologia personalizzata. 4 agenti AI custom configurati. Sessione review con key person.</p>
+          <span class="deliv">OUT: KB v1.0 + 4 agenti</span>
+        </div>
+        <div class="phase-card fase4">
+          <div class="w">FASE 4 &middot; 4-6 sett</div>
+          <h4>Trasmissione</h4>
+          <p>Workshop formazione successore. Workshop interrogazione con fondatore. Atto di Memoria firmato. Governance trentennale.</p>
+          <span class="deliv">OUT: Atto di Memoria + governance</span>
+        </div>
+      </div>
+
+      <h2>Cross-sell tipico</h2>
+      <p><strong>Pattern dominante Y1 &middot; 60-70% &middot; cross-sell post-Decisione Strategica.</strong> Cliente che ha appena chiuso Decisione Strategica e durante lo Sprint si &egrave; reso conto che la base della decisione &egrave; ancora nella testa del fondatore. Conversion attesa: <strong>40-50% dei clienti Decisione Strategica con fondatore &gt;65 anni</strong>.</p>
+
+      <p><strong>Pattern Y1 20-25% &middot; referral da Notai/Commercialisti family business + advisor Family Office.</strong> Partnership formali con 3-5 studi top da costruire Y1, fee referral 5-8%.</p>
+
+      <p><strong>Pattern Y1 10-15% &middot; standalone via network Andrea/Diego.</strong> Rare, costruite su relazione di lunga durata, ciclo vendita 8-16 settimane.</p>
+
+      <div class="info-banner">
+        <p><strong>Filtro etico catalogo applicato.</strong> Lavoriamo solo con imprese il cui prodotto/servizio rispetta consumatore, dipendente, Comunit&agrave;. Pre-screening obbligatorio prima dell&apos;accettazione cliente.</p>
+      </div>
+    </section>
+
+    <!-- 03 METODOLOGIA 4 FASI -->
+    <section class="page" id="metodologia4">
+      <div class="page-num">03 &middot; Metodo</div>
+      <h1>Metodologia <span class="accent">4 fasi</span></h1>
+      <p class="lead">Discovery, Estrazione, Architettura, Trasmissione. Inseparabili e sequenziali. Saltarne una rompe il prodotto. Sovrapporle compromette la qualit&agrave;.</p>
+
+      <div class="framework-card">
+        <div class="label">Fase 1 &middot; 3-4 settimane</div>
+        <h3>Discovery &middot; conoscere la casa prima di entrare a estrarre</h3>
+        <p>Working session con il successore (90 min), con il fondatore (90-120 min, di solito a casa), con il consiglio di famiglia (mezza giornata, firma protocollo etico). Inventario materiali esistenti (1-2 settimane). Identificazione del <em>delta dell&apos;1% generazionale</em>: qual &egrave; la cosa pi&ugrave; piccola che, se non si trasferisce, sbaglia tutto? Costruzione calendario operativo Fase 2.</p>
+        <p><strong>Output:</strong> Memorandum di Discovery (15-20 pp), protocollo etico firmato, inventario preliminare materiali, calendario operativo Fase 2.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Fase 2 &middot; 8-12 settimane (Capostipite: 8 sett, Famiglia: 10-12, Patrimonio: 12-16)</div>
+        <h3>Estrazione &middot; catturare il non scritto</h3>
+        <p>Il cuore del prodotto. Tre tecniche intrecciate: <strong>interviste strutturate</strong> (20-70 sessioni 2-3h con key person, profondit&agrave; progressiva: fatti &rarr; decisioni &rarr; visione del mondo), <strong>osservazione sul campo</strong> (5-15 sessioni mezza giornata, etnografia organizzativa), <strong>raccolta documenti storici</strong> (100-700 documenti digitalizzati e indicizzati). <strong>Triangolazione delle fonti</strong>: ogni elemento di tacito raccolto in intervista viene confrontato con osservazione + documenti. Convergenza di 3 fonti = grado di solidit&agrave; alto.</p>
+        <p>Cadenza tipica: 2 interviste a settimana con key person principale, 1 osservazione ogni 7-10 giorni, checkpoint settimanale con successore (45 min), sessione intermedia con consiglio di famiglia a met&agrave; Fase 2.</p>
+        <p><strong>Output:</strong> Dossier di estrazione interno (80-200 pp), archivio digitale documenti storici.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Fase 3 &middot; 4-6 settimane</div>
+        <h3>Architettura &middot; trasformare l&apos;estrazione in sistema vivo</h3>
+        <p>Costruzione <strong>ontologia personalizzata</strong> della casa industriale (personalizzazione 30-40% sul caso specifico, 60-70% di ontologia base riutilizzabile). <strong>Knowledge graph</strong> con Neo4j + Microsoft GraphRAG + LangChain. Embedding multilingue tarato italiano. <strong>4 agenti AI custom</strong> (Interprete del fondatore, Storico aziendale, Consigliere del successore, Custode dei segreti tecnici).</p>
+        <p>Momento pi&ugrave; delicato del progetto: <strong>sessione di review con la key person</strong>. Il fondatore interagisce con la KB e gli agenti, verifica il modo di parlare, indica correzioni. Senza il <em>via libera</em> del fondatore non si chiude la fase. Sessione di review etica con la famiglia: aree riservate, diritti di veto, governance accessi.</p>
+        <p><strong>Output:</strong> KB v1.0 operativa, 4 agenti revisionati, ontologia personalizzata, documento di governance KB.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Fase 4 &middot; 4-6 settimane</div>
+        <h3>Trasmissione &middot; trasferire l&apos;uso al successore</h3>
+        <p>Workshop di formazione tecnica del successore (3-8 sessioni di 3h secondo tier). <strong>Workshop di interrogazione della memoria con fondatore presente</strong> (4-6h, atto solenne): successore interroga, fondatore conferma o aggiusta, Strategic Lead in silenzio. Documento di governance per evoluzione futura (12-25 pp). <strong>Atto di Memoria</strong> firmato da fondatore + successore + Strategic Lead Humai + Alessandro Iori (per Patrimonio: stampato e rilegato in copie famiglia).</p>
+        <p><strong>Output:</strong> KB finale + 4 agenti operativi + Atto di Memoria firmato + documento di governance + eventuale contratto di manutenzione opzionale.</p>
+      </div>
+
+      <h2>Cinque principi non negoziabili</h2>
+      <ul>
+        <li><strong>Niente intervista senza triangolazione.</strong> Una registrazione non triangolata con osservazione + documenti non entra in KB.</li>
+        <li><strong>Niente KB senza review della key person.</strong> Il fondatore deve aver visto e validato.</li>
+        <li><strong>Niente trasmissione senza presenza congiunta.</strong> Il workshop di interrogazione con fondatore + successore <em>insieme</em> &egrave; il cuore della Fase 4.</li>
+        <li><strong>Niente Atto di Memoria senza governance.</strong> Senza governance, la KB diventa orfana in tre anni.</li>
+        <li><strong>Niente cross-cliente nello stesso settore.</strong> Pulizia metodologica + difesa contrattuale.</li>
+      </ul>
+    </section>
+
+    <!-- 04 MULTIPLIER PILLAR III -->
+    <section class="page" id="multiplier">
+      <div class="page-num">04 &middot; Metodo</div>
+      <h1>Multiplier &middot; <span class="accent">Pillar III &middot; Intelligent Gym</span></h1>
+      <p class="lead">Memoria Istituzionale &egrave; l&apos;applicazione canonica del Pillar III del framework Multiplier Strategy&reg; di Andrea Denaro. Mentre Decisione Strategica applica Pillar I+II (decisioni acute), Memoria Istituzionale lavora sulla palestra cognitiva continuativa.</p>
+
+      <p>Il Pillar III nasce dall&apos;osservazione che le organizzazioni di valore non sono fatte dalle singole decisioni, ma dalla <strong>capacit&agrave; di apprendimento continuativo</strong> che si accumula nei decenni. Una palestra cognitiva produce risultati visibili solo a sei mesi, ma a tre anni l&apos;organizzazione che l&apos;ha frequentata &egrave; strutturalmente diversa.</p>
+
+      <div class="framework-card">
+        <div class="label">Tesi 1 del Pillar III</div>
+        <h3>Il valore non sta nelle singole sessioni, sta nella sedimentazione</h3>
+        <p>Una singola intervista al fondatore vale poco. Cinquanta interviste sedimentate in una KB con ontologia e governance valgono il patrimonio di una vita. La trasformazione AI non sta nella sessione, sta nella capacit&agrave; di restituire la sessione dieci anni dopo, al successore che si trova davanti a un problema simile.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Tesi 2 del Pillar III</div>
+        <h3>La palestra ha bisogno di un istruttore senior + struttura ripetibile</h3>
+        <p>Non basta il fondatore disposto a parlare. Serve uno Strategic Lead che sappia condurre l&apos;intervista alla profondit&agrave; giusta + metodologia codificata di Alessandro Iori sull&apos;architettura tecnica.</p>
+      </div>
+
+      <h2>Two-Curve Analysis applicata alla cattura del tacito</h2>
+      <div class="framework-card">
+        <div class="label">Strumento diagnostico &middot; pilastro Multiplier</div>
+        <h3>Curva inferiore (AI 50-55%) vs curva superiore (umano 45-50%)</h3>
+        <p><strong>Curva inferiore &middot; AI-driven.</strong> Trascrizione 20-70 interviste (Otter/Granola/Fireflies), indicizzazione 100-700 documenti, costruzione knowledge graph automatica (Microsoft GraphRAG), drafting iniziale profili tematici, fine-tuning iniziale agenti, audit di copertura KB. Volume incomprimibile per umano in 16-32 settimane, naturale per stack GraphRAG + Claude.</p>
+        <p><strong>Curva superiore &middot; umano senior.</strong> Conduzione interviste con fondatore (profondit&agrave; progressiva, silenzio terapeutico, lettura del momento giusto), triangolazione interpretativa, identificazione delta dell&apos;1% generazionale, personalizzazione ontologia, conduzione sessioni review con key person, conduzione workshop interrogazione con fondatore + successore, scrittura Atto di Memoria. Performance umana che la macchina non sostituisce.</p>
+      </div>
+
+      <p>La regola di pulizia: ogni attivit&agrave; viene classificata sulle due curve in Fase 1. La macchina fa il 50-55%, l&apos;umano il 45-50%. <strong>Il cliente paga per il giudizio amplificato, non per la macchina. La macchina &egrave; strumento, non prodotto.</strong></p>
+
+      <h2>Il delta dell&apos;1% generazionale</h2>
+      <p>Il principio Multiplier <em>delta dell&apos;1%</em> applicato al passaggio generazionale diventa: <em>qual &egrave; la cosa pi&ugrave; piccola che, se non si trasferisce, fa perdere il senso del passaggio?</em>. Quattro caratteristiche: &egrave; <strong>piccolo</strong>, &egrave; <strong>tacito</strong>, &egrave; <strong>legato a una persona specifica</strong>, vale <strong>10-20 volte il costo del progetto</strong> quando si trasferisce bene.</p>
+
+      <p>Esempi: il <em>modo</em> in cui il fondatore brianzolo decide di accettare una nuova lavorazione (non per il prezzo, ma valutando se <em>insegna</em>); il <em>modo</em> in cui il Direttore Tecnico riconosce un difetto del materiale toccandolo; il network di fornitori storici a cui solo il fondatore ha numeri di cellulare diretti; il calendario annuale non scritto di visite a clienti.</p>
+
+      <h2>Letture di riferimento</h2>
+      <ul>
+        <li><strong>Andrea Denaro &middot; Multiplier Strategy&reg; (2024)</strong>. Pillar III Intelligent Gym, Two-Curve, A.I.M., D.R.A.G.</li>
+        <li><strong>Michael Polanyi &middot; The Tacit Dimension (1966)</strong>. "Sappiamo pi&ugrave; di quanto possiamo dire." Base teorica del progetto.</li>
+        <li><strong>Ikujiro Nonaka &middot; The Knowledge-Creating Company (1995)</strong>. Modello SECI per la conversione tacito&harr;esplicito. Particolarmente rilevante la fase di <em>Externalization</em>.</li>
+        <li><strong>Pratica italiana storica &middot; archivi delle grandi case industriali</strong>. Olivetti Ivrea, Pirelli, Falck. Memoria Istituzionale &egrave; il pattern <em>anticipatorio</em>: si costruisce <em>prima</em> dell&apos;uscita del fondatore.</li>
+        <li><strong>Adriano Olivetti &middot; Lettere e scritti aziendali</strong>. La pratica di scrivere quasi tutto come eccezione virtuosa che ha costruito la prima memoria istituzionale italiana sistematica.</li>
+        <li><strong>Pier Luigi Celli &middot; Comandare &egrave; servire (2011)</strong>. Riferimento culturale per leggere la postura dei fondatori italiani 70-80enni.</li>
+        <li><strong>Carlo Maria Cipolla &middot; storia economica</strong>. Riferimento per la cultura del mestiere italiano nelle PMI familiari.</li>
+        <li><strong>Salvatore Settis &middot; Italia S.p.A. (2002)</strong>. Riferimento culturale per il posizionamento brand: lavoriamo <em>con</em> la cultura della casa industriale.</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">La cattura del tacito &egrave; un lavoro di mestiere senior, non di tooling. Lo strumento AI amplifica il giudizio dell&apos;intervistatore senior. Senza giudizio senior, lo strumento amplifica il vuoto. Il valore di Memoria Istituzionale sta nel rapporto tra il fondatore e lo Strategic Lead.</div>
+        <div class="attr">La regola d&apos;oro &middot; si scrive in cima a ogni proposta</div>
+      </div>
+    </section>
+
+    <!-- 05 ESTRAZIONE -->
+    <section class="page" id="estrazione">
+      <div class="page-num">05 &middot; Metodo</div>
+      <h1>Protocollo di <span class="accent">estrazione del tacito</span></h1>
+      <p class="lead">Tre tecniche intrecciate: interviste a profondit&agrave; progressiva, osservazione sul campo etnografica, raccolta documenti storici, triangolazione. Una tecnica isolata produce un racconto. Le tre insieme producono un patrimonio interrogabile.</p>
+
+      <h2>Le interviste a profondit&agrave; progressiva</h2>
+      <p>Tecnica core, adattata dall&apos;<em>oral history methodology</em> (Studs Terkel, Alessandro Portelli) e dalla tradizione etnografica (Geertz, Marcus &amp; Fischer), calibrata sul mestiere imprenditoriale italiano. Durata standard: <strong>2-3 ore</strong>, in luogo scelto dalla key person. Cadenza: <strong>1-2 interviste a settimana</strong>. Calendario fisso, stesso giorno, stessa ora, abitudine.</p>
+
+      <div class="framework-card">
+        <div class="label">Livello 1 &middot; 45-60 min iniziali</div>
+        <h3>Fatti</h3>
+        <p>Date, nomi, luoghi, eventi verificabili. Livello in cui la key person si sente comoda. Domande: <em>"Suo padre quando ha aperto l&apos;officina? Lei &egrave; entrato in azienda nel &apos;67. Cosa stava facendo prima? Mi racconta la prima esportazione fuori Italia?"</em></p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Livello 2 &middot; 45-60 min centrali</div>
+        <h3>Decisioni</h3>
+        <p>Come si &egrave; arrivati alle scelte. Il <em>modo di ragionare</em>. Domande: <em>"Quando ha scelto di non espandere lo stabilimento di Sesto e ha preferito aprire a Treviso, cosa ha contato di pi&ugrave;? Il sindaco? Una sensazione?"</em>. Tecnica: <strong>silenzio terapeutico</strong>. Quando la persona finisce, non parlare per 5-7 secondi. Spesso aggiunge la parte che non aveva intenzione di dire.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Livello 3 &middot; 30-45 min finali (solo se si apre)</div>
+        <h3>Visione del mondo</h3>
+        <p>Il <em>modo di vedere</em> la persona: lavoro, Comunit&agrave;, prodotto, famiglia, futuro. Domande: <em>"Cosa significa per Lei avere un&apos;azienda? Non come business. Cosa significa nella sua vita?"</em>. Tecnica: non interrompere mai, mai correggere, mai mostrare disaccordo. Il Livello 3 &egrave; il regalo del fondatore, non un <em>output</em> da estrarre.</p>
+      </div>
+
+      <h2>L&apos;osservazione sul campo etnografica</h2>
+      <p>Una sessione di osservazione dura <strong>mezza giornata</strong> (3-4 ore) nel contesto operativo reale. L&apos;osservatore non interviene mai. 5 protocolli adattati dall&apos;etnografia organizzativa (van Maanen, Schein, Marco Aime, Diego Gambetta): note di contesto, sequenza dei gesti, parole testuali, micro-decisioni, micro-aggiustamenti. La discrepanza tra cosa la persona <em>dice</em> di fare e cosa <em>fa</em> &egrave; dove sta il sapere tacito pi&ugrave; prezioso.</p>
+
+      <h2>La triangolazione delle fonti</h2>
+      <p>La disciplina che distingue Memoria Istituzionale da una raccolta amatoriale. Un singolo dato non &egrave; mai sufficiente per entrare in KB con grado di solidit&agrave; alto. Serve convergenza di almeno due fonti, idealmente tre.</p>
+      <table>
+        <tr><th>Tipo triangolazione</th><th>Esempio</th><th>Grado solidit&agrave;</th></tr>
+        <tr><td>3 fonti convergenti (intervista + osservazione + documento)</td><td>Fondatore dice <em>"sempre parola data con Müller"</em>, osservazione conferma tono confidenziale al telefono, corrispondenza meno scritta che con altri clienti</td><td>Alta</td></tr>
+        <tr><td>2 fonti convergenti</td><td>Intervista + documento ma no osservazione (es. evento storico 1985)</td><td>Media</td></tr>
+        <tr><td>1 fonte unica ma rilevante</td><td>Ricordo del fondatore su episodio non documentato altrove</td><td>Bassa</td></tr>
+        <tr><td>Fonti divergenti</td><td>Fondatore: <em>"non ho mai licenziato"</em>; documenti: 3 contenziosi del lavoro. KB tiene entrambi i livelli (come racconta vs cosa &egrave; successo).</td><td>Disputata</td></tr>
+      </table>
+
+      <h2>Le cinque tecniche di gestione emotiva</h2>
+      <ul>
+        <li><strong>Non giudicare mai.</strong> Mai mostrare disaccordo. Mai dire <em>"non lo avrei fatto"</em>.</li>
+        <li><strong>Accogliere il silenzio.</strong> Mai precipitare con una domanda di riempimento.</li>
+        <li><strong>Riconoscere il momento di fermarsi.</strong> Se la persona piange, pausa caff&egrave;.</li>
+        <li><strong>Rispettare i veti emotivi.</strong> <em>"Questo non lo metta dentro"</em> = si annota separatamente, non entra in KB.</li>
+        <li><strong>Onorare il dono.</strong> Ogni intervista chiude con un grazie esplicito. Sentito.</li>
+      </ul>
+
+      <div class="info-banner">
+        <p><strong>L&apos;errore tipico da evitare: eccesso di efficienza.</strong> L&apos;intervistatore inesperto vuole <em>coprire</em> tutti i temi e <em>ottimizzare</em> il tempo. La persona percepisce la fretta e si chiude. La regola d&apos;oro: la persona detta il ritmo. Il prodotto vale 100-250 mila euro proprio perch&eacute; si paga il <em>mestiere di non avere fretta</em>.</p>
+      </div>
+    </section>
+
+    <!-- 06 ARCHITETTURA KB + AGENTI -->
+    <section class="page" id="architettura">
+      <div class="page-num">06 &middot; Metodo</div>
+      <h1>Architettura KB + <span class="accent">4 agenti AI custom</span></h1>
+      <p class="lead">Lo stack tecnico &egrave; subordinato alla missione: rendere il tacito <em>interrogabile</em> nei 10-30 anni successivi. Componenti open mature assemblate sopra ontologia personalizzata, fine-tuning lessico italiano, A.I.M. dei 4 agenti.</p>
+
+      <h2>Lo stack tecnico</h2>
+      <table>
+        <tr><th>Layer</th><th>Componente</th><th>Ruolo</th></tr>
+        <tr><td>Frontend</td><td>Vue 3 + Tailwind custom Humai</td><td>UI brand-coerente</td></tr>
+        <tr><td>Orchestrazione</td><td>LangChain GraphRAG</td><td>4 agenti custom + sessioni + governance accessi</td></tr>
+        <tr><td>LLM principale</td><td>Claude Sonnet 4.5 (Anthropic API)</td><td>Comprensione italiana colta, contesto 200K tokens</td></tr>
+        <tr><td>Embedding</td><td>multilingual-e5-large fine-tuned</td><td>Ricerca semantica calibrata su lessico cliente</td></tr>
+        <tr><td>Estrazione</td><td>Microsoft GraphRAG framework</td><td>Estrazione entit&agrave; + relazioni automatica</td></tr>
+        <tr><td>Storage graph</td><td>Neo4j (community o Aura SaaS)</td><td>Knowledge graph 5-30k nodi, 50-300k relazioni</td></tr>
+        <tr><td>Memoria long-term</td><td>Zep Cloud o Zep self-hosted</td><td>Memoria di sessione + costruzione profilo successore</td></tr>
+        <tr><td>Storage documenti</td><td>Object storage (S3 o cloud cliente)</td><td>Documenti digitalizzati + indici</td></tr>
+      </table>
+
+      <h2>I quattro agenti AI custom &middot; architettura A.I.M.</h2>
+
+      <div class="agent-card">
+        <div class="num">Agente 01 &middot; voce restituita</div>
+        <h3>L&apos;Interprete del fondatore <span class="italian">&middot; parla come Lui</span></h3>
+        <div class="cat">Act: parla in prima persona usando lessico, metafore, riferimenti culturali, modi di chiudere una frase del fondatore. Input: corpus completo trascrizioni fondatore (50-200 ore secondo tier) + note di campo + corrispondenza personale. Embedding fine-tuned 3-5 giorni Alessandro. Mission: <em>"Come avrebbe raccontato pap&agrave; questa situazione?"</em></div>
+        <p><strong>Esempio risposta</strong>: <em>"Il signor Müller &egrave; uno che capisce il mestiere. L&apos;ho conosciuto alla fiera del &apos;04, mi &egrave; piaciuto subito perch&eacute; parlava poco e guardava bene i pezzi. La cosa importante con Müller &egrave; non promettere niente per iscritto: lui non si fida di chi promette troppo facilmente. Lo si tiene andando a Düsseldorf una volta all&apos;anno, in autunno, e portandogli un campione nuovo da guardare."</em></p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 02 &middot; fatti datati</div>
+        <h3>Lo Storico aziendale <span class="italian">&middot; restituisce la cronologia</span></h3>
+        <div class="cat">Act: terza persona neutrale, tono di storico aziendale, nessuna interpretazione. Input: corpus documenti storici (100-700) + KB strutturata con date/eventi/persone/scelte. Mission: <em>"Cosa &egrave; successo nel 1987? Chi era coinvolto? Come &egrave; andata?"</em></div>
+        <p><strong>Esempio risposta</strong>: <em>"L&apos;azienda ha aperto una rappresentanza commerciale in Germania nel marzo 1989 (atto societario datato 14 marzo 1989). Fatturato primo anno DM 850.000. Nel 1995 la rappresentanza fu chiusa, sostituita da rapporto diretto con i 4 clienti principali. Decisione CdA del 23 novembre 1995."</em></p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 03 &middot; consiglio applicato</div>
+        <h3>Il Consigliere del successore <span class="italian">&middot; cosa farebbe oggi</span></h3>
+        <div class="cat">Act: seconda persona al successore. Si basa sul corpus decisioni passate del fondatore. Esplicita: <em>"sulla base di come ha agito tuo padre in situazioni simili..."</em>. Input: corpus decisioni organizzato per tipo + delta dell&apos;1% + memoria Zep delle interazioni passate con il successore. Mission: <em>"Al posto mio, cosa farebbe pap&agrave; oggi?"</em></div>
+        <p><strong>Esempio risposta</strong>: <em>"Tuo padre ha sempre rifiutato esclusive negli ultimi vent&apos;anni: tre casi documentati. Solo nel 1993 ha accettato e l&apos;ha considerata uno dei suoi errori pi&ugrave; grandi. Considera anche il peso di questo cliente: se supera il 20% del fatturato &egrave; concentrazione di rischio che tuo padre ti avrebbe sconsigliato. Mio consiglio: priorit&agrave; contrattuale con minimo garantito, no esclusiva formale. La decisione resta tua."</em></p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Agente 04 &middot; sapere produttivo</div>
+        <h3>Il Custode dei segreti tecnici <span class="italian">&middot; accesso ristretto</span></h3>
+        <div class="cat">Act: tono tecnico dettagliato. Risponde a domande precise su processo, materiali, scelte tecnologiche, fornitori storici. Input: corpus interviste DT/Capo Officina/Maestro + osservazioni campo + schede tecniche manoscritte + brevetti. Accesso ristretto: solo successore + responsabile tecnico designato + audit log.</div>
+        <p><strong>Esempio risposta</strong>: <em>"La scelta della ferriera X (Brescia) risale al 1981 ed &egrave; stata fatta da tuo nonno per tre motivi: (1) carbonio sotto 0.08% mentre ferriera Y aveva 0.10-0.12%, dato confermato da analisi laboratorio archivio 1985-1995; (2) rapporto personale con direttore tecnico storico, priorit&agrave; di consegna in carenza; (3) lotti pi&ugrave; piccoli 5-15 tonnellate compatibili con la nostra dimensione di magazzino. Cambiare richiede test pilota e verifica con clienti cardine."</em></p>
+      </div>
+
+      <h2>Il principio del non contagio degli agenti</h2>
+      <p>I 4 agenti <strong>non si parlano tra loro durante l&apos;interrogazione</strong>. Ognuno risponde indipendentemente dalla propria angolazione. Se si parlassero, il Consigliere riceverebbe l&apos;output dell&apos;Interprete e si appiattirebbe su una sintesi. Il valore sta nelle <strong>quattro voci dissonanti</strong> che il successore confronta nella propria testa.</p>
+
+      <h2>Governance accessi</h2>
+      <p>5 livelli standard: Successore CEO (accesso completo), Consiglio di famiglia (no Custode segreti tecnici), Direttore Tecnico designato (Custode segreti + Storico), Executive team (solo Storico), Custodi della memoria (diritti scrittura). Audit log integrato. Diritto di veto rispettato (porzioni vetate non esistono in KB, eventualmente in archivio fisico separato).</p>
+
+      <h2>Manutenzione decennale</h2>
+      <p>Cinque attivit&agrave;: aggiunta voci, aggiunta documenti, refresh modelli AI (ogni 2-3 anni), audit qualit&agrave; annuale, successione della successione (10-30 anni). Contratto di manutenzione opzionale: Base &euro;15k, Esteso &euro;22k, Completo &euro;30k all&apos;anno.</p>
+    </section>
+
+    <!-- 07 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">07 &middot; Esempi</div>
+      <h1>10 casi italiani &middot; <span class="accent">4 cluster settoriali</span></h1>
+      <p class="lead">Famiglie industriali italiane plausibili che Andrea o Diego potrebbero incontrare nei prossimi 18 mesi. Pricing medio nominal weighted &euro;165k. Mix tier Y1 indicativo: 30% Capostipite, 50% Famiglia, 20% Patrimonio.</p>
+
+      <h2>Tabella di sintesi &middot; 10 casi (4 cluster)</h2>
+      <table>
+        <tr><th>#</th><th>Settore</th><th>Geografia</th><th>Generazione</th><th>Tier</th><th>Prezzo</th></tr>
+        <tr><td>1</td><td>Meccanica strumentale 80 anni</td><td>Carate Brianza (MB)</td><td>2a&rarr;3a, fondatore 80</td><td>Capostipite</td><td>&euro;120k</td></tr>
+        <tr><td>2</td><td>Plastica tecnica 60 anni</td><td>Cadoneghe (PD)</td><td>2a, DT 67</td><td>Capostipite</td><td>&euro;110k</td></tr>
+        <tr class="hi"><td>3</td><td>Stampi tecnici luxury 50 anni</td><td>Monza</td><td>1a&rarr;2a, fondatore 72 + CO 64</td><td><strong>Famiglia</strong></td><td>&euro;155k</td></tr>
+        <tr><td>4</td><td>Cioccolato artigianale 90 anni</td><td>Modena</td><td>3a&rarr;4a, 4 key person</td><td><strong>Patrimonio</strong></td><td>&euro;220k</td></tr>
+        <tr class="hi"><td>5</td><td>Pasta artigianale 70 anni</td><td>Treviso</td><td>2a&rarr;3a, AD 78 + DS 49</td><td><strong>Famiglia</strong></td><td>&euro;160k</td></tr>
+        <tr><td>6</td><td>Vino Langhe 100 anni</td><td>La Morra (CN)</td><td>4a&rarr;5a, 6 key person</td><td><strong>Patrimonio</strong></td><td>&euro;240k</td></tr>
+        <tr class="hi"><td>7</td><td>Pharma OTC 60 anni</td><td>Sesto Fiorentino (FI)</td><td>2a, fondatrice 74 + 2 figlie</td><td><strong>Famiglia</strong></td><td>&euro;170k</td></tr>
+        <tr><td>8</td><td>Biotech 2a gen 35 anni</td><td>Padova (Tecnopolo)</td><td>1a&rarr;2a, CSO 71</td><td>Capostipite</td><td>&euro;125k</td></tr>
+        <tr><td>9</td><td>Tessile Prato 110 anni</td><td>Prato</td><td>3a&rarr;4a, 5 key person</td><td><strong>Patrimonio</strong></td><td>&euro;250k</td></tr>
+        <tr class="hi"><td>10</td><td>Siderurgia 85 anni</td><td>Lovere (BG)</td><td>2a&rarr;3a, Mario 81 + Giancarlo 64 + Adele 78</td><td><strong>Famiglia</strong></td><td>&euro;175k</td></tr>
+      </table>
+
+      <h2>I quattro cluster</h2>
+
+      <div class="case-card">
+        <div class="num">Cluster 1 &middot; Manifattura precisione (Brianza, Veneto, Emilia)</div>
+        <h4>Casi 1-2-3 &middot; meccanica strumentale 80 anni, plastica tecnica 60 anni, stampi tecnici 50 anni</h4>
+        <p>Famiglie 1a-3a generazione, fatturato &euro;30-80M, 80-250 dipendenti, distretto industriale. Fortissima componente di <em>sapere tacito tecnico</em> (DT, Capo Officina). Trigger ricorrente: DT in pensione 12-24 mesi, affiancamento a 40enne lento. Conversion attesa: alta su Capostipite, media su Famiglia.</p>
+        <span class="meta">Caso 1: Carate Brianza · packaging alimentare · Giuseppe 80 · 4 clienti storici cardine 70% fatturato · &euro;120k Capostipite</span>
+      </div>
+
+      <div class="case-card deep">
+        <div class="num">Cluster 2 &middot; Food artigianale industrializzato</div>
+        <h4>Casi 4-5-6 &middot; cioccolato Modena 90 anni, pasta Treviso 70 anni, vino Langhe 100 anni</h4>
+        <p>Famiglie 2a-5a generazione, &euro;30-200M, 80-400 dipendenti, storia centenaria o quasi. Fortissima componente di <em>sapere tacito identitario</em> (ricettario, terroir, relazioni GDO). Trigger: patriarca 75-82 anni, cugini coinvolti, urgenza patrimonio narrativo prima del passaggio multi-laterale. Conversion attesa: alta su Patrimonio.</p>
+        <span class="meta">Caso 6 esemplare: Vino Langhe 100 anni · Carlo patriarca 81 + 3 cugini AD generazione 5 + Pasquale Maestro Cantiniere 78 + zii cugini gen 3 · 4 ambiti integrati · &euro;240k Patrimonio</span>
+      </div>
+
+      <div class="case-card">
+        <div class="num">Cluster 3 &middot; Pharma di nicchia</div>
+        <h4>Casi 7-8 &middot; pharma OTC fiorentina, biotech veneta 2a generazione</h4>
+        <p>Famiglie 1a-2a generazione (settore relativamente giovane in Italia), &euro;40-100M, 100-300 dipendenti, alta componente di <em>sapere scientifico-tacito</em> (formulazioni, network ricerca, brevetti). Trigger: fondatore-ricercatore uscito da AD ma in CdA, successore manageriale senza profondit&agrave; scientifica del padre. Conversion attesa: media su Capostipite e Famiglia.</p>
+        <span class="meta">Caso 7: Pharma OTC Firenze 60 anni · ricostruzione voce Maria Cristina scomparsa 2018 + Federica viva + Adriana + Giulio futuro successore scientifico · &euro;170k Famiglia</span>
+      </div>
+
+      <div class="case-card deep">
+        <div class="num">Cluster 4 &middot; Family business industriale</div>
+        <h4>Casi 9-10 &middot; tessile Prato 110 anni, siderurgia Lovere 85 anni</h4>
+        <p>Famiglie 2a-4a generazione, &euro;100-300M, 200-500 dipendenti, storia centenaria, forte radicamento Comunit&agrave; locale, consiglio di famiglia esteso. Trigger: ridefinizione consiglio di famiglia in vista passaggio multi-laterale, urgenza consolidamento patrimonio sapere. Conversion attesa: alta su Patrimonio.</p>
+        <span class="meta">Caso 10: Siderurgia valle Camonica 85 anni · Mario 81 entrato operaio 1964 + Giancarlo Direttore Stabilimento 64 + Adele moglie 78 ex DA + 220 operai locali su 312 + Comunit&agrave; valle · &euro;175k Famiglia</span>
+      </div>
+
+      <h2>Cinque pattern emergenti</h2>
+      <p><strong>Pattern 1 &middot; i distretti aumentano la domanda di Patrimonio.</strong> Un Patrimonio chiuso bene in un distretto genera 2-3 referral nei 18 mesi.</p>
+      <p><strong>Pattern 2 &middot; le famiglie food sono le pi&ugrave; disposte al Patrimonio.</strong> Valore identitario alto (sapore, terroir, ricetta della nonna).</p>
+      <p><strong>Pattern 3 &middot; le manifatturiere preferiscono Capostipite e Famiglia.</strong> Pragmatiche, vogliono catturare sapienza tecnica, raramente Patrimonio.</p>
+      <p><strong>Pattern 4 &middot; le pharma e biotech sono i casi pi&ugrave; rapidi.</strong> Settore giovane, key person unico fondatore-ricercatore, decisione veloce.</p>
+      <p><strong>Pattern 5 &middot; cross-sell post-Decisione Strategica pi&ugrave; forte su Capostipite e Famiglia.</strong> Il Patrimonio richiede conversazione separata di lunga preparazione.</p>
+
+      <div class="info-banner dark">
+        <p><strong>Revenue stimato 2-3 progetti Y1 &middot; &euro;280-450k secondo tier mix.</strong> Y2 con terzo Strategic Lead possibili 4-6 progetti/anno. Y3 consolidamento + sviluppo Patrimonio multigenerazionale per famiglie 4a-5a gen (ticket &euro;300-500k).</p>
+      </div>
+    </section>
+
+    <!-- 08 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">08 &middot; Concorrenza</div>
+      <h1>6 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Memoria Istituzionale vive in territorio dove non esiste un&apos;industria definita. Sei cluster tracciati &mdash; alcuni concorrenti, alcuni partner, alcuni in zone diverse. Il vero competitor &egrave; invisibile: &egrave; il <em>non fare niente</em>.</p>
+
+      <div class="comp-card aspirational">
+        <div class="num">Cluster 1 &middot; aspirational reference</div>
+        <h3><a href="https://www.mckinsey.com" target="_blank" rel="noopener" class="fonte-link">McKinsey Family Practice</a> &middot; <a href="https://www.bcg.com" target="_blank" rel="noopener" class="fonte-link">BCG Center for Family Business</a> &middot; <a href="https://www.bain.com" target="_blank" rel="noopener" class="fonte-link">Bain PE &amp; Family Office</a> &middot; cognitive equity boutique internazionali</h3>
+        <p>McKinsey Family Office and Family Business Practice (~100 Milano). BCG Center for Family Business hub Monaco di Baviera + Milano (~70). Bain PE Group sub-practice Family Office. Plus boutique anglosassoni cognitive equity: Reach3 Anthropology, Inreach Cultural Insights, ReD Associates, Korn Ferry Heritage, Spencer Stuart Cultural.</p>
+        <div class="pricing">MBB Family &euro;500k-2M progetto 6-18 mesi &middot; Boutique cognitive equity $300k-1M &middot; Mandato minimo &euro;300k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Famiglia &gt;&euro;300M con office globale, gi&agrave; cliente MBB su altri progetti, vuole brand globale per legittimare internamente. Famiglie con PE che insiste su bench McKinsey.</div>
+          <div><b>Quando vinciamo</b>Famiglie &euro;30-300M che si sentono <em>poco importanti</em> dalle MBB. Famiglie che apprezzano lessico italiano + Olivetti/Pirelli/Falck. Esperienza precedente MBB deludente con Senior Manager 35enne.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 2 &middot; boutique italiane passaggio generazionale</div>
+        <h3>Cuneo &amp; Associati &middot; Pirola Pennuto Zei &middot; Marchetti &middot; Methodos &middot; Family Office italiani</h3>
+        <p>Boutique italiane su governance famiglia, divisione quote, fiscalit&agrave; passaggio. <strong>Non lavorano sulla memoria istituzionale</strong>: il loro perimetro &egrave; struttura societaria, non sapere tacito. Studio Cuneo &amp; Associati (Milano + Roma, ~60 persone). Studio Pirola Pennuto Zei (top fiscale family). Studio Notarile Marchetti (top notarile Milano). Methodos (facilitazione executive).</p>
+        <div class="pricing">Progetto 6-12 mesi &euro;60-200k</div>
+        <div class="meta-row">
+          <div><b>Sovrapposizione</b>Bassa &middot; loro fanno <em>struttura</em>, noi facciamo <em>contenuto</em>. Mestieri complementari, non concorrenti.</div>
+          <div><b>Partnership</b>Pattern di referral 5-8% &middot; partner target Y1: Marchetti, Cuneo, Pirola, Quadrivio Family, Wisequity. Secondo canale di acquisizione clienti.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 &middot; Knowledge Management enterprise</div>
+        <h3><a href="https://www.microsoft.com/microsoft-viva" target="_blank" rel="noopener" class="fonte-link">Microsoft Viva</a> &middot; <a href="https://www.glean.com" target="_blank" rel="noopener" class="fonte-link">Glean</a> &middot; <a href="https://www.notion.so" target="_blank" rel="noopener" class="fonte-link">Notion AI Enterprise</a> &middot; <a href="https://www.atlassian.com" target="_blank" rel="noopener" class="fonte-link">Atlassian Confluence</a></h3>
+        <p>Piattaforme SaaS che indicizzano contenuti gi&agrave; scritti. <strong>Non lavorano sul tacito</strong>. Differenza strutturale. Microsoft Viva Topics + Copilot Knowledge $30/utente/mese. Glean search enterprise $30-50/utente. Notion AI $20-25/utente. Confluence + Atlassian Intelligence $10-20/utente.</p>
+        <div class="pricing">SaaS ricorrente &euro;30-150k/anno per PMI 100-300 dipendenti</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>PMI che ha gi&agrave; Microsoft 365 + Viva e crede di <em>aggiungere</em> il modulo. Risposta: Viva indicizza ci&ograve; che &egrave; scritto, il tacito &egrave; nelle teste.</div>
+          <div><b>Compatibilit&agrave;</b>Y2-Y3 possibile integrazione KB Humai come plugin Viva/Glean per Patrimonio &euro;230k+ con cliente Microsoft enterprise.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 &middot; storici aziendali italiani</div>
+        <h3>CSF Centro Studi e Formazione &middot; <a href="https://www.treccani.it" target="_blank" rel="noopener" class="fonte-link">Treccani Aziendale</a> &middot; CDP Archivio Storico</h3>
+        <p>Studi specializzati in storia aziendale italiana: ricostruzione storica, libro celebrativo, archivio fisico. Output bello e prezioso, ma <strong>pubblicabile</strong>, audience famiglia + Comunit&agrave;, non sistema vivo. CSF Milano (storica esperienza con Pirelli, Olivetti, Falck, Beretta, Cucinelli). Treccani Aziendale Roma. CDP Archivio Storico (Olivetti, Iri, Comit, ENI).</p>
+        <div class="pricing">Libro celebrativo 12-18 mesi &euro;30-100k</div>
+        <div class="meta-row">
+          <div><b>Sovrapposizione</b>Bassa &middot; loro fanno il libro celebrativo, noi facciamo il sistema interrogabile. Audience diverse.</div>
+          <div><b>Partnership</b>Pattern complementare per Patrimonio &middot; lo studio storico fa il libro per il sessantesimo (audience famiglia + Comunit&agrave;), Humai fa la KB (audience successore al luned&igrave;). Possibile partnership Y2-Y3.</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 5 &middot; analisi culturale boutique</div>
+        <h3>Reach3 Anthropology &middot; Inreach Cultural Insights &middot; <a href="https://www.redassociates.com" target="_blank" rel="noopener" class="fonte-link">ReD Associates</a> &middot; Stripe Partners</h3>
+        <p>Boutique antropologiche organizzative applicate al business. <strong>Metodologia simile</strong> alla nostra (etnografia, interviste profondit&agrave;, osservazione partecipante), ma applicata a brand discovery + analisi culturale + cultura organizzativa, <strong>non a passaggio generazionale familiare italiano</strong>. Output: report di letture, non sistema vivo + agenti AI.</p>
+        <div class="pricing">$200k-1M per progetto, lingua inglese, cultura anglosassone</div>
+        <div class="meta-row">
+          <div><b>Differenza</b>Specializzazione verticale family business italiano + AI custom integrata + lessico italiano + pricing 50-60% del loro range.</div>
+          <div><b>Partnership metodologica</b>Per Patrimonio complesso possibile antropologo culturale italiano senior come consulente esterno 4-6 settimane &middot; &euro;15-25k.</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 6 &middot; PE Advisory Family Office (partner di canale)</div>
+        <h3>Quadrivio Family &middot; Wisequity Family &middot; NB Renaissance Family &middot; Mediobanca Private Family Desk</h3>
+        <p><strong>Non sono competitor &middot; sono canali di referral strategici.</strong> Loro hanno relazione di lungo periodo con la famiglia industriale italiana, ci serve come <em>porta di ingresso</em> qualificata. <a href="https://www.quadriviogroup.com" target="_blank" rel="noopener" class="fonte-link">Quadrivio Group</a> (Walter Ricciotti, AUM ~&euro;2B, Diego Senior Advisor del fondo AI). Wisequity Family (Vercellotti). NB Renaissance Family.</p>
+        <div class="pricing">N/A &middot; relazione di canale &middot; fee referral 5-8% del progetto</div>
+        <div class="meta-row">
+          <div><b>Priorit&agrave; Y1</b>Quadrivio Family (relazione Diego). 3-4 famiglie portfolio nel range ICP Y1.</div>
+          <div><b>Y2-Y3</b>Wisequity, NB Renaissance, Mediobanca Family Business Desk. Crescita progressiva del canale.</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Il vero competitor non &egrave; frontale. &Egrave; <strong>il non fare niente</strong> &middot; le famiglie che si dicono <em>"facciamo a meno, prima o poi tutti i passaggi vanno cos&igrave;"</em> e perdono 10-25% del valore aziendale nei 5-10 anni post-passaggio non gestito. Lo spazio difendibile: profondit&agrave; cognitive equity + pricing PMI italiana + cultura familiare italiana + AI custom integrata + brand Olivetti-Pirelli-Falck. Nessun competitor copre pi&ugrave; di 2-3 di questi 5 elementi.</p>
+      </div>
+    </section>
+
+    <!-- 09 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">09 &middot; Mestiere</div>
+      <h1>5 SW play &middot; <span class="accent">core stack + MiroFish</span></h1>
+      <p class="lead">Cinque famiglie di software rilevanti. Lo stack tecnico di Memoria Istituzionale &egrave; assemblato sopra componenti open mature, non comprato come piattaforma SaaS verticale.</p>
+
+      <div class="sw-section">
+        <h3>1 &middot; GraphRAG platforms (core technical stack)</h3>
+        <div class="player">
+          <h4><a href="https://www.neo4j.com" target="_blank" rel="noopener" class="fonte-link">Neo4j</a></h4>
+          <p>Knowledge graph database pi&ugrave; maturo al mondo (Svezia 2007, HQ San Mateo). Community open source + Aura SaaS cloud. Custodisce knowledge graph cliente (5-30k nodi, 50-300k relazioni).</p>
+          <span class="price">Community gratuita &middot; Aura SaaS &euro;0.6-1.5k/mese hosting cliente</span>
+        </div>
+        <div class="player">
+          <h4><a href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener" class="fonte-link">Microsoft GraphRAG</a></h4>
+          <p>Framework Microsoft Research open MIT (lanciato Q3 2024). Estrazione automatica entit&agrave; + relazioni dai testi via LLM, indexing semantico, query ibrida grafo + vettoriale. Riduce lavoro manuale ontologia 60-70%.</p>
+          <span class="price">Gratuito open source &middot; setup 1-2 settimane Alessandro</span>
+        </div>
+        <div class="player">
+          <h4>LangChain GraphRAG orchestrator</h4>
+          <p>Modulo LangChain per orchestrare interazioni con knowledge graph. Codifica i 4 agenti custom, gestisce sessioni utente, applica filtri di accesso secondo governance.</p>
+          <span class="price">Framework open MIT</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Stack consolidato Humai</strong>: Neo4j + Microsoft GraphRAG + LangChain + Claude Sonnet 4.5 (LLM) + multilingual-e5-large (embedding fine-tuned italiano) + Zep memory + Vue/Tailwind frontend brand.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 &middot; KB enterprise classici (alternative SaaS &middot; non usati)</h3>
+        <div class="player">
+          <h4>Microsoft Viva + Copilot Knowledge &middot; Glean Enterprise &middot; Notion AI Enterprise &middot; Atlassian Confluence</h4>
+          <p>Indicizzano documenti gi&agrave; scritti. La PMI familiare ha pochissimo scritto. Non hanno framework intervista, osservazione, triangolazione. Lock-in piattaforma vendor (incompatibile con proprietary esclusiva cliente).</p>
+          <span class="price">$10-50/utente/mese &middot; PMI 200 dip: &euro;35-120k/anno licenze</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Pattern Y2-Y3 compatibilit&agrave;</strong>: KB Humai esposta come plugin Viva/Glean per Patrimonio con cliente Microsoft enterprise (+&euro;15-25k integrazione).</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 &middot; Interview tools AI (strumenti operativi Fase 2)</h3>
+        <div class="player">
+          <h4><a href="https://otter.ai" target="_blank" rel="noopener" class="fonte-link">Otter.ai</a> &middot; <a href="https://www.granola.so" target="_blank" rel="noopener" class="fonte-link">Granola</a> &middot; <a href="https://fireflies.ai" target="_blank" rel="noopener" class="fonte-link">Fireflies</a> &middot; <a href="https://www.mem.ai" target="_blank" rel="noopener" class="fonte-link">Mem AI</a> &middot; <a href="https://www.descript.com" target="_blank" rel="noopener" class="fonte-link">Descript</a></h4>
+          <p>Strumenti SaaS per cattura, trascrizione, organizzazione interviste. Lingua italiana supportata. Otter Business per trascrizione principale, Granola per sintesi meeting consiglio di famiglia, Fireflies per Patrimonio con volumi alti, Descript per Patrimonio con materiali AV storici.</p>
+          <span class="price">$15-50/utente/mese &middot; stack team Humai &euro;4-6k/anno operativo</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>2026-2028 outlook</strong>: Otter Interview Coach Q4 2026, Granola Interview Pro Q1 2027. Cattura semi-automatizzata aumenta efficacia ma non sostituisce Strategic Lead senior.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>4 &middot; Archivi storici software (Famiglia + Patrimonio)</h3>
+        <div class="player">
+          <h4><a href="https://www.xdams.org" target="_blank" rel="noopener" class="fonte-link">xDams</a> &middot; Arianna4 &middot; Sebina Open Library</h4>
+          <p>Software italiani per archivi storici. xDams open source (standard ISAD(G) + ISAAR(CPF)), usato Universit&agrave; e enti pubblici. Arianna4 boutique alternativa. Sebina per biblioteche. Per Patrimonio con archivio 400-700+ documenti.</p>
+          <span class="price">xDams open + setup &euro;8-20k &middot; Arianna4 &euro;3-12k licenza + canone</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Pattern partnership Y2-Y3</strong>: CSF Milano o studio storico aziendale indipendente per Patrimonio con archivi forte rilevanza (+&euro;10-25k aggiuntivi).</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>5 &middot; MiroFish (open AGPL) &middot; sub-componente Y2+ del Consigliere</h3>
+        <div class="player">
+          <h4><a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noopener" class="fonte-link">MiroFish</a> &middot; ereditato da Decisione Strategica con 6 adattamenti</h4>
+          <p>Open source AGPL-3.0, 60.9k stars GitHub, Shanda Group sostegno, motore OASIS di CAMEL-AI. <strong>Ruolo specifico in Memoria Istituzionale</strong>: sub-componente conversazionale per la sub-funzione <em>dialogo articolato a pi&ugrave; turni del Consigliere del successore</em>. Non core engine completo.</p>
+          <span class="price">Open + LLM API &euro;1-5k/progetto &middot; saving stimato vs sviluppo zero &euro;15-25k Y2+</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>6 adattamenti</strong>: (1) sub-engine non core, (2) single-agent non multi-agent, (3) persona ricostruita da corpus interviste, (4) no injection seed esterni, (5) memoria Zep pi&ugrave; lunga mesi/anni, (6) hosting on-premise o cloud cliente per AGPL compliance.</p>
+        <p style="font-size: 13.5px;"><strong>Decisione D2-MI</strong>: <em>Y1 non integrato</em> (validazione prodotto base con LangChain GraphRAG sufficiente). <em>Y2 valutazione per Patrimonio</em> dopo 3-5 casi chiusi. <em>Y3+ feature distintiva del Patrimonio multigenerazionale</em>.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Difensibilit&agrave; tecnica</strong>. Lo stack &egrave; assemblato sopra componenti open mature. La difensibilit&agrave; Humai sta in: ontologia personalizzata famiglia industriale italiana + fine-tuning embedding sul lessico italiano + configurazione A.I.M. dei 4 agenti sulla key person + metodologia di estrazione del tacito + sessioni di review con la key person + Atto di Memoria + governance. I primi 6 elementi non sono tecnologia, sono <em>mestiere</em>.</p>
+      </div>
+    </section>
+
+    <!-- 10 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">10 &middot; Posizionamento</div>
+      <h1>UVP + <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">La promessa principale e cinque differenziatori vs i sei cluster competitor. Si scrivono in cima a ogni proposta, si usano in ogni discovery call, si difendono in ogni sales objection.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition</div>
+        <div class="uvp-block">
+          <span class="label">PROMESSA <span class="sub">la memoria della casa, viva, interrogabile</span></span>
+          <p class="promessa accent">"Memoria Istituzionale costruisce la memoria viva della casa industriale italiana &mdash; cattura il sapere tacito del fondatore prima che esca dall&apos;azienda, lo organizza in una base di conoscenza interrogabile attraverso quattro agenti AI custom, lo trasmette al successore con governance trentennale."</p>
+          <p><strong>Sedici-trentadue settimane &middot; peer-to-peer Andrea/Diego &middot; KB di propriet&agrave; esclusiva del cliente &middot; da centomila euro.</strong></p>
+        </div>
+      </div>
+
+      <h2>I cinque differenziatori</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">01</div>
+          <div>
+            <h4>Catturiamo il non scritto, non indicizziamo il gi&agrave; scritto</h4>
+            <p>Vs <strong>knowledge management classico</strong> (Microsoft Viva, Glean, Notion AI, Confluence). Le piattaforme KM indicizzano contenuti gi&agrave; prodotti. La PMI familiare ha pochissimo scritto e moltissimo tacito. Noi facciamo interviste a profondit&agrave; progressiva + osservazione etnografica + triangolazione.</p>
+            <span class="sales-line">"Viva indicizza ci&ograve; che &egrave; gi&agrave; scritto. Suo padre non ha mai scritto niente. Per portare gi&ugrave; la sapienza serve sedersi con lui, non installare software."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">02</div>
+          <div>
+            <h4>Profondit&agrave; cognitive equity boutique, prezzo PMI italiana</h4>
+            <p>Vs <strong>MBB + boutique cognitive equity internazionali</strong>. Loro hanno metodo serio ma ticket &euro;500k-2M e bench McKinsey-grade non adattati alla cultura familiare italiana. Noi &euro;100-250k con metodologia comparabile + comprensione cultura familiare italiana + peer-to-peer Andrea/Diego ex-Capgemini.</p>
+            <span class="sales-line">"McKinsey mandano un Senior Manager 35enne educato a Harvard. Noi mandiamo Andrea o Diego che hanno vissuto trent&apos;anni di consulenza alle famiglie industriali italiane."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">03</div>
+          <div>
+            <h4>Sistema vivo interrogabile, non libro celebrativo</h4>
+            <p>Vs <strong>studi di storia aziendale</strong> (CSF, Treccani Aziendale, CDP Archivi). Loro: libro celebrativo + archivio fisico, audience famiglia + Comunit&agrave;. Noi: KB interrogabile + 4 agenti + Atto di Memoria, audience successore al luned&igrave; mattina.</p>
+            <span class="sales-line">"CSF e Treccani fanno il libro celebrativo per il sessantesimo. Bellissimo per il salotto. Il luned&igrave; mattina il libro non si apre. Memoria Istituzionale costruisce il sistema che si apre."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">04</div>
+          <div>
+            <h4>Propriet&agrave; esclusiva del cliente, no SaaS recurring</h4>
+            <p>Vs <strong>KM enterprise lock-in</strong> e <strong>antropologiche boutique che trattengono metodologia</strong>. KB consegnata al cliente: hosting su infrastruttura scelta dal cliente (Humai cloud, cloud cliente, on-premise), nessun lock-in vendor, nessuna licenza ricorrente. Manutenzione opzionale &euro;15-30k/anno.</p>
+            <span class="sales-line">"Microsoft Viva &egrave; in licenza Microsoft. Glean &egrave; in licenza Glean. Memoria Istituzionale &egrave; Sua. Si ospita dove decide, resta Sua per sempre."</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="nn">05</div>
+          <div>
+            <h4>Cultura familiare italiana + brand Olivetti-Pirelli-Falck</h4>
+            <p>Vs <strong>tutti</strong>. Postura del fondatore, rispetto del senior della famiglia, ruolo informale delle mogli, trasmissione mestiere padre-figlio, Comunit&agrave; del distretto industriale italiano. Brand culturale: <strong>Archivio Storico Olivetti</strong>, <strong>Archivio Pirelli</strong>, <strong>Archivio Falck</strong>. Inimitabile da boutique non italiane.</p>
+            <span class="sales-line">"Memoria Istituzionale si ispira agli archivi storici delle grandi case industriali italiane. Le case che hanno costruito l&apos;Italia industriale moderna hanno preservato la propria memoria dopo. Noi lo facciamo prima, mentre la voce del fondatore &egrave; ancora interrogabile."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Sintesi differenziazione</h2>
+      <table>
+        <tr><th>Concorrente</th><th>Cosa hanno</th><th>Cosa NON hanno (e noi s&igrave;)</th></tr>
+        <tr><td>Microsoft Viva, Glean, Notion AI</td><td>Indicizzazione documenti esistenti</td><td>Cattura del tacito (intervista + osservazione + triangolazione)</td></tr>
+        <tr><td>McKinsey Family, Reach3, Inreach</td><td>Metodologia rigorosa</td><td>Pricing PMI italiana + cultura familiare italiana + lingua colta</td></tr>
+        <tr><td>CSF, Treccani Aziendale</td><td>Libro celebrativo + archivio fisico</td><td>Sistema vivo interrogabile + 4 agenti AI</td></tr>
+        <tr><td>Cuneo, Pirola Pennuto Zei</td><td>Governance + struttura societaria</td><td>Sapere tacito + memoria operativa</td></tr>
+        <tr><td>Antropologi business anglosassoni</td><td>Metodologia etnografica</td><td>Specializzazione family business italiano + AI custom integrata</td></tr>
+        <tr><td>Quadrivio, Wisequity Family</td><td>Relazione di lungo periodo + family office</td><td>Servizio verticale specifico memoria istituzionale</td></tr>
+      </table>
+
+      <div class="manifesto-block">
+        <div class="quote">Memoria Istituzionale &egrave; quel servizio mancante.</div>
+        <div class="attr">La frase di chiusura &middot; scrive su ogni proposta</div>
+      </div>
+    </section>
+
+    <!-- 11 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">11 &middot; Posizionamento</div>
+      <h1>Pricing <span class="accent">3 tier</span> + benchmark</h1>
+      <p class="lead">Pricing costruito su 4 strati che si verificano a vicenda: cost-of-delivery, value-based, benchmark competitor, pricing pressure futuro.</p>
+
+      <h2>Tabella sintesi pricing</h2>
+      <table>
+        <tr><th>Voce</th><th>Capostipite &euro;115k</th><th>Famiglia &euro;160k</th><th>Patrimonio &euro;225k</th></tr>
+        <tr><td>Andrea/Diego (60%)</td><td>&euro;40k</td><td>&euro;55k</td><td>&euro;75k</td></tr>
+        <tr><td>Alessandro AI Architect (40%)</td><td>&euro;18k</td><td>&euro;25k</td><td>&euro;35k</td></tr>
+        <tr><td>Senior Consultant (30%)</td><td>&euro;15k</td><td>&euro;20k</td><td>&euro;30k</td></tr>
+        <tr><td>Junior Researcher (100%)</td><td>&euro;18k</td><td>&euro;25k</td><td>&euro;35k</td></tr>
+        <tr><td>Documentary Researcher</td><td>&euro;5k</td><td>&euro;10k</td><td>&euro;18k</td></tr>
+        <tr><td>Antropologo culturale (Patrimonio)</td><td>&mdash;</td><td>&mdash;</td><td>&euro;15k</td></tr>
+        <tr><td>Infra KB + LLM + Zep + tools</td><td>&euro;5k</td><td>&euro;8k</td><td>&euro;15k</td></tr>
+        <tr><td>Materiali, viaggi</td><td>&euro;4k</td><td>&euro;7k</td><td>&euro;12k</td></tr>
+        <tr class="hi"><td><strong>Totale cost</strong></td><td><strong>&euro;105k</strong></td><td><strong>&euro;150k</strong></td><td><strong>&euro;235k</strong></td></tr>
+        <tr><td><strong>Margine lordo Y1</strong></td><td>9%</td><td>6%</td><td>-4%</td></tr>
+        <tr><td>Margine target Y2</td><td>15-18%</td><td>12-15%</td><td>5-8%</td></tr>
+        <tr><td>Margine target Y3+</td><td>18-22%</td><td>15-20%</td><td>12-15%</td></tr>
+      </table>
+
+      <div class="pricing-tier strato1">
+        <div class="label">Strato 1 &middot; Cost-of-delivery</div>
+        <h3>Patrimonio Y1 margine negativo: scelta deliberata</h3>
+        <p>I primi 1-2 Patrimonio Y1 sono <strong>acquisition investment</strong> per costruire casi esemplari (non pubblicabili per clausola silenzio 5 anni, ma metodologia consolidata) e per validare metodologia. Da Y2 il floor Patrimonio sale a &euro;240-260k (margine 5-8%).</p>
+      </div>
+
+      <div class="pricing-tier strato2">
+        <div class="label">Strato 2 &middot; Value-based</div>
+        <h3>1-2% del valore aziendale protetto</h3>
+        <p>Letteratura family business stima 10-25% di valore aziendale eroso nei 5-10 anni post-passaggio non gestito. Per azienda da &euro;100M: &euro;10-25M di valore potenzialmente erosi. Memoria Istituzionale Patrimonio a &euro;225k = 1-2% del valore protetto. Capostipite &euro;115k = 0,5-1%. Il decisore famiglia non compra su ROI calcolato. Compra su <em>paura di perdere</em> + <em>dovere generazionale</em> + <em>rispetto al fondatore</em>.</p>
+      </div>
+
+      <div class="pricing-tier strato3">
+        <div class="label">Strato 3 &middot; Benchmark competitor</div>
+        <h3>Posizionamento esplicito</h3>
+        <p>vs MBB Family Practice (&euro;500k-2M): <strong>10-25% del loro prezzo</strong>. vs Cognitive equity boutique internazionali (&euro;200-800k): <strong>30-50% del loro prezzo</strong>. vs Boutique italiane passaggio gen (&euro;60-200k): comparabile, prodotto diverso. vs Storici aziendali (&euro;30-100k): <strong>2-3x</strong>, prodotto strutturalmente diverso. vs KM Enterprise (&euro;30-150k/anno): non comparabile (tool vs servizio).</p>
+        <p><strong>Posizionamento</strong>: profondit&agrave; di cognitive equity boutique internazionali al prezzo PMI italiana, con metodo che capisce la famiglia industriale italiana.</p>
+      </div>
+
+      <div class="pricing-tier strato4">
+        <div class="label">Strato 4 &middot; Pricing pressure futuro</div>
+        <h3>2026 window + roadmap 2028+</h3>
+        <p><strong>2026</strong>: window di apertura, generazione fondatori 1945-1955 entra negli 80, pricing alto sostenibile. <strong>2027</strong>: mid-cycle, primi imitatori. <strong>2028+</strong>: tool intervista AI maturi (Otter Interview Coach, Granola Pro), pressione sui tier bassi. Difensibilit&agrave; Humai resta su mestiere senior + ontologia famiglia industriale italiana + governance + Atto di Memoria. <strong>2030+</strong>: Patrimonio multigenerazionale 3-4 generazioni in dialogo, ticket &euro;300-500k.</p>
+      </div>
+    </section>
+
+    <!-- 12 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">12 &middot; Posizionamento</div>
+      <h1>12 sales <span class="accent">objections</span></h1>
+      <p class="lead">Le dodici obiezioni pi&ugrave; frequenti con risposte costruite. Si studiano prima della discovery call, si difendono caso per caso, si aggiornano dopo ogni pilota.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01</div>
+        <div class="domanda">"Microsoft Viva fa gi&agrave; questo, no?"</div>
+        <p class="risposta">"Viva indicizza ci&ograve; che &egrave; gi&agrave; scritto. Suo padre non ha mai scritto niente. Per portare gi&ugrave; il sapere serve interview + osservazione + triangolazione. Viva non sa intervistare. Noi s&igrave;."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02</div>
+        <div class="domanda">"Possiamo registrare pap&agrave; con un nipote stagista e un microfono. Perch&eacute; spendere 100mila euro?"</div>
+        <p class="risposta">"Provatelo. Tornate dopo 40 ore di audio inutilizzabili e ci dite. La cattura del tacito &egrave; mestiere senior: profondit&agrave; progressiva, silenzio terapeutico, triangolazione con osservazione e documenti. Senza mestiere si raccolgono parole, non sapere."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03</div>
+        <div class="domanda">"McKinsey Family Practice mi farebbe lo stesso lavoro?"</div>
+        <p class="risposta">"Non Le risponderebbero sotto i 500mila, e Le manderebbero un Senior Manager 35enne. Noi siamo Andrea Denaro e Diego Chiavarelli che hanno vissuto trent&apos;anni di consulenza alle famiglie industriali italiane. Andrea siede a cena nella sala da pranzo del fondatore. McKinsey siede in sala riunioni con il CFO."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04</div>
+        <div class="domanda">"CSF e Treccani Aziendale ci hanno fatto un libro bellissimo per il sessantesimo."</div>
+        <p class="risposta">"Bellissimo per il salotto. Il luned&igrave; mattina, quando Sua figlia deve decidere se accettare il cliente americano, il libro non si apre. Memoria Istituzionale costruisce il sistema che si apre."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05</div>
+        <div class="domanda">"Perch&eacute; 16-32 settimane? Non si pu&ograve; fare prima?"</div>
+        <p class="risposta">"Suo padre regge 2 ore di intervista, due volte a settimana. 20 interviste minime per il Capostipite = 10 settimane. Pi&ugrave; Discovery, Architettura, Trasmissione. 16 settimane &egrave; il minimo. Comprimerlo significa fare un lavoro che si svaluta in 18 mesi."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06</div>
+        <div class="domanda">"Mio padre non ne vuole sapere. Dice che non ha tempo."</div>
+        <p class="risposta">"Suo padre ha 78 anni e ha tempo. Quello che non ha &egrave; la convinzione che la cosa che pensa nella testa abbia valore documentale. La prima ora con Lui non &egrave; intervista, &egrave; conoscenza reciproca. La nostra esperienza dice che dopo la seconda ora la maggior parte dei fondatori si appassionano."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07</div>
+        <div class="domanda">"E se mio padre dicesse cose riservate?"</div>
+        <p class="risposta">"Diritto di veto formalizzato. Suo padre decide cosa entra e cosa non entra in KB. Cose private restano private. Lo firmiamo nel protocollo etico in Fase 1."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08</div>
+        <div class="domanda">"Cosa succede della KB dopo il progetto? Resta vostra?"</div>
+        <p class="risposta">"&Egrave; Sua, integralmente. Hosting su infrastruttura Sua scelta &mdash; nostro cloud, vostro cloud, on-premise. Nessun lock-in. Manutenzione opzionale a Sua discrezione."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09</div>
+        <div class="domanda">"Garantite che gli agenti AI parlino davvero come mio padre?"</div>
+        <p class="risposta">"Garantiamo il diritto di Suo padre a riconoscere la propria voce. Nelle sessioni di review in Fase 3, Suo padre interagisce con gli agenti, conferma il modo di parlare, chiede aggiustamenti. Senza il <em>via libera</em> di Suo padre, non chiudiamo il progetto."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10</div>
+        <div class="domanda">"Cosa succede se mio padre muore durante il progetto?"</div>
+        <p class="risposta">"&Egrave; la domanda dolorosa che a volte ci si pone. Dipende dalla fase. Se siamo in Discovery, sospendiamo. Se siamo in Estrazione avanzata, completiamo con il materiale gi&agrave; catturato e onoriamo la memoria con sessione di chiusura. Onest&agrave;: il prodotto vale di pi&ugrave; quando il fondatore &egrave; vivo. Per questo si fa adesso."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 11</div>
+        <div class="domanda">"Pubblicate case study? Vogliamo restare riservati."</div>
+        <p class="risposta">"Standard di catalogo: 5 anni di silenzio default. Non pubblichiamo niente su Voi senza autorizzazione scritta. Possiamo allungare a 10 o 15 anni se preferite. Aderiamo anche al non-uso cross-cliente: il sapere appreso su Voi non viene usato per altri clienti dello stesso settore."</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 12</div>
+        <div class="domanda">"Avete fatto altri progetti come questo che possiamo vedere?"</div>
+        <p class="risposta">"Per rispetto delle famiglie con cui abbiamo lavorato non mostriamo case study (clausola di silenzio 5 anni). Possiamo metterLa in contatto con uno-due referenti che vorrebbero parlarLe direttamente, con autorizzazione. Alternativamente, organizziamo una sessione di dimostrazione metodologica con un caso simulato sulla Sua tipologia di famiglia."</p>
+      </div>
+    </section>
+
+    <!-- 13 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">13 &middot; Posizionamento</div>
+      <h1>3 outreach <span class="accent">pronti</span></h1>
+      <p class="lead">Tre messaggi di outreach pronti per i tre canali principali. Italiano colto, calibrato sul mittente e sull&apos;audience. Mai LinkedIn pubblico, mai cold outreach, mai pressione.</p>
+
+      <div class="outreach-card">
+        <div class="num">Messaggio A &middot; Cross-sell post-Decisione Strategica</div>
+        <h4>Una conversazione che vorrei riprendere</h4>
+        <div class="meta-row">
+          <div><b>Mittente</b>Andrea o Diego</div>
+          <div><b>Destinatario</b>Successore ~45 anni</div>
+          <div><b>Canale</b>WhatsApp / email diretta</div>
+          <div><b>Timing</b>3-4 settimane post-CdA</div>
+        </div>
+        <p class="body">"Caro Marco, sono passate quattro settimane dalla nostra presentazione al CdA. Ti scrivo per una cosa che mi &egrave; rimasta in testa: stavamo parlando del cliente B in Germania, e mi hai detto <em>'io conosco i numeri di questa relazione, ma non conosco la storia. La storia &egrave; tutta nella testa di pap&agrave;.'</em> Quella frase &egrave; il problema vero. In Humai abbiamo costruito Memoria Istituzionale: cattura il sapere tacito del fondatore &mdash; interviste, osservazione, documenti &mdash; e lo trasforma in una base di conoscenza con quattro agenti AI custom. Uno restituisce la voce di Tuo padre. Sedici settimane, da centomila euro, KB integralmente Tua. Se Ti va, ne parliamo a un caffè con un&apos;ora davanti, eventualmente con Tuo padre."</p>
+        <p style="font-size: 13px; color: #555; margin-top: 6px;"><strong>Conversion attesa Y1</strong>: 40-50% dei clienti Decisione Strategica con fondatore &gt;65 anni. Pattern dominante (60-70% dei deal Memoria Istituzionale Y1).</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Messaggio B &middot; Referral notai e commercialisti family business</div>
+        <h4>Presentazione Memoria Istituzionale &mdash; servizio complementare al Tuo lavoro</h4>
+        <div class="meta-row">
+          <div><b>Mittente</b>Andrea o Diego</div>
+          <div><b>Destinatario</b>Notaio / commercialista family business</div>
+          <div><b>Canale</b>Email + telefonata</div>
+          <div><b>Timing</b>Q3-Q4 2026</div>
+        </div>
+        <p class="body">"Caro Roberto, ci siamo incontrati al convegno AIDAF di Bologna. Ti scrivo per presentarTi un servizio complementare al Tuo lavoro: Memoria Istituzionale. Tu e il Tuo studio risolvete la struttura del passaggio: governance familiare, divisione quote, fiscalit&agrave;. Noi risolviamo il contenuto: il sapere tacito del fondatore (relazioni con clienti storici, modo di pensare le decisioni, segreti tecnici del DT). I due servizi non si sovrappongono. Sedici-trentadue settimane, tre tier &euro;100-250k, interviste strutturate + osservazione + documenti, base di conoscenza con quattro agenti AI custom, Atto di Memoria firmato dalla famiglia. Possiamo strutturare un accordo di referral 5-8% del progetto."</p>
+        <p style="font-size: 13px; color: #555; margin-top: 6px;"><strong>Partner target Y1</strong>: Studio Marchetti (Milano), Cuneo &amp; Associati, Pirola Pennuto Zei, Quadrivio Family. Conversion attesa 20-25% Y1.</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Messaggio C &middot; Advisor Family Office</div>
+        <h4>Memoria Istituzionale &mdash; specialista verticale per portfolio Quadrivio Family</h4>
+        <div class="meta-row">
+          <div><b>Mittente</b>Diego (Quadrivio) / Andrea (altri)</div>
+          <div><b>Destinatario</b>Managing partner Family Office</div>
+          <div><b>Canale</b>Email + riunione portfolio</div>
+          <div><b>Timing</b>Q3 2026</div>
+        </div>
+        <p class="body">"Caro Walter, ti scrivo a margine della nostra ultima riunione portfolio. Riprendo la conversazione sulla famiglia X &mdash; manifattura brianzola, fondatore 76 anni, successore 44. Volevo presentarTi Memoria Istituzionale: servizio one-shot specialistico per la fase di trasmissione della sapienza. Voi siete il partner di lungo periodo della famiglia, noi siamo lo specialista verticale per il sotto-problema specifico. Sedici-trentadue settimane, &euro;100-250k, sistema interrogabile con quattro agenti AI + Atto di Memoria. Per il portfolio Quadrivio Family vedo 3-4 casi attuali nel range ICP. Posso preparare per la prossima riunione una breve presentazione (15 minuti) della metodologia, accordo referral 5-8%."</p>
+        <p style="font-size: 13px; color: #555; margin-top: 6px;"><strong>Diego &egrave; Senior Advisor Quadrivio AI Fund</strong>. Accesso facilitato a 3-4 famiglie portfolio. Pattern di canale prioritario.</p>
+      </div>
+
+      <h2>Cosa NON facciamo nell&apos;outreach</h2>
+      <ul>
+        <li><strong>No LinkedIn pubblico per Memoria Istituzionale.</strong> Il prodotto &egrave; privato per natura. Andrea pubblica <em>contenuti culturali</em> (cultura della casa industriale, archivi storici italiani, passaggio generazionale italiano) ma non pitch del prodotto.</li>
+        <li><strong>No cold outreach a famiglie sconosciute.</strong> Ogni conversazione nasce da relazione esistente o referral qualificato.</li>
+        <li><strong>No materiali pubblici di pitch.</strong> Solo sintesi 8 pp riservata, consegnata in mano.</li>
+        <li><strong>No formale presentazione PowerPoint alla famiglia.</strong> Si va a casa con un quaderno, una cartelletta, una bottiglia di vino. Conversazione, non pitch.</li>
+        <li><strong>No follow-up insistente.</strong> Se la famiglia non risponde entro 4-6 settimane, si chiude educatamente.</li>
+      </ul>
+
+      <div class="info-banner dark">
+        <p><strong>Pattern conversione attesa Y1</strong> &middot; Canale A: 4-6 conversazioni, 40-50% conv &rarr; 2 deal. Canale B: 8-12 conversazioni, 8-12% conv &rarr; 1 deal. Canale C: 4-6 conversazioni, 15-20% conv &rarr; 0-1 deal. <strong>Totale: 2-3 deal Y1 a satura capacity.</strong></p>
+      </div>
+    </section>
+
+    <!-- 14 SETTIMANE -->
+    <section class="page" id="settimane">
+      <div class="page-num">14 &middot; Delivery</div>
+      <h1>Metodologia <span class="accent">settimana per settimana</span></h1>
+      <p class="lead">16-32 settimane secondo tier. Variazioni di profondit&agrave; ed estensione, struttura settimanale identica. Vediamo Capostipite (18 settimane) come scheletro, poi adattamenti Famiglia (22 settimane) e Patrimonio (28 settimane).</p>
+
+      <h2>Capostipite &middot; 16-20 settimane &middot; scheletro operativo</h2>
+
+      <div class="phase-grid">
+        <div class="phase-card fase1">
+          <div class="w">Settimane 1-3 &middot; Discovery</div>
+          <h4>Kick-off + consiglio di famiglia + mapping</h4>
+          <p>Sett 1: working session successore (luned&igrave;) + fondatore (mercoled&igrave;) + kick-off interno Humai (venerd&igrave;).</p>
+          <p>Sett 2: sessione formale consiglio di famiglia + firma protocollo etico + inventario materiali parallelo (Junior Researcher).</p>
+          <p>Sett 3: review interna + identificazione delta dell&apos;1% + finalizzazione Memorandum Discovery.</p>
+          <span class="deliv">OUT: Memorandum Discovery + protocollo etico firmato + calendario Fase 2</span>
+        </div>
+        <div class="phase-card fase2">
+          <div class="w">Settimane 4-11 &middot; Estrazione</div>
+          <h4>Cadenza fissa interviste + osservazioni</h4>
+          <p>Mart: intervista 1 (2-3h). Gio: intervista 2 (2-3h). Mezza giornata variabile: osservazione campo.</p>
+          <p>Ven: checkpoint call con successore (45 min).</p>
+          <p>Junior Researcher full-time: trascrizione, indicizzazione, raccolta documenti.</p>
+          <p>Sett 7-8: sessione intermedia consiglio di famiglia (2h).</p>
+          <span class="deliv">OUT: 22 interviste · 6 osservazioni · 175 documenti · dossier estrazione</span>
+        </div>
+        <div class="phase-card fase3">
+          <div class="w">Settimane 12-15 &middot; Architettura</div>
+          <h4>KB + ontologia + 4 agenti + review</h4>
+          <p>Sett 12: ontologia + Neo4j + GraphRAG ingestion.</p>
+          <p>Sett 13: configurazione 4 agenti A.I.M., prompt voce fondatore.</p>
+          <p>Sett 14: sessione review v1 con fondatore (3h).</p>
+          <p>Sett 15: review v2 + sessione etica famiglia + finalizzazione KB.</p>
+          <span class="deliv">OUT: KB v1.0 + 4 agenti revisionati + documento governance</span>
+        </div>
+        <div class="phase-card fase4">
+          <div class="w">Settimane 16-20 &middot; Trasmissione</div>
+          <h4>Workshop + Atto di Memoria + governance</h4>
+          <p>Sett 16: 3 workshop formazione tecnica successore.</p>
+          <p>Sett 17: workshop interrogazione con successore + fondatore (4h, sessione filmata).</p>
+          <p>Sett 18: drafting Atto + governance + cerimonia.</p>
+          <p>Sett 19-20: buffer + cerimonia firma + contratto manutenzione opzionale.</p>
+          <span class="deliv">OUT: Atto di Memoria firmato + contratto manutenzione</span>
+        </div>
+      </div>
+
+      <h2>Famiglia &middot; 20-24 settimane &middot; adattamenti</h2>
+      <p>Discovery 4 sett (sessione aggiuntiva consiglio esteso). Estrazione 10-12 sett (35-45 interviste su 2-3 key person, cadenza 3-4 a settimana, 2 sessioni intermedie famiglia). Architettura 4-5 sett (3 sessioni review, una per key person + una etica). Trasmissione 4-5 sett (5 workshop formazione + 1-2 interrogazione, documento governance strutturato 15-20 pp).</p>
+
+      <h2>Patrimonio &middot; 24-32 settimane &middot; adattamenti</h2>
+      <p>Discovery 4 sett (6+ working session, archivista esterno per archivi fisici, eventuale antropologo culturale per dinamiche complesse). Estrazione 12-16 sett (50-70 interviste su 4+ key person, Documentary Researcher esterno, 3 sessioni intermedie). Architettura 5-6 sett (ontologia completa, agenti con profili multipli, 4 sessioni review). Trasmissione 5-6 sett (8 workshop formazione + 2-3 interrogazione, documento governance 20-25 pp, <strong>Atto di Memoria stampato in copie famiglia rilegate</strong>, cerimonia solenne).</p>
+
+      <h2>Cadenza giornaliera Strategic Lead durante Estrazione</h2>
+      <table>
+        <tr><th>Giorno</th><th>Attivit&agrave;</th></tr>
+        <tr><td>Luned&igrave;</td><td>Lavoro interno team Humai &middot; revisione trascrizioni, prep intervista, allineamento Junior + Alessandro</td></tr>
+        <tr><td>Marted&igrave;</td><td>Trasferta cliente &middot; intervista pomeriggio + eventualmente cena con successore (1 notte tipica)</td></tr>
+        <tr><td>Mercoled&igrave;</td><td>Lavoro interno + checkpoint call cliente (gioved&igrave; o venerd&igrave;)</td></tr>
+        <tr><td>Gioved&igrave;</td><td>Trasferta cliente &middot; seconda intervista pomeriggio</td></tr>
+        <tr><td>Venerd&igrave;</td><td>Pianificazione settimana successiva + revisione materiali raccolti</td></tr>
+      </table>
+
+      <div class="info-banner">
+        <p><strong>Vincolo capacity stringente</strong>: un Strategic Lead per progetto Memoria Istituzionale &egrave; full-time al 60%. Durante Fase 2 (8-16 settimane) pu&ograve; fare un solo progetto in corso continuativo. <strong>Quiet rule</strong>: agosto fermo, interviste non si fanno, sprint in pausa.</p>
+      </div>
+
+      <h2>Output finale consegnato al cliente</h2>
+      <ul>
+        <li>KB v1.0 operativa su infrastruttura scelta dal cliente</li>
+        <li>Quattro agenti AI custom configurati e revisionati</li>
+        <li>Atto di Memoria firmato (per Patrimonio: stampato rilegato in copie famiglia)</li>
+        <li>Documento di governance KB firmato dalla famiglia</li>
+        <li>Dossier di estrazione (interno, accessibile al custode)</li>
+        <li>Archivio digitale documenti storici (propriet&agrave; cliente)</li>
+        <li>Memo di chiusura al successore (3-4 pp)</li>
+        <li>Contratto di manutenzione opzionale firmato o respinto</li>
+      </ul>
+    </section>
+
+    <!-- 15 ETICA -->
+    <section class="page" id="etica">
+      <div class="page-num">15 &middot; Delivery</div>
+      <h1>Protocollo etico &middot; <span class="accent">riservatezza rinforzata</span></h1>
+      <p class="lead">Memoria Istituzionale lavora su materiale di valore strategico e affettivo eccezionalmente alto. Sette pilastri non negoziabili, documentati formalmente, firmati dalla famiglia, integrati nel contratto.</p>
+
+      <div class="ethic-card">
+        <h3>Pilastro 1 &middot; NDA reciproco rinforzato</h3>
+        <p>NDA <strong>tripartito o quadripartito</strong>: Humai + cliente persona giuridica + successore committente + ciascuna key person individualmente. Firma propria del fondatore + di ogni Maestro o DT coinvolto. Copre riservatezza contenuti interviste, non-uso metodologia da parte del cliente, non-uso cross-cliente da parte di Humai. Durata 10 anni post-chiusura, rinnovabile. Penali esplicite &euro;500k-2M secondo gravit&agrave;.</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 2 &middot; Diritto di veto della key person</h3>
+        <p>Il fondatore (e ogni key person) ha diritto di veto formalizzato su porzioni specifiche di memoria estratta. Tipologie: dissapori familiari, errori tecnici/commerciali, episodi privati su terzi, vulnerabilit&agrave; personale, episodi storici delicati. <strong>Esercizio del veto</strong>: durante interviste (annotazione separata, no KB), durante sessioni review Fase 3 (modifiche pre-chiusura). <strong>Conservazione</strong>: default cancellate; opzionale archivio fisico separato (notaio depositario); eventuale disposizione testamentaria su apertura dopo N anni. <strong>Non negoziabile e non condizionabile</strong>. La famiglia non pu&ograve; obbligare il fondatore.</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 3 &middot; Governance post-progetto &middot; KB propriet&agrave; esclusiva cliente</h3>
+        <p>Hosting su infrastruttura scelta dal cliente: cloud Humai (default Capostipite), cloud cliente AWS/Azure, on-premise. <strong>Nessun lock-in vendor</strong>. Codice KB e agenti consegnato al cliente: cliente pu&ograve; migrare in futuro. <strong>Nessun accesso retroattivo Humai post-chiusura</strong> (eccezione: contratto manutenzione opzionale con audit log).</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 4 &middot; Clausola non-pubblicazione &middot; silenzio 5 anni default</h3>
+        <p>Humai non pubblica niente sul progetto senza autorizzazione scritta della famiglia. Periodo silenzio default: <strong>5 anni</strong>. Nessun case study pubblico anche anonimizzato. Nessuna citazione del nome. Nessuna referenza in pitch a nuovi clienti (eccezione con autorizzazione). <strong>Tradeoff strategico</strong>: marketing Y1-Y3 non mostra lavori reali. Si basa su pitch metodologico + esempi esemplari (Olivetti, Pirelli) + referral verbali tra famiglie.</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 5 &middot; Non-uso cross-cliente nello stesso settore</h3>
+        <p>Humai non utilizza segreti di mestiere appresi su cliente A per cliente B nello stesso settore. <strong>Confine assoluto</strong>. Conflict-of-interest declaration prima di accettare cliente. Strategic Lead esclusivo per settore (no allocazione cliente A&rarr;B per minimo 5 anni). Materiali di lavoro segregati. Memoria del Strategic Lead protetta da disciplina contrattuale (penali). Audit annuale di compliance.</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 6 &middot; Filtro etico catalogo Humai applicato</h3>
+        <p>Lavoriamo solo con imprese il cui prodotto/servizio rispetta consumatore, dipendente, Comunit&agrave;. <strong>Pre-screening obbligatorio</strong>: assenza contenziosi giudiziali gravi, assenza pratiche anti-Comunit&agrave;, rispetto Statuto Lavoratori e contratti collettivi, dossier ambientale ragionevole. <strong>Settori che non lavoriamo</strong>: armi (componenti militari), gioco d&apos;azzardo, pornografia, tabacco upstream, droghe. Decline educato disponibile.</p>
+      </div>
+
+      <div class="ethic-card">
+        <h3>Pilastro 7 &middot; Tutela memoria del defunto (caso fondatore deceduto)</h3>
+        <p>Caso estremo ma possibile. <strong>Fase 1</strong>: sospensione + rideterminazione scope. <strong>Fase 2 avanzata</strong>: completamento con materiale gi&agrave; catturato + sessione speciale di chiusura. <strong>Fase 3</strong>: completamento, review sostituita con sessione successore + consiglio famiglia. <strong>Fase 4</strong>: completamento, Atto di Memoria diventa <em>atto di commemorazione</em>. Onest&agrave; al cliente: il prodotto vale di pi&ugrave; quando il fondatore &egrave; vivo. Per questo si fa adesso.</p>
+      </div>
+
+      <h2>Co-firma del contratto</h2>
+      <div class="info-banner">
+        <p><strong>Quadruple firma</strong>: Humai Studio S.r.l. + Cliente persona giuridica + Successore committente operativo + ciascuna key person individualmente. La firma del fondatore in proprio &egrave; l&apos;<em>atto di consenso</em> che rende possibile il lavoro. Inusuale ma riflette la natura del prodotto.</p>
+      </div>
+
+      <h2>Tutela della Comunit&agrave;</h2>
+      <p>La memoria della casa &egrave; anche memoria di Comunit&agrave; (operai, fornitori, distretti). KB resta privata. Con consenso famiglia, Humai pu&ograve; proporre (Y3-Y4) variante <strong>Memoria Istituzionale di Comunit&agrave;</strong> dove porzioni anonimizzate entrano in archivio pubblico Comunit&agrave; (Camera di Commercio locale, museo distretto, archivio Confindustria locale). Atto di donazione, non commerciale. Decisione famiglia, non Humai.</p>
+    </section>
+
+    <!-- 16 GOVERNANCE -->
+    <section class="page" id="governance">
+      <div class="page-num">16 &middot; Delivery</div>
+      <h1>Governance <span class="accent">evoluzione KB</span></h1>
+      <p class="lead">La KB ha orizzonte 10-30 anni. Senza governance, si svaluta in 3-5 anni. Con governance ben costruita, resta viva per la generazione successiva. Documento consegnato in Fase 4, firmato insieme all&apos;Atto di Memoria.</p>
+
+      <h2>Le sei sezioni del documento di governance</h2>
+
+      <div class="framework-card">
+        <div class="label">Sezione 1</div>
+        <h3>Le persone della memoria</h3>
+        <p>Custodi designati nelle generazioni. <strong>Capostipite</strong>: successore CEO custode principale. <strong>Famiglia</strong>: 2-3 custodi con ruoli specifici (operativo, tecnico, narrativo). <strong>Patrimonio</strong>: consiglio di custodia formalizzato (es. Caso 9 Tessile: 5 cugini AD con ruoli formalizzati &mdash; Filippo custode operativo, Riccardo commerciale, Beatrice tecnico-sostenibilit&agrave;, Andrea finanziario, Camilla narrativo-brand).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 2</div>
+        <h3>Calendario di evoluzione</h3>
+        <p><strong>Manutenzione mensile</strong>: nessuna a regime, KB opera in modo autonomo. <strong>Audit qualit&agrave; annuale</strong> (fine novembre): funzionamento tecnico, qualit&agrave; risposte, coerenza con uso reale, aggiornamento documenti, eventuale evoluzione voci. <strong>Refresh modelli AI</strong> ogni 2-3 anni con test regressione semantica. <strong>Secondo ciclo estrazione</strong> a 10-15 anni: quando il successore stesso si avvicina a 55-60, la sua voce entra in KB. <strong>Successione della successione</strong> a 20-30 anni: passaggio alla generazione successiva.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 3</div>
+        <h3>Cosa entra, cosa non entra</h3>
+        <p><strong>Entra</strong>: nuovi documenti significativi, annotazioni del successore (diventano materiale per fine-tuning futuro), nuove voci di key person identificate (es. nuovo DT Maestro). <strong>Non entra</strong>: decisioni operative quotidiane, comunicazione commerciale, dati finanziari correnti, materiale che violerebbe diritto di veto retroattivo.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 4</div>
+        <h3>Diritti di accesso e modifica</h3>
+        <p>Tabella di accesso strutturata 5 livelli: Successore CEO (completo + scrittura), Consiglio famiglia (lettura no Custode tecnici), DT designato (lettura tecnica + Storico), Executive team (solo Storico), Custodi memoria (scrittura). Audit log integrato. Tabella aggiornabile annualmente con voto consiglio di famiglia.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 5</div>
+        <h3>Contratti di manutenzione opzionali Humai</h3>
+        <p><strong>Pacchetto Base &euro;15k/anno</strong> (Capostipite): custodia tecnica + refresh + 1 audit annuale. <strong>Pacchetto Esteso &euro;22k/anno</strong> (Famiglia): + aggiunta documenti + tuning + 4h consulenza. <strong>Pacchetto Completo &euro;30k/anno</strong> (Patrimonio): + aggiunta voci illimitata + 12h consulenza + mezza giornata Strategic Lead annuale.</p>
+        <p>Senza contratto: famiglia gestisce internamente. Humai disponibile per consulenze spot (&euro;2-3k/giornata Strategic Lead, &euro;1.5k Alessandro).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 6</div>
+        <h3>Successione della governance</h3>
+        <p><strong>Cambio normale</strong> (successore diventa anziano): sessione formale di passaggio + nuova governance + eventuale secondo ciclo estrazione. <strong>Cambio per uscita inattesa</strong> (decesso, malattia): consiglio attivato, custode sostitutivo ad-interim, eventuale consulenza Humai. <strong>Cambio propriet&agrave; aziendale</strong> (vendita a PE/corporate): KB resta della famiglia originaria, no del nuovo proprietario salvo accordi specifici con autorizzazione key person.</p>
+      </div>
+
+      <h2>I cinque principi guida</h2>
+      <ul>
+        <li><strong>Principio 1 &middot; la memoria appartiene alla famiglia, non all&apos;azienda.</strong> Tutela in caso di evento aziendale (vendita, PE, ristrutturazione).</li>
+        <li><strong>Principio 2 &middot; la memoria si custodisce, non si vende.</strong> Nessuna parte ceduta a terzi senza consenso scritto di tutti i custodi.</li>
+        <li><strong>Principio 3 &middot; la memoria si aggiorna lentamente.</strong> Audit annuale &egrave; la cadenza giusta. Aggiornamenti frenetici degradano la qualit&agrave;.</li>
+        <li><strong>Principio 4 &middot; la memoria si riapre con cerimonia, non con click.</strong> Secondo ciclo estrazione o successione della governance: sessione famigliare formale.</li>
+        <li><strong>Principio 5 &middot; la memoria &egrave; di Comunit&agrave;, non solo di famiglia.</strong> Possibilit&agrave; di donazione anonimizzata ad archivi pubblici Comunit&agrave; dopo 30+ anni.</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">L&apos;Atto di Memoria &egrave; il riconoscimento simbolico del passaggio. Il documento di governance &egrave; il contratto operativo per il futuro. Il documento &egrave; pi&ugrave; importante dell&apos;Atto.</div>
+        <div class="attr">Humai Studio &middot; Memoria Istituzionale &middot; giugno 2026</div>
+      </div>
+    </section>
+
+    <!-- 17 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">17 &middot; Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Dieci domande aperte da chiudere nei primi 6-12 mesi di Y1. Alcune decisioni vincolanti per il primo cliente, alcune da definire prima del quarto.</p>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; capacity decision vincolante</div>
+        <h4>D1 &middot; Terzo Strategic Lead Y2 per scalare a 4-6 progetti/anno</h4>
+        <p>Con 60% Andrea/Diego per progetto e 16-32 settimane, ogni Strategic Lead pu&ograve; portare 1 progetto Memoria Istituzionale in corso continuativo. Cap di 2-3 progetti totali Y1. Y2 servir&agrave; <strong>terzo Strategic Lead</strong> dedicato Famiglia 3 (profilo: ex-Big4 Strategy senior manager con sensibilit&agrave; family business, o ex-MBB principal italiano). Costo &euro;200-260k/anno. Decisione D1 diventa vincolante con il quarto cliente Famiglia 3 totale (combinato Decisione Strategica + Memoria Istituzionale).</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; partnership canale</div>
+        <h4>Partnership Notai + Commercialisti + Family Office &middot; chiudere termini formali</h4>
+        <p>Accordo di referral formale con 3-5 partner. Fee 5-8% del progetto. Partner candidati: Studio Notarile Marchetti, Cuneo &amp; Associati, Studio Pirola Pennuto Zei, Quadrivio Family (relazione Diego), Wisequity Family, NB Renaissance Family Advisory. Da identificare e formalizzare entro Q4 2026.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1-Y2 &middot; profilo esterno</div>
+        <h4>Antropologo culturale italiano &middot; fisso in-house o partnership esterna?</h4>
+        <p>Per Patrimonio con famiglie complesse, antropologo culturale necessario 4-6 settimane. Conviene assumere antropologo senior Y2 in-house (&euro;80-100k/anno) oppure mantenere partnership esterna (&euro;15-25k/progetto)? Dipende dalla frequenza Patrimonio Y2. Candidati da esplorare: allievi Marco Aime, programma Bicocca antropologia organizzativa, antropologi attivi AIDAF.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; contratto critico</div>
+        <h4>Co-firma Atto di Memoria &middot; Andrea/Diego in proprio o solo Strategic Lead?</h4>
+        <p>Implicazione simbolica importante. Proposta: <strong>firma in proprio Andrea/Diego come Strategic Lead</strong> + sigillo Humai Studio. Il fondatore firma in proprio. Il successore firma in proprio. Quadruple firma. Decisione da prendere prima del primo Atto di Memoria firmato.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; contrattuale</div>
+        <h4>Clausola non-uso cross-cliente &middot; penali e audit</h4>
+        <p>Contratto deve dichiarare esplicitamente che Humai non riutilizza segreti di mestiere appresi su cliente A per cliente B nello stesso settore. Penali da formalizzare (&euro;500k-2M secondo gravit&agrave;). Audit annuale di compliance interno. Risultato audit condivisibile con clienti che lo richiedono.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; protocollo critico</div>
+        <h4>Diritto di veto key person &middot; conservazione porzioni vetate</h4>
+        <p>Formalizzare nel protocollo etico: riconoscimento formale, sessioni review pre-KB, conservazione separata di porzioni private. <strong>Tre opzioni</strong>: (a) cancellate default, (b) archivio fisico separato (notaio depositario), (c) disposizione testamentaria sull&apos;apertura a generazioni successive.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; marketing</div>
+        <h4>Clausola non-pubblicazione 5 anni &middot; conseguenze sul go-to-market</h4>
+        <p>Standard di catalogo: 5 anni silenzio default. Implica conseguenze sul marketing: non possiamo mostrare lavori fatti, dobbiamo basarci su pitch + esempi esemplari (Olivetti, Pirelli) + referral verbali. Da accettare come tradeoff strategico. Materiali sostitutivi: 8 pp metodologia + Atto di Memoria template anonimizzato + scheda 4 fasi.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; filtro etico</div>
+        <h4>Pre-screening cliente &middot; checklist e procedura decline</h4>
+        <p>Checklist di pre-screening da formalizzare: contenziosi giudiziali, pratiche anti-Comunit&agrave;, rispetto Statuto Lavoratori, dossier ambientale, settori esclusi (armi, gioco, pornografia, tabacco). Procedura decline educato preparata. Da formalizzare in template contratto + materiali interni Strategic Lead.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; infrastruttura tecnica</div>
+        <h4>Hosting KB &middot; valutazione AGPL per MiroFish + scelta cloud</h4>
+        <p>Tre opzioni hosting: (a) cloud Humai default Capostipite, (b) cloud cliente (AWS/Azure account cliente), (c) on-premise server famiglia. Implicazioni AGPL su MiroFish (se usato Y2+) richiedono valutazione legale specifica. Decisione D2-MI: <strong>Y1 MiroFish non integrato</strong>, validazione prodotto base con LangChain GraphRAG. Y2 valutazione per Patrimonio.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y2+ &middot; roadmap evoluzione prodotto</div>
+        <h4>Pricing pressure 2028+ &middot; come restiamo difendibili?</h4>
+        <p>Dal 2028 tool intervista AI maturi (Otter Interview Coach Q4 2026, Granola Pro Q1 2027). Difensibilit&agrave; Humai resta su: mestiere senior intervista in italiano colto + ontologia famiglia industriale italiana + governance trentennale + Atto di Memoria come atto solenne. <strong>Roadmap Y2</strong>: scaliamo verso <em>Patrimonio multigenerazionale</em> (3-4 generazioni in dialogo, ticket &euro;300-500k) + <em>governance multi-decennale</em>.</p>
+      </div>
+
+      <div class="manifesto-block">
+        <div class="quote">L&apos;AI fa il 50-55% del lavoro della cattura &mdash; trascrizione, indicizzazione, costruzione grafo. Il 45-50% &mdash; conduzione intervista, triangolazione, sessione review, workshop interrogazione, Atto di Memoria &mdash; resta umano. Cultura della persona al centro, l&apos;AI come strumento della memoria custodita.</div>
+        <div class="attr">Humai Studio &middot; Memoria Istituzionale &middot; giugno 2026</div>
+      </div>
+
+      <h2>Cosa NON facciamo</h2>
+      <ul>
+        <li><strong>Non sostituiamo la relazione viva con il fondatore.</strong> Finch&eacute; vivo e disponibile, lo si chiama. La KB integra, non sostituisce.</li>
+        <li><strong>Non produciamo libro celebrativo</strong> (Treccani, CSF). Possiamo affiancare uno storico aziendale ma non lo siamo noi.</li>
+        <li><strong>Non facciamo advisory passaggio generazionale societario</strong> (quote, fiscalit&agrave;, governance). Quello &egrave; commercialista + notaio + avvocato.</li>
+        <li><strong>Non facciamo coaching del successore.</strong> Memoria Istituzionale aiuta ad accedere alla memoria, non a diventare leader migliore.</li>
+        <li><strong>Non facciamo team building familiare.</strong> Se la famiglia litiga, il prodotto si ferma.</li>
+        <li><strong>Non costruiamo agenti operativi sul prodotto</strong> (es. customer service con voce fondatore). Quello &egrave; Officina AI (Famiglia 2).</li>
+        <li><strong>Non pubblichiamo esternamente la memoria.</strong> KB resta privata della famiglia. Pubblicazione esterna richiede progetto separato con autorizzazione.</li>
+        <li><strong>Non scendiamo sotto i &euro;100k Capostipite.</strong> Sotto questa soglia il margine collassa e il brand si svaluta.</li>
+      </ul>
+
+      <h2>Riferimenti documentali</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>11_MEMORIA_ISTITUZIONALE/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_MEMORIA_ISTITUZIONALE.md</strong> &middot; documento master</li>
+        <li><strong>scheda_prodotto.md</strong> &middot; scheda operativa master prodotto</li>
+        <li><strong>01_FRAMEWORK/</strong> &middot; metodologia 4 fasi, Multiplier Pillar III, protocollo estrazione tacito, architettura KB + 4 agenti</li>
+        <li><strong>02_CASI_USO/</strong> &middot; 10 casi italiani (4 cluster: manifattura, food, pharma, family business)</li>
+        <li><strong>03_COMPETITORS/</strong> &middot; 6 cluster (MBB, boutique passaggio gen, KM enterprise, storici aziendali, analisi culturale, PE family)</li>
+        <li><strong>04_SW_PLAY/</strong> &middot; 5 cluster (GraphRAG, KB enterprise, interview tools AI, archivi storici, <strong>MiroFish sub-componente</strong>)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> &middot; UVP + 5 differenziatori + pricing 3 tier + 12 sales objections + 3 outreach</li>
+        <li><strong>06_DELIVERY/</strong> &middot; metodologia settimana per settimana + protocollo etico riservatezza rinforzata + governance evoluzione KB</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO &middot; Memoria Istituzionale &middot; v1.0 &middot; giugno 2026 &middot; documento di lavoro interno &middot; si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

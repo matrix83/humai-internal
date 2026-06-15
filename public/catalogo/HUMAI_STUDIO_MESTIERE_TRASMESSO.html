@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Mestiere Trasmesso · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 680px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.aspirational { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card.partner { border-left-color: var(--verde); }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card.aspirational .pricing { background: var(--terracotta); }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .sw-section { background: #fff; padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .sw-section h3 { margin: 0 0 12px; color: var(--terracotta); }
+  .sw-section .player { padding: 12px 0; border-bottom: 1px solid #ebe3d4; }
+  .sw-section .player:last-child { border-bottom: none; }
+  .sw-section .player h4 { margin: 0 0 4px; font-size: 15px; }
+  .sw-section .player p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0 0 4px; }
+  .sw-section .player .price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink); background: var(--crema); padding: 4px 8px; display: inline-block; margin-top: 4px; }
+
+  .uvp-wrap { margin: 36px 0 28px; max-width: 920px; }
+  .uvp-intro { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 14px; }
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 36px 42px; margin-bottom: 16px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .label .sub { color: var(--terracotta); font-weight: 500; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; max-width: none; }
+  .uvp-block .promessa.accent { color: var(--terracotta); }
+  .uvp-block p { font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin: 0 0 10px; max-width: none; }
+
+  .diff-list { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 20px 0; }
+  .diff-item { background: var(--ink); color: var(--latte); padding: 22px 28px; border-left: 6px solid var(--terracotta); display: grid; grid-template-columns: 60px 1fr; gap: 22px; align-items: start; }
+  .diff-item .nn { font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; font-weight: 700; color: var(--terracotta); line-height: 1; }
+  .diff-item h4 { color: var(--latte); margin: 0 0 6px; font-size: 17px; }
+  .diff-item p { color: #ccc; font-size: 14px; line-height: 1.55; margin: 0 0 4px; max-width: none; }
+  .diff-item .sales-line { font-style: italic; color: var(--giallo); font-size: 13.5px; line-height: 1.5; margin-top: 8px; display: block; }
+
+  .pricing-tier { background: #fff; padding: 26px 32px; margin: 14px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .pricing-tier.strato1 { border-left-color: var(--blu); }
+  .pricing-tier.strato2 { border-left-color: var(--verde); }
+  .pricing-tier.strato3 { border-left-color: var(--giallo); }
+  .pricing-tier.strato4 { border-left-color: var(--terracotta); }
+  .pricing-tier .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .pricing-tier h3 { margin: 0 0 10px; }
+  .pricing-tier p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .obiezione { background: #fff; padding: 22px 28px; margin: 12px 0; border-left: 4px solid var(--terracotta); max-width: 1000px; }
+  .obiezione .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); margin-bottom: 8px; }
+  .obiezione .domanda { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 16px; color: #2a2a2a; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ebe3d4; max-width: none; }
+  .obiezione .risposta { font-size: 14.5px; line-height: 1.55; max-width: none; margin: 0; }
+
+  .agent-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--bruno); max-width: 1000px; }
+  .agent-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .agent-card h3 { margin: 0 0 6px; }
+  .agent-card h3 .italian { color: var(--terracotta); font-style: italic; font-weight: 400; font-size: 0.85em; }
+  .agent-card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.12em; color: #888; margin-bottom: 12px; }
+  .agent-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .week-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .week-card.fase1 { border-top-color: var(--blu); }
+  .week-card.fase2 { border-top-color: var(--verde); }
+  .week-card.fase3 { border-top-color: var(--giallo); }
+  .week-card.fase4 { border-top-color: var(--terracotta); }
+  .week-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .week-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .week-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .week-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .outreach-card { background: #fff; padding: 22px 28px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .outreach-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .outreach-card h4 { margin: 0 0 8px; font-size: 17px; }
+  .outreach-card .meta-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; margin-bottom: 12px; }
+  .outreach-card .meta-row b { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 3px; }
+  .outreach-card .body { font-size: 14px; line-height: 1.55; max-width: none; padding: 12px 0; border-top: 1px solid #ebe3d4; font-style: italic; color: #2a2a2a; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .caso-card { background: #fff; padding: 24px 28px; margin: 14px 0; border-left: 4px solid var(--verde); max-width: 1000px; }
+  .caso-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .caso-card h3 { margin: 0 0 6px; }
+  .caso-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #777; margin-bottom: 10px; }
+  .caso-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .caso-card .roi { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 6px 12px; display: inline-block; margin-top: 8px; }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .week-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+    .diff-item { grid-template-columns: 50px 1fr; gap: 14px; }
+    .outreach-card .meta-row { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">Mestiere Trasmesso</div>
+      <div class="version">v1.0 &middot; giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Premessa</div>
+      <button class="nav-item" data-page="premessa"><span class="num">01</span>Premessa &middot; la bottega</button>
+      <button class="nav-item" data-page="prodotto"><span class="num">02</span>Cos'&egrave; &middot; 3 tier</button>
+      <div class="nav-section">Metodo</div>
+      <button class="nav-item" data-page="metodologia"><span class="num">03</span>Metodologia settimana per settimana</button>
+      <button class="nav-item" data-page="multiplier"><span class="num">04</span>Multiplier applicato</button>
+      <button class="nav-item" data-page="protocollo"><span class="num">05</span>Protocollo del tacito</button>
+      <div class="nav-section">Mercato</div>
+      <button class="nav-item" data-page="casi"><span class="num">06</span>8 casi d'uso</button>
+      <div class="nav-section">Concorrenza</div>
+      <button class="nav-item" data-page="competitor"><span class="num">07</span>5 cluster competitor</button>
+      <button class="nav-item" data-page="swplay"><span class="num">08</span>4 SW play</button>
+      <div class="nav-section">Posizionamento</div>
+      <button class="nav-item" data-page="uvp"><span class="num">09</span>UVP + 5 differenziatori</button>
+      <button class="nav-item" data-page="pricing"><span class="num">10</span>Pricing 3 tier + benchmark</button>
+      <button class="nav-item" data-page="obiezioni"><span class="num">11</span>10 sales objections</button>
+      <button class="nav-item" data-page="outreach"><span class="num">12</span>3 outreach pronti</button>
+      <div class="nav-section">Governance</div>
+      <button class="nav-item" data-page="governance"><span class="num">13</span>Governance + handover</button>
+      <button class="nav-item" data-page="aperto"><span class="num">14</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo famiglia 3 &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">Mestiere <span class="accent">Trasmesso</span></div>
+      <div class="sub">Sei-dieci settimane per innestare il nuovo entrato dentro un ambiente di lavoro che &egrave; gi&agrave; AI-augmented. Protocollo codificato sul tacito, maestro interno valorizzato, ricalibrazione KB sui buchi rivelati. Tramandare il mestiere attraverso gli agenti, non perderlo.</div>
+      <div class="tier-grid" style="max-width: 880px;">
+        <div class="tier-card">
+          <div class="name">SINGOLO RUOLO &middot; 6 SETT</div>
+          <h3>1 manager o specialist</h3>
+          <div class="price" style="font-size: 24px;">&euro;15-20k</div>
+          <p>Sessioni 2h &times; 2/sett &middot; 8h AI Architect &middot; profilo simbiosi individuale.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">TEAM &middot; 8 SETT</div>
+          <h3>3-8 persone con leader</h3>
+          <div class="price" style="font-size: 24px;">&euro;20-25k</div>
+          <p>Gruppo 3h + 1:1 1h &middot; 16h AI Architect &middot; workshop integrazione.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">REPARTO &middot; 10 SETT</div>
+          <h3>9-30+ persone / BU</h3>
+          <div class="price" style="font-size: 24px;">&euro;25-30k</div>
+          <p>Plenarie + sottogruppi &middot; 24h AI Architect &middot; 2 workshop culturali.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 15 sezioni dal menu a sinistra &middot; 00 &rarr; 14</div>
+    </section>
+
+    <!-- 01 PREMESSA -->
+    <section class="page" id="premessa">
+      <div class="page-num">01 &middot; Premessa</div>
+      <h1>La <span class="accent">bottega rinascimentale</span></h1>
+      <p class="lead">Mestiere Trasmesso &egrave; il prodotto con cui Humai Studio entra in azienda quando un nuovo entrato deve innestarsi in un ambiente di lavoro che &egrave; gi&agrave; AI-augmented. Non vendiamo formazione di base, non vendiamo costruzione di agenti, non vendiamo coaching trasversale. Vendiamo la trasmissione del mestiere tacito dentro un ambiente dove gli agenti AI sono diventati lavoranti silenti della bottega.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Nella bottega del Verrocchio, dove apprende il giovane Leonardo, non si studiava: si lavorava. Il maestro non spiegava: faceva. Il garzone non leggeva: imitava. Il discepolo non veniva valutato: produceva. Il mestiere si tramandava attraverso il gesto, l'errore corretto a voce, la riflessione condivisa davanti al lavoro fatto."</div>
+        <div class="attr">La bottega rinascimentale italiana &middot; Quattrocento-Cinquecento</div>
+      </div>
+
+      <p>L'etimologia conta. <em>Mestiere</em> viene dal latino <em>ministerium</em>: servizio, ufficio, compito specifico fatto bene. <em>Trasmesso</em> viene da <em>trans-mittere</em>: mandare attraverso. La trasmissione del mestiere attraverso il tempo, le generazioni, e oggi anche <strong>attraverso gli agenti AI</strong>. La trasmissione non si fa senza l'AI: si fa attraverso l'AI.</p>
+
+      <p>Il prodotto vive in una zona di mercato che a giugno 2026 non ha un fornitore italiano dedicato. L'onboarding tradizionale di consulenza classica (BCG/McKinsey People & Org, Big4 OCM) costa &euro;60-300k per progetti di 8-24 settimane pensati per riorganizzazioni corporate, non per l'innesto di un singolo manager o di un team ristretto. Il corporate learning specializzato (Performance, Korn Ferry Talent, LHH) eroga programmi standard senza presupposto AI-augmented. Gli executive search firms (Russell Reynolds, Spencer Stuart, Egon Zehnder) offrono accompagnamento C-level dentro la fee di ricerca, ma copre relazione con il board e strategia, non simbiosi con agenti. Le AI training companies (Microsoft, Google, AWS) coprono il software, non il mestiere. I freelance change specialist ex-MBB lavorano in solitaria, senza protocollo formalizzato. In mezzo c'&egrave; uno spazio preciso: la PMI italiana 50-250 dipendenti che ha gi&agrave; investito in agenti AI con Officina AI o in cultura AI distribuita con Cultura AI 5 Moduli, e che ora deve onboardare nuovi entrati nel processo gi&agrave; AI-augmented.</p>
+
+      <h2>Quattro caratteristiche della bottega contemporanea</h2>
+
+      <div class="framework-card">
+        <div class="label">Caratteristica 1 &middot; il maestro</div>
+        <h3>Il veterano interno che ha imparato strada facendo</h3>
+        <p>Il maestro interno non &egrave; HR Director, non &egrave; manager diretto, non &egrave; Trainer Humai. &Egrave; la persona del team esistente che ha vissuto la costruzione del processo AI-augmented e ha imparato la pratica del mestiere lungo i 18-36 mesi precedenti. Tipicamente un peer del nuovo entrato. Il Trainer Humai non sostituisce il maestro: lo accompagna, lo struttura, gli fa esplicitare il tacito.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Caratteristica 2 &middot; il discepolo</div>
+        <h3>Il nuovo entrato che impara tre cose insieme</h3>
+        <p>Il nuovo entrato impara contemporaneamente tre cose: la pratica del ruolo, la collaborazione con gli agenti AI, il riconoscimento dei limiti degli agenti. Si imparano insieme, non in sequenza. Un onboarding sequenziale (prima il ruolo, poi gli agenti) produce un nuovo entrato che vede gli agenti come un layer sopra il proprio lavoro e tende a tenerli spenti per paura.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Caratteristica 3 &middot; i lavoranti silenti</div>
+        <h3>Gli agenti AI deployati come terzo elemento della bottega</h3>
+        <p>I lavoranti silenti sono gli agenti AI deployati. Non sono coach (non sanno correggere), non sono peer (non hanno autonomia), ma sono presenti come moltiplicatori della pratica. Il discepolo impara a dirigerli: a quale agente chiedere, in quale momento, come correggere l'output, quando bypassare. La direzione dei lavoranti silenti &egrave; nuova competenza che la bottega contemporanea richiede.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Caratteristica 4 &middot; il tacito</div>
+        <h3>Quello che il maestro fa senza sapere di farlo</h3>
+        <p>Il tacito &egrave; oggetto esplicito della trasmissione. Le micro-correzioni all'output dell'agente, i tempi giusti per intervenire, le persone da chiamare quando l'agente non capisce. Lo Sprint dedica attenzione strutturata all'esplicitazione del tacito, perch&eacute; senza il tacito il nuovo entrato impara la pratica formale ma non la pratica viva.</p>
+      </div>
+
+      <h2>Tre trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; assunzione di un nuovo manager dentro ambiente AI-augmented.</strong> <em>"Abbiamo assunto un nuovo Operations Manager. Viene da multinazionale tedesca che non aveva agenti AI deployati. Da noi sono attivi da nove mesi. Il nuovo si sente perso: non sa quando fidarsi dell'agente, non sa quando intervenire. In tre mesi se ne va o tiene gli agenti spenti."</em></p>
+      <p><strong>Trigger 2 &middot; assunzione di un team intero post-investimento.</strong> <em>"Abbiamo preso quattro persone nuove per il team Sales B2B. Sono bravi, ma se li lascio imparare da soli rompono il sistema, oppure non capiscono che il sistema lavora gi&agrave; e duplicano il lavoro."</em></p>
+      <p><strong>Trigger 3 &middot; scorporo o acquisizione con team da onboardare.</strong> <em>"Abbiamo acquisito un piccolo concorrente. Quindici persone, processi manuali. Dovranno integrarsi nel nostro reparto Marketing AI-augmented. Senza onboarding strutturato, i quindici si vedono come ospiti e i nostri vedono loro come quelli che non sanno usare gli strumenti."</em></p>
+
+      <h2>Distinzione netta vs Cultura AI 5 Moduli</h2>
+      <p>Anche Cultura AI 5 Moduli &egrave; prodotto Humai. La differenza fra i due &egrave; la differenza fra <strong>formazione orizzontale di base</strong> e <strong>onboarding verticale individuale o di team in ambiente AI-augmented operativo</strong>. Cultura AI prepara il terreno orizzontale (tutta l'azienda, prima di avere agenti). Mestiere Trasmesso onboarda nuovi entrati nel terreno preparato (gruppo verticale specifico, dopo che gli agenti sono in produzione). Sono complementari. Pattern tipico: cliente fa Cultura AI 5 Moduli all'ingresso, 6-12 mesi dopo fa Mestiere Trasmesso per onboarding di nuovi entrati nell'ambiente formato.</p>
+
+      <table>
+        <tr><th>Dimensione</th><th>Cultura AI 5 Moduli</th><th>Mestiere Trasmesso</th></tr>
+        <tr><td>Audience</td><td>tutta l'azienda (orizzontale)</td><td>nuovo entrato/i (verticale)</td></tr>
+        <tr><td>Presupposto</td><td>l'azienda non sa nulla di AI</td><td>l'azienda ha ambiente AI operativo</td></tr>
+        <tr><td>Durata</td><td>2-3 settimane di erogazione</td><td>6-10 settimane di accompagnamento</td></tr>
+        <tr><td>Pricing</td><td>&euro;4-8k</td><td>&euro;15-30k</td></tr>
+        <tr class="hi"><td>Pillar Multiplier</td><td>trasversale (Comunit&agrave;)</td><td><strong>III &middot; Intelligent Gym (mestiere)</strong></td></tr>
+      </table>
+    </section>
+
+    <!-- 02 PRODOTTO -->
+    <section class="page" id="prodotto">
+      <div class="page-num">02 &middot; Mestiere</div>
+      <h1>Cos'&egrave; &middot; <span class="accent">3 tier</span></h1>
+      <p class="lead">Tre configurazioni costruite sulla scala del gruppo da onboardare e sulla complessit&agrave; dell'ambiente AI-augmented esistente. Stessa struttura, profondit&agrave; diversa. Add-on opzionali a perimetro chiuso.</p>
+
+      <h2>Pricing pubblico Mestiere Trasmesso</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Scala</th><th>Sessioni</th><th>Output</th></tr>
+        <tr><td><strong>Singolo Ruolo</strong></td><td>&euro;15-20k</td><td>6 sett</td><td>1 manager o specialist</td><td>2h &times; 2/sett + handover</td><td>profilo simbiosi individuale</td></tr>
+        <tr class="hi"><td><strong>Team</strong></td><td>&euro;20-25k</td><td>8 sett</td><td>3-8 persone con leader</td><td>gruppo 3h + 1:1 1h</td><td>profilo simbiosi di gruppo</td></tr>
+        <tr><td><strong>Reparto</strong></td><td>&euro;25-30k</td><td>10 sett</td><td>9-30+ persone / BU</td><td>plenarie + sottogruppi + workshop</td><td>integrazione culturale + KB strutturale</td></tr>
+      </table>
+
+      <h3>Singolo Ruolo &middot; &euro;15-20k &middot; 6 settimane &middot; 1 manager o specialist</h3>
+      <p>Onboarding di un singolo nuovo entrato &mdash; Operations Manager, Strategy Director, CFO, Head of Marketing, Sales Director &mdash; dentro un ambiente AI-augmented gi&agrave; operativo. Team Humai: Trainer Senior (60%), Project Coordinator (10%), AI Architect on-demand (8h totali). Sessioni 2h &times; 2/sett con il nuovo entrato + 1 bisettimanale con il maestro interno + 2 di handover finale. Esercitazioni con agenti simulati su scenari reali del ruolo. Output finale: profilo di simbiosi (mappa di quando il nuovo entrato chiama l'agente, quando lo corregge, quando lo bypassa) + suggerimenti di ricalibrazione KB.</p>
+
+      <h3>Team &middot; &euro;20-25k &middot; 8 settimane &middot; gruppo 3-8 persone</h3>
+      <p>Onboarding di un team ristretto &mdash; squadra Sales B2B, team R&amp;D, team Customer Success &mdash; con leader assunto contestualmente o gi&agrave; in posto. Dinamica di gruppo entra nello scope. Team Humai: Trainer Senior (70%), Trainer Junior (30%) per facilitazione, Project Coordinator (15%), AI Architect on-demand (16h). Sessioni di gruppo 3h &times; 1/sett + 1:1 1h &times; 1/sett per ogni nuovo entrato + 2 con il leader + handover. Simulazioni di gruppo con scenari reali del team. Output: profilo di simbiosi di gruppo + governance del trasferimento.</p>
+
+      <h3>Reparto &middot; &euro;25-30k &middot; 10 settimane &middot; business unit intera</h3>
+      <p>Onboarding di un reparto o business unit intera nella casa madre AI-augmented. Tipicamente post-acquisizione, scorporo, riorganizzazione strutturale. Team Humai: Trainer Senior (80%), Trainer Junior (50%), Project Coordinator (20%), AI Architect on-demand (24h) per ricalibrazione strutturale KB. Sessioni plenarie 3h &times; 1/sett + sottogruppi 2h &times; 1/sett + 1:1 con leader + workshop interfunzionale a met&agrave; Sprint con reparto veterano + handover. Output: profilo di simbiosi del reparto + protocollo di integrazione culturale + ricalibrazione strutturale della KB.</p>
+
+      <h2>Add-on opzionali</h2>
+      <div class="info-banner">
+        <p><strong>Follow-up 6 mesi (+&euro;2k, tutti i tier)</strong> &middot; 2h call con Trainer Senior per verifica esito permanenza e simbiosi. Margine 60%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Refresh annuale (+&euro;3-5k, tutti i tier)</strong> &middot; 1 giornata di refresh per il nuovo entrato a 12 mesi. Margine 50%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Maestro interno coaching extra (+&euro;2k, tutti i tier)</strong> &middot; 4h di coaching dedicato al maestro interno designato sulla pratica di trasmissione. Margine 55%.</p>
+      </div>
+      <div class="info-banner">
+        <p><strong>Workshop esteso integrazione culturale (+&euro;3k, solo Reparto)</strong> &middot; estensione del workshop a met&agrave; Sprint da 4h a 1 giornata intera. Margine 40%.</p>
+      </div>
+
+      <h2>Le quattro fasi operative dello Sprint</h2>
+      <p><strong>Fase 1 &middot; Discovery dell'ambiente AI (Settimane 1-2)</strong> &middot; mappatura degli agenti deployati, della KB attiva, delle pratiche consolidate. Identificazione del maestro interno designato. Interviste con 2-4 colleghi chiave per raccogliere il tacito iniziale. Output: brief di onboarding (4-6 pp).</p>
+      <p><strong>Fase 2 &middot; Protocollo di onboarding individuale o di gruppo (Settimane 3-4)</strong> &middot; cinque moduli strutturati con il nuovo entrato e il maestro. Esercitazioni con agenti simulati. Identificazione delle prime aree di tacito da esplicitare. Output: diario di apprendimento.</p>
+      <p><strong>Fase 3 &middot; Shadowing reale con errori intelligenti (Settimane 5-7)</strong> &middot; il nuovo entrato prende in carico il lavoro reale sotto supervisione del maestro. Sessioni di errore intelligente calibrato dal Trainer. Documentazione del non-detto. Output: lista del tacito esplicitato.</p>
+      <p><strong>Fase 4 &middot; Governance del trasferimento del mestiere (Settimane 8-10 per Reparto, 6 per Singolo Ruolo)</strong> &middot; handover formale a HR/CEO con profilo di simbiosi. Ricalibrazione KB. Follow-up programmato a 30 e 90 giorni. Output: profilo di simbiosi finale + ricalibrazione KB.</p>
+
+      <h2>Tre pattern di ingresso</h2>
+      <p><strong>Pattern A &middot; cross-sell post-Costruzione Agenti AI Certificati (Officina AI)</strong> (60-70% deal Y1). Cliente che ha chiuso Officina AI con agenti in produzione da 3-9 mesi e che assume nuovi entrati.</p>
+      <p><strong>Pattern B &middot; cross-sell post-Cultura AI 5 Moduli</strong> (20-25%). Cliente che ha fatto Cultura AI come prodotto di ingresso e che 6-12 mesi dopo ha persone nuove non passate per la formazione.</p>
+      <p><strong>Pattern C &middot; entry-product per cliente AI Act Compliance</strong> (5-10%). Cliente che ha chiuso lo Sprint AI Act Compliance e vuole testare il rapporto con Humai prima di costruire agenti veri e propri.</p>
+
+      <h2>Ciclo di vendita atteso</h2>
+      <div class="info-banner dark">
+        <p><strong>3-4 settimane dalla prima conversazione al kick-off.</strong> Discovery call 30 min &rarr; scoping call 1h con HR + manager &rarr; proposta scritta 4-5 pp in 2-3 giorni &rarr; firma 1-2 settimane &rarr; kick-off 1-2 settimane (compatibile con data ingresso nuovo entrato). Ciclo breve perch&eacute; il cliente ha gi&agrave; firmato il nuovo entrato e ha urgenza di onboardarlo bene.</p>
+      </div>
+    </section>
+
+    <!-- 03 METODOLOGIA -->
+    <section class="page" id="metodologia">
+      <div class="page-num">03 &middot; Metodo</div>
+      <h1>Metodologia &middot; <span class="accent">settimana per settimana</span></h1>
+      <p class="lead">Le settimane operative dello Sprint Mestiere Trasmesso. Per Singolo Ruolo (6 sett), Team (8 sett), Reparto (10 sett). Ogni settimana ha sessioni cliente, ore Humai, deliverable intermedio, decision gate e kill metrics.</p>
+
+      <h2>Mappa generale per tier</h2>
+      <table>
+        <tr><th>Tier</th><th>Settimane</th><th>Sessioni cliente</th><th>Ore cliente</th><th>Ore Humai</th><th>Deliverable finali</th></tr>
+        <tr><td><strong>Singolo Ruolo</strong></td><td>6</td><td>18-22</td><td>24-28h</td><td>80-90h</td><td>1 profilo simbiosi + tacito + 8h KB</td></tr>
+        <tr class="hi"><td><strong>Team</strong></td><td>8</td><td>30-38</td><td>36-42h</td><td>130-145h</td><td>1 profilo gruppo + individuali + 16h KB</td></tr>
+        <tr><td><strong>Reparto</strong></td><td>10</td><td>45-60</td><td>50-60h</td><td>200-220h</td><td>profilo reparto + sottogruppi + 24h KB + 2 workshop</td></tr>
+      </table>
+
+      <div class="week-grid">
+
+        <div class="week-card fase1">
+          <div class="w">Settimana 1 &middot; Fase 1</div>
+          <h4>Scoping e discovery</h4>
+          <p><strong>Cliente: 6,5h.</strong> Scoping 3h (HR + CEO + manager + Trainer Senior). Discovery agenti 2h (AI Architect + maestro). Intervista maestro 1,5h.</p>
+          <p><strong>Humai interno: 12-22h.</strong> Internal framing. Mappatura ambiente AI. Prime 5-8 voci di tacito.</p>
+          <p><strong>Decision gate:</strong> brief di onboarding firmato.</p>
+          <p><strong>Kill metrics:</strong> maestro non disponibile per 4-6h sett (refund 80%); ambiente AI inesistente (refund 60% + redirect Cultura AI).</p>
+          <span class="deliv">Output &middot; Brief di onboarding 4-6 pp + mappa ambiente</span>
+        </div>
+
+        <div class="week-card fase1">
+          <div class="w">Settimana 2 &middot; Fase 1</div>
+          <h4>Raccolta del tacito iniziale</h4>
+          <p><strong>Cliente: 6,5h.</strong> 4 interviste a colleghi chiave (4h). Sintesi maestro (1h). Briefing nuovo entrato (1,5h).</p>
+          <p><strong>Humai interno: 14-28h.</strong> Triangolazione tacito da maestro e colleghi. Patto di apprendimento firmato.</p>
+          <p><strong>Decision gate:</strong> nuovo entrato firma patto di apprendimento.</p>
+          <p><strong>Kill metrics:</strong> nuovo entrato rifiuta partecipazione (refund 50%); colleghi chiave non disponibili (procede con dimensione ridotta, no refund).</p>
+          <span class="deliv">Output &middot; Lista tacito iniziale (8-12 voci) + patto di apprendimento</span>
+        </div>
+
+        <div class="week-card fase2">
+          <div class="w">Settimana 3 &middot; Fase 2</div>
+          <h4>Primi moduli strutturati</h4>
+          <p><strong>Cliente: 5h (Singolo Ruolo) / 7-9h (Team) / 9-12h (Reparto).</strong> Modulo 1 <em>Come si lavora qui</em> (2h). Modulo 2 <em>Chi sono i lavoranti silenti</em> (2h). Debriefing infrasettimanale (1h).</p>
+          <p><strong>Humai interno: 10-28h.</strong> Somministrazione moduli, costruzione diario apprendimento.</p>
+          <p><strong>Decision gate:</strong> nuovo entrato conferma proseguimento.</p>
+          <p><strong>Kill metrics:</strong> NPS sessioni &lt;5/10 (re-scoping con HR).</p>
+          <span class="deliv">Output &middot; Diario apprendimento (5-8 pp)</span>
+        </div>
+
+        <div class="week-card fase2">
+          <div class="w">Settimana 4 &middot; Fase 2</div>
+          <h4>Riconoscimento e tacito</h4>
+          <p><strong>Cliente: 6h.</strong> Modulo 3 <em>Quando fidarsi/correggere/bypassare</em> (2-3h, scenari simulati 8-15). Modulo 4 <em>Le voci dietro al processo</em> (2-3h). Modulo 5 <em>Il tacito del mestiere</em> (2-3h).</p>
+          <p><strong>Humai interno: 10-24h.</strong> Drafting prima versione profilo di simbiosi.</p>
+          <p><strong>Decision gate:</strong> prima versione profilo validata dal maestro.</p>
+          <p><strong>Kill metrics:</strong> incapacit&agrave; di riconoscere errori &gt;70% scenari (settimana di rinforzo +&euro;2k).</p>
+          <span class="deliv">Output &middot; Diario esteso (8-15 pp) + profilo simbiosi v1</span>
+        </div>
+
+        <div class="week-card fase3">
+          <div class="w">Settimana 5 &middot; Fase 3</div>
+          <h4>Inizio shadowing reale</h4>
+          <p><strong>Cliente: variabile.</strong> Briefing settimanale (30 min). Lavoro reale sotto supervisione maestro. Debriefing (1,5h).</p>
+          <p><strong>Humai interno: 8-28h.</strong> Trainer Senior osserva senza intervenire. Log di shadowing.</p>
+          <p><strong>Decision gate:</strong> maestro conferma pronto per errore intelligente.</p>
+          <p><strong>Kill metrics:</strong> non pronto per errore intelligente (Sprint esteso +1 sett, +&euro;2-3,5k).</p>
+          <span class="deliv">Output &middot; Log shadowing (3-5 pp) + tacito aggiunto</span>
+        </div>
+
+        <div class="week-card fase3">
+          <div class="w">Settimana 6 &middot; Fase 3</div>
+          <h4>Primo errore intelligente</h4>
+          <p><strong>Cliente: 4h.</strong> Briefing (30 min). Lavoro con errore intelligente. Debriefing cornice D.R.A.G. (1,5h). Check-point HR/CEO (1h).</p>
+          <p><strong>Humai interno: 10-28h.</strong> Trainer calibra rischio cliente. Pattern di errore documentati.</p>
+          <p><strong>Decision gate:</strong> per Singolo Ruolo qui chiude lo Sprint. Sessione handover finale (1,5h).</p>
+          <p><strong>Kill metrics:</strong> conseguenza cliente non contenibile (refund 50% se imputabile a Humai).</p>
+          <span class="deliv">Output &middot; Pattern errore identificati + Singolo Ruolo: profilo simbiosi finale</span>
+        </div>
+
+        <div class="week-card fase3">
+          <div class="w">Settimana 7 &middot; Fase 3</div>
+          <h4>Tacito relazionale (Team + Reparto)</h4>
+          <p><strong>Cliente: 5h.</strong> Briefing (30 min). Lavoro su interazioni con colleghi chiave. Debriefing relazionale (1,5h). Eventuale secondo errore intelligente (1h).</p>
+          <p><strong>Humai interno: 14-28h.</strong> Tacito relazionale codificato.</p>
+          <p><strong>Decision gate:</strong> profilo simbiosi quasi completo.</p>
+          <span class="deliv">Output &middot; Profilo simbiosi 10-15 pp + tacito 12-16 voci</span>
+        </div>
+
+        <div class="week-card fase4">
+          <div class="w">Settimana 8 &middot; Fase 4</div>
+          <h4>Consolidamento (Team chiude qui)</h4>
+          <p><strong>Cliente: 8-12h.</strong> Sintesi tacito (2-3h). Workshop integrazione culturale (3-4h). Handover formale (2h).</p>
+          <p><strong>Humai interno: 16-26h.</strong> Per Team: handover Team chiude qui. Per Reparto: prosegue.</p>
+          <span class="deliv">Output Team: profilo simbiosi gruppo + individuali + KB integrata + handover</span>
+        </div>
+
+        <div class="week-card fase4">
+          <div class="w">Settimana 9 &middot; Fase 4 (Reparto)</div>
+          <h4>Ricalibrazione KB strutturale</h4>
+          <p><strong>Cliente: 4h.</strong> AI Architect lavora su KB (16-20h distribuite). Maestri validano. Pre-handover (2h).</p>
+          <p><strong>Humai interno: 22-26h.</strong> Test agenti aggiornati su scenari, misurazione delta sui pattern di errore (riduzione 45-70%).</p>
+          <span class="deliv">Output &middot; Mappa ricalibrazione KB (15-18 interventi)</span>
+        </div>
+
+        <div class="week-card fase4">
+          <div class="w">Settimana 10 &middot; Fase 4 (Reparto)</div>
+          <h4>Handover formale</h4>
+          <p><strong>Cliente: 5h.</strong> Handover formale (3h) con CEO + HR + maestri + leader reparto. Sessione chiusura nuovo reparto (2h). Restituzione profilo a ciascuno.</p>
+          <p><strong>Humai interno: 26-30h.</strong> Documento handover firmato. Calendario follow-up a 30, 60, 90, 180, 365 giorni.</p>
+          <span class="deliv">Output finale Reparto &middot; profilo reparto + sottogruppi + KB + 2 workshop + handover esteso</span>
+        </div>
+
+      </div>
+
+      <h2>Riepilogo ore Trainer Senior per tier</h2>
+      <table>
+        <tr><th>Tier</th><th>Trainer Senior</th><th>Trainer Junior</th><th>AI Architect</th><th>Totale Humai</th></tr>
+        <tr><td><strong>Singolo Ruolo</strong> (6 sett)</td><td>36h</td><td>&mdash;</td><td>8h</td><td>84-90h</td></tr>
+        <tr class="hi"><td><strong>Team</strong> (8 sett)</td><td>59h</td><td>18h</td><td>16h</td><td>130-145h</td></tr>
+        <tr><td><strong>Reparto</strong> (10 sett)</td><td>97h</td><td>35h</td><td>24h</td><td>200-220h</td></tr>
+      </table>
+
+      <h2>Follow-up post-Sprint</h2>
+      <p>Tutti i tier includono follow-up a 30 e 90 giorni. Reparto include follow-up esteso a 180 e 365 giorni. KPI misurati: adozione profilo di simbiosi, retention, NPS, riconoscibilit&agrave; errori agente, autonomia operativa, trasmissione (il nuovo entrato &egrave; diventato a sua volta maestro?).</p>
+    </section>
+
+    <!-- 04 MULTIPLIER -->
+    <section class="page" id="multiplier">
+      <div class="page-num">04 &middot; Metodo</div>
+      <h1>Multiplier &middot; <span class="accent">Pillar III Intelligent Gym</span></h1>
+      <p class="lead">Mestiere Trasmesso &egrave; la prima applicazione completa del framework Multiplier Strategy&reg; di Andrea Denaro al Pillar III, il pilastro della palestra del mestiere. Two-Curve Analysis, A.I.M., D.R.A.G. applicati all'onboarding simbiotico.</p>
+
+      <p>Gli altri pilastri Multiplier hanno gi&agrave; le loro applicazioni nel catalogo Humai Studio. <strong>Pillar I &middot; Intelligent Hill</strong>: Officina AI (costruzione agenti), Decisione Strategica. <strong>Pillar II &middot; Intelligent Mountain</strong>: Prova Generale (stress-test pre-firma), Cultura AI 5 Moduli (literacy orizzontale). <strong>Pillar IV &middot; Intelligent Forest</strong>: Conformit&agrave; AI Act (governance ecosistemica). Mestiere Trasmesso copre il Pillar III nella sua dimensione operativa pi&ugrave; precisa: la palestra della pratica, in cui il garzone si allena con il maestro a fianco e con i lavoranti silenti gi&agrave; al lavoro.</p>
+
+      <h2>Two-Curve Analysis applicata all'onboarding</h2>
+      <div class="framework-card">
+        <div class="label">Strumento diagnostico &middot; pilastro Multiplier</div>
+        <h3>Curva inferiore (AI-driven) vs curva superiore (umana)</h3>
+        <p><strong>Curva inferiore &middot; lavoro di esecuzione (AI).</strong> Somministrazione dei 5 moduli strutturati, libreria scenari simulati con agenti, compilazione del diario di apprendimento, log di shadowing, preparazione materiali di handover su template. Volume incomprimibile in tempi ragionevoli senza tooling AI.</p>
+        <p><strong>Curva superiore &middot; lavoro di giudizio (umano).</strong> Sessioni 1:1 con il nuovo entrato, sessioni con il maestro per esplicitare il tacito, calibrazione dell'errore intelligente, conduzione della sessione di handover con HR/CEO, ricalibrazione KB su input qualitativo. Performance umana che la macchina non sostituisce.</p>
+      </div>
+
+      <table>
+        <tr><th>Tier</th><th>Ore Trainer Senior</th><th>Curva inferiore</th><th>Curva superiore</th></tr>
+        <tr><td>Singolo Ruolo</td><td>36h</td><td>14h (39%)</td><td>22h (61%)</td></tr>
+        <tr class="hi"><td>Team</td><td>59h</td><td>22h (37%)</td><td>37h (63%)</td></tr>
+        <tr><td>Reparto</td><td>97h</td><td>35h (36%)</td><td>62h (64%)</td></tr>
+      </table>
+
+      <p>Il rapporto si mantiene stabile intorno al <strong>60-40 a favore della curva superiore</strong>. Questo conferma il posizionamento del prodotto: Mestiere Trasmesso &egrave; un prodotto <em>di giudizio</em>, non un prodotto di formazione standard. Il cliente non paga la curva inferiore (commodity di formazione strutturata), paga la curva superiore (giudizio amplificato dal Trainer Senior).</p>
+
+      <h2>Pillar III &middot; Intelligent Gym applicato su tre dimensioni</h2>
+
+      <div class="framework-card">
+        <div class="label">Dimensione 1 &middot; la palestra</div>
+        <h3>Le situazioni reali, non astratte</h3>
+        <p>Lo Sprint non costruisce una palestra astratta. Costruisce sessioni di lavoro reale dove il nuovo entrato si allena su attivit&agrave; che produrranno output veri. La libreria di scenari simulati di Fase 2 serve come riscaldamento. Il lavoro reale di Fase 3 &egrave; la palestra principale.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Dimensione 2 &middot; il maestro</div>
+        <h3>Due allenatori, non uno</h3>
+        <p>Senza maestro interno non si fa palestra Mestiere Trasmesso. Il maestro &egrave; il primo allenatore: corregge il gesto, mostra la pratica, racconta gli errori passati. Il Trainer Humai &egrave; il secondo allenatore: d&agrave; struttura alle sessioni, calibra l'errore intelligente, gestisce la documentazione. Le palestre di corporate learning tradizionali hanno solo allenatori esterni. Gli onboarding HR-driven hanno solo allenatori interni. Mestiere Trasmesso ha entrambi.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Dimensione 3 &middot; i lavoranti silenti</div>
+        <h3>La direzione degli agenti come nuova competenza</h3>
+        <p>I lavoranti silenti &mdash; gli agenti AI deployati &mdash; sono il terzo elemento della palestra. Non sono coach (non sanno correggere), non sono peer (non hanno autonomia), ma sono presenti come moltiplicatori. Il nuovo entrato impara a dirigerli: a quale agente chiedere, quando, come correggere l'output, quando bypassare. La direzione dei lavoranti silenti &egrave; nuova competenza che la palestra Mestiere Trasmesso codifica.</p>
+      </div>
+
+      <h2>A.I.M. applicato &middot; Act, Input, Mission per la palestra</h2>
+      <p>A.I.M. (Act, Input, Mission) &egrave; l'architettura proprietaria Humai Studio per il design degli agenti AI, sviluppata da Alessandro Iori. Per Mestiere Trasmesso, A.I.M. si applica nella costruzione degli <strong>agenti simulati</strong> che il nuovo entrato incontra nelle sessioni di Fase 2 (Modulo 3).</p>
+
+      <div class="framework-card">
+        <div class="label">A &middot; Act</div>
+        <h3>Il ruolo recitato dall'agente simulato</h3>
+        <p>Gli agenti simulati sono recitazioni calibrate degli agenti reali deployati in azienda. Esempio per Operations Manager: l'agente simulato recita il ruolo dell'agente procurement deployato dal cliente, con stesso prompt-architecture, stessa KB. La differenza &egrave; che gli scenari sono calibrati per produrre situazioni didatticamente significative (errore tipico, output ambiguo, situazione fuori scope).</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">I &middot; Input</div>
+        <h3>Il contesto fornito all'agente simulato</h3>
+        <p>Ogni scenario fornisce all'agente simulato un input realistico ma calibrato: dati di fornitori plausibili, richieste interne tipiche, vincoli operativi compatibili con il perimetro del nuovo entrato. La calibrazione &egrave; importante: input troppo facili non insegnano nulla, input troppo difficili scoraggiano. Si lavora sui livelli intermedi dove l'agente fa errori riconoscibili da chi conosce il mestiere.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">M &middot; Mission</div>
+        <h3>La domanda specifica dell'esercizio</h3>
+        <p>Ogni scenario chiede al nuovo entrato di prendere una decisione: accettare l'output, correggere, bypassare. Esempio: <em>"L'agente procurement ti propone questo fornitore con questo lead time e questo prezzo. La tua decisione: lo accetti, lo correggi, lo bypassi?"</em>. La decisione viene poi discussa con AI Architect e Trainer Senior.</p>
+      </div>
+
+      <h2>D.R.A.G. applicato all'errore intelligente</h2>
+      <p>D.R.A.G. (Direct, React, Adjust, Govern) &egrave; il quarto pilastro operativo del framework Multiplier. Per Mestiere Trasmesso, &egrave; la cornice del workflow di errore intelligente.</p>
+
+      <p><strong>Direct</strong>: il Trainer Humai e il maestro interno identificano una situazione dove l'agente &egrave; noto per produrre output sub-ottimale ma non catastrofico. La situazione viene proposta al nuovo entrato come errore intelligente programmato.</p>
+      <p><strong>React</strong>: il nuovo entrato lascia volontariamente l'output dell'agente non corretto. Osserva. Annota le proprie reazioni: cosa sospetta, cosa lo conferma, cosa lo sorprende.</p>
+      <p><strong>Adjust</strong>: nel debriefing strutturato, il nuovo entrato discute con maestro e Trainer cosa avrebbe corretto e perch&eacute;. Si esplicita il pattern di errore.</p>
+      <p><strong>Govern</strong>: il pattern viene aggiunto alla lista del tacito e, se appropriato, integrato nella KB nella Fase 4 (ricalibrazione KB).</p>
+
+      <p>L'errore intelligente codificato come pratica D.R.A.G. &egrave; <strong>il cuore del valore Mestiere Trasmesso</strong>. Le altre metodologie di onboarding o non lo praticano (evitano l'errore per paura) o lo praticano in modo non strutturato. Mestiere Trasmesso lo organizza in cornice D.R.A.G., con calibrazione del rischio cliente e debriefing strutturato.</p>
+
+      <h2>Letture di riferimento</h2>
+      <ul>
+        <li><strong>Andrea Denaro &middot; Multiplier Strategy&reg; (2024)</strong>. Manuale interno della famiglia. Two-Curve, Pillar III, A.I.M., D.R.A.G. Mestiere Trasmesso &egrave; la prima applicazione completa al Pillar III.</li>
+        <li><strong>Bernard Stiegler &middot; <em>La soci&eacute;t&eacute; automatique</em> (2015)</strong>. La trasmissione del sapere nella societ&agrave; automatica. Il rischio della proletarizzazione del nuovo entrato. Mestiere Trasmesso &egrave; la pratica contro questa proletarizzazione.</li>
+        <li><strong>Matteo Pasquinelli &middot; <em>The Eye of the Master</em> (2023)</strong>. La macchina come incorporazione del sapere collettivo del lavoro. L'agente AI come incorporazione del mestiere precedente.</li>
+        <li><strong>Richard Sennett &middot; <em>The Craftsman</em> (2008)</strong>. La pratica del mestiere come pratica di pensiero. Mestiere Trasmesso &egrave; Sennett con i lavoranti silenti.</li>
+        <li><strong>Michel Polanyi &middot; <em>The Tacit Dimension</em> (1966)</strong>. La definizione canonica del tacito come "sapere che non sappiamo di sapere". Mestiere Trasmesso applica la pratica dell'esplicitazione all'onboarding.</li>
+        <li><strong>La bottega rinascimentale italiana</strong>. Verrocchio, Bellini, Ghirlandaio. Il maestro che apre la propria pratica al garzone.</li>
+        <li><strong>Adriano Olivetti &middot; <em>L'ordine politico delle Comunit&agrave;</em> (1945)</strong>. La Comunit&agrave; del lavoro come ambito formativo della persona.</li>
+      </ul>
+    </section>
+
+    <!-- 05 PROTOCOLLO -->
+    <section class="page" id="protocollo">
+      <div class="page-num">05 &middot; Metodo</div>
+      <h1>Protocollo del <span class="accent">tacito</span></h1>
+      <p class="lead">Il protocollo di trasferimento del mestiere &egrave; la spina dorsale operativa di Mestiere Trasmesso. Quattro componenti codificate, proprietariet&agrave; intellettuale Humai Studio. Senza protocollo, lo Sprint &egrave; coaching generico. Con il protocollo, &egrave; pratica codificata.</p>
+
+      <div class="agent-card">
+        <div class="num">Componente 01 &middot; esplicitazione del tacito</div>
+        <h3>Il tacito <span class="italian">&middot; quello che il maestro fa senza sapere di farlo</span></h3>
+        <div class="cat">Pratica 1 &middot; intervista al maestro sui suoi primi 18 mesi. Pratica 2 &middot; interviste a 2-4 colleghi chiave. Pratica 3 &middot; osservazione strutturata in pratica. Pratica 4 &middot; riflessione strutturata del nuovo entrato.</div>
+        <p>Il tacito &egrave; oggetto pi&ugrave; difficile da trasmettere e il pi&ugrave; prezioso. Le metodologie OCM classiche non lo affrontano (lavorano sulle policy formali). I corporate learning standard non lo affrontano (lavorano sui contenuti universali). HR e manager diretto non lo affrontano (non hanno strumenti). Humai ha codificato quattro pratiche per esplicitarlo.</p>
+        <p><strong>Output:</strong> lista del tacito esplicitato in 4 categorie (processo, persone, agenti, clienti/fornitori). 8-12 voci Singolo Ruolo, 10-15 Team, 12-20 Reparto.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Componente 02 &middot; errore intelligente</div>
+        <h3>Errore intelligente <span class="italian">&middot; lasciare fare all'agente per imparare</span></h3>
+        <div class="cat">Cinque passi calibrati &middot; pre-identificazione situazioni, pre-briefing al nuovo entrato, esecuzione con osservazione, debriefing strutturato D.R.A.G., annotazione e codifica.</div>
+        <p>L'errore intelligente &egrave; la pratica con cui il nuovo entrato lascia volontariamente fare all'agente situazioni che il maestro avrebbe corretto, per imparare dal vivo dove l'agente sbaglia. <strong>Calibrato dal Trainer Humai, mai improvvisato.</strong> Mai su clienti finali esposti, mai su pratiche regolate, mai su dati sensibili. Il maestro &egrave; informato e copre conseguenze.</p>
+        <p><strong>Output:</strong> 1-3 errori intelligenti documentati per Sprint con pattern di errore identificati per ricalibrazione KB.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Componente 03 &middot; sessione maestro-discepolo</div>
+        <h3>La pratica della bottega <span class="italian">&middot; bisettimanale, 1h</span></h3>
+        <div class="cat">Apertura &middot; cosa &egrave; successo (10 min). Centro &middot; cosa hai fatto (25 min). Chiusura &middot; cosa dobbiamo guardare (15 min). Trascrizione strutturata post-sessione (10 min Trainer).</div>
+        <p>Sessione bisettimanale di 1h con maestro, nuovo entrato, Trainer Senior. Il maestro racconta tre-cinque situazioni della settimana. Il nuovo entrato racconta tre-cinque situazioni che ha affrontato. Il Trainer annota momenti di tacito esplicitato. Il maestro mostra, corregge, mostra alternative.</p>
+        <p><strong>Output:</strong> 2-3 elementi di tacito esplicitato per sessione, confluiti nella lista finale.</p>
+      </div>
+
+      <div class="agent-card">
+        <div class="num">Componente 04 &middot; ricalibrazione KB</div>
+        <h3>La KB ricalibrata <span class="italian">&middot; il sistema esce migliorato</span></h3>
+        <div class="cat">Pratica 1 &middot; identificazione buchi. Pratica 2 &middot; differenziazione buco strutturale vs adattamento contestuale. Pratica 3 &middot; intervento su KB e prompt (AI Architect). Pratica 4 &middot; test e validazione (delta sui pattern di errore).</div>
+        <p>Dalla lista del tacito + pattern di errore dell'errore intelligente, si compila la mappa dei buchi. AI Architect Humai (Alessandro Iori on-demand) interviene sulla KB e sui prompt. Il maestro interno valida ogni intervento. Si testano gli agenti aggiornati. Delta atteso: <strong>pattern di errore ridotti del 45-80% sui test.</strong></p>
+        <p><strong>Output:</strong> mappa di ricalibrazione KB integrata direttamente nella KB del cliente. 2-4 interventi Singolo Ruolo, 5-8 Team, 8-15 Reparto.</p>
+      </div>
+
+      <h2>Profilo di simbiosi &middot; output di sintesi</h2>
+      <p>Il profilo di simbiosi &egrave; il deliverable di sintesi del protocollo. Documento strutturato 6-18 pp secondo tier, in 4 sezioni.</p>
+
+      <div class="framework-card">
+        <div class="label">Sezione 1</div>
+        <h3>Quando chiamare l'agente</h3>
+        <p>Lista delle situazioni in cui il nuovo entrato dovrebbe chiamare ciascun agente, con priorit&agrave;. Esempio: <em>"quando hai una richiesta di approvvigionamento sotto i &euro;5k, chiama l'agente procurement come primo interlocutore; tra &euro;5k e &euro;30k, come supporto al tuo giudizio; sopra &euro;30k, solo dopo aver valutato in autonomia"</em>.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 2</div>
+        <h3>Quando correggere l'agente</h3>
+        <p>Lista dei pattern di errore identificati durante lo Sprint, con come riconoscerli e come correggerli. Esempio: <em>"l'agente procurement tende a sovrastimare i lead time del fornitore Beta in dicembre-gennaio; sottrai il 20% dal lead time stimato o chiama direttamente il fornitore"</em>.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 3</div>
+        <h3>Quando bypassare l'agente</h3>
+        <p>Lista delle situazioni in cui l'agente non &egrave; il giusto interlocutore. Esempio: <em>"quando la richiesta richiede negoziazione personalizzata o ha implicazioni strategiche per il rapporto con il fornitore, bypassa l'agente e gestisci in autonomia, con consulto del direttore acquisti"</em>.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Sezione 4</div>
+        <h3>Quando ricalibrare il sistema</h3>
+        <p>Lista dei segnali per cui il nuovo entrato dovrebbe segnalare un buco strutturale al maestro o all'AI Architect. Esempio: <em>"se noti che l'agente ripete lo stesso errore su una categoria di richieste per pi&ugrave; di tre volte in due settimane, &egrave; segnale di buco strutturale"</em>.</p>
+      </div>
+
+      <h2>Tre principi di confidenzialit&agrave; del tacito</h2>
+      <p><strong>Principio 1 &middot; uso interno.</strong> La lista del tacito esplicitato resta interna al cliente. Humai Studio non la riusa cross-cliente. Il moat &egrave; il protocollo (riusabile), non il tacito specifico (propriet&agrave; del cliente).</p>
+      <p><strong>Principio 2 &middot; NDA reciproco.</strong> Trainer Senior firma NDA che copre anche la lista del tacito. La clausola sopravvive di 24 mesi alla chiusura dello Sprint.</p>
+      <p><strong>Principio 3 &middot; circolazione interna controllata.</strong> La lista viene consegnata a HR Director, CEO, maestro interno e nuovo entrato. Non viene pubblicata in canali interni accessibili a tutti. &Egrave; documento di mestiere, non di comunicazione interna.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">Il mestiere si tramanda affinch&eacute; chi lo riceve possa a sua volta tramandarlo. Il nuovo entrato di oggi &egrave; il maestro interno di domani. Mestiere Trasmesso codifica la pratica della trasmissione affinch&eacute; diventi parte del modo di lavorare del cliente.</div>
+        <div class="attr">Humai Studio &middot; Mestiere Trasmesso &middot; principio di chiusura</div>
+      </div>
+    </section>
+
+    <!-- 06 CASI -->
+    <section class="page" id="casi">
+      <div class="page-num">06 &middot; Esempi</div>
+      <h1>8 casi d'uso <span class="accent">documentati</span></h1>
+      <p class="lead">PMI italiane plausibili che la pipeline Humai potrebbe incontrare gi&agrave; nei prossimi tre trimestri. Pricing medio &euro;23k. Mix tier Y1: 37% Singolo Ruolo, 38% Team, 25% Reparto.</p>
+
+      <h2>Tabella di sintesi &middot; 8 casi</h2>
+      <table>
+        <tr><th>#</th><th>Settore</th><th>Mossa</th><th>Tier</th><th>Prezzo</th><th>ROI</th></tr>
+        <tr><td>1</td><td>Manifattura Brianza 145 dip</td><td>Nuovo Operations Manager</td><td>Singolo Ruolo</td><td>&euro;18k</td><td>2,4-3,5x</td></tr>
+        <tr><td>2</td><td>Servizi B2B Milano 95 dip</td><td>Nuova Strategy Director (ex-BCG)</td><td>Singolo Ruolo</td><td>&euro;20k</td><td>3,7-6,2x</td></tr>
+        <tr class="hi"><td>3</td><td>Pharma OTC Emilia 165 dip</td><td>Nuovo CFO</td><td>Singolo Ruolo</td><td>&euro;19k</td><td>5,7-9,4x</td></tr>
+        <tr><td>4</td><td>Scaleup SaaS Torino 80 dip</td><td>Team Sales B2B (4 persone)</td><td>Team</td><td>&euro;22k</td><td>5,4-8,6x</td></tr>
+        <tr class="hi"><td>5</td><td>Pharma medical Veneto 130 dip</td><td>Team R&amp;D (5 persone)</td><td>Team</td><td>&euro;24k</td><td>13-19x</td></tr>
+        <tr><td>6</td><td>Food&amp;Beverage Emilia 105 dip</td><td>Team Customer Success (6 persone)</td><td>Team</td><td>&euro;23k</td><td>5,7-9,5x</td></tr>
+        <tr><td>7</td><td>Manifattura family Lombardia 220 dip</td><td>Reparto Marketing AI-augmented</td><td>Reparto</td><td>&euro;28k</td><td>10-15x</td></tr>
+        <tr class="hi"><td>8</td><td>Servizi B2B Roma 185 dip</td><td>Scorporo BU post-acquisizione</td><td>Reparto</td><td>&euro;30k</td><td>10-13x</td></tr>
+      </table>
+
+      <h2>I tre trigger ricorrenti</h2>
+      <p><strong>Trigger 1 &middot; assunzione di un nuovo manager dentro ambiente AI-augmented</strong> (40-50% deal Y1). <em>"Il nuovo Operations Manager viene da multinazionale che non aveva agenti. Da noi sono attivi da nove mesi. Se non lo onboardiamo bene, tiene gli agenti spenti per paura."</em></p>
+      <p><strong>Trigger 2 &middot; assunzione di team intero post-investimento</strong> (30-40% deal Y1). <em>"Abbiamo preso quattro persone nuove per Sales B2B post-Series A. Se imparano da soli rompono il sistema o duplicano il lavoro che gli agenti gi&agrave; fanno."</em></p>
+      <p><strong>Trigger 3 &middot; scorporo o acquisizione con team da onboardare</strong> (10-20% deal Y1). <em>"Acquisizione di concorrente, 15 persone con processi manuali. Devono integrarsi nel reparto Marketing AI-augmented. Senza onboarding strutturato, il M&amp;A da &euro;5M brucia."</em></p>
+
+      <h2>Caso esemplificativo &middot; Caso 5 &middot; Team R&amp;D Pharma Veneto (ROI maggiore)</h2>
+      <div class="caso-card">
+        <div class="num">Profilo cliente &middot; PMI Pharma Medical Device Veneto &middot; 130 dip &middot; &euro;38M</div>
+        <h3>Trigger: 5 nuove assunzioni R&amp;D post-finanziamento PNRR (1 R&amp;D Director + 4 ricercatori senior)</h3>
+        <div class="meta">Tier Team &middot; &euro;24k &middot; 8 settimane &middot; ROI 13-19x</div>
+        <p><strong>Maestro interno designato:</strong> R&amp;D Director uscente (ora CSO), 58 anni, 18 anni in azienda. Pi&ugrave; "patriarca" del mestiere che maestro classico. Coadiuvato da 2 ricercatori senior veterani.</p>
+        <p><strong>Specificit&agrave; 1 &middot; tacito scientifico denso.</strong> Il tacito R&amp;D farmaceutico include scelte metodologiche non scritte, interpretazione di risultati ambigui, decisioni su quando ripetere un esperimento. Sessioni esplicite Settimana 4 e Settimana 7 sul tacito scientifico, con CSO come narratore.</p>
+        <p><strong>Specificit&agrave; 2 &middot; cautela su errore intelligente.</strong> Settore regolato. Errore intelligente solo su agente prima analisi dati pre-clinici, con dati di test interni. Mai su ricerca brevettuale o literature scientifica.</p>
+        <p><strong>Specificit&agrave; 3 &middot; ricalibrazione strutturale KB.</strong> Le 16h AI Architect saturate. 4 buchi strutturali identificati (sezioni KB non aggiornate, brevetti recenti non indicizzati, policy AI Act da rivedere). Validazione CSO.</p>
+        <p><strong>Output:</strong> profilo simbiosi di gruppo (16 pp) + 4 ricercatori (4 pp ciascuno) + R&amp;D Director (6 pp) &middot; tacito 14 voci di cui 8 scientifico &middot; ricalibrazione KB 16h saturate &middot; handover formale CEO+CSO+HR con follow-up 30/90/180 giorni.</p>
+        <div class="roi">Cost-of-failure pre-Sprint &euro;320-456k &middot; Sprint &euro;24k &middot; ROI 13-19x</div>
+      </div>
+
+      <h2>Tre pattern emergenti dagli 8 casi</h2>
+      <p><strong>Pattern 1 &middot; cross-sell post-Officina AI &egrave; driver dominante.</strong> 6 casi su 8 (i Singolo Ruolo + Team) hanno trigger di cliente che ha chiuso Officina AI 6-12 mesi prima e che assume nuovi entrati. Pattern di espansione naturale.</p>
+      <p><strong>Pattern 2 &middot; Reparto &egrave; triggherato da eventi strutturali.</strong> I 2 casi Reparto sono triggherati da acquisizione (caso 8) o riorganizzazione strutturale (caso 7). Crescita ordinaria non porta a Reparto: porta a 1-2 Team in successione.</p>
+      <p><strong>Pattern 3 &middot; il CFO e il R&amp;D Team sono casi a maggior ROI.</strong> Il caso 3 (CFO) e il caso 5 (Team R&amp;D Pharma) hanno ROI sopra 9x. CFO per cost-of-failure altissimo, R&amp;D Pharma per criticit&agrave; del tacito scientifico denso.</p>
+
+      <div class="info-banner dark">
+        <p><strong>Revenue stimato 14-18 progetti Y1 &middot; &euro;280-380k</strong> (cap capacity Trainer Senior). Pricing medio nominal weighted &euro;23k. Mix Y1 indicativo: 35% Singolo Ruolo, 45% Team, 20% Reparto. Cap soft revenue Y1: &euro;310k centrale. Trainer Senior 1 figura full-time dedicata. Distribuzione mensile: ramp-up Q3 2026, regime Q4 2026, picco Q1 2027 (assunzioni post-budget).</p>
+      </div>
+    </section>
+
+    <!-- 07 COMPETITOR -->
+    <section class="page" id="competitor">
+      <div class="page-num">07 &middot; Concorrenza</div>
+      <h1>5 cluster <span class="accent">competitor</span></h1>
+      <p class="lead">Mestiere Trasmesso vive in uno spazio di mercato che a giugno 2026 non ha un fornitore italiano specializzato. I cinque cluster competitor sono tutti adiacenti, nessuno &egrave; frontale.</p>
+
+      <div class="comp-card aspirational">
+        <div class="num">Cluster 1 &middot; aspirational reference</div>
+        <h3>Onboarding consulenza classica &middot; <a href="https://www.mckinsey.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">McKinsey</a> &middot; <a href="https://www.bcg.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">BCG</a> &middot; <a href="https://www.bain.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Bain</a> People & Org &middot; Big4 OCM</h3>
+        <p>MBB pratiche People & Org globali. Big4 (Deloitte HC, PwC P&amp;O, EY PAS, KPMG P&amp;C). Lavorano su scale enterprise: change management strutturale 12-24 settimane, team 5-8 persone, focus corporate &gt;500 dip. Big4 stanno costruendo capability AI-augmented (Deloitte AI Institute lanciato 2025) ma in costruzione fino a Q3 2027.</p>
+        <div class="pricing">MBB &euro;150-400k progetto 8-16 sett &middot; Big4 &euro;60-200k progetto 6-14 sett</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Relazione storica Big4 audit + people, audience CdA che vuole brand globale, trasformazione strutturale &gt;50 persone</div>
+          <div><b>Quando vinciamo</b>PMI 50-250 dip senza budget MBB, scope individuale o team ristretto, specificit&agrave; AI-augmented oggi (loro a maturit&agrave; 2027), time-to-start 1-2 sett, maestro interno valorizzato</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 2 &middot; sovrapposizione media</div>
+        <h3>Corporate learning specializzati &middot; Performance &middot; <a href="https://www.kornferry.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Korn Ferry Talent</a> &middot; <a href="https://www.lhh.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">LHH</a></h3>
+        <p>Boutique italiana Performance (80 dip Milano-Roma-Padova). Multinazionali Korn Ferry Talent (120 IT) e LHH (150 IT). Boutique Boost (Milano), Methodos (120). Programmi formativi standardizzati customizzati su cliente. Metodologia workshop + coaching + assessment classica.</p>
+        <div class="pricing">Performance &euro;8-25k singolo &middot; Korn Ferry &euro;12-35k &middot; LHH &euro;10-30k &middot; programmi reparto &euro;40-150k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente vuole programma standardizzato rodato + assessment certificati, budget sotto &euro;15k, relazione storica con consulente Performance/Korn Ferry/LHH</div>
+          <div><b>Quando vinciamo</b>Ambiente AI-augmented esistente (loro non hanno specificit&agrave;), scope verticale ristretto, maestro interno valorizzato, ricalibrazione KB inclusa, errore intelligente come pratica codificata</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 3 &middot; sovrapposizione bassa &middot; partnership</div>
+        <h3>Executive search firms onboarding &middot; <a href="https://www.russellreynolds.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Russell Reynolds</a> &middot; <a href="https://www.spencerstuart.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Spencer Stuart</a> &middot; <a href="https://www.egonzehnder.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Egon Zehnder</a></h3>
+        <p>Search firms globali con sedi Milano. Pacchetto onboarding C-level 90-180gg incluso nella fee di ricerca per CEO/CFO/COO/CHRO. Focus su relazione board, allineamento strategico, primi 90gg manageriali. <strong>Non hanno specificit&agrave; AI-augmented</strong>.</p>
+        <div class="pricing">Fee ricerca CEO &euro;120-300k (onboarding incluso) &middot; CFO/COO &euro;60-150k &middot; C-level adiacente &euro;40-100k</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente con ricerca appena chiusa con search firm (onboarding "incluso"), ruoli C-level top, CdA composto da PE/family office che richiedono search firm</div>
+          <div><b>Opportunit&agrave; partnership</b>Co-delivery: search firm copre parte manageriale (relazione board, strategia), Humai copre parte AI-augmented (simbiosi con agenti). Y1 H2: discovery call con 2-3 partner senior per esplorare modello partnership con referral fee 15-20%</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 4 &middot; sovrapposizione bassa</div>
+        <h3>AI training aziendale &middot; <a href="https://learn.microsoft.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Microsoft Industry</a> &middot; <a href="https://www.cloudskillsboost.google" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Google Cloud Skills Boost</a> &middot; <a href="https://aws.amazon.com/training" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">AWS Training</a></h3>
+        <p>Programmi training certificati su Microsoft 365 Copilot, Gemini, AWS Bedrock, distribuiti via Partner Network. Talent Garden + AI Academy Polimi + Coursera + LinkedIn Learning + Pluralsight. Focus su competenze software AI standard.</p>
+        <div class="pricing">Self-service asincrono &euro;200-800/persona &middot; Onsite &euro;2-5k/persona &middot; Coursera/LinkedIn &euro;30-120/utente/mese</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Cliente vuole solo software training (Copilot/Gemini), relazione vendor esistente (Microsoft Enterprise Agreement con training incluso)</div>
+          <div><b>Quando vinciamo</b>Cliente oltre software training e ha bisogno di onboarding nel processo, ambiente AI custom (non vendor pure), audience non-tecnica, vuole "come si lavora qui" non "come si usa Copilot"</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 5 &middot; sovrapposizione diretta alta</div>
+        <h3>Freelance change specialist &middot; ex-MBB indipendenti</h3>
+        <p>80-150 consulenti individuali attivi in Italia. Profili: ex-Partner McKinsey/BCG/Bain People & Org, ex-Principal MBB, ex-Senior Manager Big4, ex-HR Director multinazionale. Sales engine: network personale. Capacity 3-5 progetti paralleli. <strong>No protocollo codificato condiviso, no specificit&agrave; AI-augmented per ex-MBB pre-2022</strong>.</p>
+        <div class="pricing">Day rate &euro;1.500-3.000 ex-Partner &middot; &euro;1.200-2.200 ex-Principal &middot; &euro;800-1.500 ex-Senior Manager &middot; Progetto &euro;15-40k singolo &middot; &euro;25-80k Team/Reparto</div>
+        <div class="meta-row">
+          <div><b>Quando perdiamo</b>Relazione personale ventennale CEO con ex-Partner, specializzazione settoriale forte, cliente vuole single point of contact senior, discrezione assoluta su situazioni delicate</div>
+          <div><b>Quando vinciamo</b>Specificit&agrave; AI-augmented (ex-MBB non l'hanno), libreria scenari + AI Architect, protocollo codificato Multiplier&reg;, scala Team e Reparto (freelance non scala), team strutturato (no single point of failure)</div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Lettura strategica.</strong> Il vero competitor non &egrave; il cluster 01 (BCG/Big4, fuori scala PMI) n&eacute; il cluster 04 (AI training vendor). &Egrave; il <strong>cluster 05 (freelance change specialist)</strong> per pricing comparable e il <strong>cluster 03 (executive search firms)</strong> per Singolo Ruolo C-level. Vantaggio Humai vs freelance: team strutturato, protocollo codificato, libreria scenari, AI Architect, brand italiano. Vantaggio Humai vs search firm: specificit&agrave; AI-augmented, pricing dedicato PMI 50-250 dip, scope su Team e Reparto. <strong>Spazio difendibile</strong>: scala PMI + specificit&agrave; AI-augmented + protocollo codificato sul tacito + pricing &euro;15-30k.</p>
+      </div>
+    </section>
+
+    <!-- 08 SW PLAY -->
+    <section class="page" id="swplay">
+      <div class="page-num">08 &middot; Concorrenza</div>
+      <h1>4 SW play &middot; <span class="accent">strumenti adiacenti + core engine</span></h1>
+      <p class="lead">Tre famiglie di software adiacenti che il cliente potrebbe valutare o che Humai usa internamente. Pi&ugrave; il quarto, che non &egrave; competitor ma &egrave; il <strong>core engine</strong> della libreria di scenari simulati: MiroFish ereditato dalla Famiglia 3.</p>
+
+      <div class="sw-section">
+        <h3>1 &middot; LMS corporate &middot; strumento del cliente, non competitor</h3>
+        <div class="player">
+          <h4><a href="https://www.cornerstoneondemand.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Cornerstone</a> &middot; <a href="https://www.docebo.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Docebo</a> &middot; <a href="https://360learning.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">360Learning</a> &middot; <a href="https://www.talentlms.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">TalentLMS</a></h4>
+          <p>LMS multi-tenant per somministrazione asincrona di moduli. Cornerstone enterprise (Pirelli, Generali, UniCredit). Docebo mid-market scaleup pubblica NASDAQ con HQ Milano. 360Learning collaborative learning francese. TalentLMS lightweight.</p>
+          <span class="price">Cornerstone &euro;15-50/utente/mese &middot; Docebo &euro;8-30 &middot; 360Learning &euro;5-25 &middot; TalentLMS &euro;3-15</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Posizionamento:</strong> non competitor, strumento di backbone. 60-70% dei clienti PMI ha gi&agrave; LMS. Humai si appoggia su LMS esistente per moduli Fase 2. Per cliente senza LMS, Humai usa proprio (TalentLMS o Docebo licenza Humai) durante Sprint. <em>"L'LMS &egrave; strumento, non prodotto. Il prodotto &egrave; il protocollo + Trainer Senior + AI Architect + libreria scenari"</em>.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>2 &middot; Coaching platforms &middot; competitor su soft skills generico</h3>
+        <div class="player">
+          <h4><a href="https://www.betterup.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">BetterUp</a> &middot; <a href="https://www.coachhub.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Coachhub</a> &middot; <a href="https://www.skillsoft.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Skillsoft</a> &middot; Bravely</h4>
+          <p>Platform marketplace coach certificati + AI assistant. BetterUp ($4,7B valuation 2021, US/UK). Coachhub fast-growing Europa. Skillsoft multinazionale corporate learning + coaching. Bravely workplace conflicts + career coaching US.</p>
+          <span class="price">BetterUp $3-15k executive &middot; Coachhub &euro;2-8k 6 mesi &middot; Skillsoft &euro;1,5-6k &middot; Bravely $1,2-5k</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Posizionamento:</strong> competitor adiacenti su perimetro specifico (coaching individuale C-level su soft skills generiche). Sovrapposizione bassa. <em>"Coaching platforms portano coach esterno generalista su leadership/work-life. Noi portiamo Trainer Senior con specificit&agrave; AI-augmented + maestro interno valorizzato + ricalibrazione KB. Sono prodotti complementari per esigenze diverse"</em>. Co-esistenza attesa 15-20% dei casi Singolo Ruolo C-level.</p>
+      </div>
+
+      <div class="sw-section">
+        <h3>3 &middot; AI simulators per HR e assessment &middot; sovrapposizione bassa</h3>
+        <div class="player">
+          <h4><a href="https://lattice.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Lattice</a> &middot; <a href="https://www.harver.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Pymetrics/Harver</a> &middot; <a href="https://vervoe.com" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Vervoe</a> &middot; <a href="https://eightfold.ai" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">Eightfold AI</a></h4>
+          <p>Platform per assessment pre-onboarding, performance review, behavioral nudges post-onboarding. Lattice performance management ($3B). Pymetrics gamified assessment. Vervoe skills-based. Eightfold talent intelligence enterprise.</p>
+          <span class="price">Lattice &euro;60-150/dip/anno &middot; Pymetrics &euro;40-120/assessment &middot; Vervoe &euro;30-90/assessment &middot; Eightfold &euro;150-400/dip/anno</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Posizionamento:</strong> strumenti adiacenti con sovrapposizione bassa. Use case distinto: assessment precede onboarding, performance review lo segue, behavioral nudges lo accompagnano. <em>"L'assessment &egrave; strumento diverso. Per assessment pre-onboarding vi consigliamo Pymetrics o Vervoe. Noi facciamo onboarding nel processo dopo l'assessment. Prodotti complementari, non sovrapposti"</em>.</p>
+      </div>
+
+      <div class="sw-section" style="border-left: 4px solid var(--terracotta); padding-left: 18px;">
+        <h3>4 &middot; Core engine open source &middot; <span style="color: var(--terracotta);">MiroFish per simulazioni onboarding</span></h3>
+        <p style="font-size: 14px; margin-bottom: 14px; color: #555;"><em>Non &egrave; competitor: &egrave; il core engine della libreria di scenari simulati. Ereditato 1:1 dalla pipeline Decisione Strategica/Prova Generale con cinque adattamenti per use case didattico.</em></p>
+        <div class="player">
+          <h4><a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">MiroFish</a> &middot; powered by <a href="https://github.com/camel-ai/oasis" target="_blank" rel="noopener" style="color:var(--terracotta);text-decoration:underline">OASIS (CAMEL-AI)</a></h4>
+          <p>Swarm intelligence engine open source AGPL-3.0. 60.9k stars / 9.5k fork / 260 commit. Backed da <strong>Shanda Group</strong>. Workflow: estrazione seed + GraphRAG + persona generation + simulazione multi-agente + ReportAgent. Stack Python + Vue + Claude API + Pinecone + Zep Cloud.</p>
+          <span class="price">Software gratuito (AGPL-3.0) &middot; LLM API costs &euro;700-2.400 per Sprint secondo tier</span>
+        </div>
+        <p style="font-size: 13.5px; margin-top: 12px;"><strong>Cinque adattamenti per Mestiere Trasmesso</strong>: <strong>(1)</strong> scenario generation didattica vs strategica/stress-test; <strong>(2)</strong> persona del nuovo entrato + persona del maestro vs Customer/Competitor/Regulator/Analyst; <strong>(3)</strong> libreria riusabile cross-cliente al 30% grazie ad archetipi di ruolo; <strong>(4)</strong> no scenari di stress estremi, difficolt&agrave; max "intermedio difficile"; <strong>(5)</strong> dashboard al maestro interno per monitoraggio progressi nuovo entrato.</p>
+        <p style="font-size: 13.5px; margin-top: 8px;"><strong>Costo stack per Sprint:</strong> Singolo Ruolo &euro;700 (Claude 400 + Pinecone 100 + hosting 150 + Zep 50). Team &euro;1.400. Reparto &euro;2.400. Confronto Decisione Strategica Premium &euro;25k: Mestiere Trasmesso Reparto &egrave; <strong>10%</strong> del costo infra Premium, coerente con use case didattico ridotto.</p>
+        <p style="font-size: 13.5px; margin-top: 8px;"><strong>Vincolo legale AGPL-3.0:</strong> modalit&agrave; unica engine ospitato Humai. Cliente riceve solo deliverable consumer (libreria scenari via dashboard read-only, profilo simbiosi, lista tacito). No deploy on-premise. Custom prompts e config non sono modifiche al codice, sono dati di configurazione. <strong>Vincoli pi&ugrave; semplici</strong> di Decisione Strategica Premium grazie all'assenza di Limited License residuale.</p>
+        <p style="font-size: 13.5px; margin-top: 8px;"><strong>Moat layer Humai:</strong> 4 librerie/framework proprietari sopra MiroFish: <strong>(1)</strong> libreria archetipo 25-40 ruoli PMI italiane; <strong>(2)</strong> libreria 30-50 pattern di errore degli agenti comuni in PMI italiane; <strong>(3)</strong> protocollo del tacito codificato (4 componenti); <strong>(4)</strong> dashboard maestro custom. Replicabili in 4-6 mesi da AI Architect-equivalente.</p>
+      </div>
+    </section>
+
+    <!-- 09 UVP -->
+    <section class="page" id="uvp">
+      <div class="page-num">09 &middot; Posizionamento</div>
+      <h1>UVP e <span class="accent">5 differenziatori</span></h1>
+      <p class="lead">L'unico onboarding italiano per nuovi entrati in ambienti AI-augmented di PMI 50-250 dipendenti. Sotto questa configurazione non c'&egrave; prodotto italiano analogo a giugno 2026.</p>
+
+      <div class="uvp-wrap">
+        <div class="uvp-intro">Unique Value Proposition &middot; Mestiere Trasmesso &middot; v1.0</div>
+
+        <div class="uvp-block">
+          <span class="label">UVP completa <span class="sub">&middot; il manifesto</span></span>
+          <p class="promessa accent">"L'unico onboarding italiano per nuovi entrati in ambienti AI-augmented di PMI 50-250 dipendenti. Sei-dieci settimane, da quindici a trenta mila euro, Trainer Senior peer-to-peer + maestro interno valorizzato + protocollo codificato sul tacito. La bottega rinascimentale con i lavoranti silenti."</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Per chi</span>
+          <p>PMI italiane 50-250 dipendenti, fatturato &euro;15-80M. Manifattura mid (Brianza, Veneto, Emilia), food&amp;beverage industriale, Pharma e Medical Device boutique, scaleup SaaS B2B post-Series A, servizi B2B premium. Caratteristica obbligatoria: ambiente AI-augmented gi&agrave; operativo. HR Director (60%) o CEO/founder (30%) o manager diretto (10%) come committente. Crescita team, riorganizzazione, o sostituzione strategica come momento.</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">Come lo proponiamo</span>
+          <p>Tre tier trasparenti &mdash; <strong>Singolo Ruolo &euro;15-20k &middot; Team &euro;20-25k &middot; Reparto &euro;25-30k</strong>. Sei-dieci settimane. Trainer Senior dedicato al 60-80% + Trainer Junior per Team/Reparto + AI Architect on-demand. Tre pattern di ingresso: cross-sell post-Officina AI (60-70%), cross-sell post-Cultura AI (20-25%), entry-product per AI Act Compliance (5-10%).</p>
+        </div>
+
+        <div class="uvp-block">
+          <span class="label">UVP in una riga &middot; per metadati e payoff</span>
+          <p class="promessa">"Tramandare il mestiere attraverso gli agenti, non perderlo."</p>
+        </div>
+      </div>
+
+      <h2>I cinque differenziatori chiave</h2>
+
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="nn">1</div>
+          <div>
+            <h4>Pulizia di scope vs cinque categorie di concorrenza</h4>
+            <p>Mestiere Trasmesso fa una cosa sola: onboarda un nuovo entrato dentro un ambiente AI-augmented esistente. Non fa formazione orizzontale di base (Cultura AI 5 Moduli), non fa costruzione di agenti (Officina AI), non fa change management strutturale (Big4 OCM), non fa coaching trasversale (BetterUp), non fa accompagnamento manageriale C-level generico (Russell Reynolds). Il cliente capisce subito cosa compra.</p>
+            <span class="sales-line">"Sei-dieci settimane per innestare il vostro nuovo entrato nel processo AI-augmented che avete gi&agrave; costruito. Tutto qui. Non rifacciamo la cultura aziendale, non ricostruiamo gli agenti, non vi affianchiamo un coach esterno."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">2</div>
+          <div>
+            <h4>Maestro interno valorizzato, non sostituito</h4>
+            <p>Tutti i competitor (corporate learning, coaching, Big4 OCM, freelance) lavorano con figure esterne che si sostituiscono al maestro interno. Mestiere Trasmesso parte dal principio opposto: il maestro interno &egrave; la figura centrale, il Trainer Humai accompagna e struttura. Il protocollo non funziona senza maestro interno designato.</p>
+            <span class="sales-line">"Il vostro maestro interno conosce il processo, conosce gli agenti, conosce la cultura. Noi non lo sostituiamo, gli diamo strumenti per trasmettere quello che sa. La Comunit&agrave; resta vostra, noi la accompagniamo a tramandarsi."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">3</div>
+          <div>
+            <h4>Protocollo codificato sul tacito + errore intelligente</h4>
+            <p>Nessun competitor italiano ha codifica esplicita sulla trasmissione del tacito. Humai ne ha quattro pratiche codificate: intervista al maestro sui primi 18 mesi, interviste ai colleghi chiave, osservazione strutturata, riflessione strutturata del nuovo entrato. Pi&ugrave; la cornice D.R.A.G. per l'errore intelligente, mai praticato dai competitor (evitano per definizione l'errore).</p>
+            <span class="sales-line">"Il maestro sa cose che non sa di sapere. Noi abbiamo un protocollo per esplicitare quello che il maestro non sa di sapere e per trasmetterlo. &Egrave; pratica codificata, non workshop generico."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">4</div>
+          <div>
+            <h4>Ricalibrazione KB inclusa</h4>
+            <p>Nessun competitor offre ricalibrazione strutturale della knowledge base degli agenti AI dentro il pacchetto di onboarding. Mestiere Trasmesso lo include come componente standard: 8h AI Architect Singolo Ruolo, 16h Team, 24h Reparto. Il sistema esce migliorato dei buchi che il nuovo entrato ha rivelato.</p>
+            <span class="sales-line">"Il nuovo entrato vi rivela buchi della knowledge base che i veterani non avevano notato. Noi li codifichiamo dentro lo Sprint. Voi uscite con un manager onboardato + un sistema KB pi&ugrave; solido."</span>
+          </div>
+        </div>
+
+        <div class="diff-item">
+          <div class="nn">5</div>
+          <div>
+            <h4>Brand italiano-culturale &middot; la bottega rinascimentale</h4>
+            <p>Brand ancora la propria narrazione alla bottega rinascimentale italiana: maestro, garzone, discepolo, lavoranti silenti. La metafora &egrave; leggibile e accessibile al CEO PMI italiano. Il <em>change management</em> anglosassone &egrave; straniero, il <em>coaching</em> &egrave; importato, il <em>training</em> &egrave; generico. Mestiere Trasmesso &egrave; di casa. Pi&ugrave; Multiplier Strategy&reg; codificato da Andrea Denaro (opera italiana firmata).</p>
+            <span class="sales-line">"La bottega rinascimentale &egrave; il modello: maestro che apre il proprio mestiere al garzone. Oggi nella bottega ci sono lavoranti silenti che il maestro stesso non aveva: gli agenti AI. Il discepolo deve imparare a dirigerli, non a sostituirsi a loro."</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Matrice differenziatori vs competitor</h2>
+      <table>
+        <tr><th>Differenziatore</th><th>Humai</th><th>Big4 OCM</th><th>Corp Learning</th><th>Search Firm</th><th>AI Training</th><th>Freelance</th></tr>
+        <tr><td>Pulizia di scope onboarding AI-augmented</td><td class="hi"><strong>S&igrave;</strong></td><td>parziale</td><td>no</td><td>parziale</td><td>no</td><td>parziale</td></tr>
+        <tr><td>Maestro interno valorizzato</td><td class="hi"><strong>S&igrave;</strong></td><td>no</td><td>no</td><td>no</td><td>no</td><td>a discrezione</td></tr>
+        <tr><td>Protocollo codificato sul tacito</td><td class="hi"><strong>S&igrave;</strong></td><td>parziale</td><td>no</td><td>no</td><td>no</td><td>no</td></tr>
+        <tr><td>Ricalibrazione KB inclusa</td><td class="hi"><strong>S&igrave;</strong></td><td>no</td><td>no</td><td>no</td><td>no</td><td>no</td></tr>
+        <tr><td>Brand italiano-culturale</td><td class="hi"><strong>S&igrave;</strong></td><td>anglosassone</td><td>misto</td><td>anglosassone</td><td>anglosassone</td><td>misto</td></tr>
+        <tr><td>Pricing PMI 50-250 dip onboarding</td><td class="hi"><strong>&euro;15-30k</strong></td><td>&euro;60-200k</td><td>&euro;8-30k</td><td>incluso ricerca</td><td>&euro;3-15k</td><td>&euro;15-40k</td></tr>
+        <tr><td>Scope Team e Reparto</td><td class="hi"><strong>S&igrave;</strong></td><td>oltre scala</td><td>parziale</td><td>no</td><td>parziale</td><td>parziale</td></tr>
+        <tr><td><strong>Score totale</strong></td><td class="hi"><strong>7/7</strong></td><td>2/7</td><td>0/7</td><td>0/7</td><td>0/7</td><td>0/7</td></tr>
+      </table>
+    </section>
+
+    <!-- 10 PRICING -->
+    <section class="page" id="pricing">
+      <div class="page-num">10 &middot; Posizionamento</div>
+      <h1>Pricing &middot; <span class="accent">3 tier + benchmark</span></h1>
+      <p class="lead">Tre tier costruiti su cost-of-delivery + value-based + benchmark competitor. Add-on opzionali a perimetro chiuso. Pricing pressure 2026-2030 mappato.</p>
+
+      <h2>Sintesi pricing pubblico</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Durata</th><th>Scala</th><th>Team Humai</th><th>Output</th></tr>
+        <tr><td><strong>Singolo Ruolo</strong></td><td><strong>&euro;15-20k</strong></td><td>6 settimane</td><td>1 manager o specialist</td><td>Trainer Senior 60% + AI Arch 8h</td><td>profilo simbiosi individuale</td></tr>
+        <tr class="hi"><td><strong>Team</strong></td><td><strong>&euro;20-25k</strong></td><td>8 settimane</td><td>3-8 persone</td><td>+ Trainer Junior 30% + AI Arch 16h</td><td>profilo gruppo + individuali</td></tr>
+        <tr><td><strong>Reparto</strong></td><td><strong>&euro;25-30k</strong></td><td>10 settimane</td><td>9-30+ persone / BU</td><td>+ Trainer Junior 50% + AI Arch 24h</td><td>profilo reparto + integrazione</td></tr>
+        <tr><td>Follow-up 6 mesi (tutti i tier)</td><td>+&euro;2k</td><td>2h call</td><td>&mdash;</td><td>Trainer Senior</td><td>verifica esito</td></tr>
+        <tr><td>Refresh annuale (tutti i tier)</td><td>+&euro;3-5k</td><td>1 giornata</td><td>&mdash;</td><td>Trainer Senior</td><td>refresh 12 mesi</td></tr>
+        <tr><td>Maestro coaching extra (tutti i tier)</td><td>+&euro;2k</td><td>4h</td><td>&mdash;</td><td>Trainer Senior</td><td>coaching dedicato maestro</td></tr>
+        <tr><td>Workshop esteso (solo Reparto)</td><td>+&euro;3k</td><td>1 giornata</td><td>&mdash;</td><td>Trainer Senior + Junior</td><td>workshop intero giorno</td></tr>
+      </table>
+
+      <div class="pricing-tier strato1">
+        <div class="label">Strato 1 &middot; Cost-of-delivery (la verit&agrave; interna)</div>
+        <h3>Y1 margini 7-45% &middot; Y2-Y3 margine 25-45%</h3>
+        <p><strong>Singolo Ruolo &euro;17,5k &middot; 6 settimane.</strong> Trainer Senior (60% × 6 sett × &euro;1.300/g) &euro;6.500 + AI Architect 8h &euro;800 + Project Coordinator (10%) &euro;1.500 + LMS + materiali &euro;900. <strong>Costo diretto ~&euro;9.700 &middot; margine Y1 45%</strong>. Margine sano fin dal Y1, sostiene la pipeline.</p>
+        <p><strong>Team &euro;22,5k &middot; 8 settimane.</strong> Trainer Senior (70%) &euro;9.500 + Trainer Junior (30%) &euro;3.000 + AI Arch 16h &euro;1.600 + PC (15%) &euro;2.000 + LMS + materiali + workshop &euro;1.500. <strong>Costo diretto ~&euro;17.600 &middot; margine Y1 22%</strong>. Accettabile come acquisition investment.</p>
+        <p><strong>Reparto &euro;27,5k &middot; 10 settimane.</strong> Trainer Senior (80%) &euro;13.000 + Trainer Junior (50%) &euro;5.500 + AI Arch 24h &euro;2.400 + PC (20%) &euro;2.500 + LMS + materiali + workshop &euro;2.100. <strong>Costo diretto ~&euro;25.500 &middot; margine Y1 7%</strong>. Margine sottile come acquisition investment. Y2-Y3 atteso 25-30% con standardizzazione del workshop.</p>
+      </div>
+
+      <div class="pricing-tier strato2">
+        <div class="label">Strato 2 &middot; Value-based (la verit&agrave; del cliente)</div>
+        <h3>Sprint si paga 2-19x sul cost-of-failure dell'onboarding non strutturato</h3>
+        <p><strong>Singolo Ruolo &middot; nuovo Operations Manager &euro;60-80k salario annuo.</strong> Cost-of-failure: 3-6 mesi sub-performance + 30-50% prob dimissioni × &euro;75k re-recruiting = &euro;43-63k atteso. Sprint &euro;17,5k = <strong>29-42%</strong> del cost-of-failure. <strong>ROI: 2,4-3,5x</strong>.</p>
+        <p><strong>Singolo Ruolo &middot; nuovo CFO &euro;130k salario.</strong> Cost-of-failure: 6-9 mesi sub-performance + 15-25% prob dimissioni + sotto-utilizzo agenti pricing &euro;25-50k = &euro;109-179k atteso. Sprint &euro;19k = <strong>11-17%</strong>. <strong>ROI: 5,7-9,4x</strong>.</p>
+        <p><strong>Team &middot; 4 nuove Sales B2B (€220k salari).</strong> Cost-of-failure: 4-6 mesi sub-performance + 30-40% prob dimissioni 1 AE + sotto-utilizzo agenti = &euro;118-190k. Sprint &euro;22k = <strong>12-19%</strong>. <strong>ROI: 5,4-8,6x</strong>.</p>
+        <p><strong>Team &middot; 5 nuovi R&amp;D Pharma (€360k salari).</strong> Cost-of-failure: 9-12 mesi sub-performance × &euro;30k + dimissioni 1 ricercatore + sotto-utilizzo agenti R&amp;D = &euro;320-456k atteso. Sprint &euro;24k = <strong>5-7%</strong>. <strong>ROI: 13-19x</strong>.</p>
+        <p><strong>Reparto &middot; 18 persone post-acquisizione &euro;5M deal value.</strong> Cost-of-failure integrazione mancata: 40-55% prob fuga 2 key man × &euro;400k + sub-performance &euro;100-180k = &euro;300-380k atteso. Sprint &euro;30k = <strong>8-10%</strong>. <strong>ROI: 10-13x</strong>.</p>
+        <p style="font-style: italic; color: #555;">"Il cost-of-failure dell'onboarding non strutturato di un Operations Manager &egrave; 3-6 mesi di sub-performance + 30-50% di probabilit&agrave; di dimissioni entro l'anno. Lo Sprint costa il 15-30% di quello. Se ci aggiungiamo che il nuovo entrato vi tiene gli agenti spenti per paura, ridotta del 30% saving annuale, il ROI sale ancora."</p>
+      </div>
+
+      <div class="pricing-tier strato3">
+        <div class="label">Strato 3 &middot; Benchmark competitor (la verit&agrave; del mercato)</div>
+        <h3>Range Italia 2026 per "onboarding equivalente"</h3>
+        <table>
+          <tr><th>Competitor</th><th>Pricing tipico</th><th>Posizionamento Humai</th></tr>
+          <tr><td><strong>MBB change management</strong> (McKinsey, BCG, Bain People &amp; Org)</td><td>&euro;150-400k per 12-24 settimane</td><td><strong>8-20%</strong> del prezzo, scala diversa</td></tr>
+          <tr><td><strong>Big4 OCM</strong> (Deloitte, PwC, EY, KPMG)</td><td>&euro;60-200k per 8-16 settimane</td><td><strong>15-50%</strong> del prezzo</td></tr>
+          <tr><td><strong>Corporate learning specializzato</strong> (Performance, Korn Ferry, LHH)</td><td>&euro;8-30k programma standard</td><td>range comparable, vinciamo su AI</td></tr>
+          <tr><td><strong>Executive search firm onboarding</strong></td><td>incluso fee ricerca &euro;30-80k del valore</td><td>non comparable (advisor generico)</td></tr>
+          <tr><td><strong>AI training aziendale</strong> (Microsoft, Google, AWS)</td><td>&euro;3-15k programma standard</td><td>non comparable (software training)</td></tr>
+          <tr><td><strong>Freelance change specialist ex-MBB</strong></td><td>&euro;15-40k progetto singolo</td><td>range comparable, vinciamo su team + protocollo</td></tr>
+          <tr><td><strong>Coaching platforms</strong> (BetterUp, Coachhub)</td><td>&euro;1,5-8k pacchetto 6 mesi</td><td>non comparable (soft skills generiche)</td></tr>
+          <tr class="hi"><td><strong>Humai Mestiere Trasmesso</strong></td><td><strong>&euro;15-30k</strong> tutto incluso</td><td><strong>Slot di mercato unico</strong></td></tr>
+        </table>
+        <p style="margin-top: 14px;">Posizionamento esplicito: <strong>"L'onboarding simbiotico italiano per nuovi entrati in ambienti AI-augmented, dentro PMI 50-250 dipendenti, al prezzo del corporate learning standard ma con protocollo codificato sul tacito e con team strutturato che il freelance non ha"</strong>.</p>
+      </div>
+
+      <div class="pricing-tier strato4">
+        <div class="label">Strato 4 &middot; Pricing pressure futuro (la verit&agrave; del tempo)</div>
+        <h3>2026-2030 &middot; finestra commerciale + evoluzione</h3>
+        <p><strong>2026 &middot; Panic Window AI</strong>. Pochi fornitori italiani strutturati su onboarding AI-augmented. Pricing tiene su tutti i tier. Premium leggero per brand Humai emergente. <strong>Pricing potere alto su tutti i tier, soprattutto Singolo Ruolo</strong>. Discount max -15% su referral.</p>
+        <p><strong>2027 &middot; Mid-cycle</strong>. Big4 OCM lanceranno offerte AI-augmented entro Q3 2027 a &euro;30-60k. Pressione su Reparto. Singolo Ruolo e Team reggono grazie alla scala PMI-friendly.</p>
+        <p><strong>2028 &middot; Late-cycle</strong>. Mestiere Trasmesso entra in fase di standardizzazione. Floor Singolo Ruolo a &euro;18k come baseline. Team e Reparto reggono grazie al Trainer Senior senior italiano.</p>
+        <p><strong>2029-2030</strong>. Possibile evoluzione verso SaaS-assisted (libreria scenari riusabile cross-cliente), con riduzione del costo di delivery. Floor Singolo Ruolo &euro;15k, Team &euro;20k, Reparto &euro;25k come baseline.</p>
+      </div>
+
+      <div class="info-banner">
+        <p><strong>Note operative per closing.</strong> Discount policy Y1 max -15% (referral cliente-to-cliente o bundle multi-prodotto). Mai sotto cost-of-delivery (&euro;10k Singolo Ruolo, &euro;18k Team, &euro;26k Reparto). Bundle discount -10% se cliente acquista Officina AI ricalibrazione, Compagnia di Mestiere o Cultura AI estensione nei 12 mesi. Referral discount 20% al referrer cliente esistente se referral chiuso entro 6 mesi. Senior Advisor referral 20-30% revenue share. Fondo PE master agreement -10% se minimo 3 portfolio company committed/anno.</p>
+      </div>
+    </section>
+
+    <!-- 11 OBIEZIONI -->
+    <section class="page" id="obiezioni">
+      <div class="page-num">11 &middot; Sales</div>
+      <h1>10 sales <span class="accent">objections</span></h1>
+      <p class="lead">Dieci obiezioni preparate per discovery call e fase di proposta. Risposte sintetiche, peer-to-peer, mai difensive.</p>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 01 &middot; pricing</div>
+        <p class="domanda">"&euro;18k &egrave; caro per onboardare un singolo manager."</p>
+        <p class="risposta">Il salario annuo del manager &egrave; &euro;60-80k. La sub-performance senza onboarding strutturato vale 3-6 mesi × &euro;5-7k = &euro;15-42k. Lo Sprint si paga da solo in 4-6 mesi di autonomia operativa anticipata. Se il manager se ne va dopo 8 mesi per onboarding fallito, il re-recruiting costa &euro;50-80k. &euro;18k &egrave; insurance, non costo.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 02 &middot; alternativa Big4</div>
+        <p class="domanda">"Big4 OCM ci offrirebbe change management a &euro;40-60k."</p>
+        <p class="risposta">Big4 lavora su scale enterprise. Per onboarding di singolo manager o team ristretto &egrave; over-engineering: 8-16 settimane invece di 6-10, Manager 30enne come delivery, processo pensato per corporate. Sopra la nostra scala come pricing, sotto come specificit&agrave; (non hanno protocollo AI-augmented operativo).</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 03 &middot; alternativa freelance</div>
+        <p class="domanda">"Un freelance ex-MBB senior ci farebbe lo stesso a &euro;15-25k."</p>
+        <p class="risposta">Il freelance ex-MBB porta il proprio mestiere personale. Noi portiamo team strutturato (Trainer Senior + Junior + AI Architect + Project Coordinator) + protocollo codificato + libreria scenari + ricalibrazione KB inclusa. Per Team e Reparto, il freelance singolo non scala. Per Singolo Ruolo, la differenza &egrave; single point of failure vs team backup. Se il freelance si ammala o ha conflitto di calendario, lo Sprint si ferma.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 04 &middot; alternativa interna</div>
+        <p class="domanda">"Lo facciamo internamente con HR e manager diretto."</p>
+        <p class="risposta">L'onboarding HR-driven funziona per ruoli operativi in ambienti tradizionali. Quando il nuovo entrato deve innestarsi in un processo AI-augmented, l'HR Director non ha competenze per spiegargli quando fidarsi dell'agente, quando correggerlo, quando bypassarlo. Il manager diretto ha imparato strada facendo e non sa codificarlo. Noi portiamo il mestiere che HR non ha + il protocollo che il manager non sa esplicitare.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 05 &middot; alternativa coaching</div>
+        <p class="domanda">"BetterUp ci offre coaching individuale a &euro;5k per 6 mesi."</p>
+        <p class="risposta">BetterUp porta coach esterno generalista su soft skills (leadership, work-life). Non porta specificit&agrave; AI-augmented n&eacute; conoscenza del vostro processo. Il vostro nuovo manager pu&ograve; fare entrambi: coaching trasversale con BetterUp + onboarding nel processo AI-augmented con noi. Sono prodotti complementari per esigenze diverse.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 06 &middot; alternativa software training</div>
+        <p class="domanda">"Microsoft FastTrack for Copilot ci copre la formazione AI a &euro;3-8k."</p>
+        <p class="risposta">FastTrack insegna a usare Copilot. Non insegna a innestarsi nel processo specifico dove i vostri agenti AI custom (deployati con Officina AI) fanno parte del lavoro. Software training precede l'onboarding nel mestiere, non lo sostituisce.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 07 &middot; scope ridotto</div>
+        <p class="domanda">"Vogliamo solo le sessioni di formazione, non lo shadowing."</p>
+        <p class="risposta">Lo shadowing reale con errore intelligente &egrave; il cuore del protocollo. Senza shadowing, il nuovo entrato impara la teoria ma non la pratica del riconoscimento degli errori dell'agente. Le metodologie corporate learning standard hanno solo formazione, e infatti producono manager che leggono il manuale ma non sanno applicarlo. Lo shadowing &egrave; quello che ci distingue. Non si pu&ograve; scorporare.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 08 &middot; scoping Singolo Ruolo vs Team</div>
+        <p class="domanda">"Abbiamo 4 nuovi entrati, ma vorremmo farli come 4 Singolo Ruolo da &euro;15k ciascuno invece di Team a &euro;22k."</p>
+        <p class="risposta">4 Singolo Ruolo costano &euro;60k + 4 setup paralleli, totale 4 cantieri da gestire. Team costa &euro;22k + 1 cantiere con sessioni di gruppo che generano dinamica di apprendimento collettivo. Il Team include workshop di integrazione culturale che il Singolo Ruolo non ha. Per 4 persone, Team &egrave; economicamente e operativamente migliore.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 09 &middot; garanzia</div>
+        <p class="domanda">"E se il nuovo entrato se ne va dopo 6 mesi?"</p>
+        <p class="risposta">Il nostro KPI di retention 6 mesi &egrave; &ge;90%. Se il nuovo entrato se ne va per ragioni legate all'onboarding (NPS post-Sprint &lt;5/10 confermato da committente HR), refund 25%. Se se ne va per ragioni indipendenti (fit culturale generico, opportunit&agrave; migliore, motivi personali), no refund. Lo Sprint &egrave; insurance, non garanzia assoluta.</p>
+      </div>
+
+      <div class="obiezione">
+        <div class="num">Obiezione 10 &middot; maestro interno</div>
+        <p class="domanda">"Non abbiamo un maestro interno disponibile."</p>
+        <p class="risposta">Se non avete maestro interno disponibile per 4-6h settimanali per la durata dello Sprint, lo Sprint non parte. Il protocollo non funziona senza maestro interno. Possiamo ritardare lo Sprint di 2-3 settimane per darvi tempo di identificare la persona giusta, oppure ridimensionare lo scope a un sotto-perimetro dove c'&egrave; maestro disponibile. Mai partire senza maestro.</p>
+      </div>
+    </section>
+
+    <!-- 12 OUTREACH -->
+    <section class="page" id="outreach">
+      <div class="page-num">12 &middot; Sales</div>
+      <h1>3 outreach <span class="accent">pronti</span></h1>
+      <p class="lead">Tre messaggi pronti per copy-paste, calibrati su tre profili ICP e tre momenti commerciali. Tono Humai: italiano colto asciutto, mai grida, peer-to-peer.</p>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 01 &middot; cross-sell post-Officina AI</div>
+        <h4>HR Director cliente Officina AI &middot; nuovo Operations Manager in arrivo</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>email diretta Andrea o Diego</div>
+          <div><b>Profilo</b>HR Director PMI manifattura/food/pharma 50-250 dip</div>
+          <div><b>Trigger</b>nuovo manager in ambiente AI-augmented</div>
+          <div><b>Tier proposto</b>Singolo Ruolo &euro;18k &middot; 6 sett</div>
+        </div>
+        <p class="body">"Cara Anna, ti scrivo per due motivi. Il primo &egrave; che voglio aggiornarti sull'esercizio degli agenti che abbiamo deployato a febbraio: i numeri continuano a essere ottimi, l'agente procurement ha portato a regime un saving di circa &euro;38k l'anno. Il secondo motivo &egrave; un'osservazione e una proposta. Durante l'ultima call con Riccardo, mi ha accennato che a settembre entra il nuovo Operations Manager &mdash; Marco. Persona brava, viene da multinazionale tedesca. Quando un nuovo Operations Manager si innesta in un ambiente che ha agenti AI da nove mesi, succedono due cose. O tiene gli agenti spenti per paura di rompere il sistema, oppure li usa senza correggerli. Nei mesi tre-cinque dall'ingresso, Marco si sentir&agrave; a disagio per ragioni che far&agrave; fatica a esplicitare: l'onboarding standard non racconta come collaborare con i lavoranti silenti del sistema. Per questo abbiamo costruito un prodotto specifico, separato dall'Officina. Si chiama Mestiere Trasmesso. Sei settimane, Trainer Senior dedicato al sessanta per cento, sessioni con il maestro interno che voi designate &mdash; io penso a Riccardo stesso, esercitazioni con scenari simulati sui pattern di errore dell'agente procurement, shadowing reale con quello che chiamiamo errore intelligente. A fine Sprint, profilo di simbiosi di Marco &mdash; quando chiama l'agente, quando lo corregge, quando lo bypassa &mdash; e ricalibrazione della knowledge base sui buchi che lui rivela. Per il vostro caso vedrei Singolo Ruolo a &euro;18k, partenza la settimana prima dell'ingresso ufficiale di Marco. Non &egrave; una versione lite dell'Officina, &egrave; un altro prodotto: l&igrave; costruiamo agenti, qui onboardiamo persone nel mestiere di chi gli agenti li dirige. Una call di trenta minuti la prossima settimana? Un caro saluto, Andrea Denaro."</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 02 &middot; cross-sell post-Cultura AI 5 Moduli</div>
+        <h4>HR Director cliente Cultura AI &middot; nuovo team Customer Success</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>email diretta Trainer Senior o Andrea</div>
+          <div><b>Profilo</b>HR Director PMI 80-200 dip, Cultura AI da 8-12 mesi</div>
+          <div><b>Trigger</b>nuovi entrati post-formazione + team nuovo</div>
+          <div><b>Tier proposto</b>Team &euro;22k + refresh Cultura &euro;4k</div>
+        </div>
+        <p class="body">"Caro Stefano, ti scrivo a seguito di una conversazione con un collega che, come te, aveva fatto Cultura AI 5 Moduli con noi a fine 2024. Mi raccontava un fenomeno ricorrente nei clienti dopo circa nove-dodici mesi. La formazione che abbiamo fatto a tutto il personale ha funzionato: la cultura AI &egrave; entrata, le policy Art. 4 sono operative. Poi &egrave; passato un anno. Nel frattempo avete assunto persone nuove. Stimo dieci-quindici nei mesi successivi al programma. Quei nuovi non hanno fatto Cultura AI. Si onboarano vivendo il quotidiano, ma in un ambiente che ha codici condivisi che loro non hanno. I veterani danno per scontato che sappiano. I nuovi non si fidano a chiedere. Si crea una frattura silenziosa. Ho due proposte. La prima &egrave; un refresh leggero Cultura AI 5 Moduli per i nuovi entrati: &euro;4k programma standard via LMS + 1 sessione live di Q&amp;A. La seconda riguarda il team Customer Success &mdash; le sei persone nuove che gestiscono HoReCa. Quel team, oltre alla literacy, ha bisogno di onboarding nel processo specifico AI-augmented. Per questo abbiamo Mestiere Trasmesso. Otto settimane, &euro;22k per Team, lavoriamo con un maestro interno (immagino il Direttore Commerciale) e con il leader del team. Sessioni strutturate, scenari simulati sui pattern di errore dell'agente reclami, shadowing reale, ricalibrazione KB sui buchi rivelati. Mestiere Trasmesso non sostituisce Cultura AI, la presuppone. Cultura forma il terreno, Mestiere Trasmesso onboarda nuovi entrati nel terreno preparato. Una call di quaranta minuti? Un caro saluto, Sara Marchetti, Trainer Senior, Humai Studio."</p>
+      </div>
+
+      <div class="outreach-card">
+        <div class="num">Outreach 03 &middot; entry-product per cliente AI Act Compliance</div>
+        <h4>CEO cliente AI Act Compliance &middot; nuova Head of Sales Operations</h4>
+        <div class="meta-row">
+          <div><b>Canale</b>email diretta Andrea o Diego</div>
+          <div><b>Profilo</b>CEO PMI 50-150 dip, AI Act Compliance da 3-6 mesi</div>
+          <div><b>Trigger</b>persone nuove in entrata, no ambiente AI deployato</div>
+          <div><b>Tier proposto</b>Singolo Ruolo &euro;15-17k come entry</div>
+        </div>
+        <p class="body">"Caro Lorenzo, sono Andrea Denaro di Humai Studio. Lo Sprint AI Act Compliance che abbiamo chiuso a marzo &egrave; stato bene, le policy sono state adottate dal vostro CdA il 12 maggio. Ti scrivo per una proposta separata. Mi ricordo che durante l'ultimo working group avete accennato due piani: iniziare a costruire qualche agente AI sul lato commerciale da settembre, e un piccolo round di assunzioni &mdash; tre persone nuove &mdash; di cui una, Eleonora come Head of Sales Operations, ruolo strategico. Ti propongo questa cosa. Prima di costruire agenti veri e propri con noi, pu&ograve; aver senso onboardare Eleonora nel modo di lavorare che state codificando dentro le policy AI Act. Lei entra in un'azienda che ha policy AI vere in atto, anche se non ha ancora deployment AI in produzione. Per Eleonora, capire come si lavora qui dentro le policy AI &egrave; gi&agrave; met&agrave; del lavoro che farete poi quando gli agenti saranno deployati. Per questo scenario il nostro Sprint Mestiere Trasmesso ha un tier Singolo Ruolo a &euro;15-17k, sei settimane. Tre adattamenti al vostro caso: i moduli sui lavoranti silenti sono ridotti, lo shadowing si focalizza sulle pratiche di compliance Art. 4 in quotidiano, la ricalibrazione finale riguarda la KB delle policy interne. Questa &egrave; un'offerta entry-product. Ti permette di testare il nostro modo di lavorare su un cantiere piccolo. Se ne uscite soddisfatti, possiamo riparlare di costruzione agenti a settembre con confidenza reciproca. Una call di trenta minuti? Un caro saluto, Andrea Denaro."</p>
+      </div>
+
+      <h2>Calendario suggerito outreach Y1 H2 2026</h2>
+      <table>
+        <tr><th>Mese</th><th>Outreach 01 (post-Officina)</th><th>Outreach 02 (post-Cultura)</th><th>Outreach 03 (entry AI Act)</th></tr>
+        <tr><td>Luglio 2026</td><td>3 messaggi</td><td>2 messaggi</td><td>1 messaggio</td></tr>
+        <tr><td>Settembre 2026</td><td>5 messaggi</td><td>3 messaggi</td><td>2 messaggi</td></tr>
+        <tr><td>Ottobre 2026</td><td>5 messaggi</td><td>4 messaggi</td><td>2 messaggi</td></tr>
+        <tr><td>Novembre 2026</td><td>4 messaggi</td><td>3 messaggi</td><td>1 messaggio</td></tr>
+        <tr><td>Dicembre 2026</td><td>2 messaggi</td><td>1 messaggio</td><td>1 messaggio</td></tr>
+        <tr class="hi"><td><strong>Totale Y1 H2</strong></td><td><strong>19 messaggi</strong></td><td><strong>13 messaggi</strong></td><td><strong>7 messaggi</strong></td></tr>
+      </table>
+      <p><strong>Target conversione:</strong> 12% Outreach 01 &rarr; call, 10% Outreach 02, 6% Outreach 03. 25-35% call &rarr; quote. 40-50% quote &rarr; closing. <strong>Totale Y1 H2 da outreach diretto: 3-6 closing</strong>. I restanti per 14-18 totali Y1 vengono da inbound (network founders Andrea/Diego + LinkedIn post) + cross-sell organico durante Officina/Cultura/AI Act in corso.</p>
+    </section>
+
+    <!-- 13 GOVERNANCE -->
+    <section class="page" id="governance">
+      <div class="page-num">13 &middot; Governance</div>
+      <h1>Governance del <span class="accent">trasferimento</span></h1>
+      <p class="lead">Il quarto componente del protocollo Mestiere Trasmesso. Documentare il non-detto, ricalibrare la KB, handover monitorabile a HR/CEO. Senza governance, il valore dello Sprint resta nelle teste e si perde in 6-12 mesi.</p>
+
+      <h2>Tre obiettivi della governance</h2>
+
+      <div class="framework-card">
+        <div class="label">Obiettivo 1</div>
+        <h3>Documentare il non-detto</h3>
+        <p>Trasformare la lista del tacito esplicitato in patrimonio strutturato dell'azienda. Non tutto va codificato (alcuni elementi sono troppo contestuali). Tre criteri di selezione: ripetibilit&agrave;, stabilit&agrave; nel tempo, valore per altri. Tipicamente il 60-70% delle voci passa la selezione e viene codificato in tre formati possibili: aggiunta KB, aggiornamento prompt agente, manuale operativo del ruolo. Validazione tripla: maestro interno + nuovo entrato + committente.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Obiettivo 2</div>
+        <h3>Ricalibrare la KB sui buchi rivelati</h3>
+        <p>Tradurre i pattern di errore identificati durante lo Sprint in interventi tecnici. AI Architect compila piano con priorit&agrave;: <strong>A</strong> interventi che sbloccano il nuovo entrato, <strong>B</strong> interventi che riducono pattern di errore strutturali, <strong>C</strong> interventi che migliorano il sistema oltre il perimetro del nuovo entrato. Interventi su KB (aggiunta documenti, riformulazione sezioni, deduplicazione), su prompt (system prompt, esempi few-shot, fallback), su workflow (trigger automatici, handoff a umano). Test sugli stessi scenari della Fase 2 con delta atteso 45-80% di riduzione pattern di errore.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Obiettivo 3</div>
+        <h3>Handover monitorabile a committente e Comunit&agrave;</h3>
+        <p>Consegnare il profilo di simbiosi a HR e CEO in modo che diventi strumento di monitoraggio. Sessione di handover formale obbligatoria (mai sostituita da email): 1,5h Singolo Ruolo, 2h Team, 3h Reparto. Documento di handover firmato dal committente. Calendario follow-up a 30, 90, 180, 365 giorni con KPI espliciti.</p>
+      </div>
+
+      <h2>Sessione di handover &middot; struttura per Team (2h)</h2>
+
+      <table>
+        <tr><th>Fase</th><th>Durata</th><th>Cosa succede</th></tr>
+        <tr><td>Apertura</td><td>15 min</td><td>Trainer Senior richiama obiettivi e criteri di chiusura concordati in Settimana 1</td></tr>
+        <tr><td>Presentazione profilo di simbiosi</td><td>40 min</td><td>4 sezioni (chiamare, correggere, bypassare, ricalibrare) con esempi dalla pratica Settimane 5-7</td></tr>
+        <tr><td>Discussione lista del tacito</td><td>30 min</td><td>Per ogni voce: KB / prompt / manuale ruolo / patrimonio personale. Decisioni di codifica</td></tr>
+        <tr><td>Ricalibrazione KB</td><td>25 min</td><td>AI Architect (se presente) presenta interventi. Delta pattern di errore. Validazione committente</td></tr>
+        <tr><td>Follow-up e KPI</td><td>10 min</td><td>Date follow-up. KPI: retention, autonomia, NPS, trasmissione</td></tr>
+        <tr><td>Chiusura</td><td>10 min</td><td>Firma documento handover. Consegna deliverable</td></tr>
+      </table>
+
+      <h2>Documento di handover firmato</h2>
+      <p>Documento di 4-6 pp che il committente firma. Contiene: profilo del nuovo entrato/team, risultati dello Sprint (profilo simbiosi, voci tacito, pattern errore, ricalibrazioni KB), KPI dello Sprint (NPS post-Sprint), impegni del committente (chi monitora, chi conserva, chi &egrave; responsabile delle ricalibrazioni KB), calendario follow-up, firme committente + Trainer Senior.</p>
+
+      <h2>Follow-up monitorabile</h2>
+
+      <div class="framework-card">
+        <div class="label">Follow-up 30 giorni</div>
+        <h3>Adozione e retention precoce</h3>
+        <p><strong>Obiettivi:</strong> verificare adozione del profilo di simbiosi, retention precoce, correzioni necessarie al profilo. <strong>Sessione:</strong> 1h con Trainer Senior + nuovo entrato + maestro + HR. <strong>KPI:</strong> adozione profilo, NPS post-30gg.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Follow-up 90 giorni</div>
+        <h3>Autonomia operativa</h3>
+        <p><strong>Obiettivi:</strong> verificare autonomia operativa, misurare riconoscibilit&agrave; errori agente in pratica reale, identificare tacito nuovo emerso strada facendo. <strong>Sessione:</strong> 1h. <strong>KPI:</strong> autonomia operativa, NPS post-90gg, numero errori agente riconosciuti negli ultimi 30 giorni.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Follow-up 180 giorni (Reparto + Singolo Ruolo C-level)</div>
+        <h3>Retention sostenuta</h3>
+        <p><strong>Obiettivi:</strong> retention sostenuta, consolidamento simbiosi, (opzionale) attivazione refresh annuale +&euro;3-5k.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Follow-up 365 giorni (solo Reparto)</div>
+        <h3>Trasmissione completata</h3>
+        <p><strong>Obiettivi:</strong> verifica completa retention/performance/simbiosi consolidata. <strong>KPI di trasmissione:</strong> il nuovo entrato &egrave; diventato a sua volta maestro per il prossimo onboarding? Restituzione finale.</p>
+      </div>
+
+      <h2>Tre principi di confidenzialit&agrave; del handover</h2>
+      <p><strong>Principio 1 &middot; uso interno cliente.</strong> Il documento di handover non lascia il perimetro del cliente. Humai non riusa contenuti cross-cliente. Il moat &egrave; il protocollo, non il tacito specifico.</p>
+      <p><strong>Principio 2 &middot; NDA reciproco esteso a 24 mesi.</strong> Trainer Senior firma esplicitamente. Clausola sopravvive 24 mesi.</p>
+      <p><strong>Principio 3 &middot; sanitizzazione per case study.</strong> Solo con consenso esplicito del cliente. Versione sanitizzata che rimuove dettagli identificabili (settore, dimensione, ruoli, nomi).</p>
+
+      <div class="manifesto-block">
+        <div class="quote">Il mestiere si tramanda affinch&eacute; chi lo riceve possa a sua volta tramandarlo. Quando il cliente identifica il nuovo entrato di oggi come maestro per il prossimo onboarding, Humai esce dal cantiere e il mestiere continua a tramandarsi internamente. Il cantiere &egrave; chiuso. La bottega continua.</div>
+        <div class="attr">Humai Studio &middot; Mestiere Trasmesso &middot; principio di chiusura</div>
+      </div>
+    </section>
+
+    <!-- 14 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">14 &middot; Operativo</div>
+      <h1>Cosa resta <span class="accent">aperto</span></h1>
+      <p class="lead">Dieci decisioni da chiudere prima del quinto cliente. Trainer Senior Y1, soglia di scoping, confidenzialit&agrave; del tacito, capacity Y2, validazione founder.</p>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; identificazione Trainer Senior</div>
+        <h4>Chi &egrave; la persona Y1?</h4>
+        <p>Profilo HR Director con percorso AI strutturato oppure profilo change manager ex-MBB con esposizione AI? Proposta: <strong>profilo HR Director PMI che ha vissuto un'integrazione AI completa</strong>, 10-15 anni di esperienza. Da identificare entro Q3 2026. Possibile candidato: ex-HR Director di cliente Officina AI o ex-People &amp; Org di scaleup tech post-IPO. Y2 servir&agrave; seconda figura (tempo formazione interna 4-6 mesi).</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; soglia di scoping vs Cultura AI 5 Moduli</div>
+        <h4>Domanda di scoping in discovery call</h4>
+        <p>Come distinguere cliente che ha bisogno di letteralcy orizzontale da cliente che ha bisogno di onboarding verticale? Proposta: una domanda univoca &mdash; <em>"hai gi&agrave; un ambiente AI operativo e devi onboardare nuovi entrati, oppure non hai ancora un ambiente AI strutturato e vuoi partire dalla formazione orizzontale?"</em>. Risposta univoca, no zona grigia.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; soglia di scoping vs Officina AI</div>
+        <h4>Cliente che rivela buchi strutturali nelle ricalibrazioni</h4>
+        <p>Cliente che chiede onboarding ma rivela buchi strutturali negli agenti che richiedono ricalibrazione vera. Proposta: clausola di scope che permette di estendere lo Sprint con <strong>mini-progetto Officina AI</strong> (+&euro;15-30k) senza riformulare il contratto da zero. Da scrivere clausola contratto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; maestro interno designato</div>
+        <h4>Cosa succede se il cliente non ha persona disponibile?</h4>
+        <p>Proposta: <strong>lo Sprint non parte</strong>. Senza maestro interno designato il protocollo non funziona. Chiarire in fase di scoping. Opzioni: ritardare di 2-3 settimane per identificare persona, ridimensionare scope a sotto-perimetro dove c'&egrave; maestro disponibile.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; confidenzialit&agrave; del tacito</div>
+        <h4>NDA reciproco esteso 24 mesi + clausola circolazione interna</h4>
+        <p>La lista del tacito esplicitato contiene know-how aziendale di alto valore. NDA reciproco da formalizzare con clausola specifica sulla circolazione interna del documento (HR + CEO + maestro + nuovo entrato, non oltre). Trainer Senior firma esplicitamente.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; pricing Reparto</div>
+        <h4>Floor Reparto &euro;27,5k vs &euro;30k</h4>
+        <p>Con cost-of-delivery &euro;25,5k e listino &euro;27,5k centrale, margine Y1 7%. Sostenibile come acquisition investment ma con pochissimo cuscino. Proposta: portare floor Reparto a &euro;28k Y1 H2 2026 dopo i primi 2 piloti, e a &euro;30k Y2.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; garanzia di soddisfazione</div>
+        <h4>Refund 25% se NPS &lt;5/10 confermato da HR</h4>
+        <p>Se a fine Sprint il nuovo entrato dice <em>"non ho imparato niente"</em>, rimborsiamo? Proposta: refund 25% solo se NPS post-Sprint del nuovo entrato &egrave; &lt;5/10 e se committente HR conferma. Da scrivere clausola. No refund se nuovo entrato se ne va per ragioni indipendenti.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1-Y2 &middot; capacity Trainer Senior</div>
+        <h4>1 figura full-time Y1, seconda figura Y2</h4>
+        <p>1 Trainer Senior copre 14-18 Sprint Y1 al 100%. Y2 servir&agrave; seconda figura. Tempo di formazione interna 4-6 mesi. Pianificare onboarding seconda figura da Q2 2027 per essere operativa Q4 2027.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1-Y2 &middot; conflict-of-interest executive search</div>
+        <h4>Cliente che ha appena chiuso ricerca con Russell Reynolds/Spencer Stuart</h4>
+        <p>Cliente con onboarding 90gg incluso nella search fee. Mestiere Trasmesso copre l'AI-augmented dove il search firm non arriva. Proposta: <strong>clausola di non-overlap</strong>, possibile co-delivery se il search firm ne fa richiesta esplicita. Costruire relazione con 2-3 partner senior search firm per esplorare modello partnership con referral fee 15-20% (Y2 H1 2027).</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Y1 &middot; validazione founder</div>
+        <h4>Walkthrough completo Andrea + Diego prima del primo cliente</h4>
+        <p>Tutta la costruzione Mestiere Trasmesso (panoramica, scheda prodotto, framework, casi, competitor, SW play, posizionamento, delivery, governance) &egrave; documentata pre-validazione. <strong>Prima del 1&deg; cliente serve walkthrough completo con Andrea + Diego</strong>: confermare lessico bottega rinascimentale, confermare pricing, confermare positioning vs Cultura AI e vs Officina AI, confermare promesse al cliente, validare i 3 outreach pronti. Sessione di validazione da pianificare Q3 2026. In assenza, partire con primo pilota interno come dry-run.</p>
+      </div>
+
+      <h2>Altre domande aperte da chiudere prima del 5&deg; cliente</h2>
+      <ul>
+        <li><strong>Add-on follow-up 6 mesi opzionale o incluso?</strong> Proposta: 30 e 90 giorni inclusi, 6 mesi opzionale +&euro;2k. Coerente con value-based pricing.</li>
+        <li><strong>Profilo di simbiosi co-firmato?</strong> Solo Humai Studio oppure co-firmato Trainer Senior in proprio? Proposta: firma Humai Studio + sigla Trainer Senior in cover, no co-firma in proprio.</li>
+        <li><strong>Errore intelligente &middot; clausola di rischio.</strong> Refund 50% solo se conseguenza cliente imputabile a errore calibrazione Humai. No refund se imputabile a deviazione del nuovo entrato dal protocollo. Da scrivere clausola.</li>
+        <li><strong>Libreria scenari riusabile cross-cliente.</strong> Stimato 30% riusabile su archetipi di ruolo (Operations Manager, Strategy Director, CFO, Sales Manager). Y2 atteso 50% riusabile con arricchimento libreria. Setup time -30% sui clienti successivi al primo.</li>
+        <li><strong>Pricing pressure 2027+.</strong> Floor Singolo Ruolo potrebbe scendere a &euro;18k Y3. Coerenza catalogo Famiglia 3 da pianificare.</li>
+        <li><strong>Materiale di pitch dedicato.</strong> Serve mini-deck Mestiere Trasmesso autonomo (8-10 slide) o basta pitch verbale + proposta scritta? Proposta: mini-deck per discovery call, no deck a s&eacute; stante per inbound.</li>
+        <li><strong>Trainer Junior Y1.</strong> 0,5 figura allocata su Team e Reparto. Profilo facilitatore corporate learning 3-5 anni. Outsourcing freelance ammesso Y1, internalizzazione Y2.</li>
+      </ul>
+
+      <div class="manifesto-block">
+        <div class="quote">L'AI fa il 40% del lavoro dell'onboarding &mdash; somministrazione moduli, libreria scenari, log shadowing, template profilo simbiosi. Il 60% &mdash; sessioni con maestro, calibrazione errore intelligente, esplicitazione del tacito, handover &mdash; resta umano. Cultura della persona al centro, l'AI come strumento della bottega contemporanea.</div>
+        <div class="attr">Humai Studio &middot; Mestiere Trasmesso &middot; giugno 2026</div>
+      </div>
+
+      <h2>Cosa NON facciamo</h2>
+      <ul>
+        <li><strong>Non facciamo formazione orizzontale di base.</strong> Quella &egrave; Cultura AI 5 Moduli.</li>
+        <li><strong>Non costruiamo nuovi agenti AI.</strong> Quella &egrave; Officina AI. Se emerge necessit&agrave;, mini-progetto Officina AI separato.</li>
+        <li><strong>Non facciamo ricalibrazione strutturale KB oltre 24h AI Architect.</strong> Sopra, mini-progetto Officina AI &euro;15-30k.</li>
+        <li><strong>Non facciamo advisory manageriale continuativo C-level.</strong> Quello &egrave; Compagnia di Mestiere o competenza dell'executive search firm.</li>
+        <li><strong>Non facciamo riorganizzazione strutturale.</strong> Quello &egrave; Big4 OCM o MBB change management.</li>
+        <li><strong>Non facciamo coaching individuale soft skills generiche.</strong> Quello &egrave; BetterUp o Coachhub.</li>
+        <li><strong>Non facciamo selezione e assunzione.</strong> Executive search firm o HR interna.</li>
+        <li><strong>Non onboardiamo personale esistente che cambia ruolo internamente.</strong> Sotto soglia ICP.</li>
+        <li><strong>Non lavoriamo su pi&ugrave; cantieri Mestiere Trasmesso paralleli stesso cliente.</strong> Scaglionati per qualit&agrave; del Trainer Senior dedicato.</li>
+        <li><strong>Non scendiamo sotto i &euro;15k Singolo Ruolo</strong> (eventualmente &euro;28k Reparto post-validazione).</li>
+      </ul>
+
+      <h2>Riferimenti documentali &middot; i materiali Mestiere Trasmesso</h2>
+      <p style="font-size:14px; color:#555;">Cartella <code>10_MESTIERE_TRASMESSO/</code>:</p>
+      <ul style="font-size:14px;">
+        <li><strong>00_PANORAMICA_MESTIERE_TRASMESSO.md</strong> &middot; documento master</li>
+        <li><strong>scheda_prodotto.md</strong> &middot; scheda operativa master prodotto</li>
+        <li><strong>01_FRAMEWORK/</strong> &middot; metodologia onboarding simbiotico, Multiplier applicato Pillar III, protocollo trasferimento mestiere</li>
+        <li><strong>02_CASI_USO/</strong> &middot; 8 casi (3 Singolo Ruolo + 3 Team + 2 Reparto)</li>
+        <li><strong>03_COMPETITORS/</strong> &middot; 5 cluster (consulenza classica, corporate learning, executive search, AI training, freelance ex-MBB)</li>
+        <li><strong>04_SW_PLAY/</strong> &middot; 4 cluster (LMS corporate, coaching platforms, AI simulators, <strong>MiroFish core engine</strong>)</li>
+        <li><strong>05_POSIZIONAMENTO/</strong> &middot; UVP + 5 differenziatori + pricing 3 tier + 10 sales objections + 3 outreach</li>
+        <li><strong>06_DELIVERY/</strong> &middot; metodologia settimana per settimana + protocollo governance trasferimento</li>
+      </ul>
+
+      <p style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#888; margin-top:32px; padding-top:18px; border-top: 1px solid #d8d2c4;">
+        HUMAI STUDIO &middot; Mestiere Trasmesso &middot; v1.0 &middot; giugno 2026 &middot; documento di lavoro interno &middot; si aggiorna mensilmente
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      navItems.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pages.forEach(p => p.classList.toggle('active', p.id === target));
+      document.querySelector('.main').scrollTo(0, 0);
+    });
+  });
+</script>
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

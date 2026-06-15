@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · SaaS Y2-Y3 · v1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Serif Pro', serif;
+    background: #F2EBE0;
+    color: #1A1A1A;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+  :root {
+    --latte: #F2EBE0;
+    --ink: #1A1A1A;
+    --terracotta: #A8412B;
+    --crema: #E8DFD0;
+    --giallo: #E8B53A;
+    --verde: #3D5C4A;
+    --blu: #2C5F7C;
+    --bruno: #6B4C2E;
+  }
+
+  .app { display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
+  .sidebar { background: #0E0E0E; color: #f5f5f5; padding: 32px 0; overflow-y: auto; border-right: 1px solid #2a2a2a; }
+  .main { overflow-y: auto; background: var(--latte); }
+
+  .brand { padding: 0 28px 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 12px; }
+  .brand .mark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f5; margin-bottom: 2px; }
+  .brand .mark .s { color: var(--terracotta); font-weight: 400; }
+  .brand .mark .dot { display: inline-block; width: 8px; height: 8px; background: var(--terracotta); border-radius: 50%; margin-left: 4px; vertical-align: super; transform: translateY(8px); }
+  .brand .title { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-top: 4px; }
+  .brand .version { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #555; margin-top: 16px; }
+  .nav { padding: 0 16px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terracotta); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  .nav-section { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: #555; padding: 18px 18px 6px; }
+
+  .page { display: none; padding: 56px 64px 96px; max-width: 1140px; }
+  .page.active { display: block; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #888; margin-bottom: 8px; }
+  .page h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.04; }
+  .page h1 .accent { color: var(--terracotta); }
+  .page h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 14px; line-height: 1.15; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .page h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 28px 0 10px; }
+  .page h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+  .page p { font-family: 'Source Serif Pro', serif; font-size: 17px; line-height: 1.62; margin: 0 0 14px; max-width: 820px; }
+  .page p.lead { font-size: 21px; font-style: italic; color: #2a2a2a; max-width: 760px; line-height: 1.4; margin-bottom: 28px; }
+  .page ul { padding-left: 22px; max-width: 820px; }
+  .page li { margin-bottom: 6px; font-family: 'Source Serif Pro', serif; font-size: 16px; }
+  .page code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  .page strong { color: var(--ink); }
+  .page em { color: var(--terracotta); font-style: italic; }
+
+  .cover { text-align: center; padding: 100px 64px; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 0px); }
+  .cover.active { display: flex; }
+  .cover .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: #555; margin-bottom: 48px; }
+  .cover .big-wordmark { font-family: 'Bricolage Grotesque', sans-serif; font-size: 110px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 28px; }
+  .cover .big-wordmark .s { color: var(--terracotta); font-weight: 400; }
+  .cover .big-wordmark .dot { display: inline-block; width: 22px; height: 22px; background: var(--terracotta); border-radius: 50%; margin-left: 8px; vertical-align: super; transform: translateY(16px); }
+  .cover .doc-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; font-weight: 700; color: var(--ink); margin: 24px 0 14px; letter-spacing: -0.02em; }
+  .cover .doc-title .accent { color: var(--terracotta); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: #555; max-width: 760px; margin: 0 auto 56px; line-height: 1.45; }
+  .cover .hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #888; border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 22px; }
+
+  .manifesto-block { background: var(--ink); color: var(--latte); padding: 48px 56px; margin: 32px 0; border-left: 6px solid var(--terracotta); max-width: 900px; }
+  .manifesto-block .quote { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+  .manifesto-block .attr { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--terracotta); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: 14px 0; font-family: 'Inter', sans-serif; }
+  table th { background: var(--ink); color: var(--latte); font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 600; text-align: left; padding: 10px 14px; }
+  table td { padding: 9px 14px; font-size: 13.5px; line-height: 1.45; border-bottom: 1px solid #d8d2c4; vertical-align: top; }
+  table tr:hover td { background: rgba(168,65,43,0.04); }
+  table .hi { background: rgba(232,181,58,0.18); }
+
+  .info-banner { background: var(--giallo); padding: 16px 22px; margin: 18px 0; border-left: 5px solid var(--ink); max-width: 900px; }
+  .info-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  .info-banner.dark { background: var(--ink); color: var(--latte); }
+  .info-banner.dark p { color: var(--latte); }
+  .info-banner.dark p strong { color: var(--giallo); }
+
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; max-width: 1000px; }
+  .tier-card { background: #fff; padding: 26px 30px; border: 1px solid #d8d2c4; border-top: 6px solid var(--terracotta); }
+  .tier-card.premium { border-top-color: var(--giallo); background: var(--crema); }
+  .tier-card .name { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: #888; margin-bottom: 6px; }
+  .tier-card h3 { margin: 0 0 4px; }
+  .tier-card .price { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; color: var(--terracotta); margin: 8px 0 12px; letter-spacing: -0.02em; }
+  .tier-card p { font-size: 14px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+  .tier-card ul { padding-left: 18px; margin: 6px 0; }
+  .tier-card li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
+
+  .framework-card { background: var(--crema); padding: 26px 30px; margin: 16px 0; border-left: 4px solid var(--ink); max-width: 1000px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 6px; }
+  .framework-card h3 { margin: 0 0 8px; }
+  .framework-card p { font-size: 14.5px; line-height: 1.55; max-width: none; margin-bottom: 8px; }
+
+  .comp-card { background: #fff; padding: 22px 26px; margin-bottom: 14px; border-left: 4px solid var(--blu); max-width: 1000px; }
+  .comp-card.diretto { border-left-color: var(--giallo); }
+  .comp-card.adiacente { border-left-color: var(--verde); }
+  .comp-card.partner { border-left-color: var(--terracotta); background: var(--crema); border-left-width: 6px; }
+  .comp-card .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 4px; }
+  .comp-card h3 { margin: 0 0 4px; }
+  .comp-card p { font-size: 14px; line-height: 1.55; max-width: none; margin: 0 0 8px; }
+  .comp-card .pricing { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--ink); color: var(--latte); padding: 8px 12px; margin: 10px 0; }
+  .comp-card .meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #ebe3d4; font-size: 13px; }
+  .comp-card .meta-row b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 3px; }
+
+  .saas-hero { background: var(--ink); color: var(--latte); padding: 36px 44px; margin: 24px 0 32px; border-left: 6px solid var(--terracotta); max-width: 1000px; }
+  .saas-hero .when { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--giallo); margin-bottom: 10px; }
+  .saas-hero h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; color: var(--latte); margin: 0 0 12px; border: none; padding: 0; }
+  .saas-hero h2 .accent { color: var(--terracotta); }
+  .saas-hero p { font-family: 'Source Serif Pro', serif; font-size: 16.5px; color: #ddd; max-width: none; margin: 0; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; max-width: 1000px; }
+  .week-card { background: #fff; padding: 22px 26px; border-top: 5px solid var(--terracotta); }
+  .week-card.fase1 { border-top-color: var(--blu); }
+  .week-card.fase2 { border-top-color: var(--verde); }
+  .week-card.fase3 { border-top-color: var(--giallo); }
+  .week-card.fase4 { border-top-color: var(--terracotta); }
+  .week-card .w { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 8px; }
+  .week-card h4 { margin: 0 0 8px; font-size: 16px; }
+  .week-card p { font-size: 13px; line-height: 1.5; max-width: none; margin-bottom: 6px; }
+  .week-card .deliv { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; background: var(--crema); padding: 6px 10px; margin-top: 8px; display: block; }
+
+  .open-card { background: #fff; padding: 18px 24px; margin-bottom: 10px; border-left: 4px solid var(--giallo); max-width: 900px; }
+  .open-card h4 { margin: 0 0 4px; font-size: 15px; }
+  .open-card .when { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terracotta); margin-bottom: 6px; }
+  .open-card p { font-size: 13.5px; line-height: 1.5; max-width: none; margin: 0; }
+
+  .uvp-block { background: #fff; border: 1px solid var(--ink); border-left: 6px solid var(--terracotta); padding: 30px 36px; margin: 18px 0; max-width: 920px; }
+  .uvp-block .label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 10px; display: block; }
+  .uvp-block .promessa { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; line-height: 1.45; color: var(--ink); margin: 0; max-width: none; }
+
+  .fonte-link {
+    color: var(--terracotta);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: all 0.18s ease;
+    font-weight: 600;
+  }
+  .fonte-link:hover {
+    color: var(--ink);
+    background: rgba(168,65,43,0.08);
+    text-decoration-color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .sidebar { position: static; height: auto; }
+    .main { overflow: visible; }
+    .page { padding: 28px 22px; }
+    .page h1 { font-size: 34px; }
+    .cover { padding: 56px 22px; }
+    .cover .big-wordmark { font-size: 56px; }
+    .cover .doc-title { font-size: 28px; }
+    .tier-grid, .week-grid { grid-template-columns: 1fr; }
+    .manifesto-block { padding: 28px; }
+    .manifesto-block .quote { font-size: 20px; }
+  }
+  @media print {
+    body { background: #fff; overflow: visible; }
+    .sidebar { display: none; }
+    .app { grid-template-columns: 1fr; height: auto; }
+    .page { display: block !important; page-break-after: always; padding: 24px; }
+    .main { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="title">SaaS Y2-Y3</div>
+      <div class="version">v1.0 · giugno 2026</div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+      <div class="nav-section">Visione</div>
+      <button class="nav-item" data-page="panoramica"><span class="num">01</span>Perch&eacute; SaaS, perch&eacute; Y2-Y3</button>
+      <div class="nav-section">SaaS 1 &middot; Pacchetto</div>
+      <button class="nav-item" data-page="saas1-concept"><span class="num">02</span>Pacchetto &middot; concept</button>
+      <button class="nav-item" data-page="saas1-business"><span class="num">03</span>Pacchetto &middot; modello + roadmap</button>
+      <button class="nav-item" data-page="saas1-competitor"><span class="num">04</span>Pacchetto &middot; 4 cluster competitor</button>
+      <div class="nav-section">SaaS 2 &middot; Piattaforma</div>
+      <button class="nav-item" data-page="saas2-concept"><span class="num">05</span>Piattaforma &middot; concept</button>
+      <button class="nav-item" data-page="saas2-business"><span class="num">06</span>Piattaforma &middot; modello + roadmap</button>
+      <button class="nav-item" data-page="saas2-competitor"><span class="num">07</span>Piattaforma &middot; 4 cluster competitor</button>
+      <div class="nav-section">SaaS 3 &middot; Strumento</div>
+      <button class="nav-item" data-page="saas3-concept"><span class="num">08</span>Strumento &middot; concept</button>
+      <button class="nav-item" data-page="saas3-business"><span class="num">09</span>Strumento &middot; modello + roadmap</button>
+      <button class="nav-item" data-page="saas3-competitor"><span class="num">10</span>Strumento &middot; 4 cluster competitor</button>
+      <div class="nav-section">Visione integrata</div>
+      <button class="nav-item" data-page="architettura"><span class="num">11</span>Architettura stack + MiroFish</button>
+      <button class="nav-item" data-page="governance"><span class="num">12</span>Servizio vs SaaS &middot; governance</button>
+      <button class="nav-item" data-page="roadmap"><span class="num">13</span>Roadmap unificata Y2-Y3</button>
+      <button class="nav-item" data-page="investimento"><span class="num">14</span>Investimento sviluppo</button>
+      <button class="nav-item" data-page="aperto"><span class="num">15</span>Cosa resta aperto</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- 00 COVER -->
+    <section class="page cover active" id="cover">
+      <div class="meta">Humai Studio &middot; catalogo SaaS Y2-Y3 &middot; v1.0 &middot; giugno 2026</div>
+      <div class="big-wordmark">humai <span class="s">studio</span><span class="dot"></span></div>
+      <div class="doc-title">SaaS <span class="accent">Y2-Y3</span></div>
+      <div class="sub">Tre prodotti SaaS che nascono dai servizi. Pacchetto Agenti Automazione (Q1 2027), Piattaforma Operativa (Q3 2027), Strumento Pronto agli Agenti (Q1 2028). Sequenza ordinata di estrazione del mestiere maturato.</div>
+      <div class="tier-grid" style="max-width: 980px;">
+        <div class="tier-card">
+          <div class="name">SAAS 1 &middot; Q1 2027</div>
+          <h3>Pacchetto Agenti Automazione</h3>
+          <div class="price" style="font-size: 22px;">&euro;15-60k/anno</div>
+          <p>Libreria di 20-30 agenti pre-costruiti certificati AI Act. Per PMI 50-300 dip.</p>
+        </div>
+        <div class="tier-card premium">
+          <div class="name">SAAS 2 &middot; Q3 2027</div>
+          <h3>Piattaforma Operativa Humai</h3>
+          <div class="price" style="font-size: 22px;">&euro;25-100k+/anno</div>
+          <p>Console unificata per ciclo di vita AI. Per CIO/AI Officer con 5+ agenti in produzione.</p>
+        </div>
+        <div class="tier-card">
+          <div class="name">SAAS 3 &middot; Q1 2028</div>
+          <h3>Strumento Pronto agli Agenti</h3>
+          <div class="price" style="font-size: 22px;">&euro;2,5-15k/anno</div>
+          <p>Self-service per micro-PMI 10-50 dip. Audit + roadmap + simulazioni + certificazione.</p>
+        </div>
+      </div>
+      <div class="hint">Naviga le 16 sezioni dal menu a sinistra &middot; 00 &rarr; 15</div>
+    </section>
+
+    <!-- 01 PANORAMICA -->
+    <section class="page" id="panoramica">
+      <div class="page-num">01 &middot; Visione</div>
+      <h1>Perch&eacute; SaaS, <span class="accent">perch&eacute; Y2-Y3</span></h1>
+      <p class="lead">Humai Studio Y1 vende mestiere attraverso prodotti-servizio. I tre SaaS Y2-Y3 nascono come estrazione di pattern ricorrenti, non come prodotti pensati in laboratorio. Tre estrazioni, tre momenti del cliente, una sola fonte.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"I tre SaaS sono estrazioni di mestiere dei prodotti-servizio Y1, non prodotti nuovi nati in laboratorio."</div>
+        <div class="attr">Humai Studio &middot; catalogo SaaS &middot; principio fondante</div>
+      </div>
+
+      <h2>Tre ragioni per fare SaaS in Y2-Y3 e non in Y1</h2>
+
+      <div class="framework-card">
+        <div class="label">Ragione 1 &middot; maturit&agrave; dei pattern</div>
+        <h3>I pattern Officina AI Y1 si stabilizzano</h3>
+        <p>Entro fine 2026 Humai avr&agrave; servito 8-12 clienti Officina AI Y1. Tre-quattro cluster di processo cominciano a ripetersi: agente customer support B2B per manifattura, sales qualification per scaleup SaaS, compliance check per fornitore PA, onboarding HR per PMI 100-300 dip. Quei cluster diventano <em>prodottificabili</em>. Senza la massa critica Y1, la libreria sarebbe finta.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Ragione 2 &middot; maturit&agrave; del compratore</div>
+        <h3>Il CIO con 3-5 agenti in produzione chiede una console</h3>
+        <p>Il CIO PMI 200-500 dip che a fine 2026 ha tre-cinque agenti in produzione pone una domanda diversa: non pi&ugrave; <em>"come costruisco il primo agente?"</em> ma <em>"come governo il portafoglio?"</em>. La domanda nuova chiede una console, non una consulenza. La Piattaforma Operativa risponde a quella domanda.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Ragione 3 &middot; maturit&agrave; della pratica AI Act</div>
+        <h3>Il Digital Omnibus operativo da maggio 2026 + 12 mesi di pratica</h3>
+        <p>A met&agrave; 2027 Humai Studio avr&agrave; 12 mesi di pratica AI Act accumulata su come la PMI italiana media interpreta gli obblighi: registro, audit log, classificazione, human oversight. Quella pratica diventa la spina dorsale del dossier auto-generato dalla Piattaforma + della libreria certificata del Pacchetto + dei criteri di certificazione dello Strumento.</p>
+      </div>
+
+      <h2>I tre SaaS in una pagina</h2>
+
+      <div class="saas-hero">
+        <div class="when">SAAS 1 &middot; LANCIO Q1 2027 (Y2 H1)</div>
+        <h2>Pacchetto <span class="accent">Agenti Automazione</span></h2>
+        <p>Libreria di 20-30 agenti pre-costruiti certificati AI Act per processi back-office standard. Procurement, customer support B2B, sales qualification, HR onboarding, finance close, compliance check. Cliente sceglie dalla libreria, attiva, paga sottoscrizione annua. PMI 50-300 dip. &euro;15k Starter / &euro;35k Standard / &euro;60k Pro.</p>
+      </div>
+
+      <div class="saas-hero">
+        <div class="when">SAAS 2 &middot; LANCIO Q3 2027 (Y2 H2)</div>
+        <h2>Piattaforma <span class="accent">Operativa Humai</span></h2>
+        <p>Console unificata per il ciclo di vita dell'AI in azienda. Sette funzioni: registro agenti, KPI utilizzo, audit log AI Act, tracciamento costo LLM, alerting deriva, dashboard board-ready, orchestrazione. PMI/mid-market 100-500 dip con CIO/AI Officer + 5+ agenti in produzione. &euro;25k Foundation / &euro;50k Scale / &euro;100k+ Enterprise.</p>
+      </div>
+
+      <div class="saas-hero">
+        <div class="when">SAAS 3 &middot; LANCIO Q1 2028 (Y3 H1)</div>
+        <h2>Strumento <span class="accent">Pronto agli Agenti</span></h2>
+        <p>Versione self-service del prodotto-servizio Pronto agli Agenti. Tool guidato: assessment automatizzato 15 dimensioni B2A, roadmap personalizzata, kit adattamenti, simulazioni B2A self-service, certificazione <em>agent-ready Humai</em>. Micro-PMI 10-50 dip. &euro;2,5k Self-Audit / &euro;8k Self-Build / &euro;15k Self-Run.</p>
+      </div>
+
+      <h2>Il razionale finanziario</h2>
+      <p>Il portafoglio SaaS Y2-Y3 ha leva diversa dal portafoglio servizi. Il servizio vende margine unitario alto e poca leva: ogni progetto vale &euro;40-90k, ogni progetto richiede un team senior, la scalabilit&agrave; &egrave; lineare. Il SaaS vende margine unitario inferiore ma con leva esponenziale: ogni sottoscrizione vale &euro;15-100k, ogni sottoscrizione consuma poco lavoro umano dopo il rilascio.</p>
+
+      <table>
+        <tr><th>SaaS</th><th>Lancio</th><th>Clienti fine Y3</th><th>ARR fine Y3</th><th>Investimento Y1-Y3</th></tr>
+        <tr><td><strong>Pacchetto Agenti Automazione</strong></td><td>Q1 2027</td><td>45-60</td><td>&euro;1,2-1,8M</td><td>&euro;350-550k</td></tr>
+        <tr class="hi"><td><strong>Piattaforma Operativa Humai</strong></td><td>Q3 2027</td><td>25-35</td><td>&euro;1,0-1,5M</td><td>&euro;450-650k</td></tr>
+        <tr><td><strong>Strumento Pronto agli Agenti</strong></td><td>Q1 2028</td><td>55-90</td><td>&euro;300-600k</td><td>&euro;200-350k</td></tr>
+        <tr><td><strong>Totale stack SaaS Y3</strong></td><td>&mdash;</td><td>125-185</td><td><strong>&euro;2,5-3,9M</strong></td><td><strong>&euro;1,0-1,55M</strong></td></tr>
+      </table>
+
+      <div class="info-banner dark">
+        <p><strong>I servizi restano la fonte di cassa Y1-Y2 e l'asset metodologico che alimenta i SaaS.</strong> Il portafoglio SaaS Y2-Y3 non sostituisce il catalogo servizi: lo estende. ARR atteso fine Y3 da SaaS &euro;2,5-3,9M contro &euro;4-5,5M atteso dai servizi nella stessa finestra. I due flussi convivono, ognuno sul suo segmento di cliente.</p>
+      </div>
+    </section>
+
+    <!-- 02 SAAS1 CONCEPT -->
+    <section class="page" id="saas1-concept">
+      <div class="page-num">02 &middot; SaaS 1 &middot; Concept</div>
+      <h1>Pacchetto <span class="accent">Agenti Automazione</span></h1>
+      <p class="lead">Libreria di 20-30 agenti AI pre-costruiti certificati AI Act per i processi back-office ricorrenti della PMI italiana. Sei famiglie funzionali. Modello marketplace, sottoscrizione annua.</p>
+
+      <h2>Cos'&egrave;</h2>
+      <p>Il Pacchetto Agenti Automazione &egrave; la libreria di agenti AI pre-costruiti e certificati che Humai Studio rilascia in formato SaaS a partire dal Q1 2027. Nasce dal mestiere accumulato nei progetti Officina AI del 2026 e ne estrae le ricorrenze: i 20-30 processi back-office che la PMI italiana media chiede sempre nello stesso modo, dentro perimetri funzionali stabili, con risultati abbastanza simili da essere standardizzati in prodotto.</p>
+
+      <h2>Sei famiglie funzionali</h2>
+      <table>
+        <tr><th>Famiglia</th><th>Esempi di agenti</th></tr>
+        <tr><td><strong>Procurement</strong></td><td>RFP-reply, qualifica fornitori, ordini ricorrenti, confronto offerte</td></tr>
+        <tr><td><strong>Customer support B2B</strong></td><td>triage ticket, risposta livello-1 catalogo, follow-up, escalation umana</td></tr>
+        <tr><td><strong>Sales qualification</strong></td><td>scoring lead, arricchimento CRM, scheduling, dossier pre-call</td></tr>
+        <tr><td><strong>HR onboarding</strong></td><td>gestione candidati, accoglienza, documentazione, programmazione formazione</td></tr>
+        <tr><td><strong>Finance close</strong></td><td>riconciliazione bancaria, chiusura mensile, fatture passive, reporting cash-flow</td></tr>
+        <tr><td><strong>Compliance check</strong></td><td>verifica AI Act, audit GDPR, normativa settoriale, registro trattamenti</td></tr>
+      </table>
+
+      <h2>ICP esplicito</h2>
+      <ul>
+        <li><strong>Profilo aziendale</strong> &middot; PMI italiana 50-300 dip, fatturato &euro;10-80M, manifattura discreta + food + retail multi-punto + servizi B2B replicabili.</li>
+        <li><strong>Decisore</strong> &middot; COO/Direttore Operativo come decisore primario; CEO come firma sui tier alti; IT Manager come decisore tecnico.</li>
+        <li><strong>Momento</strong> &middot; dolore operativo identificato + budget &euro;10-60k/anno + vuole partire in 3-4 settimane.</li>
+        <li><strong>Fuori ICP</strong> &middot; aziende &gt;500 dip; settori altamente regolati con eccezioni complesse; aziende che cercano <em>progetto di trasformazione interna</em>; aziende &lt;30 dip senza ERP/CRM.</li>
+      </ul>
+
+      <h2>UVP</h2>
+      <div class="uvp-block">
+        <span class="label">UVP &middot; Pacchetto Agenti Automazione</span>
+        <p class="promessa">Agenti AI italiani, pronti dal luned&igrave; successivo, conformi all'AI Act, integrati coi gestionali che la PMI italiana gi&agrave; usa, a un prezzo che paga il primo agente nei primi tre mesi.</p>
+      </div>
+
+      <h2>Differenza vs Officina AI</h2>
+      <p><strong>Officina AI</strong> vende custom. Cliente con processo specifico che richiede integrazione profonda, regole non standard, dossier verticale settoriale. <strong>Pacchetto</strong> vende standard. Cliente con esigenza ricorrente coperta dalla libreria, integrazioni coi sistemi diffusi, regole parametrizzabili senza sviluppo.</p>
+      <p><strong>Regola di taglio</strong>: se il cliente dice <em>"abbiamo bisogno di un agente che faccia esattamente questo, in questo modo, con queste regole nostre"</em>, va in Officina. Se dice <em>"abbiamo bisogno di un agente che faccia in generale customer support / triage / RFP-reply"</em>, va nel Pacchetto.</p>
+
+      <h2>Tre vuoti che il Pacchetto presidia</h2>
+      <p><strong>Vuoto 1</strong>. Nessuna libreria agenti italiana certificata AI Act esiste a met&agrave; 2026.</p>
+      <p><strong>Vuoto 2</strong>. Gli integratori italiani non coprono il segmento PMI mid (Reply/Engineering/Almaviva lavorano enterprise).</p>
+      <p><strong>Vuoto 3</strong>. L'AI Act &egrave; ancora una promessa, non un prodotto. Il Pacchetto la include nel listino.</p>
+    </section>
+
+    <!-- 03 SAAS1 BUSINESS -->
+    <section class="page" id="saas1-business">
+      <div class="page-num">03 &middot; SaaS 1 &middot; Modello + roadmap</div>
+      <h1>Pacchetto &middot; <span class="accent">modello + roadmap</span></h1>
+      <p class="lead">Tre tier a sottoscrizione annua. Mix Y2: 50% Starter / 35% Standard / 15% Pro. Lancio Q1 2027 dopo cinque trimestri di fondazione + design partner Q4 2026.</p>
+
+      <h2>Pricing pubblico</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Agenti</th><th>Interazioni/mese</th><th>Onboarding</th><th>Supporto</th></tr>
+        <tr><td><strong>Starter</strong></td><td>&euro;15k/anno</td><td>5</td><td>1.000</td><td>2 sett</td><td>chat business-hours</td></tr>
+        <tr class="hi"><td><strong>Standard</strong></td><td>&euro;35k/anno</td><td>15</td><td>5.000</td><td>3-4 sett</td><td>chat + ticket 4h</td></tr>
+        <tr><td><strong>Pro</strong></td><td>&euro;60k/anno</td><td>illim.</td><td>20.000</td><td>6-8 sett</td><td>ticket 1h + AM 25%</td></tr>
+      </table>
+
+      <h2>Logica di pricing</h2>
+      <p><strong>Principio 1</strong> &middot; payback del singolo agente 3-6 mesi. Un agente di customer support B2B libera 30-40h/mese di lavoro umano = &euro;9-17k/anno. Starter ripagato con 1,5-2 agenti, Standard con 3-4, Pro con 5-7.</p>
+      <p><strong>Principio 2</strong> &middot; Starter sotto soglia coinvolgimento CFO della PMI 50-100 dip.</p>
+      <p><strong>Principio 3</strong> &middot; Pro sotto floor Officina AI Base (&euro;45k), evita cannibalizzazione.</p>
+
+      <h2>Revenue model + economia unitaria</h2>
+      <p>Valore annuo medio per cliente (ARPC) a regime Y3: <strong>&euro;32-38k</strong>. Margine lordo medio ponderato: <strong>50-60%</strong>. Tasso di abbandono lordo atteso: <strong>12-18%</strong>. Valore vita cliente (LTV): <strong>&euro;130-160k</strong> su 5 anni. Rapporto LTV/CAC: <strong>4-6x</strong> con CAC &euro;25-35k.</p>
+
+      <h2>Roadmap di lancio &middot; sette trimestri</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Fase</th><th>Libreria</th><th>Clienti paying</th><th>ARR run-rate</th></tr>
+        <tr><td>Q1 2026</td><td>Fondazione &middot; estrazione pattern</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Q2 2026</td><td>Fondazione &middot; architettura + AGPL</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Q3 2026</td><td>Fondazione &middot; 5 agenti + console MVP</td><td>5 interno</td><td>0</td><td>0</td></tr>
+        <tr><td>Q4 2026</td><td>Design partner</td><td>10</td><td>5-8 scontati</td><td>&euro;40-70k</td></tr>
+        <tr class="hi"><td>Q1 2027</td><td><strong>Lancio commerciale</strong></td><td>15</td><td>8-12</td><td>&euro;280-450k</td></tr>
+        <tr><td>Q2 2027</td><td>Stabilizzazione</td><td>20</td><td>15-20</td><td>&euro;450-650k</td></tr>
+        <tr><td>Q3 2027</td><td>Accelerazione + integrazione Piattaforma</td><td>25</td><td>20-28</td><td>&euro;600-900k</td></tr>
+        <tr><td>Q4 2027</td><td>Bilancio Y2</td><td>28-30</td><td>20-28</td><td>&euro;550-850k</td></tr>
+      </table>
+
+      <h2>Cinque milestone hard</h2>
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Milestone 1 &middot; Q3 2026</div>
+          <h4>5 agenti in ambiente SaaS interno</h4>
+          <p>Se mancata, design partner Q4 2026 si rinvia di un trimestre.</p>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Milestone 2 &middot; Q4 2026</div>
+          <h4>5-8 design partner con feedback strutturato</h4>
+          <p>Se mancata, lancio Q1 2027 rinviato o lanciato con libreria a 8 agenti.</p>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Milestone 3 &middot; Q1 2027</div>
+          <h4>10+ clienti paying entro Q2 2027</h4>
+          <p>Se sotto 5 a Q2 2027, riconsiderare pricing + go-to-market.</p>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Milestone 4 &middot; Q3 2027</div>
+          <h4>Prima conversione Pro &rarr; Piattaforma</h4>
+          <p>Se mancata, problema integrazione tra prodotti. Da chiudere entro Q4.</p>
+        </div>
+      </div>
+
+      <h2>Investimento totale</h2>
+      <div class="info-banner">
+        <p><strong>&euro;350-550k Y1-Y2</strong> &middot; sviluppo libreria agenti (&euro;150-300k netti) + piattaforma sottoscrizione (&euro;120-180k) + marketing + sales pre-lancio (&euro;80-130k). Break-even fine Y3 / inizio Y4.</p>
+      </div>
+    </section>
+
+    <!-- 04 SAAS1 COMPETITOR -->
+    <section class="page" id="saas1-competitor">
+      <div class="page-num">04 &middot; SaaS 1 &middot; Competitor</div>
+      <h1>Pacchetto &middot; <span class="accent">4 cluster competitor</span></h1>
+      <p class="lead">Quattro cluster competitor tracciati. Nessuno presidia esattamente il perimetro Pacchetto, ma tutti e quattro vivono in zone adiacenti e possono entrare nel triennio.</p>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 1 &middot; sovrapposizione media</div>
+        <h3>Marketplace AI agenti internazionali</h3>
+        <p><a href="https://appexchange.salesforce.com" target="_blank" rel="noopener" class="fonte-link">Salesforce AppExchange AI Agents</a> &middot; <a href="https://www.microsoft.com" target="_blank" rel="noopener" class="fonte-link">Microsoft AI Agent Store</a> &middot; <a href="https://www.hubspot.com" target="_blank" rel="noopener" class="fonte-link">HubSpot AI Agents</a> &middot; <a href="https://www.crewai.com" target="_blank" rel="noopener" class="fonte-link">CrewAI</a></p>
+        <p>Marketplace dei grandi vendor cloud. Modello: per-seat sul CRM/stack del cliente. Vantaggi: ecosistemi giganti, integrazione nativa. Limiti: legati al CRM/stack del cliente, localizzazione italiana superficiale, AI Act EU non nativa.</p>
+        <div class="pricing">Costo annuo PMI 100 dip &middot; Salesforce &euro;40-80k &middot; Microsoft &euro;50-90k &middot; HubSpot &euro;25-55k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>PMI che non &egrave; Salesforce/Microsoft-shop, usa Zucchetti/TeamSystem, AI Act inclusa nel prezzo</div>
+          <div><b>Perdiamo</b>Scaleup tech gi&agrave; Salesforce/HubSpot-shop che accetta inglese nel system prompt</div>
+        </div>
+      </div>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 2 &middot; sovrapposizione media</div>
+        <h3>Agent platform startup</h3>
+        <p><a href="https://www.voiceflow.com" target="_blank" rel="noopener" class="fonte-link">Voiceflow</a> &middot; <a href="https://botpress.com" target="_blank" rel="noopener" class="fonte-link">Botpress</a> &middot; <a href="https://www.langchain.com" target="_blank" rel="noopener" class="fonte-link">LangChain / LangGraph</a> &middot; <a href="https://www.cognigy.com" target="_blank" rel="noopener" class="fonte-link">Cognigy</a></p>
+        <p>Scaleup specializzate nell'orchestrazione agenti. Modello: SaaS a tier per platform di costruzione + hosting. Vantaggi: maturit&agrave; tecnica, comunit&agrave; sviluppatori. Limiti: focalizzate su <em>customer support / conversational</em>, non coprono procurement/finance/HR; sono strumenti per costruire, non prodotti pronti.</p>
+        <div class="pricing">Costo annuo PMI 100 dip &middot; Voiceflow &euro;15-35k &middot; Botpress &euro;8-25k &middot; Cognigy &euro;40-150k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Copertura processi back-office trasversali; libreria pronta; certificazione AI Act inclusa; prezzo accessibile</div>
+          <div><b>Perdiamo</b>Cliente con team data engineering interno che preferisce costruire su LangChain</div>
+        </div>
+      </div>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 3 &middot; sovrapposizione bassa</div>
+        <h3>Corporate AI tooling enterprise</h3>
+        <p><a href="https://www.salesforce.com/agentforce" target="_blank" rel="noopener" class="fonte-link">Salesforce Einstein + Agentforce</a> &middot; <a href="https://www.sap.com" target="_blank" rel="noopener" class="fonte-link">SAP Joule</a> &middot; <a href="https://www.oracle.com" target="_blank" rel="noopener" class="fonte-link">Oracle Agent Studio</a> &middot; <a href="https://www.ibm.com/watsonx" target="_blank" rel="noopener" class="fonte-link">IBM Watsonx</a></p>
+        <p>Giganti IT enterprise con suite AI integrate dentro i loro stack. Modello: bundle con stack rispettivo. Vantaggi: solidit&agrave; enterprise, integrazione profonda. Limiti: solo per clienti dello stack (Salesforce/SAP/Oracle/IBM), costi enterprise &euro;100-500k/anno.</p>
+        <div class="pricing">Costo annuo gruppo 500-1.000 dip &middot; Salesforce &euro;150-500k &middot; SAP &euro;100-400k &middot; Oracle &euro;80-300k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Il 95%+ delle PMI italiane 50-300 dip che non &egrave; cliente dello stack</div>
+          <div><b>Perdiamo</b>Il 5% di PMI italiana con SAP S/4HANA implementato che cerca estensione AI nativa</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 4 &middot; sovrapposizione alta (italiani)</div>
+        <h3>Piattaforme italiane di automazione AI</h3>
+        <p>Yellow Tech AI Agents &middot; <a href="https://www.doxee.com" target="_blank" rel="noopener" class="fonte-link">Doxee Agents</a> &middot; <a href="https://www.almawave.com" target="_blank" rel="noopener" class="fonte-link">Almawave</a></p>
+        <p>I vicini italiani. Yellow Tech (spin-off ex-Capgemini Italy, AI agents platform in costruzione 2026). Doxee Agents (Modena, customer communication AI). Almawave (gruppo Almaviva, conversational AI italiano enterprise). Vantaggi: DNA italiano, framework comune, accesso PMI mid. Limiti: pricing enterprise (Almawave) o mix consulenza-tooling (Yellow Tech) o customer-facing only (Doxee).</p>
+        <div class="pricing">Costo annuo PMI 100-200 dip &middot; Yellow Tech &euro;50-150k &middot; Doxee &euro;30-100k &middot; Almawave &euro;80-200k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Pricing accessibile PMI mid; back-office trasversale; AI Act inclusa; SaaS puro vs mix consulenza-tooling</div>
+          <div><b>Perdiamo</b>Cliente con rapporto consulenziale di lunga data con Yellow Tech o Almawave</div>
+        </div>
+      </div>
+
+      <h2>Lettura strategica</h2>
+      <div class="info-banner">
+        <p><strong>La posizione difendibile</strong>. Il Pacchetto vince in modo difensivo sul <em>segmento PMI italiana 50-300 dip che usa gestionali italiani diffusi e ha bisogno di copertura AI Act inclusa</em>. Quattro propriet&agrave; tenute insieme: (1) libreria italiana certificata AI Act &middot; (2) integrazioni native Zucchetti/TeamSystem &middot; (3) pricing &euro;15-60k accessibile PMI mid &middot; (4) supporto in italiano. Nessuno dei competitor riunisce le quattro propriet&agrave;. Finestra di first mover: 18-24 mesi.</p>
+      </div>
+    </section>
+
+    <!-- 05 SAAS2 CONCEPT -->
+    <section class="page" id="saas2-concept">
+      <div class="page-num">05 &middot; SaaS 2 &middot; Concept</div>
+      <h1>Piattaforma <span class="accent">Operativa Humai</span></h1>
+      <p class="lead">Console unificata per il ciclo di vita dell'AI in azienda. Sette funzioni in un'unica interfaccia per CIO/AI Officer con 5+ agenti in produzione.</p>
+
+      <h2>Cos'&egrave;</h2>
+      <p>La Piattaforma Operativa Humai &egrave; la console unificata con cui il CIO, il CTO o l'AI Officer di una PMI italiana governa il ciclo di vita dell'AI dentro la sua azienda. Riunisce sei funzioni che oggi vivono in fogli Excel separati: registro agenti, KPI utilizzo, audit log AI Act, tracciamento costo LLM, alerting deriva comportamentale, dashboard board-ready. Pi&ugrave; un settimo livello: orchestrazione tra agenti diversi.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Chi guida l'azienda guarda il ponte di comando, chi gestisce l'IT guarda la sala macchine. La Piattaforma &egrave; la sala macchine &mdash; strutturata, leggibile, ogni quadro di pressione al suo posto."</div>
+        <div class="attr">Humai Studio &middot; metafora della Piattaforma Operativa</div>
+      </div>
+
+      <h2>Le sette funzioni</h2>
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Funzione 1</div>
+          <h4>Registro agenti</h4>
+          <p>Catalogo strutturato di tutti gli agenti in produzione. Fonte unica di verit&agrave; per assessment, audit, decommissioning.</p>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Funzione 2</div>
+          <h4>KPI utilizzo</h4>
+          <p>Cruscotto operativo per agente: interazioni, tempo risposta, tasso di successo, escalation umana.</p>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Funzione 3</div>
+          <h4>Audit log AI Act</h4>
+          <p>Registro immutabile conforme al Regolamento UE 2024/1689. Esportabile per autorit&agrave; di controllo.</p>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Funzione 4</div>
+          <h4>Tracciamento costo LLM</h4>
+          <p>Costo cumulato chiamate OpenAI/Anthropic/Mistral/self-hosted, per provider/agente/business unit/mese.</p>
+        </div>
+        <div class="week-card fase1">
+          <div class="w">Funzione 5</div>
+          <h4>Alerting deriva comportamentale</h4>
+          <p>Sorveglianza sui pattern di risposta. Allerta quando un agente cambia significativamente rispetto al baseline.</p>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Funzione 6</div>
+          <h4>Dashboard board-ready</h4>
+          <p>Vista sintetica per CdA: investimento, ROI, conformit&agrave; AI Act, rischi emergenti, piano del trimestre.</p>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Funzione 7</div>
+          <h4>Orchestrazione</h4>
+          <p>Layer per mettere in comunicazione agenti di fornitori diversi all'interno dell'azienda con protocollo + credenziali + tracciamento.</p>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Funzione 0</div>
+          <h4>Sotto-tenancy multi-BU (Enterprise)</h4>
+          <p>Separazione dei dati per business unit del cliente con dashboard distinte e dossier AI Act per BU.</p>
+        </div>
+      </div>
+
+      <h2>ICP esplicito</h2>
+      <ul>
+        <li><strong>Profilo aziendale</strong> &middot; PMI o mid-market 100-500 dip, fatturato &euro;25-200M, settori regolati + gruppi industriali multi-BU + multi-paese italiano + EU adiacente.</li>
+        <li><strong>Decisore</strong> &middot; CIO/CTO su Foundation/Scale; AI Officer su Enterprise; CFO come firma sui tier alti.</li>
+        <li><strong>Momento</strong> &middot; 5+ agenti in produzione costruiti in 12-24 mesi; CIO ha gi&agrave; lamentato perdita di controllo; audit interno/esterno in arrivo.</li>
+        <li><strong>Fuori ICP</strong> &middot; aziende &lt;5 agenti (vanno sul Pacchetto); aziende &gt;1.000 dip con team AI Governance interno; B2C pure.</li>
+      </ul>
+
+      <h2>UVP</h2>
+      <div class="uvp-block">
+        <span class="label">UVP &middot; Piattaforma Operativa Humai</span>
+        <p class="promessa">Una console italiana per chi governa l'AI dentro una PMI italiana &mdash; registro, KPI, audit log AI Act, costi, allerte, dashboard CdA, orchestrazione &mdash; pensata per chi ha 5-20 agenti in produzione, non duecento, e ha bisogno di vederli da un punto solo, in italiano, conformi alla pratica AI Act italiana.</p>
+      </div>
+
+      <h2>Differenza vs Pacchetto Agenti Automazione</h2>
+      <p>Il <strong>Pacchetto</strong> vende <em>agenti</em>: catalogo da cui il cliente sceglie gli strumenti. La <strong>Piattaforma</strong> vende <em>governo</em>: console che vede gli agenti esistenti (di qualunque fornitore) e ne traccia il funzionamento. I due SaaS sono <strong>complementari sequenziali</strong>: cliente compra agenti nei primi 12-18 mesi, arriva a 5-10 agenti in produzione, compra la Piattaforma. Cross-sell Pacchetto Pro &rarr; Piattaforma atteso al 25-35% entro 12-18 mesi.</p>
+    </section>
+
+    <!-- 06 SAAS2 BUSINESS -->
+    <section class="page" id="saas2-business">
+      <div class="page-num">06 &middot; SaaS 2 &middot; Modello + roadmap</div>
+      <h1>Piattaforma &middot; <span class="accent">modello + roadmap</span></h1>
+      <p class="lead">Tre tier a sottoscrizione annua. Modello sales-led su tutti i tier. Lancio Q3 2027 dopo cinque trimestri di costruzione + design partner Q2 2027.</p>
+
+      <h2>Pricing pubblico</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Agenti</th><th>Multi-BU</th><th>Audit log</th><th>Deployment</th></tr>
+        <tr><td><strong>Foundation</strong></td><td>&euro;25k/anno</td><td>5</td><td>no</td><td>24 mesi</td><td>cloud Humai</td></tr>
+        <tr class="hi"><td><strong>Scale</strong></td><td>&euro;50k/anno</td><td>20</td><td>sotto-organizzazione</td><td>36 mesi</td><td>cloud Humai</td></tr>
+        <tr><td><strong>Enterprise</strong></td><td>&euro;100k+/anno</td><td>illim.</td><td>sotto-tenancy</td><td>60 mesi + export</td><td>cloud / on-premise</td></tr>
+      </table>
+
+      <h2>Logica di pricing</h2>
+      <p><strong>Principio 1</strong> &middot; Foundation sotto soglia costruzione interna (costruire in casa cost &euro;80-150k Y1 per PMI 100-200 dip).</p>
+      <p><strong>Principio 2</strong> &middot; Scale proporzionale al valore generato (12-30% del budget AI annuo cliente).</p>
+      <p><strong>Principio 3</strong> &middot; Enterprise floor &euro;100k che lascia spazio personalizzazione (on-premise, multi-paese, lingue aggiuntive).</p>
+
+      <h2>Revenue model + economia unitaria</h2>
+      <p>Valore annuo medio per cliente (ARPC) a regime Y3: <strong>&euro;60-72k</strong>. Margine lordo medio ponderato: <strong>60-70%</strong>. Tasso di abbandono lordo atteso: <strong>8-12%</strong> (basso, clienti enterprise con switching cost alto). Valore vita cliente (LTV): <strong>&euro;430-520k</strong> su 7-8 anni. Rapporto LTV/CAC: <strong>5-8x</strong> con CAC &euro;50-80k.</p>
+
+      <h2>Roadmap di lancio &middot; sei trimestri</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Fase</th><th>Funzioni</th><th>Clienti paying</th><th>ARR run-rate</th></tr>
+        <tr><td>Q2 2026</td><td>Fondazione &middot; AGPL + multitenant</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Q3 2026</td><td>Fondazione &middot; estrazione pratica AI Act</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Q4 2026</td><td>Sviluppo &middot; 3 funzioni core interne</td><td>3 interno</td><td>0</td><td>0</td></tr>
+        <tr><td>Q1 2027</td><td>Sviluppo &middot; 7 funzioni complete</td><td>7 interno</td><td>0</td><td>0</td></tr>
+        <tr><td>Q2 2027</td><td>Design partner + ISO 27001</td><td>7</td><td>5-7 scontati</td><td>&euro;110-180k</td></tr>
+        <tr class="hi"><td>Q3 2027</td><td><strong>Lancio commerciale</strong></td><td>7</td><td>8-12</td><td>&euro;400-700k</td></tr>
+        <tr><td>Q4 2027</td><td>Stabilizzazione post-lancio</td><td>7</td><td>13-19</td><td>&euro;400-700k</td></tr>
+      </table>
+
+      <h2>Tre dipendenze esterne</h2>
+      <p><strong>Dipendenza 1</strong> &middot; Pacchetto Agenti Automazione in produzione da Q1 2027 (cross-sell + integrazione nativa).</p>
+      <p><strong>Dipendenza 2</strong> &middot; maturit&agrave; AI Act italiana 2026-2027 (dossier auto-generato).</p>
+      <p><strong>Dipendenza 3</strong> &middot; disponibilit&agrave; di <em>AI Officer</em> come ruolo riconosciuto nel mid-market italiano (decisore Enterprise).</p>
+
+      <h2>Investimento totale</h2>
+      <div class="info-banner">
+        <p><strong>&euro;450-650k Q3 2026 - Q3 2027</strong> &middot; sviluppo prodotto core (&euro;280-400k) + conformit&agrave; AI Act + revisione legale (&euro;40-70k) + marketing + sales pre-lancio (&euro;130-180k). Break-even fine Y3 / Y4 H1.</p>
+      </div>
+
+      <h2>Y3 (2028) atteso</h2>
+      <div class="info-banner dark">
+        <p><strong>25-35 clienti totali, ARR &euro;1,0-1,5M, margine lordo 60-70%</strong>. Y3 vede espansione integrazioni (Datadog/ServiceNow/Microsoft Purview), estensione internazionale tentativa (DACH + Iberica), programma white-label B2B2B con 1-2 boutique italiane partner.</p>
+      </div>
+    </section>
+
+    <!-- 07 SAAS2 COMPETITOR -->
+    <section class="page" id="saas2-competitor">
+      <div class="page-num">07 &middot; SaaS 2 &middot; Competitor</div>
+      <h1>Piattaforma &middot; <span class="accent">4 cluster competitor</span></h1>
+      <p class="lead">Quattro cluster competitor tracciati nello spazio AI governance + observability + lifecycle management. Nessuno presidia esattamente il mid-market italiano con AI Act italiana inclusa.</p>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 1 &middot; sovrapposizione alta</div>
+        <h3>AI governance platform internazionali</h3>
+        <p><a href="https://www.credo.ai" target="_blank" rel="noopener" class="fonte-link">Credo AI</a> &middot; <a href="https://www.holisticai.com" target="_blank" rel="noopener" class="fonte-link">Holistic AI</a> &middot; <a href="https://www.robustintelligence.com" target="_blank" rel="noopener" class="fonte-link">Robust Intelligence</a> (Cisco) &middot; <a href="https://arize.com" target="_blank" rel="noopener" class="fonte-link">Arize AI</a></p>
+        <p>I player nati per la governance dell'AI. Modello: SaaS enterprise. Vantaggi: prodotti maturi, copertura policy multipla (NIST AI RMF, EU AI Act, privacy laws), framework di assessment del rischio strutturati. Limiti: focalizzati cliente USA/UK enterprise, italianit&agrave; inesistente, conformit&agrave; AI Act EU concettuale (richiede adattamento manuale per pratica italiana).</p>
+        <div class="pricing">Costo annuo PMI mid 200-400 dip &middot; Credo &euro;80-300k &middot; Holistic &euro;100-400k &middot; Arize &euro;40-200k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>PMI mid italiana che non vuole prodotto USA/UK corporate; dossier AI Act italiano standardizzato; 5-20 agenti non 200</div>
+          <div><b>Perdiamo</b>Cliente italiano con presenza multinazionale che ha gi&agrave; Credo AI per la sede USA e vuole un fornitore globale</div>
+        </div>
+      </div>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 2 &middot; sovrapposizione media</div>
+        <h3>AI observability + LLM monitoring</h3>
+        <p><a href="https://www.datadoghq.com" target="_blank" rel="noopener" class="fonte-link">Datadog AI / LLM Observability</a> &middot; <a href="https://newrelic.com" target="_blank" rel="noopener" class="fonte-link">New Relic AI Monitoring</a> &middot; <a href="https://www.rungalileo.io" target="_blank" rel="noopener" class="fonte-link">Galileo</a> &middot; <a href="https://www.helicone.ai" target="_blank" rel="noopener" class="fonte-link">Helicone</a></p>
+        <p>Strumenti dedicati al monitoring qualit&agrave; modelli + agenti. Vantaggi: maturit&agrave; tecnica, prodotti collaudati. Limiti: coprono osservabilit&agrave; ma non governance AI Act (registro, classificazione, dossier). Cliente che usa solo loro deve costruire la governance a parte.</p>
+        <div class="pricing">Costo annuo PMI mid 200-400 dip &middot; Datadog AI &euro;30-150k &middot; Galileo &euro;30-150k &middot; Helicone &euro;20-80k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Cliente che ha bisogno di <em>governance + osservabilit&agrave;</em> in un solo prodotto, non due strumenti distinti</div>
+          <div><b>Perdiamo</b>Cliente che ha gi&agrave; Datadog enterprise e vede AI Observability come estensione naturale del proprio investimento</div>
+        </div>
+      </div>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 3 &middot; sovrapposizione bassa</div>
+        <h3>MLOps platform mature</h3>
+        <p><a href="https://wandb.ai" target="_blank" rel="noopener" class="fonte-link">Weights &amp; Biases</a> &middot; <a href="https://mlflow.org" target="_blank" rel="noopener" class="fonte-link">MLflow / Databricks</a> &middot; <a href="https://www.dominodatalab.com" target="_blank" rel="noopener" class="fonte-link">Domino Data Lab</a> &middot; <a href="https://h2o.ai" target="_blank" rel="noopener" class="fonte-link">H2O.ai</a></p>
+        <p>Piattaforme storiche del ciclo di vita ML/AI. Vantaggi: maturit&agrave; tecnica enorme, copertura ML completa, comunit&agrave; data scientist. Limiti: pensate per team data science 5-30 persone, focus su modelli custom training (non agenti pre-costruiti), governance AI Act non &egrave; il core.</p>
+        <div class="pricing">Costo annuo PMI mid 200-400 dip &middot; W&amp;B &euro;50-300k &middot; Domino &euro;100-500k &middot; H2O.ai &euro;40-200k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>PMI mid italiana senza team data science 5-30 persone, che non costruisce modelli custom ma usa agenti pre-costruiti</div>
+          <div><b>Perdiamo</b>Scaleup tech 200-400 dip con team data science e modelli proprietary &rarr; cliente naturale W&amp;B o Domino</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 4 &middot; sovrapposizione media (italiani)</div>
+        <h3>Piattaforme italiane di consulenza AI</h3>
+        <p><a href="https://www.almawave.com" target="_blank" rel="noopener" class="fonte-link">Almawave Sibyl</a> &middot; <a href="https://www.eng.it" target="_blank" rel="noopener" class="fonte-link">Engineering AI Platform</a> &middot; <a href="https://www.reply.com" target="_blank" rel="noopener" class="fonte-link">Reply AI Suite</a></p>
+        <p>Almawave Sibyl (conversational AI + governance + analytics, presenza PA italiana). Engineering AI Platform (asset di delivery, non venduta standalone). Reply AI Suite (in costruzione 2025-2026). Vantaggi: italianit&agrave; nativa, presenza enterprise. Limiti: pricing enterprise o bundle servizi, posizionamento corporate.</p>
+        <div class="pricing">Costo annuo PMI mid 200-400 dip &middot; Almawave &euro;100-500k &middot; Reply &euro;80-400k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>PMI mid 100-500 dip senza rapporto consulenziale di lunga data; pricing accessibile; prodotto verticale puro non bundle</div>
+          <div><b>Perdiamo</b>Cliente PA con vincoli di prequalifica che richiede track record italiano enterprise consolidato</div>
+        </div>
+      </div>
+
+      <h2>Lettura strategica</h2>
+      <div class="info-banner">
+        <p><strong>La posizione difendibile</strong>. La Piattaforma vince in modo difensivo sul <em>segmento PMI italiana mid 100-500 dip con 5-20 agenti AI in produzione, esigenza AI Act italiana, IT strutturato ma senza team data science 10-30 persone</em>. Cinque propriet&agrave; tenute insieme: (1) italianit&agrave; nativa &middot; (2) dossier AI Act italiano auto-generato &middot; (3) verticalit&agrave; AI (non orizzontale come Datadog, non solo MLOps come W&amp;B) &middot; (4) pricing &euro;25k floor accessibile PMI mid &middot; (5) posizionamento <em>strumento di mestiere</em>, non bundle servizi.</p>
+      </div>
+    </section>
+
+    <!-- 08 SAAS3 CONCEPT -->
+    <section class="page" id="saas3-concept">
+      <div class="page-num">08 &middot; SaaS 3 &middot; Concept</div>
+      <h1>Strumento <span class="accent">Pronto agli Agenti</span></h1>
+      <p class="lead">Versione self-service del prodotto-servizio Pronto agli Agenti. Per micro-PMI 10-50 dip fornitrice di grandi gruppi o PA. Audit + roadmap + kit + simulazioni + certificazione <em>agent-ready Humai</em>.</p>
+
+      <h2>Cos'&egrave;</h2>
+      <p>Lo Strumento Pronto agli Agenti vende alla micro-PMI italiana 10-50 dipendenti la stessa metodologia che il prodotto-servizio fa con consulenza umana, ma in forma di tool guidato. Apre un segmento che il prodotto-servizio (&euro;20-35k) non pu&ograve; raggiungere economicamente: oltre 70.000 micro-PMI italiane fornitrici dirette di grandi gruppi industriali o partecipanti a gare PA strutturate.</p>
+
+      <div class="manifesto-block">
+        <div class="quote">"Il consulente paga la rifinitura su misura; il manuale d&agrave; la stessa cosa, in forma standard, a chi non pu&ograve; permettersi il consulente. La differenza non sta nella qualit&agrave; del contenuto, sta nella forma di trasmissione."</div>
+        <div class="attr">Humai Studio &middot; metafora dello Strumento</div>
+      </div>
+
+      <h2>Il percorso in quattro fasi</h2>
+      <div class="week-grid">
+        <div class="week-card fase1">
+          <div class="w">Fase 1 &middot; 2-3h cliente</div>
+          <h4>Assessment automatizzato</h4>
+          <p>Questionario guidato di 80-120 domande sulle 15 dimensioni B2A. Score 0-5 per dimensione, benchmark settoriale anonimo, score globale di prontezza.</p>
+        </div>
+        <div class="week-card fase2">
+          <div class="w">Fase 2 &middot; 30min cliente</div>
+          <h4>Roadmap personalizzata</h4>
+          <p>6-12 mesi, 8-15 azioni ordinate per impatto + sforzo. Tre tipi: <em>fai da solo</em>, <em>fai con sviluppatore</em>, <em>fai con consulente specializzato</em>.</p>
+        </div>
+        <div class="week-card fase3">
+          <div class="w">Fase 3 &middot; mesi 1-6</div>
+          <h4>Kit di adattamento</h4>
+          <p>Template JSON-LD, robots.txt agent-aware, knowledge base Q&amp;A, snippet API REST, transparency notice AI Act. 60-80 elementi scaricabili.</p>
+        </div>
+        <div class="week-card fase4">
+          <div class="w">Fase 4 &middot; mese 3-6</div>
+          <h4>Simulazioni B2A + certificazione</h4>
+          <p>Agenti MiroFish-self-service interrogano sito + API + KB. Quando score globale supera 4,0 su 5, certificazione <em>agent-ready Humai</em>.</p>
+        </div>
+      </div>
+
+      <h2>ICP esplicito</h2>
+      <ul>
+        <li><strong>Profilo aziendale</strong> &middot; micro-PMI italiana 10-50 dip, fatturato &euro;1-10M, manifattura piccola + retail multi-punto piccolo + distributori + servizi B2B locali.</li>
+        <li><strong>Caratteristica chiave</strong> &middot; fornitore di gruppi industriali o PA: dipendenza commerciale da 1-3 grandi clienti che usano agenti AI per interrogare.</li>
+        <li><strong>Decisore</strong> &middot; proprietario / amministratore unico nella piccola maggioranza; direttore commerciale con delega esplicita.</li>
+        <li><strong>Fuori ICP</strong> &middot; micro-PMI &lt;10 dip senza clienti enterprise; PMI 30+ dip con problema strutturato (vanno sul prodotto-servizio); aziende con bisogno di certificazione legalmente vincolante.</li>
+      </ul>
+
+      <h2>UVP</h2>
+      <div class="uvp-block">
+        <span class="label">UVP &middot; Strumento Pronto agli Agenti</span>
+        <p class="promessa">Strumento self-service italiano per la micro-PMI che vuole farsi trovare pronta dagli agenti AI dei clienti grandi, senza pagare consulenza, con la certificazione che i clienti grandi imparano a riconoscere come segnale di affidabilit&agrave;.</p>
+      </div>
+
+      <h2>Differenza vs prodotto-servizio</h2>
+      <p>Il <strong>prodotto-servizio</strong> vende <em>affiancamento</em>: team Humai dentro casa del cliente, &euro;20-35k, 4-6 settimane, PMI 30-150 dip. Lo <strong>Strumento</strong> vende <em>autonomia guidata</em>: cliente accede da solo, &euro;2,5-15k/anno, 3-6 mesi distribuiti, micro-PMI 10-50 dip. Due segmenti completamente distinti, cannibalizzazione attesa &lt;5%. Cross-sell ascendente atteso 8-12% Self-Run &rarr; servizio.</p>
+    </section>
+
+    <!-- 09 SAAS3 BUSINESS -->
+    <section class="page" id="saas3-business">
+      <div class="page-num">09 &middot; SaaS 3 &middot; Modello + roadmap</div>
+      <h1>Strumento &middot; <span class="accent">modello + roadmap</span></h1>
+      <p class="lead">Tre tier a sottoscrizione annua. Modello product-led growth con light touch sales sul tier alto. Lancio Q1 2028 dopo cinque trimestri di maturazione + design partner Q4 2027.</p>
+
+      <h2>Pricing pubblico</h2>
+      <table>
+        <tr><th>Tier</th><th>Prezzo</th><th>Audit</th><th>Kit adatt.</th><th>Simulazioni</th><th>Certificazione</th></tr>
+        <tr><td><strong>Self-Audit</strong></td><td>&euro;2,5k/anno</td><td>s&igrave;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr class="hi"><td><strong>Self-Build</strong></td><td>&euro;8k/anno</td><td>s&igrave;</td><td>s&igrave; (60-80 elem.)</td><td>3 standard</td><td>&mdash;</td></tr>
+        <tr><td><strong>Self-Run</strong></td><td>&euro;15k/anno</td><td>s&igrave;</td><td>s&igrave;</td><td>12 + custom</td><td>s&igrave;</td></tr>
+      </table>
+
+      <h2>Logica di pricing</h2>
+      <p><strong>Principio 1</strong> &middot; Self-Audit sotto soglia decisione del proprietario micro-PMI (~&euro;200/mese, decisione in un'ora).</p>
+      <p><strong>Principio 2</strong> &middot; Self-Build paga il valore della <em>roadmap implementabile</em> (risparmio diretto vs consulente esterno &euro;8-25k).</p>
+      <p><strong>Principio 3</strong> &middot; Self-Run sblocca la certificazione &middot; vive nello spazio &euro;15-19k sotto al floor del prodotto-servizio (&euro;20k).</p>
+
+      <h2>Revenue model + economia unitaria</h2>
+      <p>Valore annuo medio per cliente (ARPC) a regime Y4: <strong>&euro;6,5-8,5k</strong>. Margine lordo medio ponderato: <strong>80-88%</strong> (alto tipico self-service). Tasso di abbandono lordo atteso: <strong>20-28%</strong> composito (Self-Audit 35-45%, Self-Build 18-25%, Self-Run 10-15%). Valore vita cliente (LTV): <strong>&euro;20-25k</strong> su 4-5 anni. Rapporto LTV/CAC: <strong>4-8x</strong> con CAC medio &euro;2,5-3,5k.</p>
+
+      <h2>Roadmap di lancio &middot; sette trimestri</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Fase</th><th>Tool</th><th>Clienti paying</th><th>ARR run-rate</th></tr>
+        <tr><td>Q3 2026</td><td>Maturazione &middot; pattern</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+        <tr><td>Q4 2026</td><td>Maturazione &middot; libreria v1</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+        <tr><td>Q1 2027</td><td>Maturazione &middot; dimensioni audit</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+        <tr><td>Q2 2027</td><td>Maturazione &middot; libreria v2</td><td>&mdash;</td><td>0</td><td>0</td></tr>
+        <tr><td>Q3 2027</td><td>Sviluppo &middot; Self-Audit interno</td><td>Self-Audit</td><td>0</td><td>0</td></tr>
+        <tr><td>Q4 2027</td><td>Design partner</td><td>tutti i tier</td><td>15-25 scontati</td><td>&euro;60-120k</td></tr>
+        <tr class="hi"><td>Q1 2028</td><td><strong>Lancio commerciale</strong></td><td>tutti i tier</td><td>25-40</td><td>&euro;100-200k</td></tr>
+      </table>
+
+      <h2>Tre dipendenze esterne</h2>
+      <p><strong>Dipendenza 1</strong> &middot; maturit&agrave; del prodotto-servizio Pronto agli Agenti Y1-Y2 (stabilit&agrave; delle 15 dimensioni di audit).</p>
+      <p><strong>Dipendenza 2</strong> &middot; maturit&agrave; del motore MiroFish self-service (simulazioni senza intervento umano).</p>
+      <p><strong>Dipendenza 3</strong> &middot; riconoscimento del badge da parte di grandi clienti italiani (Eni, Leonardo, Luxottica, CONSIP &mdash; lavoro pre-mercato Y2 H2-Y3 H1).</p>
+
+      <h2>Investimento totale</h2>
+      <div class="info-banner">
+        <p><strong>&euro;200-350k Y2-Y3</strong> &middot; sviluppo tool self-service (&euro;130-200k) + libreria kit + scenari simulazione (&euro;50-100k) + marketing + lavoro riconoscimento badge (&euro;40-80k). Break-even verso Y4 H2 / Y5 H1.</p>
+      </div>
+
+      <h2>Y3 (2028) e Y4 atteso</h2>
+      <div class="info-banner dark">
+        <p><strong>Y3 fine: 55-90 clienti, ARR &euro;300-600k. Y4 fine: 130-220 clienti, ARR &euro;750-1,4M.</strong> Lo Strumento &egrave; il prodotto SaaS con bilancio Y4 pi&ugrave; piccolo in valore assoluto. Valore strategico: presidio segmento micro-PMI + creazione categoria <em>agent-ready</em> con Humai come marca di riferimento. La categoria, consolidata, ha valore di posizionamento per tutto il catalogo Humai.</p>
+      </div>
+    </section>
+
+    <!-- 10 SAAS3 COMPETITOR -->
+    <section class="page" id="saas3-competitor">
+      <div class="page-num">10 &middot; SaaS 3 &middot; Competitor</div>
+      <h1>Strumento &middot; <span class="accent">4 cluster competitor</span></h1>
+      <p class="lead">Quattro cluster tracciati. Categoria nuova: <em>agent-readiness self-service per micro-PMI</em> non esiste a met&agrave; 2026. Lo Strumento crea la categoria.</p>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 1 &middot; sovrapposizione bassa</div>
+        <h3>SEO / marketing tool self-service</h3>
+        <p><a href="https://surferseo.com" target="_blank" rel="noopener" class="fonte-link">Surfer SEO</a> &middot; <a href="https://www.frase.io" target="_blank" rel="noopener" class="fonte-link">Frase</a> &middot; <a href="https://www.scalenut.com" target="_blank" rel="noopener" class="fonte-link">Scalenut</a> &middot; <a href="https://www.clearscope.io" target="_blank" rel="noopener" class="fonte-link">ClearScope</a></p>
+        <p>Tool self-service per ottimizzazione SEO. Vantaggi: prodotti maturi, esperienza utente eccellente, prezzo accessibile micro. Limiti: focus stretto su ranking Google (non agenti AI), nessuna copertura B2A, niente certificazione.</p>
+        <div class="pricing">Costo annuo micro-PMI 10-50 dip &middot; Surfer &euro;1.050-2.600 &middot; Frase &euro;540-1.380 &middot; Scalenut &euro;470-1.800</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Micro-PMI che ha capito che <em>prepararsi all'agente del cliente</em> &egrave; problema diverso da <em>farsi trovare da Google</em></div>
+          <div><b>Perdiamo</b>Micro-PMI che vede il problema come <em>SEO evoluto</em> e preferisce uno strumento orizzontale</div>
+        </div>
+      </div>
+
+      <div class="comp-card adiacente">
+        <div class="num">Cluster 2 &middot; perimetro opposto</div>
+        <h3>Agent testing platform self-service</h3>
+        <p><a href="https://www.voiceflow.com" target="_blank" rel="noopener" class="fonte-link">Voiceflow Test</a> &middot; <a href="https://botium.cyara.com" target="_blank" rel="noopener" class="fonte-link">Botium</a> &middot; <a href="https://cyara.com" target="_blank" rel="noopener" class="fonte-link">Cyara</a></p>
+        <p>Tool per testing comportamento di agenti AI. Servono a chi <em>costruisce</em> agenti, non a chi <em>si prepara a essere interrogato da</em> agenti esterni. Perimetro opposto al nostro.</p>
+        <div class="pricing">Non comparabile &middot; perimetro opposto (chi costruisce vs chi riceve)</div>
+        <div class="meta-row">
+          <div><b>Non competiamo</b>Strumenti per chi costruisce agenti, non per chi si prepara a riceverli</div>
+          <div><b>Possibile partnership</b>Voiceflow / Botium come fornitori di motore per scenari simulazione complessi (Y4-Y5)</div>
+        </div>
+      </div>
+
+      <div class="comp-card diretto">
+        <div class="num">Cluster 3 &middot; sovrapposizione media</div>
+        <h3>B2B readiness audit tool</h3>
+        <p><a href="https://www.vendasta.com" target="_blank" rel="noopener" class="fonte-link">Vendasta</a> &middot; <a href="https://www.similarweb.com" target="_blank" rel="noopener" class="fonte-link">SimilarWeb</a> &middot; <a href="https://klue.com" target="_blank" rel="noopener" class="fonte-link">Klue</a></p>
+        <p>Tool per audit + intelligence digitale. Vantaggi: dati maturi, modelli collaudati. Limiti: focus audit competitivo generico o analisi web, non prontezza B2A specifica; pricing midmarket non accessibile a micro-PMI.</p>
+        <div class="pricing">Costo annuo micro-PMI 10-50 dip &middot; Vendasta &euro;1.200-3.600 &middot; SimilarWeb &euro;5-15k &middot; Klue &euro;15-40k</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Audit prontezza B2A specifica (non generico); pricing accessibile; italianit&agrave; nativa; perimetro B2A focalizzato</div>
+          <div><b>Perdiamo</b>Micro-PMI che vede la prontezza B2A come sotto-caso dell'audit digitale generico</div>
+        </div>
+      </div>
+
+      <div class="comp-card partner">
+        <div class="num">Cluster 4 &middot; sovrapposizione bassa (italiani)</div>
+        <h3>Agency platform italiane self-service</h3>
+        <p>Iquii &middot; SiteVision Tools &middot; prodotti italiani per micro-PMI</p>
+        <p>Piattaforme italiane con tooling automatizzato per PMI. Vantaggi: presenza italiana, comprensione del mercato PMI, pricing accessibile. Limiti: perimetri diversi (brand+marketing, gestione amministrativa, ottimizzazione sito tradizionale), nessuna copertura B2A specifica.</p>
+        <div class="pricing">Costo annuo micro-PMI 10-50 dip &middot; Iquii &euro;3-12k &middot; SiteVision &euro;0,5-5k &middot; altri &euro;100-1.500</div>
+        <div class="meta-row">
+          <div><b>Vinciamo</b>Micro-PMI che riconosce la prontezza B2A come categoria a s&eacute;, distinta da ottimizzazione sito tradizionale</div>
+          <div><b>Perdiamo</b>Micro-PMI che vede il problema come <em>miglioramento del sito</em> generico e preferisce fornitore italiano gi&agrave; conosciuto</div>
+        </div>
+      </div>
+
+      <h2>Lettura strategica</h2>
+      <div class="info-banner">
+        <p><strong>La creazione di categoria.</strong> Lo Strumento non compete frontalmente con nessuno &mdash; perch&eacute; <em>agent-readiness self-service per micro-PMI</em> &egrave; una categoria che oggi non esiste come prodotto. Quattro propriet&agrave; difensive: (1) creazione di categoria con Humai marca di riferimento &middot; (2) posizionamento sub-&euro;15k accessibile a micro-PMI italiana &middot; (3) certificazione come segnale di mercato (badge <em>agent-ready Humai</em> riconosciuto dai grandi clienti) &middot; (4) italianit&agrave; di mestiere + cultura della Comunit&agrave;. Risposta strategica: velocit&agrave; (100-150 clienti entro Y3) + badge (riconoscimento presso uffici acquisti gruppi italiani) + partnership (associazioni di categoria entro Y3).</p>
+      </div>
+    </section>
+
+    <!-- 11 ARCHITETTURA -->
+    <section class="page" id="architettura">
+      <div class="page-num">11 &middot; Visione integrata</div>
+      <h1>Architettura stack &middot; <span class="accent">come i 3 SaaS si parlano</span></h1>
+      <p class="lead">Tre SaaS che restano prodotti distinti ma condividono stack tecnico + commerciale unificato. MiroFish come motore comune, AGPL come vincolo da chiudere.</p>
+
+      <h2>Perch&eacute; tre SaaS e non uno</h2>
+      <p>Tre prodotti rispondono a tre momenti diversi del cliente e tre ICP distinti. Il <strong>Pacchetto</strong> risponde a <em>voglio automatizzare un processo, dammi lo strumento pronto</em>. La <strong>Piattaforma</strong> risponde a <em>ho 5 o pi&ugrave; agenti in produzione, dammi la console</em>. Lo <strong>Strumento</strong> risponde a <em>i miei clienti grandi stanno cambiando il modo di parlarmi, fammi preparare in autonomia</em>. Tenuti separati, ognuno fa bene il suo lavoro. La regola: <strong>un prodotto per un momento</strong>.</p>
+
+      <h2>Le tre relazioni tra i SaaS</h2>
+
+      <div class="framework-card">
+        <div class="label">Relazione 1 &middot; Pacchetto + Piattaforma</div>
+        <h3>Agenti del Pacchetto sono primi cittadini nella Piattaforma</h3>
+        <p>Quando un cliente attiva il Pacchetto, i suoi agenti compaiono automaticamente nel registro della Piattaforma (se ha entrambi). Stessa cosa per KPI utilizzo, audit log, tracciamento costi LLM. La Piattaforma vede gli agenti Pacchetto come <em>nativi</em> &mdash; non serve configurazione manuale. Propriet&agrave; di disegno, non integrazione classica.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Relazione 2 &middot; Strumento + prodotto-servizio Pronto agli Agenti</div>
+        <h3>Strumento alimenta l'imbuto del servizio</h3>
+        <p>Cliente Self-Run che ha completato il percorso self-service ma vuole andare oltre &egrave; candidato naturale al prodotto-servizio. Lo Strumento ha un <em>upgrade path</em> esposto al cliente. Conversione attesa 8-12% nel primo anno.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Relazione 3 &middot; Piattaforma + Strumento</div>
+        <h3>Sentinella verso l'alto della filiera</h3>
+        <p>Quando una micro-PMI ottiene il badge <em>agent-ready Humai</em> tramite lo Strumento, l'informazione anonimizzata entra nel benchmark settoriale della Piattaforma. Il cliente grande che usa la Piattaforma vede <em>quanti fornitori della filiera X sono gi&agrave; agent-ready</em>. Effetto rete tra i due prodotti.</p>
+      </div>
+
+      <h2>Il ruolo di MiroFish nello stack</h2>
+      <p>MiroFish &egrave; il core engine simulation multi-agente. Candidato a motore comune dei tre SaaS, ma decisione strategica pendente (POC + legale AGPL Y1).</p>
+      <table>
+        <tr><th>SaaS</th><th>Ruolo MiroFish</th><th>Vincolo AGPL</th></tr>
+        <tr><td><strong>Pacchetto</strong></td><td>Motore di orchestrazione agenti libreria</td><td>Layer Humai-proprietary sopra runtime &middot; da chiudere Q4 2026</td></tr>
+        <tr><td><strong>Piattaforma</strong></td><td>Motore monitoring lifecycle agenti</td><td>SaaS multitenant esposto rete pubblica &middot; caso pi&ugrave; esposto al vincolo, parere legale Q4 2026</td></tr>
+        <tr><td><strong>Strumento</strong></td><td>Motore simulazione B2A self-service con guardrail</td><td>Uso interno o servizio via rete? &middot; parere legale Q3 2027</td></tr>
+      </table>
+
+      <h2>Lo stack tecnico unificato</h2>
+      <ul>
+        <li><strong>Componente 1</strong> &middot; core runtime MiroFish + layer Humai (stesso runtime per tutti).</li>
+        <li><strong>Componente 2</strong> &middot; infrastruttura cloud unica (AWS Frankfurt default + OVHcloud Italia + self-hosted Enterprise).</li>
+        <li><strong>Componente 3</strong> &middot; autenticazione + tenancy unica (SSO tra i tre SaaS, dashboard unificato).</li>
+        <li><strong>Componente 4</strong> &middot; billing + contratti unificati (fattura unica per cliente multi-prodotto, CSM unico).</li>
+      </ul>
+
+      <h2>L'integrazione con il catalogo servizi</h2>
+      <p>Quattro pattern di relazione servizio &harr; SaaS.</p>
+      <p><strong>Pattern 1 &middot; estrazione</strong>. SaaS nascono da estrazione pratica servizi. Pacchetto da Officina AI. Piattaforma da Conformit&agrave; AI Act + Decisione Strategica. Strumento da Pronto agli Agenti.</p>
+      <p><strong>Pattern 2 &middot; alimentazione</strong>. SaaS alimentano imbuto commerciale servizi. Cliente Pacchetto con caso custom &rarr; Officina. Cliente Piattaforma Enterprise con decisione strategica &rarr; Decisione Strategica.</p>
+      <p><strong>Pattern 3 &middot; compagnia di mestiere come spinta</strong>. Cliente Compagnia di Mestiere/Memoria Istituzionale che ha bisogno di automazione &rarr; Pacchetto.</p>
+      <p><strong>Pattern 4 &middot; co-vendita network founders</strong>. Tier alti dei SaaS supportati da Andrea/Diego come senior reference quando l'opportunit&agrave; lo giustifica.</p>
+    </section>
+
+    <!-- 12 GOVERNANCE -->
+    <section class="page" id="governance">
+      <div class="page-num">12 &middot; Visione integrata</div>
+      <h1>Servizio vs SaaS &middot; <span class="accent">governance</span></h1>
+      <p class="lead">Il rischio strategico pi&ugrave; visibile dei tre SaaS &egrave; la cannibalizzazione dei prodotti-servizio Y1. La risposta &egrave; nel disegno: servizio e SaaS coprono momenti diversi del cliente.</p>
+
+      <h2>I tre principi di separazione</h2>
+      <div class="framework-card">
+        <div class="label">Principio 1</div>
+        <h3>SaaS = standard, servizio = straordinario</h3>
+        <p>Pacchetto vende agenti per gli 80 casi tipici della PMI italiana. Officina vende agenti per i 20 casi atipici, integrati con sistemi non standard. Lo <em>standard</em> e lo <em>straordinario</em> sono due categorie commerciali distinte.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Principio 2</div>
+        <h3>SaaS = strumento, servizio = giudizio</h3>
+        <p>Piattaforma offre una console di governance. Conformit&agrave; AI Act offre team che decide come classificare il rischio + scrivere il dossier + rispondere al revisore. Cliente che vuole vedere paga la Piattaforma; cliente che vuole essere assistito nel decidere paga il servizio.</p>
+      </div>
+      <div class="framework-card">
+        <div class="label">Principio 3</div>
+        <h3>SaaS = segmento sotto, servizio = segmento sopra</h3>
+        <p>Strumento serve micro-PMI 10-50 dip. Prodotto-servizio Pronto agli Agenti serve PMI 30-150 dip. Sotto e sopra sono segmenti distinti. Il cross-tier &egrave; rarissimo, non percorso commerciale standard.</p>
+      </div>
+
+      <h2>Pricing comparato cross-catalogo</h2>
+      <table>
+        <tr><th>Cliente (dip)</th><th>Servizio</th><th>Prezzo servizio</th><th>SaaS</th><th>Prezzo SaaS</th></tr>
+        <tr><td>10-50 micro-PMI</td><td>&mdash;</td><td>&mdash;</td><td>Strumento Pronto agli Agenti</td><td>&euro;2,5-15k/anno</td></tr>
+        <tr><td>30-150 PMI</td><td>Pronto agli Agenti (servizio)</td><td>&euro;20-35k/progetto</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>50-100 PMI</td><td>Officina AI Studio Fattibilit&agrave;</td><td>&euro;10-18k</td><td>Pacchetto Starter</td><td>&euro;15k/anno</td></tr>
+        <tr><td>100-300 PMI</td><td>Officina AI Costruzione Base</td><td>&euro;45-65k</td><td>Pacchetto Standard</td><td>&euro;35k/anno</td></tr>
+        <tr><td>100-500 mid</td><td>Conformit&agrave; AI Act Sprint</td><td>&euro;18-25k</td><td>Piattaforma Foundation/Scale</td><td>&euro;25-50k/anno</td></tr>
+        <tr><td>200-500 mid</td><td>Officina AI Costruzione Plus</td><td>&euro;65-95k</td><td>Pacchetto Pro</td><td>&euro;60k/anno</td></tr>
+        <tr><td>300-500 mid</td><td>Conformit&agrave; + Inventario</td><td>&euro;25-40k</td><td>Piattaforma Enterprise</td><td>&euro;100k+/anno</td></tr>
+        <tr><td>100-250 PMI</td><td>Decisione Strategica</td><td>&euro;45-75k/Sprint</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>100-250 PMI</td><td>Prova Generale</td><td>&euro;25-55k/Sprint</td><td>&mdash;</td><td>&mdash;</td></tr>
+      </table>
+
+      <h2>Sales motion in tre canali</h2>
+      <p><strong>Canale 1 &middot; servizi top-end &middot; network founders</strong>. Decisione Strategica, Prova Generale, Compagnia di Mestiere, Memoria Istituzionale. Conversazioni CEO-to-CEO Andrea/Diego. Ciclo 2-6 settimane, deal &euro;25-90k.</p>
+      <p><strong>Canale 2 &middot; servizi mid &middot; team sales servizi</strong>. Officina AI, Conformit&agrave; AI Act, Inventario, Mattino AI, Cultura AI. 2-4 Account Executive senior con background consulting B2B. Ciclo 4-10 settimane, deal &euro;10-110k.</p>
+      <p><strong>Canale 3 &middot; SaaS &middot; team sales SaaS dedicato</strong>. Tre SaaS Y2-Y3. 2-3 AE SaaS + 1 SDR + 1 customer success. Modello ibrido PLG + SLG in funzione tier. Deal &euro;2,5-100k/anno.</p>
+
+      <h2>Partnership white-label B2B2B con boutique italiane</h2>
+      <div class="info-banner">
+        <p>Opzione di disegno aperta: tre SaaS Humai venduti col marchio di boutique partner italiana (revisione contabile, studio legale tech-friendly, integratore boutique) al loro parco PMI. Margine al partner 30-40%. Avvio pilota Q1 2028 con un partner sul Pacchetto. Sequenza: Q3-Q4 2027 identificazione 4-6 partner &rarr; Q1 2028 pilota &rarr; Q4 2028 bilancio + decisione scalabilit&agrave;.</p>
+      </div>
+
+      <h2>Governance interna</h2>
+      <p><strong>Ruoli</strong> &middot; CEO Humai Studio &middot; Head of SaaS Product (full-time da Q3 2026) &middot; Head of Services (probabilmente Alessandro Iori esteso) &middot; Customer Success Lead.</p>
+      <p><strong>Comitato Catalogo mensile</strong> &middot; CEO + Head SaaS + Head Services + Customer Success + un founder rotativo. Decisioni catalogo solo qui, non in conversazioni informali.</p>
+
+      <h2>Regola di governance finanziaria</h2>
+      <div class="info-banner dark">
+        <p><strong>Servizi = priorit&agrave; di cassa &middot; SaaS = priorit&agrave; di investimento</strong>. Se i due entrano in conflitto, vince il servizio. I servizi finanziano lo sviluppo SaaS (&euro;350-500k dai margini Y1-Y2 + opzionale round seed Y2 &euro;1,5-2M). Se il finanziamento non c'&egrave;, la roadmap SaaS rallenta; i servizi continuano a pieno regime.</p>
+      </div>
+    </section>
+
+    <!-- 13 ROADMAP UNIFICATA -->
+    <section class="page" id="roadmap">
+      <div class="page-num">13 &middot; Visione integrata</div>
+      <h1>Roadmap unificata <span class="accent">Y2-Y3</span></h1>
+      <p class="lead">I tre SaaS lanciano in sequenza ordinata Q1 2027 &middot; Q3 2027 &middot; Q1 2028. La sequenza risponde a tre maturit&agrave; interdipendenti: base clienti, pratica AI Act, libreria interna.</p>
+
+      <h2>Timeline integrata</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Pacchetto</th><th>Piattaforma</th><th>Strumento</th></tr>
+        <tr><td>Q1 2026</td><td>Estrazione pattern</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>Q2 2026</td><td>Architettura</td><td>Decisione AGPL</td><td>&mdash;</td></tr>
+        <tr><td>Q3 2026</td><td>5 agenti interni</td><td>Pratica AI Act</td><td>Inizio osservazione pattern</td></tr>
+        <tr><td>Q4 2026</td><td>Design partner 10 agenti</td><td>3 funzioni interne</td><td>Libreria v1</td></tr>
+        <tr class="hi"><td>Q1 2027</td><td><strong>Lancio &middot; libreria 15</strong></td><td>7 funzioni complete</td><td>Maturazione</td></tr>
+        <tr><td>Q2 2027</td><td>Stabilizzazione 20 agenti</td><td>Design partner 5-7</td><td>Maturazione libreria v2</td></tr>
+        <tr class="hi"><td>Q3 2027</td><td>Accelerazione 25 agenti</td><td><strong>Lancio &middot; 8-12 clienti</strong></td><td>Sviluppo Self-Audit</td></tr>
+        <tr><td>Q4 2027</td><td>Bilancio Y2 28-30 agenti</td><td>Stabilizzazione 13-19</td><td>Design partner 15-25</td></tr>
+        <tr class="hi"><td>Q1 2028</td><td>Y3 acquisizione</td><td>Y3 acquisizione</td><td><strong>Lancio &middot; 25-40</strong></td></tr>
+      </table>
+
+      <h2>Investimenti per trimestre</h2>
+      <table>
+        <tr><th>Trimestre</th><th>Investimento Pacchetto</th><th>Investimento Piattaforma</th><th>Investimento Strumento</th><th>Cumulato totale</th></tr>
+        <tr><td>Q1 2026</td><td>&euro;30-50k</td><td>&mdash;</td><td>&mdash;</td><td>&euro;30-50k</td></tr>
+        <tr><td>Q2 2026</td><td>&euro;40-60k</td><td>&euro;30-50k</td><td>&mdash;</td><td>&euro;100-160k</td></tr>
+        <tr><td>Q3 2026</td><td>&euro;50-70k</td><td>&euro;30-40k</td><td>&euro;15-25k</td><td>&euro;195-295k</td></tr>
+        <tr><td>Q4 2026</td><td>&euro;60-90k</td><td>&euro;80-110k</td><td>&euro;10-15k</td><td>&euro;345-510k</td></tr>
+        <tr><td>Q1 2027</td><td>&euro;50-70k</td><td>&euro;120-180k</td><td>&euro;10-15k</td><td>&euro;525-775k</td></tr>
+        <tr><td>Q2 2027</td><td>&euro;50-80k</td><td>&euro;120-160k</td><td>&euro;15-25k</td><td>&euro;710-1.040k</td></tr>
+        <tr><td>Q3 2027</td><td>&euro;40-70k</td><td>&euro;70-110k</td><td>&euro;30-50k</td><td>&euro;850-1.270k</td></tr>
+        <tr><td>Q4 2027</td><td>&euro;30-60k</td><td>&euro;60-100k</td><td>&euro;50-95k</td><td>&euro;990-1.525k</td></tr>
+        <tr><td>Y3 cumulato</td><td>&euro;100-150k</td><td>&euro;150-250k</td><td>&euro;70-115k</td><td><strong>&euro;1.310-2.040k</strong></td></tr>
+      </table>
+
+      <h2>Revenue atteso Y3</h2>
+      <table>
+        <tr><th>SaaS</th><th>Clienti fine Y3</th><th>ARPC</th><th>ARR fine Y3</th><th>Margine lordo</th></tr>
+        <tr><td><strong>Pacchetto Agenti Automazione</strong></td><td>45-60</td><td>&euro;32-38k</td><td>&euro;1,2-1,8M</td><td>50-60%</td></tr>
+        <tr><td><strong>Piattaforma Operativa Humai</strong></td><td>25-35</td><td>&euro;60-72k</td><td>&euro;1,0-1,5M</td><td>60-70%</td></tr>
+        <tr><td><strong>Strumento Pronto agli Agenti</strong></td><td>55-90</td><td>&euro;6,5-8,5k</td><td>&euro;300-600k</td><td>80-88%</td></tr>
+        <tr class="hi"><td><strong>Stack SaaS totale Y3</strong></td><td><strong>125-185</strong></td><td>&mdash;</td><td><strong>&euro;2,5-3,9M</strong></td><td>&mdash;</td></tr>
+      </table>
+
+      <h2>ICP coverage stack SaaS</h2>
+      <div class="info-banner">
+        <p><strong>Lo stack SaaS Y2-Y3 copre l'arco completo della PMI italiana dalla micro alla mid-market</strong>. Strumento per 10-50 dip (micro). Pacchetto per 50-300 dip (PMI mid). Piattaforma per 100-500 dip (PMI mid + gruppi industriali). Sovrapposizioni minime, copertura quasi continua dalla micro al mid. Sotto le 10 dip e sopra le 1.000 dip restano fuori segmento.</p>
+      </div>
+    </section>
+
+    <!-- 14 INVESTIMENTO -->
+    <section class="page" id="investimento">
+      <div class="page-num">14 &middot; Visione integrata</div>
+      <h1>Investimento <span class="accent">sviluppo stack</span></h1>
+      <p class="lead">&euro;600k-1,2M sull'arco 2026-2028 per costruire i tre SaaS. Fasatura concentrata Y1-Y2 (&euro;450-850k) + completamento Y3 (&euro;150-350k). Cinque voci di costo.</p>
+
+      <h2>Le cinque voci di costo</h2>
+      <table>
+        <tr><th>Voce</th><th>% del totale</th><th>Valore atteso</th></tr>
+        <tr><td><strong>Sviluppo software</strong></td><td>45-55%</td><td>&euro;270-660k</td></tr>
+        <tr><td><strong>Team prodotto dedicato</strong></td><td>25-30%</td><td>&euro;150-360k</td></tr>
+        <tr><td><strong>Curatela libreria agenti + kit + scenari</strong></td><td>15-20%</td><td>&euro;90-240k</td></tr>
+        <tr><td><strong>Marketing categoria + sales pre-lancio</strong></td><td>5-10%</td><td>&euro;30-120k</td></tr>
+        <tr><td><strong>Conformit&agrave; AI Act + revisione legale AGPL</strong></td><td>3-5%</td><td>&euro;20-60k</td></tr>
+        <tr><td><strong>Totale stack SaaS Y1-Y3</strong></td><td>100%</td><td><strong>&euro;600k-1,2M</strong></td></tr>
+      </table>
+
+      <h2>Fasatura per anno</h2>
+      <table>
+        <tr><th>Anno</th><th>Investimento atteso</th><th>Cumulato</th><th>Note</th></tr>
+        <tr><td><strong>2026 (Y1)</strong></td><td>&euro;200-380k</td><td>&euro;200-380k</td><td>Fondazione + architettura + estrazione pattern</td></tr>
+        <tr><td><strong>2027 (Y2)</strong></td><td>&euro;250-470k</td><td>&euro;450-850k</td><td>Sviluppo intensivo + design partner + lancio Pacchetto + Piattaforma</td></tr>
+        <tr><td><strong>2028 (Y3)</strong></td><td>&euro;150-350k</td><td>&euro;600k-1,2M</td><td>Completamento Strumento + manutenzione stack maturo</td></tr>
+      </table>
+
+      <h2>Provenienza del capitale &middot; due opzioni</h2>
+
+      <div class="framework-card">
+        <div class="label">Opzione A &middot; autofinanziamento</div>
+        <h3>Margini servizi Y1-Y2 + phasing prudente</h3>
+        <p>I margini cumulati dei prodotti-servizio Y1-Y2 sono stimati &euro;350-500k netti. Coprono il 50-70% del fabbisogno SaaS Y1-Y2. Il delta (&euro;100-350k) si finanzia con phasing prudente: rallentamento di 1-2 trimestri della roadmap se necessario. Rischio: ritardo lancio Pacchetto da Q1 2027 a Q3 2027.</p>
+      </div>
+
+      <div class="framework-card">
+        <div class="label">Opzione B &middot; round seed Y2</div>
+        <h3>Raccolta &euro;1,5-2M Q3 2026 con investitore allineato</h3>
+        <p>Round seed Q3 2026 con investitore allineato sulla doppia natura servizio + SaaS. Cap table impattata 15-25%. Acceleratore di roadmap: lancio Pacchetto confermato Q1 2027, lancio Piattaforma confermato Q3 2027. Acceleratore di assunzioni: Head of SaaS Product + team sviluppo full-time da subito.</p>
+      </div>
+
+      <h2>Break-even atteso per SaaS</h2>
+      <table>
+        <tr><th>SaaS</th><th>Investimento totale</th><th>Break-even atteso</th></tr>
+        <tr><td><strong>Pacchetto Agenti Automazione</strong></td><td>&euro;350-550k</td><td>Fine Y3 / inizio Y4 (2028 H2 - 2029 H1)</td></tr>
+        <tr><td><strong>Piattaforma Operativa Humai</strong></td><td>&euro;450-650k</td><td>Y4 H1 (2029 H1)</td></tr>
+        <tr><td><strong>Strumento Pronto agli Agenti</strong></td><td>&euro;200-350k</td><td>Y4 H2 / Y5 H1 (2029 H2 - 2030 H1)</td></tr>
+      </table>
+
+      <h2>Sensibilit&agrave; sui numeri</h2>
+      <div class="info-banner">
+        <p><strong>Tre fattori di sensibilit&agrave;</strong>. (1) Velocit&agrave; di assunzione del team prodotto SaaS: se Head of SaaS Product arriva con 2 trimestri di ritardo, la roadmap intera si sposta di 6 mesi. (2) Velocit&agrave; di acquisizione design partner: 8-12 design partner cumulativi entro fine 2026 sono la base per il lancio Q1 2027; sotto 5, il lancio si ridiscute. (3) Esito legale AGPL su MiroFish: se il vincolo richiede riscrittura significativa del layer Humai-proprietary, costo di sviluppo aggiuntivo &euro;80-150k e ritardo 2-3 trimestri.</p>
+      </div>
+    </section>
+
+    <!-- 15 APERTO -->
+    <section class="page" id="aperto">
+      <div class="page-num">15 &middot; Visione integrata</div>
+      <h1>Cosa <span class="accent">resta aperto</span></h1>
+      <p class="lead">Dieci decisioni critiche di product design del portafoglio SaaS Y2-Y3 ancora da chiudere. Cinque su prodotto, cinque su modello + governance.</p>
+
+      <h2>Decisioni su prodotto</h2>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q3 2026</div>
+        <h4>Build vs partnership sulla libreria Pacchetto</h4>
+        <p>Il Pacchetto si costruisce internamente per intero, oppure ne costruiamo met&agrave; internamente e l'altra met&agrave; la prendiamo da partner italiani (Yellow Tech, Almawave, Doxee) con white-label inverso? Implicazioni time-to-market (-9 mesi se partnership) e marginalit&agrave; (-15% se partner). Decisione del founder team con Alessandro Iori.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q4 2026</div>
+        <h4>Open source layer della Piattaforma Operativa</h4>
+        <p>La Piattaforma rilascia un sub-set in open source come strategia di adozione (modello Datadog/Sentry) oppure resta tutto proprietary? Decisione di posizionamento + difensivit&agrave;. Coordinare con Head of SaaS Product appena assunto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q3 2026</div>
+        <h4>Marketplace agenti di terzi sul Pacchetto</h4>
+        <p>Y2 libreria chiusa interamente Humai. Y3 si apre a programma <em>Humai-certified partners</em> (5-10 boutique italiane preselezionate)? Marketplace pubblico libero non prima di Y4. Implicazioni curatela + brand + responsabilit&agrave; AI Act.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q2 2027</div>
+        <h4>Sales motion PLG vs SLG sullo Strumento</h4>
+        <p>Lo Strumento self-service va venduto in pura PLG (prova gratuita 14 giorni &rarr; conversione self-service)? Oppure ibrido con SDR che chiama dopo 7 giorni di prova? Test su primi 100 prove gratuite Q1 2028.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q4 2026</div>
+        <h4>Doppio brand o brand unico per i SaaS</h4>
+        <p>I tre SaaS vivono sotto Humai Studio (catalogo unificato) oppure dietro un sotto-brand dedicato (<em>Humai Cloud</em>, <em>Humai Operativa</em>)? Orientamento attuale: brand unico Humai Studio con sotto-linea SaaS chiaramente articolata.</p>
+      </div>
+
+      <h2>Decisioni su modello + governance</h2>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q4 2026</div>
+        <h4>Vincolo AGPL di MiroFish sulla Piattaforma</h4>
+        <p>Come si gestisce la separazione tra layer MiroFish (AGPL) e layer Humai (proprietary) nella Piattaforma multitenant esposta su rete pubblica? Parere legale esterno necessario, costo &euro;15-30k consulenza completa.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q3 2026</div>
+        <h4>Modello di pricing del Pacchetto</h4>
+        <p>&euro;15k Starter &egrave; il prezzo giusto per la PMI 50-100 dip, o stiamo lasciando soldi sul tavolo? Test pricing su 5-10 clienti pilota Y2 H1 prima del listino pubblico.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q3 2027</div>
+        <h4>Modello white-label B2B2B</h4>
+        <p>Esistono boutique italiane (revisione, studio legale tech, integratore boutique) che rivendono col proprio marchio Pacchetto + Piattaforma? Margine atteso al partner 30-40%. Avvio pilota Q1 2028 con un partner sul Pacchetto, bilancio Q4 2028.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Q3 2026</div>
+        <h4>Governance dati cliente cross-SaaS</h4>
+        <p>Cliente con Pacchetto + Piattaforma genera dati operativi. Quei dati restano del cliente; ma una versione anonimizzata aggregata pu&ograve; servire come benchmark settoriale per altri clienti? Definire policy esplicita nel contratto.</p>
+      </div>
+
+      <div class="open-card">
+        <div class="when">Decisione &middot; entro Y3</div>
+        <h4>Roadmap di internazionalizzazione</h4>
+        <p>I tre SaaS partono dall'Italia. Prima espansione naturale &egrave; Penisola Iberica + DACH per il Pacchetto (componenti settoriali simili) o Balcani + Europa orientale per la Piattaforma (mercato AI Act in formazione)? Decisione Y3.</p>
+      </div>
+
+      <h2>Riepilogo decisioni per scadenza</h2>
+      <table>
+        <tr><th>Scadenza</th><th>Numero decisioni aperte</th><th>Priorit&agrave;</th></tr>
+        <tr><td>Entro Q3 2026</td><td>4 (build/partnership Pacchetto, marketplace terzi, pricing Pacchetto, governance dati)</td><td>Alta</td></tr>
+        <tr><td>Entro Q4 2026</td><td>3 (open source Piattaforma, doppio brand, AGPL MiroFish)</td><td>Alta</td></tr>
+        <tr><td>Entro Q2-Q3 2027</td><td>2 (sales motion Strumento, modello white-label)</td><td>Media</td></tr>
+        <tr><td>Entro Y3</td><td>1 (internazionalizzazione)</td><td>Media</td></tr>
+      </table>
+
+      <div class="info-banner dark">
+        <p><strong>La regola di chiusura</strong>. Le decisioni di Q3-Q4 2026 vanno chiuse con disciplina perch&eacute; condizionano l'intera architettura dei tre SaaS. Le decisioni Y3 possono essere rinviate ma vanno tracciate. Il <em>Comitato Catalogo mensile</em> &egrave; il luogo dove si chiudono &mdash; non in conversazioni informali tra founder, non in scambi email frammentati.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const target = item.dataset.page;
+      navItems.forEach(n => n.classList.remove('active'));
+      pages.forEach(p => p.classList.remove('active'));
+      item.classList.add('active');
+      const page = document.getElementById(target);
+      if (page) {
+        page.classList.add('active');
+        document.querySelector('.main').scrollTop = 0;
+      }
+    });
+  });
+</script>
+
+<link rel="stylesheet" href="/assets/comments.css">
+<script src="/assets/comments.js" defer></script>
+</body>
+</html>

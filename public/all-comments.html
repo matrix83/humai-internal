@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humai Studio &middot; Tutti i commenti</title>
+  <style>
+    :root {
+      --latte: #F2EBE0;
+      --ink: #1A1A1A;
+      --terracotta: #A8412B;
+      --border: #D9D2C5;
+      --grey: #6E6E6E;
+      --green: #2E7D32;
+      --red: #B71C1C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      background: var(--latte);
+      color: var(--ink);
+      margin: 0;
+      padding: 32px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; color: var(--terracotta); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    h1 { font-family: 'Source Serif Pro', Georgia, serif; font-size: 32px; margin: 0 0 8px; }
+    .back { font-size: 13px; color: var(--terracotta); text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 16px; align-items: center; }
+    .toolbar select, .toolbar input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      background: white;
+    }
+    .toolbar button {
+      padding: 8px 14px;
+      background: var(--ink);
+      color: var(--latte);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toolbar button:hover { background: var(--terracotta); }
+    h2 { font-size: 18px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--latte);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--grey);
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .user { font-weight: 600; color: var(--terracotta); }
+    .text { white-space: pre-wrap; max-width: 480px; }
+    .ts { color: var(--grey); font-size: 12px; white-space: nowrap; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.approve { background: #E0F0E0; color: var(--green); }
+    .pill.discuss { background: #FAEDE6; color: var(--terracotta); }
+    .pill.no { background: #FAD6D6; color: var(--red); }
+    .empty { text-align: center; padding: 30px; color: var(--grey); }
+    .decision-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .decision-title {
+      font-weight: 600;
+      font-family: 'Source Serif Pro', Georgia, serif;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .decision-page { font-size: 11px; color: var(--grey); margin-bottom: 8px; }
+    .decision-tally { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+    .decision-tally .voters { color: var(--grey); font-size: 11px; }
+    .footer { margin-top: 60px; font-size: 12px; color: var(--grey); padding-top: 20px; border-top: 1px solid var(--border); }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/">&larr; Torna all'indice</a>
+    <div class="eyebrow" style="margin-top: 12px;">Humai Studio &middot; Internal</div>
+    <h1>Tutti i commenti e i voti</h1>
+
+    <div class="toolbar">
+      <label>Utente:
+        <select id="filter-user"><option value="">Tutti</option></select>
+      </label>
+      <label>Pagina:
+        <select id="filter-page"><option value="">Tutte</option></select>
+      </label>
+      <button id="btn-refresh" type="button">Aggiorna</button>
+      <button id="btn-export" type="button">Esporta JSON</button>
+      <span class="ts" id="last-update"></span>
+    </div>
+
+    <h2>Decisioni con conteggio voti</h2>
+    <div id="decisions"></div>
+
+    <h2>Commenti</h2>
+    <table id="comments-table">
+      <thead>
+        <tr><th>Utente</th><th>Pagina</th><th>Sezione</th><th>Commento</th><th>Data</th></tr>
+      </thead>
+      <tbody id="comments-body">
+        <tr><td colspan="5" class="empty">Caricamento...</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Voti</h2>
+    <table id="votes-table">
+      <thead>
+        <tr><th>Utente</th><th>Pagina</th><th>Sezione</th><th>Voto</th><th>Data</th></tr>
+      </thead>
+      <tbody id="votes-body">
+        <tr><td colspan="5" class="empty">Caricamento...</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      Aggiornamento automatico ogni 15 secondi. Esporta JSON per backup locale.
+    </div>
+  </div>
+
+  <script>
+    let allComments = [];
+    let allVotes = [];
+
+    function esc(s) {
+      if (s == null) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function fmtTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso.replace(' ', 'T') + 'Z');
+      if (isNaN(d)) return iso;
+      return d.toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+    function pageLabel(p) {
+      const parts = p.split('/').filter(Boolean);
+      const f = parts[parts.length - 1] || p;
+      return f.replace(/\.html?$/i, '').replace(/HUMAI_STUDIO_/i, '').replace(/_/g, ' ');
+    }
+    function voteLabel(v) {
+      return ({ approve: 'Approvo', discuss: 'Discuti', no: 'No' })[v] || v;
+    }
+
+    async function load() {
+      try {
+        const [cRes, vRes] = await Promise.all([
+          fetch('/api/comments/all').then(r => r.json()),
+          fetch('/api/votes').then(r => r.json())
+        ]);
+        allComments = cRes;
+        allVotes = vRes;
+        renderFilters();
+        render();
+        document.getElementById('last-update').textContent = 'Ultimo aggiornamento · ' + new Date().toLocaleTimeString('it-IT');
+      } catch (err) {
+        document.getElementById('comments-body').innerHTML = `<tr><td colspan="5" class="empty">Errore · ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderFilters() {
+      const users = [...new Set([...allComments, ...allVotes].map(x => x.user))].sort();
+      const pages = [...new Set([...allComments, ...allVotes].map(x => x.page))].sort();
+      const fu = document.getElementById('filter-user');
+      const fp = document.getElementById('filter-page');
+      const prevU = fu.value, prevP = fp.value;
+      fu.innerHTML = '<option value="">Tutti</option>' + users.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+      fp.innerHTML = '<option value="">Tutte</option>' + pages.map(p => `<option value="${esc(p)}">${esc(pageLabel(p))}</option>`).join('');
+      fu.value = prevU; fp.value = prevP;
+    }
+
+    function render() {
+      const fu = document.getElementById('filter-user').value;
+      const fp = document.getElementById('filter-page').value;
+
+      // Comments table
+      const filteredC = allComments.filter(c => (!fu || c.user === fu) && (!fp || c.page === fp));
+      const cbody = document.getElementById('comments-body');
+      if (filteredC.length === 0) {
+        cbody.innerHTML = '<tr><td colspan="5" class="empty">Nessun commento</td></tr>';
+      } else {
+        cbody.innerHTML = filteredC.map(c => `
+          <tr>
+            <td class="user">${esc(c.user)}</td>
+            <td><code>${esc(pageLabel(c.page))}</code></td>
+            <td>${esc(c.anchor_label || c.anchor || '-')}</td>
+            <td class="text">${esc(c.text)}</td>
+            <td class="ts">${esc(fmtTime(c.created_at))}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Votes table
+      const filteredV = allVotes.filter(v => (!fu || v.user === fu) && (!fp || v.page === fp));
+      const vbody = document.getElementById('votes-body');
+      if (filteredV.length === 0) {
+        vbody.innerHTML = '<tr><td colspan="5" class="empty">Nessun voto</td></tr>';
+      } else {
+        vbody.innerHTML = filteredV.map(v => `
+          <tr>
+            <td class="user">${esc(v.user)}</td>
+            <td><code>${esc(pageLabel(v.page))}</code></td>
+            <td>${esc(v.anchor_label || v.anchor || '-')}</td>
+            <td><span class="pill ${esc(v.vote)}">${esc(voteLabel(v.vote))}</span></td>
+            <td class="ts">${esc(fmtTime(v.created_at))}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Decisions grouped (page + anchor)
+      const groups = {};
+      allVotes.forEach(v => {
+        if (fp && v.page !== fp) return;
+        const key = v.page + '||' + v.anchor;
+        if (!groups[key]) groups[key] = {
+          page: v.page,
+          anchor: v.anchor,
+          anchor_label: v.anchor_label,
+          approve: [], discuss: [], no: []
+        };
+        groups[key][v.vote].push(v.user);
+      });
+      const decisionsDiv = document.getElementById('decisions');
+      const keys = Object.keys(groups);
+      if (keys.length === 0) {
+        decisionsDiv.innerHTML = '<div class="empty" style="background:white;border:1px solid var(--border);border-radius:6px;">Nessuna decisione votata ancora</div>';
+      } else {
+        decisionsDiv.innerHTML = keys.map(k => {
+          const g = groups[k];
+          return `
+            <div class="decision-card">
+              <div class="decision-title">${esc(g.anchor_label || g.anchor)}</div>
+              <div class="decision-page"><code>${esc(pageLabel(g.page))}</code></div>
+              <div class="decision-tally">
+                <div>
+                  <span class="pill approve">${g.approve.length} Approvo</span>
+                  <div class="voters">${esc(g.approve.join(', ')) || '-'}</div>
+                </div>
+                <div>
+                  <span class="pill discuss">${g.discuss.length} Discuti</span>
+                  <div class="voters">${esc(g.discuss.join(', ')) || '-'}</div>
+                </div>
+                <div>
+                  <span class="pill no">${g.no.length} No</span>
+                  <div class="voters">${esc(g.no.join(', ')) || '-'}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    document.getElementById('filter-user').addEventListener('change', render);
+    document.getElementById('filter-page').addEventListener('change', render);
+    document.getElementById('btn-refresh').addEventListener('click', load);
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const payload = { comments: allComments, votes: allVotes, exported_at: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `humai-internal-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    load();
+    setInterval(load, 15000);
+  </script>
+</body>
+</html>
