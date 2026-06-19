@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Slide Master Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800;900&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --latte: #F2EBE0; --ink: #1A1A1A; --terra: #A8412B; --crema: #E8DFD0; --giallo: #E8B53A; --ink60: #5c5852; --ink40: #8a847b; --line: #d8d2c4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #cfc8ba; font-family: 'Source Serif Pro', serif; padding: 24px; }
+  .stage { max-width: 1280px; margin: 0 auto; }
+  .toolbar { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink60); letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 4px 18px; }
+  /* SLIDE 16:9 = 1280x720 */
+  .slide { width: 1280px; height: 720px; margin: 0 auto 28px; background: var(--latte); position: relative; padding: 60px 80px; overflow: hidden; page-break-after: always; }
+  .slide.dark { background: var(--ink); color: var(--latte); }
+  /* HEADER comune */
+  .slide-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 18px; border-bottom: 2px solid var(--terra); }
+  .slide.dark .slide-head { border-bottom-color: var(--giallo); }
+  .ey { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); font-weight: 500; }
+  .slide.dark .ey { color: var(--giallo); }
+  .wm { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.04em; }
+  .wm .terra { color: var(--terra); }
+  .slide.dark .wm { color: var(--latte); }
+  .slide.dark .wm .terra { color: var(--giallo); }
+  /* FOOTER comune */
+  .slide-foot { position: absolute; bottom: 36px; left: 80px; right: 80px; display: flex; justify-content: space-between; align-items: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink40); }
+  .slide.dark .slide-foot { color: #888; }
+  /* COVER */
+  .cover h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; font-size: 108px; line-height: 0.95; letter-spacing: -0.04em; margin-top: 90px; }
+  .cover h1 .accent { color: var(--terra); }
+  .cover .sub { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 26px; color: var(--ink60); margin-top: 28px; max-width: 920px; line-height: 1.4; }
+  /* SECTION DIVIDER */
+  .divider { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0; }
+  .divider-inner { padding: 0 80px; }
+  .divider .num { font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.2em; color: var(--giallo); }
+  .divider h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; font-size: 96px; letter-spacing: -0.04em; line-height: 1; margin-top: 18px; }
+  .divider h2 .accent { color: var(--giallo); }
+  .divider p { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; color: #ccc; max-width: 720px; margin-top: 22px; line-height: 1.4; }
+  /* CONTENT 1 colonna */
+  .content h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 48px; letter-spacing: -0.03em; line-height: 1.05; margin-top: 32px; }
+  .content .lead { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 19px; color: var(--ink60); margin-top: 16px; max-width: 980px; }
+  .content .body-c { font-size: 18px; line-height: 1.6; margin-top: 24px; max-width: 920px; }
+  .content .body-c p { margin-bottom: 12px; }
+  /* CONTENT 2 colonne */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 36px; }
+  .col-card { background: var(--crema); border-left: 4px solid var(--terra); padding: 22px 26px; }
+  .col-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; }
+  .col-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; margin-top: 8px; letter-spacing: -0.02em; }
+  .col-card p { font-size: 14.5px; line-height: 1.55; margin-top: 8px; color: var(--ink); }
+  /* CONTENT 3 colonne */
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+  .three-col .col-card .num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; color: var(--terra); line-height: 1; }
+  /* END */
+  .end { display: flex; flex-direction: column; justify-content: center; padding: 0 80px; height: 100%; }
+  .end h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; font-size: 96px; letter-spacing: -0.04em; line-height: 1; }
+  .end h1 .accent { color: var(--giallo); }
+  .end .body-c { font-family: 'Source Serif Pro', serif; font-style: italic; font-size: 22px; color: #ccc; margin-top: 24px; max-width: 760px; line-height: 1.4; }
+  .end .contact { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.06em; color: var(--giallo); margin-top: 40px; line-height: 2; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print { body { background: #fff; padding: 0; } .toolbar { display: none; } .slide { margin: 0 auto; } }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="toolbar">Slide Master Humai Studio · 16:9 · 1280×720 · 5 layout</div>
+
+  <!-- 1 · COVER -->
+  <div class="slide cover">
+    <div class="slide-head">
+      <span class="ey">SPRINT · DECISIONE STRATEGICA</span>
+      <span class="wm">humai <span class="terra">studio</span></span>
+    </div>
+    <h1>Sei settimane,<br>una <span class="accent">decisione board-ready</span>.</h1>
+    <p class="sub">Peer-to-peer Andrea Denaro / Diego Chiavarelli. Multi-agent simulation engine. Documento per il CdA.</p>
+    <div class="slide-foot">
+      <span>v1.0 · giugno 2026</span>
+      <span>CONFIDENZIALE</span>
+    </div>
+  </div>
+
+  <!-- 2 · DIVIDER -->
+  <div class="slide dark divider">
+    <div class="divider-inner">
+      <div class="num">01 · Cap.</div>
+      <h2>La cultura della<br>persona <span class="accent">prima</span> del modello.</h2>
+      <p>L'AI rende fighissimo chi è già figo. Compensa parzialmente chi ha deficit. Non sostituisce nessuno.</p>
+    </div>
+  </div>
+
+  <!-- 3 · CONTENT 1 colonna -->
+  <div class="slide content">
+    <div class="slide-head">
+      <span class="ey">01 · Cap.</span>
+      <span class="wm">humai <span class="terra">studio</span></span>
+    </div>
+    <h2>Il pattern che cambia<br>il ruolo del lavoro.</h2>
+    <p class="lead">Tre passaggi misurabili nel Cognitive Reallocation Rate.</p>
+    <div class="body-c">
+      <p><strong>Esecuzione → Giudizio.</strong> Quanto del tempo di un Operations Manager passa da «compilare il report» a «decidere cosa fare del report».</p>
+      <p><strong>Ripetizione → Decisione.</strong> Quanto del tempo di un Sales passa dal CRM data entry alla qualifica vera del prospect.</p>
+      <p><strong>Copia → Creazione.</strong> Quanto del tempo di un creativo passa dal rispondere al brief al riformulare il brief.</p>
+    </div>
+    <div class="slide-foot">
+      <span>SLIDE 03 · LAYOUT CONTENT 1 COLONNA</span>
+      <span>03 / 05</span>
+    </div>
+  </div>
+
+  <!-- 4 · CONTENT 2 colonne -->
+  <div class="slide content">
+    <div class="slide-head">
+      <span class="ey">02 · Cap.</span>
+      <span class="wm">humai <span class="terra">studio</span></span>
+    </div>
+    <h2>Due pilastri.<br>Una <span style="color:var(--terra);">grammatica unica</span>.</h2>
+    <div class="two-col">
+      <div class="col-card">
+        <div class="label">PILASTRO 01</div>
+        <h3>Champion moltiplicati</h3>
+        <p>Chi è già forte su una skill diventa fortissimo con l'AI. Mappiamo i champion, li riconosciamo, e ridisegnamo il ruolo intorno a loro.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">PILASTRO 02</div>
+        <h3>Deficit compensati</h3>
+        <p>Chi è debole su una skill migliora, ma non si trasforma. Niente illusioni: l'AI è una stampella, non una protesi totale.</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>SLIDE 04 · LAYOUT CONTENT 2 COLONNE</span>
+      <span>04 / 05</span>
+    </div>
+  </div>
+
+  <!-- 5 · END -->
+  <div class="slide dark end">
+    <h1>Iniziamo<br>la <span class="accent">discovery call</span>.</h1>
+    <p class="body-c">Una call di 30–45 minuti, standalone, prima di qualsiasi prezzo. Sette domande per capire il dolore reale.</p>
+    <div class="contact">
+      andrea@humaistudio.it · diego@humaistudio.it<br>
+      humaistudio.it<br>
+      Roma · 2026
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

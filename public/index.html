@@ -4,80 +4,155 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Humai Studio &middot; Internal Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&family=Source+Serif+4:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/comments.css">
   <style>
     :root {
       --latte: #F2EBE0;
       --ink: #1A1A1A;
       --terracotta: #A8412B;
+      --giallo: #E8B53A;
+      --grey: #5C5550;
       --border: #D9D2C5;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       background: var(--latte);
       color: var(--ink);
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 60px 32px 80px;
-      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
     }
-    .eyebrow { font-size: 12px; color: var(--terracotta); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
-    h1 { font-family: 'Source Serif Pro', Georgia, serif; font-size: 36px; margin: 0 0 12px; }
-    h2 { font-size: 18px; margin-top: 32px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-    p { font-size: 15px; }
-    ul { padding-left: 22px; }
-    li { margin: 6px 0; }
-    a { color: var(--terracotta); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .primary {
-      display: inline-block;
-      padding: 14px 22px;
+    .hero {
       background: var(--ink);
       color: var(--latte);
-      border-radius: 4px;
-      font-weight: 600;
-      margin: 16px 0;
+      padding: 56px 32px 48px;
     }
-    .primary:hover { background: var(--terracotta); text-decoration: none; }
-    .footer { margin-top: 60px; font-size: 12px; color: #888; padding-top: 20px; border-top: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .hero .container { max-width: 760px; margin: 0 auto; }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--giallo); margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 44px; font-weight: 800; letter-spacing: -0.02em;
+      margin: 0 0 14px; line-height: 1.05;
+    }
+    .hero .sub {
+      font-family: 'Source Serif 4', serif; font-style: italic;
+      font-size: 17px; color: #c4baa8; max-width: 620px; line-height: 1.5;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 50px 32px 80px; }
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 22px; margin: 36px 0 12px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    p { font-size: 15px; }
+    .primary, .secondary {
+      display: inline-block; padding: 14px 22px;
+      border-radius: 4px; font-weight: 600; font-size: 14px;
+      text-decoration: none; margin: 8px 8px 0 0;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      transition: all 0.15s;
+    }
+    .primary { background: var(--terracotta); color: var(--latte); }
+    .primary:hover { background: var(--ink); }
+    .secondary { background: var(--ink); color: var(--latte); }
+    .secondary:hover { background: var(--terracotta); }
+
+    .docs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
+    }
+    .docs-card {
+      background: white; border: 1px solid var(--border); border-radius: 4px;
+      padding: 18px 22px; text-decoration: none; color: var(--ink);
+      transition: all 0.15s; display: block;
+    }
+    .docs-card:hover { border-color: var(--ink); background: #fafafa; }
+    .docs-card .dc-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 700; margin-bottom: 6px;
+    }
+    .docs-card h4 { margin: 0 0 4px; font-size: 15px;
+      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
+    .docs-card .dc-desc { font-size: 12.5px; color: var(--grey); line-height: 1.45; margin: 0; }
+
+    ul { padding-left: 22px; }
+    li { margin: 4px 0; font-size: 14px; }
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer {
+      margin-top: 60px; font-size: 12px; color: var(--grey);
+      padding: 20px 0 0; border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+    }
+    @media (max-width: 600px) {
+      .docs-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 32px; }
+    }
   </style>
 </head>
 <body>
-  <div class="eyebrow">Humai Studio &middot; Internal</div>
-  <h1>Sito interno di review</h1>
-  <p>Materiale di lavoro per Giorgio &middot; Andrea &middot; Diego &middot; Alessandro &middot; giugno 2026. Si commenta dalla sidebar a destra (pulsante in basso a destra). Voti su ogni sezione: Approvo / Discuti / No.</p>
+  <div class="hero">
+    <div class="container">
+      <div class="eyebrow">humai studio &middot; internal review &middot; v3.1</div>
+      <h1>Sito interno di review</h1>
+      <p class="sub">Hub interno per Giorgio &middot; Andrea &middot; Diego &middot; Alessandro. Catalogo LOCKED il 18 giugno 2026. Si commenta da ogni pagina con la sidebar (pulsante in basso a destra). Commenti ancorati alla sezione, CRUD completo, voto Approvo/Discuti/No.</p>
+    </div>
+  </div>
 
-  <a class="primary" href="/site/HUMAI_STUDIO_SITO_INTERNO.html">Apri il sito interno principale &rarr;</a>
+  <div class="wrap">
+    <a class="primary" href="/site/HUMAI_STUDIO_SITO_INTERNO.html">Apri il sito interno hub &rarr;</a>
+    <a class="secondary" href="/all-comments.html">Vedi tutti i commenti &middot; voti &middot; decisioni</a>
 
-  <h2>Vista aggregata</h2>
-  <ul>
-    <li><a href="/all-comments.html">Tutti i commenti &middot; voti &middot; decisioni</a></li>
-  </ul>
+    <h2>Documenti consolidati (LOCKED 18/06)</h2>
+    <p>I quattro documenti canonici post-lock. Ognuno con widget commenti integrato per review collaborativa.</p>
+    <div class="docs-grid">
+      <a class="docs-card" href="/docs/HUMAI_STUDIO_BRAND_BOOK.html">
+        <div class="dc-label">Brand Book completo</div>
+        <h4>Brand Book v1.0</h4>
+        <p class="dc-desc">14 sezioni: identità visiva + tone of voice + Sistema prodotto + templates</p>
+      </a>
+      <a class="docs-card" href="/docs/FOUNDATION_v1.html">
+        <div class="dc-label">Foundation verbal-strategica</div>
+        <h4>Foundation Vision &middot; Mission</h4>
+        <p class="dc-desc">Vision v6 + Mission v6 + tagline + boilerplate + persona + esempi</p>
+      </a>
+      <a class="docs-card" href="/docs/FOUNDATION_PRODOTTO_v1.0.html">
+        <div class="dc-label">Catalogo cristallizzato</div>
+        <h4>Foundation prodotto v1.0</h4>
+        <p class="dc-desc">7 prodotti + 2 trasversali + add-on + Percorso Humai (Avvio + Standard)</p>
+      </a>
+      <a class="docs-card" href="/docs/OFFERING_v2_consolidato.html">
+        <div class="dc-label">Workshop archive</div>
+        <h4>Offering v2.3 LOCKED</h4>
+        <p class="dc-desc">Changelog v1.0 &rarr; v2.3, razionali pricing tool-based, decisioni residue accettate</p>
+      </a>
+    </div>
 
-  <h2>Catalogo prodotti &middot; 11 schede</h2>
-  <div class="grid">
+    <h2>Catalogo prodotti &middot; documenti accessori legacy</h2>
+    <p>Documenti satellite scritti pre-lock per ogni prodotto. Mercato &middot; competitor &middot; SW play &middot; delivery dettagliato. Utili come riferimento di approfondimento.</p>
     <ul>
       <li><a href="/catalogo/HUMAI_STUDIO_CONFORMITA_AI_ACT.html">Conformit&agrave; AI Act</a></li>
       <li><a href="/catalogo/HUMAI_STUDIO_OFFICINA_AI.html">Officina AI</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_FAMIGLIA_1_SATELLITE.html">Famiglia 1 satellite</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_DECISIONE_STRATEGICA.html">Decisione strategica</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_PROVA_GENERALE.html">Prova generale</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_COMPAGNIA_DI_MESTIERE.html">Compagnia di mestiere</a></li>
+      <li><a href="/catalogo/HUMAI_STUDIO_FAMIGLIA_1_SATELLITE.html">Famiglia 1 satellite</a> &middot; Inventario AI, Mattino AI, Cultura AI 5 moduli</li>
+      <li><a href="/catalogo/HUMAI_STUDIO_DECISIONE_STRATEGICA.html">Decisione Strategica</a></li>
+      <li><a href="/catalogo/HUMAI_STUDIO_PROVA_GENERALE.html">Sala Macchine (ex Prova Generale)</a></li>
+      <li><a href="/catalogo/HUMAI_STUDIO_MESTIERE_TRASMESSO.html">Mestiere Trasmesso</a> &middot; livello 1 del Trasferimento del Mestiere</li>
+      <li><a href="/catalogo/HUMAI_STUDIO_MEMORIA_ISTITUZIONALE.html">Memoria Istituzionale</a> &middot; livello 2 del Trasferimento del Mestiere</li>
+      <li><a href="/catalogo/HUMAI_STUDIO_COMPAGNIA_DI_MESTIERE.html">Compagnia di Mestiere</a> &middot; oggi add-on</li>
+      <li><a href="/catalogo/HUMAI_STUDIO_COMUNITA_CONTINUA.html">Comunit&agrave; Continua AI</a></li>
+      <li><a href="/catalogo/HUMAI_STUDIO_PRONTO_AGLI_AGENTI.html">Pronto agli Agenti</a> &middot; oggi parte di Diagnosi AI</li>
+      <li><a href="/catalogo/HUMAI_STUDIO_SAAS_Y2_Y3.html">SaaS Y2-Y3</a> &middot; roadmap interna</li>
     </ul>
-    <ul>
-      <li><a href="/catalogo/HUMAI_STUDIO_COMUNITA_CONTINUA.html">Comunit&agrave; continua</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_MESTIERE_TRASMESSO.html">Mestiere trasmesso</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_MEMORIA_ISTITUZIONALE.html">Memoria istituzionale</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_PRONTO_AGLI_AGENTI.html">Pronto agli agenti</a></li>
-      <li><a href="/catalogo/HUMAI_STUDIO_SAAS_Y2_Y3.html">SaaS Y2-Y3</a></li>
-    </ul>
-  </div>
 
-  <div class="footer">
-    Per commentare &middot; apri una qualsiasi pagina &middot; usa la sidebar a destra (pulsante in basso a destra). I commenti e i voti sono persistenti e visibili a tutti i founder.
+    <div class="footer">
+      Per commentare &middot; apri una qualsiasi pagina &middot; usa la sidebar a destra (pulsante in basso a destra). Commenti e voti persistenti, visibili a tutti i founder. CRUD: ogni autore pu&ograve; modificare/eliminare i propri commenti.
+    </div>
   </div>
 </body>
 </html>

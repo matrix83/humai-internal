@@ -253,6 +253,62 @@
   cursor: not-allowed;
 }
 
+/* CRUD · azioni sui propri commenti */
+.hc-comment.hc-own {
+  background: #fffaf2;
+  border-color: #e8d5b5;
+}
+.hc-comment-actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--hc-border);
+  display: flex;
+  gap: 6px;
+}
+.hc-comment-actions button {
+  background: transparent;
+  border: 1px solid var(--hc-border);
+  border-radius: 3px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--hc-grey);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.hc-comment-actions .hc-edit-btn:hover {
+  background: var(--hc-ink);
+  color: var(--hc-white);
+  border-color: var(--hc-ink);
+}
+.hc-comment-actions .hc-delete-btn:hover {
+  background: #B71C1C;
+  color: var(--hc-white);
+  border-color: #B71C1C;
+}
+
+/* Form footer · cancel edit + submit */
+.hc-form-foot {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.hc-form-foot button[type="submit"] { flex: 1; }
+.hc-cancel-edit {
+  background: var(--hc-white) !important;
+  color: var(--hc-grey) !important;
+  border: 1px solid var(--hc-border) !important;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.hc-cancel-edit:hover {
+  background: var(--hc-latte) !important;
+  color: var(--hc-ink) !important;
+}
+
 /* Mobile · bottom sheet */
 @media (max-width: 640px) {
   #humai-comments-sidebar {

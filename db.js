@@ -17,7 +17,8 @@ function initDb() {
       anchor TEXT,
       anchor_label TEXT,
       text TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT
     );
     CREATE INDEX IF NOT EXISTS idx_comments_page ON comments(page);
     CREATE INDEX IF NOT EXISTS idx_comments_anchor ON comments(page, anchor);
@@ -34,6 +35,13 @@ function initDb() {
     );
     CREATE INDEX IF NOT EXISTS idx_votes_page ON votes(page);
   `);
+  // Migration · add updated_at if not present (idempotent)
+  try {
+    const cols = db.prepare("PRAGMA table_info(comments)").all().map(c => c.name);
+    if (!cols.includes('updated_at')) {
+      db.exec('ALTER TABLE comments ADD COLUMN updated_at TEXT');
+    }
+  } catch (e) { /* ignore */ }
   return db;
 }
 
@@ -41,6 +49,22 @@ function addComment(db, { user, page, anchor, anchor_label, text }) {
   const stmt = db.prepare('INSERT INTO comments (user, page, anchor, anchor_label, text) VALUES (?, ?, ?, ?, ?)');
   const info = stmt.run(user, page, anchor, anchor_label, text);
   return info.lastInsertRowid;
+}
+
+function updateComment(db, id, user, text) {
+  // Only the original author can update (WHERE user = ?)
+  const stmt = db.prepare('UPDATE comments SET text = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND user = ?');
+  return stmt.run(text, id, user);
+}
+
+function deleteComment(db, id, user) {
+  // Only the original author can delete (WHERE user = ?)
+  const stmt = db.prepare('DELETE FROM comments WHERE id = ? AND user = ?');
+  return stmt.run(id, user);
+}
+
+function getComment(db, id) {
+  return db.prepare('SELECT * FROM comments WHERE id = ?').get(id);
 }
 
 function listComments(db, page, anchor) {
@@ -67,4 +91,9 @@ function listVotes(db) {
   return db.prepare('SELECT * FROM votes ORDER BY page, anchor, user').all();
 }
 
-module.exports = { initDb, addComment, listComments, listAllComments, addVote, listVotes };
+module.exports = {
+  initDb,
+  addComment, updateComment, deleteComment, getComment,
+  listComments, listAllComments,
+  addVote, listVotes
+};

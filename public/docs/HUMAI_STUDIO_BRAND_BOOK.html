@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humai Studio · Brand Book v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --latte: #F2EBE0; --ink: #1A1A1A; --terra: #A8412B;
+    --crema: #E8DFD0; --giallo: #E8B53A;
+    --line: #d8d2c4; --ink60: #5c5852; --ink40: #8a847b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--latte); color: var(--ink); font-family: 'Source Serif Pro', Georgia, serif; line-height: 1.55; }
+  body { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  aside {
+    width: 260px; min-width: 260px; background: #0a0a0a; color: #ccc;
+    padding: 24px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    font-family: 'Inter', 'Bricolage Grotesque', sans-serif;
+  }
+  aside .brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; color: #fff; letter-spacing: -0.04em; margin-bottom: 6px; }
+  aside .brand .terra { color: var(--terra); }
+  .terra { color: var(--terra); }
+  aside .sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #888; margin-bottom: 28px; }
+  aside .group { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #666; margin: 20px 0 8px; padding-left: 4px; }
+  .nav-item { display: block; padding: 10px 14px; color: #aaa; text-decoration: none; border-radius: 4px; margin-bottom: 2px; font-family: 'Inter', sans-serif; font-size: 13px; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: all 0.15s; }
+  .nav-item:hover { color: #fff; background: #1a1a1a; }
+  .nav-item.active { background: var(--terra); color: var(--latte); font-weight: 600; }
+  .nav-item .num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: inherit; opacity: 0.7; margin-right: 8px; }
+  aside .foot { margin-top: 32px; padding-top: 18px; border-top: 1px solid #222; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #555; line-height: 1.6; }
+
+  /* Main */
+  main { flex: 1; padding: 48px 64px 80px; max-width: calc(100vw - 260px); }
+  .page { display: none; max-width: 980px; }
+  .page.active { display: block; animation: fadeIn 0.2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 14px; }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 14px; }
+  h1 .accent { color: var(--terra); }
+  h2 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; margin: 38px 0 14px; letter-spacing: -0.02em; }
+  h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 6px; letter-spacing: -0.01em; }
+  h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .lead { font-family: 'Source Serif Pro', serif; font-size: 19px; line-height: 1.5; color: var(--ink60); margin-bottom: 24px; font-style: italic; }
+  p { margin-bottom: 14px; font-size: 15.5px; }
+  ul, ol { margin: 14px 0 14px 22px; }
+  li { margin-bottom: 6px; font-size: 15.5px; }
+  strong { color: var(--ink); font-weight: 700; }
+  em { font-style: italic; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--crema); padding: 2px 6px; border-radius: 3px; }
+  a { color: var(--terra); }
+
+  /* Cards */
+  .framework-card { background: var(--crema); border: 1px solid var(--line); border-left: 4px solid var(--terra); padding: 22px 26px; margin: 18px 0; border-radius: 2px; }
+  .framework-card .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 8px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th { background: var(--ink); color: var(--latte); padding: 12px 14px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(232, 223, 208, 0.4); }
+
+  /* Color swatches */
+  .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 24px 0; }
+  .swatch { padding: 18px; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
+  .swatch .preview { height: 110px; border-radius: 2px; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.06); }
+  .swatch .hex { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink60); }
+  .swatch .name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; margin-top: 4px; }
+  .swatch .use { font-size: 12px; color: var(--ink60); margin-top: 4px; }
+  .swatch .codes { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink40); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.6; }
+
+  /* Logo gallery */
+  .logo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 24px 0; }
+  .logo-card { background: var(--latte); border: 1px solid var(--line); padding: 22px; border-radius: 2px; display: flex; flex-direction: column; min-height: 230px; }
+  .logo-card.dark { background: var(--ink); }
+  .logo-card .ll { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; font-weight: 600; }
+  .logo-card.dark .ll { color: var(--giallo); }
+  .logo-card .preview-area { flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 0; }
+  .logo-card svg { max-width: 100%; max-height: 140px; height: auto; }
+  .logo-card .meta { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink40); padding-top: 10px; border-top: 1px solid var(--line); }
+  .logo-card.dark .meta { color: #888; border-top-color: #333; }
+  .logo-card .dl-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .logo-card .dl-row a { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; background: var(--terra); color: var(--latte); border-radius: 2px; text-decoration: none; font-weight: 600; }
+  .logo-card.dark .dl-row a { background: var(--giallo); color: var(--ink); }
+  .logo-card .dl-row a:hover { opacity: 0.85; }
+
+  /* Vietati */
+  .vietato { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .vietato .bad, .vietato .good { padding: 14px 18px; border-radius: 2px; }
+  .vietato .bad { background: rgba(168, 65, 43, 0.08); border-left: 3px solid var(--terra); }
+  .vietato .good { background: rgba(61, 92, 74, 0.08); border-left: 3px solid #3D5C4A; }
+  .vietato .label-b { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 6px; }
+  .vietato .good .label-b { color: #3D5C4A; }
+  .vietato .text { font-size: 14px; }
+
+  /* Font preview */
+  .font-preview { padding: 24px 28px; background: var(--crema); border: 1px solid var(--line); margin: 14px 0; border-radius: 2px; }
+  .font-preview .ll { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; font-weight: 600; }
+  .font-preview .name-big { font-size: 44px; margin: 8px 0 4px; }
+  .font-preview .meta { font-size: 12px; color: var(--ink60); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+
+  /* Cover */
+  .cover { padding: 60px 0 40px; }
+  .cover .ey { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); margin-bottom: 18px; }
+  .cover h1 { font-size: 72px; line-height: 0.98; margin-bottom: 22px; }
+  .cover .lead { font-size: 22px; max-width: 720px; font-style: normal; color: var(--ink); }
+  .cover .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .cover .meta-grid .lab { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink40); }
+  .cover .meta-grid .val { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; margin-top: 4px; }
+
+  /* Applicazioni mockups */
+  .mock { background: #fff; border: 1px solid var(--line); padding: 24px; margin: 18px 0; border-radius: 2px; }
+  .mock .mock-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .mock .mock-title a { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; background: var(--terra); color: var(--latte); border-radius: 2px; text-decoration: none; font-weight: 600; }
+
+  /* Biglietto da visita preview */
+  .biz-card { width: 340px; height: 216px; background: var(--latte); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .biz-card .nm { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .biz-card .role-c { font-size: 12px; color: var(--ink60); margin-top: 2px; }
+  .biz-card .biz-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+  .biz-card .contact { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink60); line-height: 1.7; }
+  .biz-card .biz-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.04em; }
+
+  /* Lettera */
+  .lettera { background: #fff; border: 1px solid var(--line); padding: 32px 40px; max-width: 480px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .lettera .ll-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 2px solid var(--terra); margin-bottom: 22px; }
+  .lettera .ll-logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.04em; }
+  .lettera .ll-meta { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink40); text-align: right; line-height: 1.6; }
+  .lettera .ll-body { font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+  .lettera .ll-foot { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 0.12em; color: var(--ink40); margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+  /* Slide */
+  .slide-deck { background: var(--ink); color: var(--latte); padding: 36px 42px; aspect-ratio: 16/9; max-width: 540px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 2px; }
+  .slide-deck .ey-mono { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terra); }
+  .slide-deck h2 { color: var(--latte); margin: 8px 0 0; font-size: 30px; line-height: 1.1; }
+  .slide-deck .lead-d { font-style: italic; color: #ccc; font-size: 13px; margin-top: 12px; max-width: 90%; }
+  .slide-deck .foot-d { display: flex; justify-content: space-between; align-items: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #888; }
+
+  /* Email signature preview */
+  .email-mock { background: #fff; border: 1px solid var(--line); padding: 22px 26px; border-radius: 4px; max-width: 540px; }
+  .email-mock table { margin: 0; }
+  .email-mock td { padding: 0; border: 0; background: transparent !important; }
+
+  /* Download index table */
+  .dl-table { width: 100%; }
+  .dl-table .file-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink); }
+  .dl-table .dl-btn { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; background: var(--terra); color: var(--latte); border-radius: 2px; text-decoration: none; font-weight: 600; display: inline-block; }
+  .dl-table .dl-btn:hover { opacity: 0.85; }
+
+  /* Rules card */
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+  .rule { background: #fff; padding: 16px 20px; border: 1px solid var(--line); border-top: 3px solid var(--terra); border-radius: 2px; }
+  .rule .ll { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 6px; }
+  .rule .v { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 17px; margin: 4px 0 6px; letter-spacing: -0.02em; }
+  .rule p { font-size: 13.5px; color: var(--ink60); margin: 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">humai <span class="terra">studio</span></div>
+  <div class="sub">BRAND BOOK · V1.0</div>
+
+  <div class="group">Apertura</div>
+  <button class="nav-item active" data-page="cover"><span class="num">00</span>Cover</button>
+  <button class="nav-item" data-page="premessa"><span class="num">01</span>Cosa contiene</button>
+
+  <div class="group">Sistema visivo</div>
+  <button class="nav-item" data-page="logo"><span class="num">02</span>Logo · 7 varianti</button>
+  <button class="nav-item" data-page="dimensioni"><span class="num">03</span>Regole dimensione</button>
+  <button class="nav-item" data-page="palette"><span class="num">04</span>Palette colori</button>
+  <button class="nav-item" data-page="font"><span class="num">05</span>Font system</button>
+
+  <div class="group">Voce</div>
+  <button class="nav-item" data-page="tov"><span class="num">06</span>Tone of voice</button>
+
+  <div class="group">Sistema icone</div>
+  <button class="nav-item" data-page="icone"><span class="num">06b</span>Icone · 20 chiave</button>
+
+  <div class="group">Materiali</div>
+  <button class="nav-item" data-page="bdv"><span class="num">07</span>Biglietto da visita</button>
+  <button class="nav-item" data-page="lettera"><span class="num">08</span>Carta intestata</button>
+  <button class="nav-item" data-page="slide"><span class="num">09</span>Slide master</button>
+  <button class="nav-item" data-page="email"><span class="num">10</span>Email signature</button>
+
+  <div class="group">Regole</div>
+  <button class="nav-item" data-page="vietato"><span class="num">11</span>Cosa NON facciamo</button>
+
+  <div class="group">Foundation</div>
+  <button class="nav-item" data-page="foundation"><span class="num">12</span>Vision · Mission · derivati</button>
+  <button class="nav-item" data-page="sistema-prodotto"><span class="num">13</span>Sistema prodotto</button>
+  <button class="nav-item" data-page="downloads"><span class="num">14</span>Indice download</button>
+
+  <div class="foot">
+    HUMAI STUDIO<br>
+    Brand Book v1.0<br>
+    giugno 2026<br>
+    Confidenziale
+  </div>
+</aside>
+
+<main>
+
+  <!-- 00 COVER -->
+  <section class="page active" id="cover">
+    <div class="cover">
+      <div class="ey">BRAND BOOK · V1.0 · GIUGNO 2026</div>
+      <h1>Brand Book.<br><span class="accent">Le regole del sistema</span></h1>
+      <div class="lead">Il sistema visivo di Humai Studio. Logo, colori, font, materiali pronti per la stampa e il digitale. Tutto scaricabile, tutto pronto al copia-incolla. Vision, mission, tagline e manifesto sono trattati in un documento separato.</div>
+
+      <div class="meta-grid">
+        <div><div class="lab">Logo principale</div><div class="val">humai <span class="terra">studio</span></div></div>
+        <div><div class="lab">Concept</div><div class="val">L18 · Pop Italiano</div></div>
+        <div><div class="lab">Varianti</div><div class="val">7 SVG + PNG</div></div>
+        <div><div class="lab">Materiali</div><div class="val">4 template</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PREMESSA -->
+  <section class="page" id="premessa">
+    <div class="page-num">01 · Cosa contiene</div>
+    <h1>Cosa contiene <span class="accent">questo Brand Book</span></h1>
+    <p class="lead">Brand Book tecnico, focalizzato sui materiali. Vision, mission, tagline, manifesto, 7 voci filosofiche, 5 differenziatori sono trattati in un documento separato dedicato.</p>
+
+    <div class="framework-card">
+      <div class="label">Quattro blocchi</div>
+      <p><strong>1 · Sistema visivo</strong> · logo (7 varianti) + palette colori (5 + 3 secondari) + font system (3 famiglie) + regole di dimensione e spacing.</p>
+      <p><strong>2 · Voce</strong> · tone of voice + glossario vietato + glossario approvato.</p>
+      <p><strong>3 · Materiali</strong> · biglietto da visita + carta intestata + slide master + email signature, pronti al copia-incolla.</p>
+      <p><strong>4 · Regole</strong> · cosa NON facciamo (vietati grafici) + indice download di tutti gli asset.</p>
+    </div>
+
+    <h2>File scaricabili a colpo d'occhio</h2>
+    <table>
+      <tr><th>Famiglia</th><th>SVG</th><th>PNG</th><th>Template HTML</th></tr>
+      <tr><td>Loghi orizzontali</td><td>4 file</td><td>8 file (2x + 4x)</td><td>—</td></tr>
+      <tr><td>Logo verticale</td><td>1 file</td><td>2 file</td><td>—</td></tr>
+      <tr><td>Favicon / Monogramma</td><td>2 file</td><td>7 file (multi-size)</td><td>—</td></tr>
+      <tr><td>Materiali</td><td>—</td><td>—</td><td>4 file (BdV · Carta · Slide · Email)</td></tr>
+    </table>
+
+    <p>Tutti i file sono in <code>HUMAI_STUDIO_BRAND_BOOK_FINAL/assets/</code> (loghi) e <code>HUMAI_STUDIO_BRAND_BOOK_FINAL/templates/</code> (materiali). Indice completo nella sezione <strong>12 · Indice download</strong>.</p>
+  </section>
+
+  <!-- 02 LOGO -->
+  <section class="page" id="logo">
+    <div class="page-num">02 · Logo · 7 varianti</div>
+    <h1>Logo <span class="accent">·</span> humai <span class="terra">studio</span></h1>
+    <p class="lead">Wordmark L18 "Due Colori", strada Pop Italiano. Bricolage Grotesque 700, lowercase, due parole accostate con singolo spazio. "humai" in Ink, "studio" in Terracotta. Nessun separatore: la differenziazione è cromatica.</p>
+
+    <div class="framework-card">
+      <div class="label">Regola di spacing · uniforme su tutte le varianti</div>
+      <p><strong>letter-spacing: -0.04em</strong> (proporzionale al font-size). Vale per logo orizzontale, verticale, monocromo, negativo, favicon e monogramma. Non cambia mai. Non si modifica.</p>
+      <p><strong>font-family</strong>: Bricolage Grotesque · <strong>font-weight</strong>: 700 · <strong>lowercase</strong> sempre.</p>
+    </div>
+
+    <h2>Le sette varianti</h2>
+    <div class="logo-grid">
+      <div class="logo-card">
+        <div class="ll">1 · Positivo orizzontale (principale)</div>
+        <div class="preview-area">
+          <img src="assets/logo_orizzontale.svg" alt="Logo orizzontale" style="max-width: 100%; max-height: 140px; height: auto;">
+        </div>
+        <div class="meta">Uso principale · sito, header, BdV, slide cover</div>
+        <div class="dl-row">
+          <a href="assets/logo_orizzontale.svg" download>SVG</a>
+          <a href="assets/logo_orizzontale_2x.png" download>PNG 2400×1000</a>
+          <a href="assets/logo_orizzontale_4x.png" download>PNG 4800×2000 stampa</a>
+        </div>
+      </div>
+
+      <div class="logo-card dark">
+        <div class="ll">2 · Negativo · fondo Ink + accento Giallo</div>
+        <div class="preview-area">
+          <img src="assets/logo_negativo.svg" alt="Logo negativo" style="max-width: 100%; max-height: 140px; height: auto;">
+        </div>
+        <div class="meta">Slide nere, video corporate, packaging scuro</div>
+        <div class="dl-row">
+          <a href="assets/logo_negativo.svg" download>SVG</a>
+          <a href="assets/logo_negativo_2x.png" download>PNG 2x</a>
+          <a href="assets/logo_negativo_4x.png" download>PNG 4x</a>
+        </div>
+      </div>
+
+      <div class="logo-card">
+        <div class="ll">3 · Verticale</div>
+        <div class="preview-area">
+          <img src="assets/logo_verticale.svg" alt="Logo verticale" style="max-width: 100%; max-height: 200px; height: auto;">
+        </div>
+        <div class="meta">Poster, locandine, formati quadrati, social square</div>
+        <div class="dl-row">
+          <a href="assets/logo_verticale.svg" download>SVG</a>
+          <a href="assets/logo_verticale_2x.png" download>PNG 2x</a>
+          <a href="assets/logo_verticale_4x.png" download>PNG 4x</a>
+        </div>
+      </div>
+
+      <div class="logo-card">
+        <div class="ll">4 · Monocromo nero</div>
+        <div class="preview-area">
+          <img src="assets/logo_mono_nero.svg" alt="Logo mono nero" style="max-width: 100%; max-height: 140px; height: auto;">
+        </div>
+        <div class="meta">Documenti B/N, fax, fotocopie, timbri, fatture</div>
+        <div class="dl-row">
+          <a href="assets/logo_mono_nero.svg" download>SVG</a>
+          <a href="assets/logo_mono_nero_2x.png" download>PNG 2x</a>
+          <a href="assets/logo_mono_nero_4x.png" download>PNG 4x</a>
+        </div>
+      </div>
+
+      <div class="logo-card dark">
+        <div class="ll">5 · Monocromo bianco</div>
+        <div class="preview-area">
+          <img src="assets/logo_mono_bianco.svg" alt="Logo mono bianco" style="max-width: 100%; max-height: 140px; height: auto;">
+        </div>
+        <div class="meta">Fondi scuri sobri (senza accento giallo)</div>
+        <div class="dl-row">
+          <a href="assets/logo_mono_bianco.svg" download>SVG</a>
+          <a href="assets/logo_mono_bianco_2x.png" download>PNG 2x</a>
+          <a href="assets/logo_mono_bianco_4x.png" download>PNG 4x</a>
+        </div>
+      </div>
+
+      <div class="logo-card">
+        <div class="ll">6 · Favicon · h + s</div>
+        <div class="preview-area" style="gap: 18px;">
+          <img src="assets/favicon.svg" alt="Favicon piccolo" style="width: 64px; height: 64px;">
+          <img src="assets/favicon.svg" alt="Favicon grande" style="width: 128px; height: 128px;">
+        </div>
+        <div class="meta">Browser tab, app icon · 16/32/48/64/128/256 px</div>
+        <div class="dl-row">
+          <a href="assets/favicon.svg" download>SVG</a>
+          <a href="assets/favicon_16.png" download>16</a>
+          <a href="assets/favicon_32.png" download>32</a>
+          <a href="assets/favicon_48.png" download>48</a>
+          <a href="assets/favicon_64.png" download>64</a>
+          <a href="assets/favicon_128.png" download>128</a>
+          <a href="assets/favicon_256.png" download>256</a>
+        </div>
+      </div>
+
+      <div class="logo-card">
+        <div class="ll">7 · Monogramma · avatar social</div>
+        <div class="preview-area">
+          <img src="assets/monogramma.svg" alt="Monogramma" style="width: 160px; height: 160px;">
+        </div>
+        <div class="meta">Avatar LinkedIn / X / Instagram · stesso disegno del favicon, dimensioni più grandi</div>
+        <div class="dl-row">
+          <a href="assets/monogramma.svg" download>SVG</a>
+          <a href="assets/monogramma_256.png" download>256</a>
+          <a href="assets/monogramma_512.png" download>512</a>
+          <a href="assets/monogramma_1024.png" download>1024</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="framework-card">
+      <div class="label">Favicon e Monogramma · stesso segno, due usi</div>
+      <p>Hanno lo stesso disegno: <strong>h + spazio + s</strong>, lowercase Bricolage 700, letter-spacing -0.04em. Cambiano solo le dimensioni di esportazione. Il favicon esporta da 32 a 256 px (browser/app). Il monogramma esporta da 256 a 1024 px (social avatar, segnaposto compatto).</p>
+    </div>
+  </section>
+
+  <!-- 03 REGOLE DIMENSIONE -->
+  <section class="page" id="dimensioni">
+    <div class="page-num">03 · Regole dimensione + clear space</div>
+    <h1>Regole di <span class="accent">dimensione</span></h1>
+    <p class="lead">Sotto certe soglie il logo perde leggibilità. Sopra certe soglie respira male. Qui le regole.</p>
+
+    <h2>Soglie minime · obbligatorie</h2>
+    <table>
+      <tr><th>Variante</th><th>Stampa · larghezza min</th><th>Digitale · larghezza min</th><th>Sotto la soglia</th></tr>
+      <tr><td>Orizzontale (principale)</td><td>20 mm</td><td>120 px</td><td>Usare il favicon o il monogramma</td></tr>
+      <tr><td>Verticale</td><td>30 mm (altezza)</td><td>180 px (altezza)</td><td>Usare l'orizzontale</td></tr>
+      <tr><td>Mono nero/bianco</td><td>20 mm</td><td>120 px</td><td>—</td></tr>
+      <tr><td>Favicon</td><td>—</td><td>32 px</td><td>Non scendere sotto</td></tr>
+      <tr><td>Monogramma</td><td>15 mm</td><td>80 px</td><td>Usare il favicon</td></tr>
+    </table>
+
+    <h2>Soglie raccomandate · per uso</h2>
+    <table>
+      <tr><th>Contesto</th><th>Dimensione consigliata</th><th>File da usare</th></tr>
+      <tr><td>Header sito web</td><td>180-220 px larghezza</td><td><code>logo_orizzontale.svg</code></td></tr>
+      <tr><td>Biglietto da visita</td><td>22-30 mm larghezza</td><td><code>logo_orizzontale.svg</code></td></tr>
+      <tr><td>Carta intestata · header</td><td>40-55 mm larghezza</td><td><code>logo_orizzontale.svg</code></td></tr>
+      <tr><td>Slide cover (16:9)</td><td>10-15% della larghezza slide</td><td><code>logo_orizzontale.svg</code></td></tr>
+      <tr><td>Manifesto / poster A2</td><td>120-180 mm larghezza</td><td><code>logo_verticale.svg</code></td></tr>
+      <tr><td>Email signature</td><td>—</td><td>HTML inline (wordmark testuale, vedi template)</td></tr>
+      <tr><td>Browser tab</td><td>32 px</td><td><code>favicon_32.png</code></td></tr>
+      <tr><td>Avatar LinkedIn / X</td><td>400 px</td><td><code>monogramma_512.png</code></td></tr>
+      <tr><td>Stampa CMYK · piena pagina</td><td>40-80% pagina</td><td><code>logo_orizzontale_4x.png</code> (300 dpi)</td></tr>
+    </table>
+
+    <h2>Clear space · spazio respirabile</h2>
+    <div class="framework-card">
+      <div class="label">Regola di clear space</div>
+      <p>Intorno al logo deve esserci uno spazio libero pari almeno <strong>all'altezza della "h"</strong> della parola "humai". Nessun altro elemento (testo, bordi, immagini) può entrare in quello spazio.</p>
+      <p>In casi limite (header molto compatti), può ridursi a <strong>0,5× altezza della "h"</strong>. Sotto, no.</p>
+    </div>
+
+    <h2>DPI per stampa</h2>
+    <div class="rules">
+      <div class="rule">
+        <div class="ll">Stampa offset / digitale</div>
+        <div class="v">300 dpi minimo</div>
+        <p>Usa <code>logo_*_4x.png</code> oppure SVG (vettoriale, scalabile a qualsiasi dimensione).</p>
+      </div>
+      <div class="rule">
+        <div class="ll">Stampa grande formato</div>
+        <div class="v">150 dpi minimo</div>
+        <p>Per poster, totem, manifesti oltre 1 m. SVG sempre raccomandato.</p>
+      </div>
+      <div class="rule">
+        <div class="ll">Schermo retina</div>
+        <div class="v">2× sempre</div>
+        <p>Usa <code>logo_*_2x.png</code> per schermi standard, SVG per qualunque uso.</p>
+      </div>
+      <div class="rule">
+        <div class="ll">Schermo standard</div>
+        <div class="v">1× = SVG</div>
+        <p>SVG è sempre la scelta migliore. PNG solo dove SVG non è supportato (vecchi Office, certe email).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PALETTE -->
+  <section class="page" id="palette">
+    <div class="page-num">04 · Palette colori</div>
+    <h1>Palette <span class="accent">·</span> cinque colori</h1>
+    <p class="lead">Cinque colori che bastano. Caldi, italiani, ispirati a Pintori. Niente blu tech, niente verdi acidi.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="preview" style="background: #F2EBE0;"></div>
+        <div class="hex">#F2EBE0</div>
+        <div class="name">Latte</div>
+        <div class="use">Sfondo principale</div>
+        <div class="codes">
+          RGB · 242 235 224<br>
+          CMYK · 2 4 11 0<br>
+          AAA su Ink ✓
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #1A1A1A;"></div>
+        <div class="hex" style="color:#888;">#1A1A1A</div>
+        <div class="name">Ink</div>
+        <div class="use">Testo principale + parola "humai"</div>
+        <div class="codes">
+          RGB · 26 26 26<br>
+          CMYK · 0 0 0 90<br>
+          14.2:1 su Latte
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #A8412B;"></div>
+        <div class="hex" style="color:#888;">#A8412B</div>
+        <div class="name">Terracotta</div>
+        <div class="use">Parola "studio" + accenti + link</div>
+        <div class="codes">
+          RGB · 168 65 43<br>
+          CMYK · 0 75 88 28<br>
+          6.1:1 su Latte
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #E8DFD0;"></div>
+        <div class="hex">#E8DFD0</div>
+        <div class="name">Crema</div>
+        <div class="use">Sfondo secondario, card</div>
+        <div class="codes">
+          RGB · 232 223 208<br>
+          CMYK · 4 7 16 0<br>
+          AAA su Ink ✓
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #E8B53A;"></div>
+        <div class="hex">#E8B53A</div>
+        <div class="name">Giallo</div>
+        <div class="use">"studio" su fondo Ink · highlight</div>
+        <div class="codes">
+          RGB · 232 181 58<br>
+          CMYK · 7 26 87 0<br>
+          AAA su Ink ✓
+        </div>
+      </div>
+    </div>
+
+    <h2>Codici per stampa professionale · CMYK + Pantone</h2>
+    <p>Codici esatti per ogni token, da consegnare allo stampatore. Per la prima stampa fisica è obbligatorio richiedere un <strong>color proof firmato</strong> prima della tiratura. Tolleranza ΔE ≤ 3 in CIE Lab.</p>
+    <table class="dl-table" style="margin-top: 16px;">
+      <tr><th>Token</th><th>HEX</th><th>CMYK</th><th>Pantone Coated</th><th>Pantone Uncoated</th></tr>
+      <tr><td class="file-name">Ink</td><td>#1A1A1A</td><td>0 · 0 · 0 · 90</td><td>Pantone Black 6 C</td><td>Pantone Black 6 U</td></tr>
+      <tr><td class="file-name">Latte</td><td>#F2EBE0</td><td>0 · 3 · 7 · 5</td><td>Pantone 9203 C</td><td>Pantone Warm Gray 1 U</td></tr>
+      <tr><td class="file-name">Terracotta</td><td>#A8412B</td><td>0 · 61 · 74 · 34</td><td>Pantone 174 C</td><td>Pantone 174 U</td></tr>
+      <tr><td class="file-name">Giallo</td><td>#E8B53A</td><td>0 · 22 · 75 · 9</td><td>Pantone 7549 C</td><td>Pantone 7549 U</td></tr>
+      <tr><td class="file-name">Grey</td><td>#5C5550</td><td>0 · 8 · 13 · 64</td><td>Pantone Warm Gray 11 C</td><td>Pantone Warm Gray 11 U</td></tr>
+    </table>
+
+    <h3 style="margin-top: 24px;">Specifiche tecniche di stampa</h3>
+    <table class="dl-table">
+      <tr><th>Voce</th><th>Valore</th></tr>
+      <tr><td><strong>ICC Profile</strong></td><td>ISO Coated v2 (ECI) per carta patinata · PSO Uncoated v3 (FOGRA 52) per uncoated</td></tr>
+      <tr><td><strong>Sovrastampa nero</strong></td><td>Ink in trapping/overprint per testi piccoli (&lt; 10pt) · no knockout per evitare hairlines</td></tr>
+      <tr><td><strong>Carta · BdV</strong></td><td>350 g/m² Materica Kraft (Fedrigoni) · alternativa Munken Pure Rough 300 g · avorio uncoated</td></tr>
+      <tr><td><strong>Carta · Lettera</strong></td><td>Munken Pure Rough 100 g/m² · avorio uncoated · matching con BdV</td></tr>
+      <tr><td><strong>Finiture</strong></td><td>Senza laminazione · senza UV · taglio rifilato 2 mm angoli (BdV)</td></tr>
+      <tr><td><strong>Proof</strong></td><td>Sempre richiedere proof a contratto · firmare campione fisico prima della tiratura</td></tr>
+    </table>
+
+    <div style="background: var(--ink); color: var(--latte); padding: 22px 28px; border-radius: 6px; margin: 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #E8B53A; margin-bottom: 6px;">PDF stampabile per stampatore</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 600;">HUMAI_STUDIO_COLOR_SPECS_per_stampatore.pdf</div>
+        <div style="font-family: 'Source Serif 4', serif; font-style: italic; font-size: 13px; color: #A89F95; margin-top: 4px;">Una pagina A4 con tutti i 5 token, codici completi e specifiche tecniche. Da consegnare al fornitore di stampa.</div>
+      </div>
+      <a href="COLOR_SPECS/HUMAI_STUDIO_COLOR_SPECS_per_stampatore.pdf" download style="background: var(--terra); color: var(--latte); padding: 12px 20px; border-radius: 4px; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">↓ Scarica PDF</a>
+    </div>
+
+    <h2>Gerarchia d'uso · sulla pagina</h2>
+    <ul>
+      <li><strong>80%</strong> della superficie di qualunque materiale: <em>Latte</em> o <em>Crema</em></li>
+      <li><strong>15%</strong> · Ink (testo, parola "humai", accenti scuri)</li>
+      <li><strong>4%</strong> · Terracotta (parola "studio", link, eyebrow)</li>
+      <li><strong>1%</strong> · Giallo (highlight rari, "studio" su fondo nero, badge urgenza)</li>
+    </ul>
+
+    <h2>Colori secondari · uso sparingly</h2>
+    <div class="swatch-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="swatch">
+        <div class="preview" style="background: #3D5C4A; height: 70px;"></div>
+        <div class="hex" style="color:#888;">#3D5C4A</div>
+        <div class="name">Verde</div>
+        <div class="use">Conferme, status OK</div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #2C5F7C; height: 70px;"></div>
+        <div class="hex" style="color:#888;">#2C5F7C</div>
+        <div class="name">Blu</div>
+        <div class="use">Lane Legal, IT, formal</div>
+      </div>
+      <div class="swatch">
+        <div class="preview" style="background: #6B4C2E; height: 70px;"></div>
+        <div class="hex" style="color:#888;">#6B4C2E</div>
+        <div class="name">Bruno</div>
+        <div class="use">Citazioni, value lane diagrammi</div>
+      </div>
+    </div>
+    <p style="font-size: 13px; color: var(--ink60);">Solo nei diagrammi operativi e nelle slide interne. Mai nel logo.</p>
+  </section>
+
+  <!-- 05 FONT -->
+  <section class="page" id="font">
+    <div class="page-num">05 · Font system</div>
+    <h1>Font system <span class="accent">·</span> tre famiglie</h1>
+    <p class="lead">Display + Serif + Mono. Tutto open source. Nessuna licenza, nessun lock-in tipografico.</p>
+
+    <div class="font-preview">
+      <div class="ll">Font 1 · Display + titoli + logo</div>
+      <div class="name-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.03em;">Bricolage Grotesque</div>
+      <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; line-height: 1.05; margin: 16px 0 4px;">L'AI con cultura italiana.</p>
+      <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.2; margin-top: 8px;">Mestiere, Comunità, decisione.</p>
+      <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; line-height: 1.4; margin-top: 14px; max-width: 560px;">Display variabile open source. Stesso font del logo. Pesi: 400 / 600 / 700 / 800.</p>
+      <div class="meta">Bricolage Grotesque · weights 400/600/700/800 · <a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank">Google Fonts</a></div>
+    </div>
+
+    <div class="font-preview">
+      <div class="ll">Font 2 · Lead, body lungo, citazioni</div>
+      <div class="name-big" style="font-family: 'Source Serif Pro', serif; font-weight: 600;">Source Serif Pro</div>
+      <p style="font-family: 'Source Serif Pro', serif; font-size: 22px; line-height: 1.5; font-style: italic; margin-top: 16px;">«Il mestiere si tramanda con la pratica, la riflessione e l'errore intelligente.»</p>
+      <p style="font-family: 'Source Serif Pro', serif; font-size: 16px; line-height: 1.6; margin-top: 12px;">Serif raffinato per lead, citazioni, paragrafi lunghi. Bilancia la freddezza geometrica di Bricolage con calore umanistico.</p>
+      <div class="meta">Source Serif Pro · weights 400/600/700 + italic · <a href="https://fonts.google.com/specimen/Source+Serif+Pro" target="_blank">Google Fonts</a></div>
+    </div>
+
+    <div class="font-preview">
+      <div class="ll">Font 3 · Tecnico, monospace, dati</div>
+      <div class="name-big" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono</div>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 14px; margin-top: 16px;">€45-90k · 6-8 settimane · Sprint Decisione Strategica</p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--terra); margin-top: 6px;">SPRINT · DECISIONE STRATEGICA</p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink60); margin-top: 6px;">CONFIDENZIALE · V1.0 · GIUGNO 2026</p>
+      <p style="font-size: 14px; line-height: 1.5; margin-top: 14px;">Monospace per dati tecnici, prezzi, codice, etichette, eyebrow uppercase. Riconoscibilità immediata del "tecnico" sul "discorsivo".</p>
+      <div class="meta">JetBrains Mono · weights 400/500/700 · <a href="https://fonts.google.com/specimen/JetBrains+Mono" target="_blank">Google Fonts</a></div>
+    </div>
+
+    <h2>Gerarchia tipografica · cheat sheet</h2>
+    <table>
+      <tr><th>Uso</th><th>Font</th><th>Peso</th><th>Size</th><th>Letter spacing</th></tr>
+      <tr><td>H1 cover slide</td><td>Bricolage</td><td>800</td><td>72-108px</td><td>-0.03 / -0.04em</td></tr>
+      <tr><td>H1 pagina</td><td>Bricolage</td><td>800</td><td>52px</td><td>-0.03em</td></tr>
+      <tr><td>H2</td><td>Bricolage</td><td>700</td><td>28-48px</td><td>-0.02em</td></tr>
+      <tr><td>H3 (card title)</td><td>Bricolage</td><td>700</td><td>18-22px</td><td>-0.01 / -0.02em</td></tr>
+      <tr><td>Logo</td><td>Bricolage</td><td>700</td><td>variabile</td><td><strong>-0.04em (fisso)</strong></td></tr>
+      <tr><td>Lead / quote</td><td>Source Serif Pro</td><td>400 italic</td><td>19-26px</td><td>0</td></tr>
+      <tr><td>Body</td><td>Source Serif Pro</td><td>400</td><td>14-16px</td><td>0</td></tr>
+      <tr><td>Eyebrow / label</td><td>JetBrains Mono</td><td>500</td><td>10-11px</td><td>0.18em UPPERCASE</td></tr>
+      <tr><td>Pricing / data</td><td>JetBrains Mono</td><td>700</td><td>14px</td><td>0</td></tr>
+    </table>
+
+    <p style="margin-top: 16px;"><strong>Fallback stack</strong>: per le email signature dove i Google Fonts non si caricano: <code>-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif</code>.</p>
+  </section>
+
+  <!-- 06 TONE OF VOICE -->
+  <section class="page" id="tov">
+    <div class="page-num">06 · Tone of voice</div>
+    <h1>Tone of voice <span class="accent">+</span> glossario</h1>
+    <p class="lead">Italiano colto, asciutto, mestiere. Frasi corte, densità alta, ridondanza zero.</p>
+
+    <h2>Cinque principi operativi</h2>
+    <ol>
+      <li><strong>Italiano colto, asciutto.</strong> Lessico ricco senza orpelli. Frasi corte. Punto fermo invece di virgola, dove possibile.</li>
+      <li><strong>Densità alta, ridondanza zero.</strong> Una frase = una cosa. Niente ripetizioni sinonimiche per allungare.</li>
+      <li><strong>Niente esclamativi, niente superlativi pubblicitari.</strong> "Soluzione rivoluzionaria" non esiste nel nostro vocabolario.</li>
+      <li><strong>Mestiere, persona, Comunità.</strong> Tre parole-cardine. Comunità sempre con la maiuscola quando riferito a Humai o ai nostri clienti.</li>
+      <li><strong>Anglicismi solo dove tecnici.</strong> "Sprint", "Stack", "KPI" restano. "Engagement", "commitment", "insight" no.</li>
+    </ol>
+
+    <h2>Glossario vietato · parole che non usiamo mai</h2>
+    <div class="framework-card">
+      <p><code>trasformazione digitale</code> · <code>AI etica</code> · <code>best practice</code> · <code>engagement</code> · <code>commitment</code> · <code>insight</code> · <code>disruption</code> · <code>sinergie</code> · <code>paradigma</code> · <code>abilitatore</code> · <code>leva strategica</code> · <code>end-to-end</code> · <code>seamless</code> · <code>game changer</code> · <code>scalabile</code> (preferiamo <em>"che scala"</em>) · <code>soluzioni</code> (preferiamo <em>"prodotti"</em>)</p>
+    </div>
+
+    <h2>Glossario approvato · prima scelta</h2>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"trasformazione digitale"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"passaggio" · "evoluzione del lavoro"</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"engagement del team"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"presenza" · "coinvolgimento" · "partecipazione"</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"insight"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"lettura" · "osservazione" · "scoperta"</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"abilitatore"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"strumento"</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"AI etica"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"AI con cultura"</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non</div><div class="text">"soluzioni"</div></div>
+      <div class="good"><div class="label-b">sì</div><div class="text">"prodotti" · "Sprint" · "interventi"</div></div>
+    </div>
+
+    <h2>Esempio · prima e dopo</h2>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">non si scrive</div><div class="text">"La nostra soluzione end-to-end abilita la trasformazione digitale guidando il cliente verso paradigmi disruptive di AI etica."</div></div>
+      <div class="good"><div class="label-b">si scrive</div><div class="text">"Portiamo dentro l'azienda un sistema tecnico, una Comunità formata, una governance scritta. AI con cultura. In sei settimane."</div></div>
+    </div>
+  </section>
+
+  <!-- 06b SISTEMA ICONE -->
+  <section class="page" id="icone">
+    <div class="page-num">06b · Sistema icone</div>
+    <h1>Sistema <span class="accent">icone</span> · 20 chiave</h1>
+    <p class="lead">Set ufficiale di 20 icone-chiave Humai · stile Phosphor Bold · open source MIT · stroke 2.5px su viewBox 24×24 · 3 colori (Ink, Terracotta, Latte). Set estensibile da phosphoricons.com con le stesse regole.</p>
+
+    <h2>Le 20 icone</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0;">
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Sprint</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><line x1="10" y1="6.5" x2="14" y2="6.5"/><line x1="10" y1="17.5" x2="14" y2="17.5"/><line x1="6.5" y1="10" x2="6.5" y2="14"/><line x1="17.5" y1="10" x2="17.5" y2="14"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Sistema</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 21 c0-4 3-6 6-6 s6 2 6 6"/><path d="M15 21 c0-2.5 2-4 4-4"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Comunità</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 h9 l3 3 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-17 a1 1 0 0 1 1 -1 Z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/><path d="M9 18 l1.5 1.5 L14 16"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Governance</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L4 6 v6 c0 5 3.5 8 8 9 c4.5 -1 8 -4 8 -9 v-6 Z"/><text x="12" y="14.5" font-family="-apple-system, sans-serif" font-weight="800" font-size="6" text-anchor="middle" fill="#1A1A1A" stroke="none">AI</text></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">AI Act</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 l4 -4 l3 3 l-4 4"/><path d="M14 6 L4 16 v4 h4 L18 10"/><line x1="11" y1="9" x2="14" y2="6"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Mestiere</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7 v6"/><path d="M12 13 l-5 4"/><path d="M12 13 l5 4"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Decisione</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="3.5" rx="0.5"/><rect x="4" y="10" width="16" height="3.5" rx="0.5"/><rect x="4" y="15" width="16" height="3.5" rx="0.5"/><circle cx="7" cy="6.75" r="0.6" fill="#1A1A1A" stroke="none"/><circle cx="7" cy="11.75" r="0.6" fill="#1A1A1A" stroke="none"/><circle cx="7" cy="16.75" r="0.6" fill="#1A1A1A" stroke="none"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Framework</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 c0-3 2.7-5 6-5 s6 2 6 5 v6 c0 1 -1 2 -2 2 h-8 c-1 0 -2 -1 -2 -2 Z"/><path d="M9 11 v-2 c0 -2 1.5 -3 3 -3 s3 1 3 3 v2"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Custodia</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21 c0-5 3.5-8 8-8 s8 3 8 8"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Persone</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12 l3 3 l6 -6"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Compliance</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 v-9 l8 -6 l8 6 v9 Z"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="12" y1="14" x2="12" y2="21"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Build</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="#1A1A1A"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Strategy</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 a1 1 0 0 1 1 -1 h6 a3 3 0 0 1 1 1 a3 3 0 0 1 1 -1 h6 a1 1 0 0 1 1 1 v15 a1 1 0 0 1 -1 1 h-7 a2 2 0 0 0 -2 -1 a2 2 0 0 0 -2 1 h-6 a1 1 0 0 1 -1 -1 Z"/><line x1="12" y1="4" x2="12" y2="20"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Cultura</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L9 11 L13 15 L21 7"/><polyline points="15 7 21 7 21 13"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Misurabile</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><text x="12" y="18" font-family="-apple-system, sans-serif" font-weight="800" font-size="5.5" text-anchor="middle" fill="#1A1A1A" stroke="none">6w</text></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Sei settimane</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 L8 5 L9 7 L10 9 L9 11 L11 13 L10 15 L11 17 L13 19 L12 21 L14 20 L13 17 L14 15 L13 12 L14 9 L13 7 L14 4 Z"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Italia</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 l4 -4 l3 3 l5 -5 l3 3 l-7 7 a2 2 0 0 1 -3 0 l-5 -4"/><path d="M12 7 l3 -3 a2 2 0 0 1 3 0 l2 2"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Partner</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 h8 l4 4 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-18 a1 1 0 0 1 1 -1 Z"/><polyline points="14 2 14 7 19 7"/><line x1="9" y1="12" x2="16" y2="12"/><line x1="9" y1="16" x2="16" y2="16"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Documento</div></div>
+      <div style="background: white; padding: 18px 12px; border-radius: 6px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><polyline points="3 7 12 14 21 7"/></svg><div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; margin-top: 10px; text-transform: uppercase;">Contatto</div></div>
+    </div>
+
+    <h2>Specifiche tecniche</h2>
+    <table>
+      <tr><th>Voce</th><th>Valore</th></tr>
+      <tr><td><strong>Famiglia</strong></td><td>Phosphor Bold (phosphoricons.com) · open source MIT</td></tr>
+      <tr><td><strong>Stroke</strong></td><td>2.5px su viewBox 24×24 · 2px su 16×16 · 3px su 32×32</td></tr>
+      <tr><td><strong>Cap / Join</strong></td><td>Round · uniforme su tutta la famiglia</td></tr>
+      <tr><td><strong>Dimensioni canoniche</strong></td><td>16 · 20 · 24 · 32 · 40 · 48 px</td></tr>
+      <tr><td><strong>Colori varianti</strong></td><td>Ink #1A1A1A · Terracotta #A8412B · Latte #F2EBE0 (per sfondi Ink)</td></tr>
+      <tr><td><strong>Coverage</strong></td><td>20 chiave nel set Humai · +5.980 estensibili da phosphoricons.com con stesse regole</td></tr>
+    </table>
+
+    <h2>Regole d'uso</h2>
+    <ul>
+      <li><strong>Una sola icona per concetto.</strong> Non rimpiazzare "Sprint" con un'icona simile — usa quella ufficiale</li>
+      <li><strong>Dimensione minima 16px.</strong> Sotto, lo stroke 2.5px diventa illeggibile</li>
+      <li><strong>Clear space pari a 1/4 della dimensione icona.</strong> Es. 24px → 6px di clear space su ogni lato</li>
+      <li><strong>Terracotta solo come accento.</strong> Evidenzia 1-2 icone in una griglia, mai tutte</li>
+      <li><strong>Mai modificare stroke-width.</strong> Se serve più "leggera", scala la dimensione, non lo stroke</li>
+      <li><strong>Mai aggiungere ombre o effetti.</strong> Niente drop-shadow, glow, gradient</li>
+      <li><strong>Coppia con Bricolage Bold.</strong> Per badge/chip: icona + label in Bricolage Bold 12-14pt</li>
+      <li><strong>Icone non in questo set:</strong> phosphoricons.com weight Bold · stesse regole</li>
+    </ul>
+
+    <div style="background: var(--ink); color: var(--latte); padding: 22px 28px; border-radius: 6px; margin: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #E8B53A; margin-bottom: 6px;">Pacchetto SVG · 60 file</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 600;">ICON_INDEX.html · 20 icone × 3 colori</div>
+        <div style="font-family: 'Source Serif 4', serif; font-style: italic; font-size: 13px; color: #A89F95; margin-top: 4px;">Pagina di browsing con anteprima e link download per ogni icona in Ink · Terracotta · Latte.</div>
+      </div>
+      <a href="ICONS/ICON_INDEX.html" style="background: var(--terra); color: var(--latte); padding: 12px 20px; border-radius: 4px; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;">↗ apri pacchetto</a>
+    </div>
+  </section>
+
+  <!-- 07 BIGLIETTO DA VISITA -->
+  <section class="page" id="bdv">
+    <div class="page-num">07 · Materiale</div>
+    <h1>Biglietto da visita <span class="accent">·</span> 85×55 mm</h1>
+    <p class="lead">Design Pentagram-inspired. Fronte tipografico sobrio su Latte · retro con monogramma h+s su Ink. PDF stampatore con crop marks 3mm + DOCX editabile.</p>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · fronte (positivo) — render esecutivo a 300 dpi</span>
+        <a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Front_PRINT.pdf" download>↓ PDF Front</a>
+      </div>
+      <img src="TEMPLATES/01_BIGLIETTI_VISITA/preview-1.png" alt="BdV fronte" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · retro (negativo) — monogramma h+s</span>
+        <a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Back_PRINT.pdf" download>↓ PDF Back</a>
+      </div>
+      <img src="TEMPLATES/01_BIGLIETTI_VISITA/preview-2.png" alt="BdV retro" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <h2>File esecutivi</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">BdV_FrontBack_PRINT.pdf</td><td>2 pagine 91×61mm con bleed 3mm + crop marks · per stampatore</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_FrontBack_PRINT.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_Front_PRINT.pdf</td><td>Solo fronte · 91×61mm con bleed</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Front_PRINT.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_Back_PRINT.pdf</td><td>Solo retro · 91×61mm con bleed</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Back_PRINT.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_A4_Imposition.pdf</td><td>A4 con 4 BdV fronte + 4 retro · stampa fai-da-te duplex long-edge</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_A4_Imposition.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_Template_EDITABILE.docx</td><td>Word A4 · 4 BdV per 4 founder · testi sostituibili</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Template_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+    </table>
+
+    <h2>Specifiche tecniche</h2>
+    <table>
+      <tr><th>Voce</th><th>Valore</th></tr>
+      <tr><td>Formato</td><td>85 × 55 mm (standard EU) + 3 mm bleed = 91 × 61 mm trim size</td></tr>
+      <tr><td>Safe area</td><td>4 mm dal bordo taglio</td></tr>
+      <tr><td>Carta consigliata</td><td>350 g/m² Materica Kraft (Fedrigoni) · oppure Munken Pure 300</td></tr>
+      <tr><td>Finitura</td><td>Opaca · nessuna laminazione</td></tr>
+      <tr><td>Stampa</td><td>Fronte/retro · CMYK + Pantone 174 C (Terracotta) opzionale</td></tr>
+      <tr><td>Font</td><td>Bricolage Grotesque + JetBrains Mono + Source Serif 4 (embed nel PDF)</td></tr>
+    </table>
+  </section>
+
+  <!-- 08 CARTA INTESTATA -->
+  <section class="page" id="lettera">
+    <div class="page-num">08 · Materiale</div>
+    <h1>Carta intestata <span class="accent">·</span> A4</h1>
+    <p class="lead">Header wordmark top-left + meta destra · body in Source Serif 4 · footer 4 colonne con dati legali. Due varianti: <em>Lettera</em> formale e <em>Memo interno</em>. PDF render + DOCX completamente editabile.</p>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · Lettera formale</span>
+        <a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_ESEMPIO_PDF.pdf" download>↓ PDF esempio</a>
+      </div>
+      <img src="TEMPLATES/02_CARTA_INTESTATA/prev_letter-1.png" alt="Carta intestata - lettera" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · Memo interno</span>
+        <a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_MEMO_INTERNO_PDF.pdf" download>↓ PDF esempio</a>
+      </div>
+      <img src="TEMPLATES/02_CARTA_INTESTATA/prev_memo-1.png" alt="Carta intestata - memo" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <h2>File esecutivi</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">CartaIntestata_LETTERA_EDITABILE.docx</td><td>Word A4 · header/footer brand · body editabile · lettera formale</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_LETTERA_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_MEMO_EDITABILE.docx</td><td>Word A4 · memo interno con tag Terracotta + metadata block</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_MEMO_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_BLANK_PDF.pdf</td><td>PDF carta intestata vuota · per sovrastampa o riferimento layout</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_BLANK_PDF.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_ESEMPIO_PDF.pdf</td><td>PDF lettera compilata · esempio uso</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_ESEMPIO_PDF.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_MEMO_INTERNO_PDF.pdf</td><td>PDF memo compilato · esempio uso</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_MEMO_INTERNO_PDF.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+    </table>
+
+    <h2>Specifiche</h2>
+    <table>
+      <tr><th>Voce</th><th>Valore</th></tr>
+      <tr><td>Formato</td><td>A4 (210 × 297 mm)</td></tr>
+      <tr><td>Margini</td><td>20 mm superiore · 25 mm laterali · 25 mm inferiore</td></tr>
+      <tr><td>Wordmark header</td><td>Bricolage Bold 14pt · humai Ink + studio Terracotta</td></tr>
+      <tr><td>Tagline header</td><td>Source Serif 4 Italic 8pt · "AI con cultura." in Grey</td></tr>
+      <tr><td>Divisori</td><td>Hairline 0.4pt Ink (sotto header · sopra footer)</td></tr>
+      <tr><td>Body font</td><td>Source Serif 4 Regular 10pt · line-height 1.35</td></tr>
+      <tr><td>Footer</td><td>4 colonne mono · label Terracotta 6pt · valori Serif 7.5pt</td></tr>
+      <tr><td>Carta consigliata</td><td>Munken Pure 100 g/m² avorio · uncoated</td></tr>
+    </table>
+  </section>
+
+  <!-- 09 SLIDE -->
+  <section class="page" id="slide">
+    <div class="page-num">09 · Materiale</div>
+    <h1>Slide master <span class="accent">·</span> 16:9 · PowerPoint + Google Slides</h1>
+    <p class="lead">12 layout pre-disegnati. Ispirazione Linear / Vercel / Anthropic. PPTX nativo + istruzioni per import in Google Slides.</p>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · slide cover</span>
+        <a href="TEMPLATES/03_SLIDES/Humai_Studio_Slide_Template_16x9.pptx" download>↓ PPTX template</a>
+      </div>
+      <img src="TEMPLATES/03_SLIDES/slide-01.png" alt="Slide cover" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · slide confronto 2 colonne</span>
+      </div>
+      <img src="TEMPLATES/03_SLIDES/slide-05.png" alt="Slide confronto" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · slide team (con avatar circle + iniziali)</span>
+      </div>
+      <img src="TEMPLATES/03_SLIDES/slide-10.png" alt="Slide team" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · slide chiusura</span>
+      </div>
+      <img src="TEMPLATES/03_SLIDES/slide-12.png" alt="Slide chiusura" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <h2>I 12 layout inclusi</h2>
+    <table>
+      <tr><th>#</th><th>Layout</th><th>Uso</th></tr>
+      <tr><td>01</td><td>Cover</td><td>Apertura · fondo Ink · titolo grande Latte + tagline Source Serif + meta mono</td></tr>
+      <tr><td>02</td><td>Section divider</td><td>Numero gigante Giallo · titolo sezione · sub italic</td></tr>
+      <tr><td>03</td><td>Title only (tesi)</td><td>Una sola idea grande · per slide manifesto</td></tr>
+      <tr><td>04</td><td>Title + body</td><td>Eyebrow + titolo + paragrafo serif</td></tr>
+      <tr><td>05</td><td>Two columns</td><td>Confronto · "noi vs loro" · linea verticale di separazione</td></tr>
+      <tr><td>06</td><td>Quote</td><td>Citazione grande Source Serif Italic + attribution</td></tr>
+      <tr><td>07</td><td>Big number</td><td>Numero gigante Bricolage Bold + label + fonte</td></tr>
+      <tr><td>08</td><td>Image + text</td><td>Image fill left half · text right half · per case study</td></tr>
+      <tr><td>09</td><td>List / bullets</td><td>5-7 punti numerati · numeri mono</td></tr>
+      <tr><td>10</td><td>Team</td><td>4 card con avatar circle Ink + iniziali Latte</td></tr>
+      <tr><td>11</td><td>Agenda</td><td>Lista numerata con hairline divider tra le voci</td></tr>
+      <tr><td>12</td><td>Closing</td><td>Fondo Ink · "Grazie." grande + contatti mono</td></tr>
+    </table>
+
+    <h2>File esecutivi</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">Humai_Studio_Slide_Template_16x9.pptx</td><td>PowerPoint nativo · 12 slide demo · duplica e modifica</td><td><a href="TEMPLATES/03_SLIDES/Humai_Studio_Slide_Template_16x9.pptx" download class="dl-btn">↓ PPTX</a></td></tr>
+      <tr><td class="file-name">Humai_Studio_Slide_Template_16x9.pdf</td><td>PDF di anteprima · 12 layout statici</td><td><a href="TEMPLATES/03_SLIDES/Humai_Studio_Slide_Template_16x9.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">README_Google_Slides.md</td><td>Istruzioni step-by-step per import in Google Slides + sostituzione font</td><td><a href="TEMPLATES/03_SLIDES/README_Google_Slides.md" download class="dl-btn">↓ MD</a></td></tr>
+    </table>
+
+    <h2>Specifiche tecniche</h2>
+    <table>
+      <tr><th>Voce</th><th>Valore</th></tr>
+      <tr><td>Formato</td><td>16:9 · 1920×1080 px nominali · slide PPTX 13.333"×7.5"</td></tr>
+      <tr><td>Font display</td><td>Bricolage Grotesque Bold (titoli, numeri)</td></tr>
+      <tr><td>Font body</td><td>Source Serif 4 Regular (paragrafi, quote)</td></tr>
+      <tr><td>Font technical</td><td>JetBrains Mono Medium (eyebrow, numeri pagina, contatti)</td></tr>
+      <tr><td>Footer paginazione</td><td>Numero pagina mono Terracotta + sezione mono Grey, allineati ai bordi</td></tr>
+    </table>
+  </section>
+
+  <!-- 10 EMAIL SIGNATURE -->
+  <section class="page" id="email">
+    <div class="page-num">10 · Materiale</div>
+    <h1>Email signature <span class="accent">·</span> 2 varianti</h1>
+    <p class="lead">Design Apple/Anthropic-inspired. Variante completa con monogramma + variante compact tipografica. HTML inline-CSS gmail-safe, fallback font system, plain-text version, istruzioni complete per Gmail / Outlook / Apple Mail.</p>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · variante completa (con monogramma)</span>
+        <a href="TEMPLATES/04_EMAIL_SIGNATURE/signature.html" download>↓ HTML</a>
+      </div>
+      <img src="TEMPLATES/04_EMAIL_SIGNATURE/preview_signature.png" alt="Email signature completa" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <div class="mock">
+      <div class="mock-title">
+        <span>Anteprima · variante compact (tipografica pura, no immagine)</span>
+        <a href="TEMPLATES/04_EMAIL_SIGNATURE/signature_compact.html" download>↓ HTML</a>
+      </div>
+      <img src="TEMPLATES/04_EMAIL_SIGNATURE/preview_signature_compact.png" alt="Email signature compact" style="max-width: 100%; border: 1px solid var(--line); border-radius: 4px;">
+    </div>
+
+    <h2>File esecutivi</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">signature.html</td><td>Variante completa con monogramma 56×56px · richiede image hosting</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature.html" download class="dl-btn">↓ HTML</a></td></tr>
+      <tr><td class="file-name">signature_compact.html</td><td>Variante tipografica pura · più safe cross-client · raccomandata default</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature_compact.html" download class="dl-btn">↓ HTML</a></td></tr>
+      <tr><td class="file-name">signature_plaintext.txt</td><td>Fallback testo puro (per mobile Gmail/Apple Mail iOS)</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature_plaintext.txt" download class="dl-btn">↓ TXT</a></td></tr>
+      <tr><td class="file-name">README_Email_Signature.md</td><td>Istruzioni step-by-step Gmail web/mobile + Outlook desktop Mac/Win + Apple Mail</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/README_Email_Signature.md" download class="dl-btn">↓ MD</a></td></tr>
+      <tr><td class="file-name">monogramma_256.png</td><td>Asset 256×256 per hostare su CDN/Drive (uso in signature.html)</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/monogramma_256.png" download class="dl-btn">↓ PNG</a></td></tr>
+    </table>
+
+    <h2>4 founder · placeholder da sostituire</h2>
+    <table>
+      <tr><th>Nome</th><th>Ruolo</th><th>Email</th></tr>
+      <tr><td>Giorgio Sadolfo</td><td>Founder & Managing Partner</td><td>giorgio@humaistudio.it</td></tr>
+      <tr><td>Diego Chiavarelli</td><td>Founding Partner</td><td>diego@humaistudio.it</td></tr>
+      <tr><td>Andrea Denaro</td><td>Founding Partner</td><td>andrea@humaistudio.it</td></tr>
+      <tr><td>Alessandro Iori</td><td>Founding Partner</td><td>alessandro@humaistudio.it</td></tr>
+    </table>
+
+    <p style="margin-top: 16px;">Step zero: nel file HTML sostituire i placeholder <code>{{NOME COGNOME}}</code>, <code>{{Ruolo}}</code>, <code>{{nome@humaistudio.it}}</code>, <code>{{+39 ...}}</code>, <code>{{MONOGRAMMA_URL}}</code> con i valori reali. Poi seguire le istruzioni nel <code>README_Email_Signature.md</code> per ogni client.</p>
+  </section>
+
+  <!-- 11 VIETATO -->
+  <section class="page" id="vietato">
+    <div class="page-num">11 · Cosa NON facciamo</div>
+    <h1>Cosa <span class="accent">NON facciamo</span></h1>
+    <p class="lead">Le regole del «no» grafiche. Se uno di questi errori passa, il logo si rompe.</p>
+
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Aggiungere un punto, slash o trattino tra "humai" e "studio"</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Solo spazio. Le due parole stanno accostate, niente separatori</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Invertire i colori: studio in nero, humai in terracotta</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">humai = Ink sempre, studio = Terracotta sempre (giallo solo nel negativo su fondo Ink)</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Cambiare letter-spacing</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Sempre -0.04em. Vale per logo, favicon, monogramma. Mai modificato</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Maiuscole: HUMAI STUDIO</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Sempre lowercase: humai <span class="terra">studio</span></div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Logo su sfondi fotografici complessi, gradient saturati, colori vivaci</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Logo solo su Latte, Crema, Ink (variante mono) o Ink+Giallo (negativo)</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Distorcere, ruotare, allungare, comprimere il logo</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Scalare proporzionalmente, sempre. SVG (vector) o PNG da assets/</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Tre o più colori della palette nella stessa schermata</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Massimo 2 colori per schermata (Latte+Ink, Latte+Terracotta, Ink+Giallo)</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Emoji nei materiali di comunicazione formale</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Punto medio (·) come separatore espressivo</div></div>
+    </div>
+    <div class="vietato">
+      <div class="bad"><div class="label-b">No</div><div class="text">Rifare il logo a mano in Word o PowerPoint</div></div>
+      <div class="good"><div class="label-b">Sì</div><div class="text">Importare sempre il file SVG o PNG dalla cartella assets/</div></div>
+    </div>
+
+    <h2 style="margin-top: 48px;">Regola interna del mestiere</h2>
+    <p>Una regola di metodo che non è grafica — è commerciale. Vale per come confezioniamo gli Sprint, non per come li impaginiamo.</p>
+    <div style="background: #fffaf5; border: 2px solid var(--terra); border-radius: 8px; padding: 28px 32px; margin: 18px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 14px;">Regola interna n° 1 · anatomia dello Sprint</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 14px; padding-left: 18px; border-left: 4px solid var(--terra);">Non vendiamo Sprint a metà. Ogni Sprint Humai produce sempre tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Senza tutte e tre dentro lo Sprint, non firmiamo lo Sprint.</div>
+      <div style="font-size: 14px; color: var(--grey); line-height: 1.6;"><strong>Il rigore è il nostro, il ritmo è del cliente.</strong> Il cliente non deve commitarsi a tutti gli Sprint del catalogo — può fare uno Sprint alla volta, e fra uno e l'altro passare mesi o trimestri. Ma <em>dentro</em> ogni singolo Sprint, le tre cose ci sono sempre. È il pacchetto Sprint che è non-negoziabile, non il rapporto totale col cliente.</div>
+      <div style="font-size: 13px; color: var(--grey); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-style: italic;">Questa regola <strong>non appare nella Mission pubblica</strong> (sezione 12 · Foundation) — sta qui come regola interna del mestiere, per evitare l'effetto ultimatum verso il cliente. Quando vogliamo dichiararla in pubblico, la chiamiamo "regola del mestiere", non "regola del non firmiamo".</div>
+    </div>
+  </section>
+
+  <!-- 12 FOUNDATION -->
+  <section class="page" id="foundation">
+    <div class="page-num">12 · Foundation · Vision · Mission · derivati</div>
+    <h1>Vision · Mission ·<br>tutto quello che <span class="accent">ne discende</span></h1>
+    <p class="lead">La spina dorsale verbale-strategica di Humai Studio. Vision e Mission cristallizzate, e da loro discendono tutti i derivati di brand: tagline, brand essence, positioning, boilerplate × 3, persona × 3, messaging framework × 3 pillar, vocabolario sì/no, esempi LinkedIn × 5, esempi cold email × 3.</p>
+
+    <!-- VISION -->
+    <h2>Vision · ufficiale</h2>
+    <div style="background: var(--ink); color: var(--latte); padding: 38px 44px; border-radius: 8px; margin: 18px 0 36px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 14px;">Vision ufficiale · confermata 18/06/2026</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.22; letter-spacing: -0.018em; color: var(--latte); max-width: 32ch; margin-bottom: 18px;">"Rendere ogni impresa al mondo capace di integrare l'intelligenza artificiale mantenendo il valore delle persone."</div>
+      <div style="font-family: 'Source Serif 4', serif; font-style: italic; color: #a89f95; font-size: 13.5px; line-height: 1.55; max-width: 70ch;">Strada 1 · Pattern Google (infrastrutturale). Verbo causativo + scope mondiale + outcome misurabile + promessa etica. Uso: homepage hero, pitch deck, board materials, manifesto. <strong style="color: var(--giallo);">Non riscrivibile</strong> — la formula è quella scelta.</div>
+    </div>
+
+    <!-- MISSION -->
+    <h2>Mission · canonica + asciutta</h2>
+    <div style="background: var(--ink); color: var(--latte); padding: 38px 44px; border-radius: 8px; margin: 18px 0 36px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 14px;">Mission canonica · sito, deck, proposal, libro</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--latte); max-width: 65ch; margin-bottom: 14px;">"Custodiamo il lavoro delle persone nelle imprese italiane mentre l'AI entra nei processi. Lo facciamo con Sprint chirurgici di sei settimane sui tre pilastri del nostro framework — Compliance per l'AI Act, Build per gli agenti nei processi, Strategy per le decisioni di valore. Ogni Sprint produce tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. <span style="color: var(--giallo);">Passo dopo passo, nel rispetto dell'impresa e delle persone.</span>"</div>
+      <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.12); margin: 28px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 14px;">Mission asciutta · BdV, cold email, slide cover, footer</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--latte); max-width: 65ch;">"Portiamo l'AI dentro le PMI italiane con Sprint di sei settimane. Tre famiglie — Compliance, Build, Strategy. Ogni Sprint: sistema, comunità, governance. <span style="color: var(--giallo);">Passo dopo passo, nel rispetto dell'impresa e delle persone.</span>"</div>
+      <div style="font-family: 'Source Serif 4', serif; font-style: italic; color: #a89f95; font-size: 13.5px; line-height: 1.55; max-width: 70ch; margin-top: 24px;"><strong style="color: var(--giallo); font-style: normal;">Regole lessicali:</strong> "comunità" sempre minuscolo. Chiusura sempre "Passo dopo passo, nel rispetto dell'impresa e delle persone". La regola "Senza tutte e tre, non firmiamo" sta nella sezione 11 come regola interna del mestiere — non appare nella Mission pubblica.</div>
+    </div>
+
+    <!-- TAGLINE -->
+    <h2>Tagline · ufficiale</h2>
+    <div style="background: var(--terra); color: var(--latte); padding: 36px 42px; border-radius: 8px; text-align: center; margin: 18px 0 36px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 16px;">Tagline brand · primaria</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; color: var(--latte); margin-bottom: 14px;">AI <span style="color: var(--giallo);">con cultura</span>.</div>
+      <div style="font-family: 'Source Serif 4', serif; font-style: italic; color: var(--latte); font-size: 14px;">Tre parole. Sintesi della Vision in registro epigrammatico. Sempre lowercase. <strong>Mai tradotta in inglese.</strong></div>
+    </div>
+
+    <!-- BRAND ESSENCE -->
+    <h2>Brand essence · una frase</h2>
+    <h3 style="margin-top: 14px;">L'AI come un mestiere italiano. Per custodire il lavoro delle persone.</h3>
+    <p style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.35; color: var(--ink); margin: 18px 0; padding-left: 18px; border-left: 4px solid var(--terra); max-width: 62ch;">Lo studio italiano che porta l'intelligenza artificiale nelle imprese come si porta un mestiere: con metodo, comunità, governance — e nel rispetto delle persone che il lavoro lo fanno.</p>
+    <p style="font-size: 14.5px; color: var(--grey); max-width: 75ch;">Formulazione narrativa per chi vuole capire "chi siete in una frase". Uso: chi-siamo del sito, prima riga di pitch, intervista breve.</p>
+
+    <!-- POSITIONING -->
+    <h2>Positioning statement</h2>
+    <p>Formula McKenna classica · cinque clausole · usata internamente per ogni decisione brand, prodotto, sales.</p>
+    <table style="margin-top: 14px;">
+      <tr><th>Clausola</th><th>Contenuto</th></tr>
+      <tr><td><strong>Per</strong></td><td>le <strong>PMI italiane</strong> da 50 a 500 dipendenti e le <strong>imprese mid-market</strong> (manifattura, family business, banche/assicurazioni medie) che devono portare l'AI nei processi sotto pressione AI Act</td></tr>
+      <tr><td><strong>Che</strong></td><td>non vogliono perdere <strong>il valore del lavoro delle persone</strong> dentro questa transizione, e non vogliono spendere centinaia di migliaia di euro in progetti annuali con consulenze lontane dal proprio mestiere</td></tr>
+      <tr><td><strong>Noi</strong></td><td>siamo <strong>lo studio italiano</strong> che integra l'AI come un mestiere, con Sprint chirurgici di sei settimane sulle tre famiglie del nostro framework (Compliance · Build · Strategy)</td></tr>
+      <tr><td><strong>Diverso da</strong></td><td><strong>Big4 e grandi consulenze</strong> (progetti annuali, costosi, top-down) · dai <strong>tool-vendor</strong> (vendono software, non integrazione) · dai <strong>formatori standalone</strong> (formano senza costruire il sistema)</td></tr>
+      <tr><td><strong>Perché</strong></td><td>ogni Sprint produce <strong>tre cose insieme</strong> (sistema · comunità formata · governance scritta), il framework è <strong>depositato SIAE</strong> e validato da partnership con enti riconosciuti (RINA, Bureau Veritas), e si cresce <strong>passo dopo passo, nel rispetto dell'impresa</strong></td></tr>
+    </table>
+
+    <!-- BOILERPLATE -->
+    <h2>Boilerplate · tre lunghezze</h2>
+    <p>Tre versioni per usi diversi. Da usare letteralmente in press release, profili partner, pagine "Chi siamo", footer documenti.</p>
+
+    <div style="background: white; padding: 26px 30px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">Boilerplate breve · 30 parole</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 80ch;">Humai Studio è lo studio italiano che porta l'AI dentro le PMI con Sprint di sei settimane: Compliance, Build, Strategy. AI con cultura — passo dopo passo, nel rispetto dell'impresa e delle persone.</div>
+    </div>
+
+    <div style="background: white; padding: 26px 30px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">Boilerplate medio · 60 parole</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 80ch;">Humai Studio è lo studio italiano che integra l'intelligenza artificiale nelle PMI e nelle imprese mid-market con Sprint chirurgici di sei settimane su tre famiglie — Compliance (AI Act), Build (agenti AI nei processi), Strategy (decisioni di valore). Fondato da quattro partner con vent'anni di esperienza in tecnologia e impresa, applica il framework Multiplier depositato SIAE. Sede a Roma. AI con cultura.</div>
+    </div>
+
+    <div style="background: white; padding: 26px 30px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">Boilerplate lungo · 150 parole</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 80ch;">Humai Studio è lo studio italiano che porta l'intelligenza artificiale nelle PMI e nelle imprese mid-market — manifattura, family business, banche e assicurazioni medie — mantenendo il valore del lavoro delle persone. Lavora con Sprint chirurgici di sei settimane su tre famiglie di intervento: Compliance Sprint per l'AI Act (in partnership con enti di certificazione riconosciuti), Build Sprint per gli agenti AI nei processi, Strategy Sprint per le decisioni di valore. Ogni Sprint produce sempre tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Il framework operativo — i quattro Pillar Multiplier — è depositato SIAE come asset di Startup Innovativa. Fondato a Roma nel 2026 da quattro partner provenienti da industria, tecnologia e ricerca, Humai Studio si ispira esplicitamente all'eredità Olivetti come modello italiano di tecnologia umanistica. AI con cultura — passo dopo passo, nel rispetto dell'impresa e delle persone.</div>
+    </div>
+
+    <!-- PERSONA -->
+    <h2>Persona · tre target</h2>
+    <p>I tre archetipi di buyer su cui andiamo Y1-Y2. Ognuno con cosa lo tiene sveglio, cosa cerca, perché ci sceglie.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0;">
+      <div style="background: white; padding: 24px 26px; border-radius: 8px; border: 1px solid var(--line);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 6px;">Persona 1 · Imprenditore manifatturiero</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.25;">Marco, 58 anni · PMI mfg 50-300 persone</div>
+        <div style="font-size: 13px; color: var(--grey); line-height: 1.6;">AD/fondatore di una manifattura familiare di precisione. Fatturato €15-80M. Ha sentito parlare di AI ai convegni Confindustria, ne ha paura e curiosità in parti uguali.<br><br><strong style="color: var(--ink);">Cosa lo tiene sveglio:</strong> perdere il mestiere di trent'anni. Sanzioni AI Act fino a €15M.<br><br><strong style="color: var(--ink);">Perché ci sceglie:</strong> "non mi vendete una piattaforma, mi aiutate a fare meglio quello che già faccio."</div>
+      </div>
+
+      <div style="background: white; padding: 24px 26px; border-radius: 8px; border: 1px solid var(--line);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 6px;">Persona 2 · C-level family business</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.25;">Elena, 45 anni · CFO/COO 200-2000 persone</div>
+        <div style="font-size: 13px; color: var(--grey); line-height: 1.6;">Seconda generazione di gruppo familiare (food, fashion, retail mid-market). Fatturato €80-400M. Ha già provato un PoC AI senza esito chiaro.<br><br><strong style="color: var(--ink);">Cosa la tiene sveglia:</strong> giustificare AI a un board familiare. Non bruciare cultura aziendale.<br><br><strong style="color: var(--ink);">Perché ci sceglie:</strong> "le tre cose insieme sono esattamente quello che il board mi chiede di mostrare."</div>
+      </div>
+
+      <div style="background: white; padding: 24px 26px; border-radius: 8px; border: 1px solid var(--line);">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 6px;">Persona 3 · Direttore innovazione mid-cap</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.25;">Andrea, 38 anni · Director AI 2000+ persone</div>
+        <div style="font-size: 13px; color: var(--grey); line-height: 1.6;">Mid-cap quotato (banche regionali, assicurazioni medie). Ha budget AI ma deve dimostrare risultati senza disastri PR.<br><br><strong style="color: var(--ink);">Cosa lo tiene sveglio:</strong> articoli "AI fail" sul Sole 24 Ore con il logo della sua azienda.<br><br><strong style="color: var(--ink);">Perché ci sceglie:</strong> "framework depositato + partnership RINA/Bureau Veritas + Sprint misurabili — posso difenderlo in audit committee."</div>
+      </div>
+    </div>
+
+    <!-- PILLAR -->
+    <h2>Messaging framework · tre pillar narrativi</h2>
+    <p>Le tre idee chiave da cui discende ogni comunicazione Humai. Ogni post, ogni email, ogni slide deve poter essere ricondotta a uno (o più) di questi.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0;">
+      <div style="background: var(--ink); color: var(--latte); padding: 26px 28px; border-radius: 8px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--giallo); margin-bottom: 8px;">PILLAR 01</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; color: var(--latte); margin-bottom: 10px; line-height: 1.25;">L'AI è un mestiere,<br>non una piattaforma.</div>
+        <div style="font-size: 13px; color: #a89f95; line-height: 1.55;">Non vendiamo software. Portiamo l'AI dentro al <em>mestiere</em> dell'impresa. La differenza con Big4 e tool-vendor: loro cambiano gli strumenti, noi accompagniamo il mestiere.</div>
+      </div>
+
+      <div style="background: var(--ink); color: var(--latte); padding: 26px 28px; border-radius: 8px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--giallo); margin-bottom: 8px;">PILLAR 02</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; color: var(--latte); margin-bottom: 10px; line-height: 1.25;">La comunità interna<br>è l'asset, non il software.</div>
+        <div style="font-size: 13px; color: #a89f95; line-height: 1.55;">Lo Sprint finisce quando la <em>comunità interna</em> è in grado di far evolvere il sistema da sola. Le persone sono il valore — prima frase della Mission e ultima della Vision.</div>
+      </div>
+
+      <div style="background: var(--ink); color: var(--latte); padding: 26px 28px; border-radius: 8px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--giallo); margin-bottom: 8px;">PILLAR 03</div>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; color: var(--latte); margin-bottom: 10px; line-height: 1.25;">Governance scritta,<br>non promessa.</div>
+        <div style="font-size: 13px; color: #a89f95; line-height: 1.55;">Ogni Sprint si chiude con un documento di governance: chi decide cosa, quando serve umano nel loop, come si misura il rischio AI Act. Atto che il board può difendere in audit committee.</div>
+      </div>
+    </div>
+
+    <!-- VOCABOLARIO -->
+    <h2>Vocabolario brand · sì / no</h2>
+    <p>Le parole che usiamo sempre, e quelle che evitiamo. Non è arbitrario — è come il brand resta <em>se stesso</em> nei mille testi quotidiani.</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+      <div style="background: #f0f6ed; border: 1px solid #cfe1c4; padding: 22px 26px; border-radius: 8px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #4a7a3d; font-weight: 700; margin-bottom: 12px;">↗ Parole che usiamo · SÌ</div>
+        <div style="font-family: 'Source Serif 4', serif; font-size: 14px; line-height: 1.7; color: var(--ink);"><strong>custodire</strong> · <strong>mestiere</strong> · <strong>lavoro</strong> (non "value") · <strong>persone</strong> (non "talenti") · <strong>comunità</strong> · <strong>cultura</strong> · <strong>presidio</strong> · <strong>sistema</strong> · <strong>governance</strong> · <strong>Sprint</strong> (non "engagement") · <strong>firma</strong> · <strong>rispetto</strong> · <strong>passo dopo passo</strong> · <strong>framework</strong> · <strong>misurabile</strong></div>
+      </div>
+
+      <div style="background: #fbedeb; border: 1px solid #e4c3bd; padding: 22px 26px; border-radius: 8px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 12px;">↘ Parole che evitiamo · NO</div>
+        <div style="font-family: 'Source Serif 4', serif; font-size: 14px; line-height: 1.7; color: var(--ink);"><strong>trasformazione digitale</strong> · <strong>abilitare</strong> · <strong>innovare</strong> · <strong>soluzioni</strong> · <strong>paradigma</strong> · <strong>ecosistema</strong> · <strong>esperienze</strong> · <strong>journey</strong> · <strong>ROI generico</strong> · <strong>disruption</strong> (anche se è di Andrea, nelle nostre comunicazioni evitarla) · <strong>seamless</strong> · <strong>end-to-end</strong> · <strong>scalabilità</strong> generica · <strong>"Olivetti dell'AI"</strong> (mai come slogan pubblico)</div>
+      </div>
+    </div>
+
+    <!-- LINKEDIN ESEMPI -->
+    <h2>Esempi LinkedIn · cinque post pre-scritti</h2>
+    <p>Cinque modelli pronti per i quattro founder. Ognuno dichiara almeno un pillar. Sostituire i [placeholder] al momento della pubblicazione.</p>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">L1 · Annuncio nuovo Sprint</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Oggi parte uno Sprint nuovo.
+
+Sei settimane, tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Per [tipo di azienda] che deve portare l'AI dentro [processo specifico] senza perdere quello che le persone hanno costruito negli ultimi vent'anni.
+
+Cominciamo dal mestiere — non dal software.
+
+AI con cultura. Passo dopo passo.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);">Pillar 01 (mestiere) + 02 (comunità)</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">L2 · Tesi posizionale (contro la corrente)</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">La maggior parte dei progetti AI nelle PMI italiane fallisce per la stessa ragione.
+
+Non per il modello sbagliato. Non per l'integrazione tecnica. Non per il budget.
+
+Falliscono perché nessuno scrive la governance. Chi decide cosa quando l'agente sbaglia? Quando serve un umano nel loop? Come si misura il rischio?
+
+Ogni nostro Sprint si chiude con un documento di governance. Non un PowerPoint motivazionale: un atto che il board può difendere in audit committee.
+
+È il rigore Humai. AI con cultura.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);">Pillar 03 (governance scritta)</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">L3 · Citazione Adriano Olivetti contestualizzata</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">"Penso la fabbrica per l'uomo, non l'uomo per la fabbrica."
+— Adriano Olivetti, 1955.
+
+Settant'anni dopo, la stessa frase regge esattamente — basta sostituire una parola.
+
+Pensiamo l'AI per le persone. Non le persone per l'AI.
+
+È il filo che teniamo in ogni Sprint Humai. Non un'aspirazione: una regola operativa.
+
+AI con cultura.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);">Pillar 02 (persone come asset)</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">L4 · Big number / dato di mercato AI Act</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Il 73% delle PMI italiane sotto i 250 dipendenti non ha ancora un protocollo formale per l'AI Act.
+
+La scadenza è il 2 agosto 2026. Per i sistemi ad alto rischio, le sanzioni arrivano fino a €15 milioni o il 3% del fatturato globale.
+
+Il nostro Compliance Sprint dura sei settimane. Voucher MIMIT copre fino a €40k. In partnership con enti di certificazione riconosciuti.
+
+Sei settimane per essere a posto. Passo dopo passo.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);">Pillar 03 (governance) + ancora AI Act</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">L5 · Dietro le quinte di uno Sprint</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Quarta settimana di Sprint con [tipo di azienda · es. "un gruppo banking mid-market"].
+
+Quello che è successo oggi: la comunità interna ha discusso una decisione del sistema AI per quaranta minuti — e l'ha cambiata. Non perché il modello fosse sbagliato. Perché c'era un contesto che il modello non poteva vedere.
+
+Quel momento è il prodotto. Non il sistema, non la slide finale. Quel momento.
+
+L'AI non sostituisce il giudizio. Lo rende più affilato.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);">Pillar 01 (mestiere) + 02 (comunità interna)</div>
+    </div>
+
+    <!-- COLD EMAIL -->
+    <h2>Esempi cold email · tre modelli</h2>
+    <p>Tre cold email outbound pronte. Aprono con un'osservazione concreta sul settore del destinatario, dichiarano la cifra in una frase, propongono una call di 30 minuti.</p>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">E1 · AI Act anchor · per CFO / COO mid-cap</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Oggetto: AI Act · sei settimane, voucher MIMIT a copertura
+
+Gentile [Nome],
+
+scriviamo da Humai Studio. Siamo uno studio italiano che porta l'AI nelle PMI e mid-market con Sprint di sei settimane. Compliance, Build, Strategy.
+
+La scadenza AI Act per i sistemi ad alto rischio è il 2 agosto 2026. Per [settore destinatario] vediamo che la maggior parte degli istituti non ha ancora chiuso il protocollo. Il voucher MIMIT copre fino a €40k del nostro Compliance Sprint.
+
+Ci sentiamo per trenta minuti la prossima settimana? Le mando due slot.
+
+[firma]
+AI con cultura.</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">E2 · Discovery call · per imprenditore manifatturiero</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Oggetto: trent'anni di mestiere · sei settimane di Sprint
+
+Gentile [Nome],
+
+ho visto [riferimento specifico · es. "la vostra storia su Il Resto del Carlino del 12 giugno"]. Mestiere costruito in trent'anni: è esattamente il tipo di impresa con cui Humai Studio lavora.
+
+Portiamo l'intelligenza artificiale dentro al mestiere, non al posto delle persone che lo fanno. Sprint chirurgici di sei settimane: un sistema tecnico, una comunità interna formata, una governance scritta. Passo dopo passo.
+
+Si sente per una chiacchierata di trenta minuti? Senza slide, senza vendor pitch. Solo per capire se ha senso.
+
+[firma]</div>
+    </div>
+
+    <div style="background: white; padding: 24px 28px; border-radius: 8px; border: 1px solid var(--line); margin: 14px 0;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 700; margin-bottom: 10px;">E3 · Follow-up post-meeting · per chi ha mostrato interesse ma non si è committato</div>
+      <div style="font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap;">Oggetto: il documento di cui le parlavo
+
+Gentile [Nome],
+
+grazie per il tempo di [data]. Le mando qui il documento di cui le parlavo: una scheda di una pagina che descrive il nostro Compliance Sprint con i tre deliverable (sistema, comunità formata, governance scritta) e le tre fasi delle sei settimane.
+
+Non è un pitch. È quello che le persone della sua impresa avrebbero in mano se decidessero di partire. Lo legga con calma — passo dopo passo, come facciamo noi.
+
+Se le viene un'idea o una domanda, mi chiami direttamente. Senza intermediari.
+
+[firma]
+AI con cultura.</div>
+    </div>
+
+    <p style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); padding-top: 18px; border-top: 1px solid var(--line);">
+      Il documento completo Foundation v1.0 (con tutte le spiegazioni e le note di rationale) è scaricabile da <a href="FOUNDATION_v1.html" style="color: var(--terra);">FOUNDATION_v1.html</a> nella cartella principale del Brand Book.
+    </p>
+  </section>
+
+  <!-- 13 SISTEMA PRODOTTO -->
+  <section class="page" id="sistema-prodotto">
+    <div class="page-num">13 · Sistema prodotto</div>
+    <h1>Sistema <span class="accent">prodotto</span></h1>
+    <p class="lead">Sette prodotti core. Tre famiglie. Due trasversali. Un add-on. Un programma in due livelli. Catalogo cristallizzato il 18 giugno 2026 come Foundation prodotto v1.0 — costruito per essere comprabile dalle PMI italiane medie senza compromessi sulla qualità.</p>
+
+    <h2>Architettura del sistema</h2>
+    <p>La struttura è progettata per essere leggibile da un CdA in 5 minuti: tre famiglie con un verbo ciascuna, prodotti che si attivano da soli o si combinano nel Percorso annuale.</p>
+
+    <div style="background:var(--ink); color:var(--latte); padding:42px 48px; border-radius:10px; margin:24px 0 40px;">
+      <h3 style="color:var(--giallo); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 28px;">7 + 2 + 1 + 1 · catalogo definitivo</h3>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid #2C5F7C;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">VERBO · PROTEGGERE</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">F1 · Conformità</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">P1 ⚓ Sprint Conformità AI Act</strong><br><strong style="color:var(--latte);">P2 Diagnosi AI</strong></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid #5A6B3D;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">VERBO · COSTRUIRE</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">F2 · Officina AI</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">P3 Studio di Fattibilità AI</strong><br><strong style="color:var(--latte);">P4 Fucina Agenti AI</strong></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid var(--terra);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">VERBO · SCEGLIERE</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">F3 · Pensiero</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">P5 ⚓ Decisione Strategica</strong><br><strong style="color:var(--latte);">P6 Sala Macchine</strong><br><strong style="color:var(--latte);">P7 Trasferimento del Mestiere</strong></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid var(--giallo);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">VERBO · CONTINUARE</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">Trasversali</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">T1 Cultura AI · 5 Moduli</strong><br><strong style="color:var(--latte);">T2 Comunità Continua AI</strong></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid var(--giallo);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">OPZIONALE</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">Add-on</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">+ Compagnia di Mestiere</strong><br><em style="opacity:0.7;">5gg / 10gg / giornata singola</em></div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:22px 24px; border-radius:6px; border-top:3px solid var(--giallo);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.18em; color:var(--giallo); margin-bottom:8px;">PROGRAMMA BANDIERA</div>
+          <h4 style="color:var(--latte); margin:0 0 12px; font-family:'Bricolage Grotesque',sans-serif; font-size:19px;">Percorso Humai</h4>
+          <div style="font-size:13px; line-height:1.7; color:#cfc8ba;"><strong style="color:var(--latte);">A1a · Avvio</strong> (entry-level)<br><strong style="color:var(--latte);">A1b · Standard</strong> (flagship)</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:24px; flex-wrap:wrap; margin-top:30px; padding-top:24px; border-top:1px solid #2a2a2a; font-family:'JetBrains Mono',monospace; font-size:11px; color:#cfc8ba;">
+        <div><strong style="color:var(--giallo);">Dual-anchor Y1:</strong> P1 + P5</div>
+        <div><strong style="color:var(--giallo);">Audience:</strong> PMI 30-500 dip.</div>
+        <div><strong style="color:var(--giallo);">Brand voice:</strong> CEO PMI 55 anni non AI-native</div>
+        <div><strong style="color:var(--giallo);">Cifra:</strong> AI con cultura</div>
+      </div>
+    </div>
+
+    <h2>Multiplier 4+1 · backbone metodologico</h2>
+    <p>Il Multiplier (Andrea Denaro, depositato SIAE) è la grammatica interna del lavoro Humai. Non slogan d'apertura — quando il cliente chiede "qual è il vostro metodo?", glielo raccontiamo. I 4 pilastri + 1 trasversale mappano sui prodotti del catalogo.</p>
+
+    <table style="width:100%; border-collapse:collapse; margin:24px 0; font-size:13.5px;">
+      <thead>
+        <tr style="background:var(--ink); color:var(--latte);">
+          <th style="padding:12px 14px; text-align:left; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase;">Pilastro</th>
+          <th style="padding:12px 14px; text-align:left; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase;">Cosa fa</th>
+          <th style="padding:12px 14px; text-align:left; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase;">Attivato da</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-weight:700; font-family:'Bricolage Grotesque',sans-serif;">I · Intelligent Laziness</td><td style="padding:10px 14px; border-bottom:1px solid var(--line);">Sposta la cognizione da Z1 (esecuzione) a Z2 (giudizio)</td><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--terra);">F2 Officina AI</td></tr>
+        <tr><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-weight:700; font-family:'Bricolage Grotesque',sans-serif;">II · Intelligent Hill</td><td style="padding:10px 14px; border-bottom:1px solid var(--line);">Trova la collina giusta da scalare · Two-Curve Analysis</td><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--terra);">F3 Pensiero (P5)</td></tr>
+        <tr><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-weight:700; font-family:'Bricolage Grotesque',sans-serif;">III · Intelligent Gym</td><td style="padding:10px 14px; border-bottom:1px solid var(--line);">Allena l'organizzazione al giudizio Z2 · D.R.A.G. Engine</td><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--terra);">F3 Pensiero (P6, P7)</td></tr>
+        <tr><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-weight:700; font-family:'Bricolage Grotesque',sans-serif;">IV · Intelligent Fool</td><td style="padding:10px 14px; border-bottom:1px solid var(--line);">Saper non sapere · A.I.M. Framework</td><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--terra);">F3 Pensiero (P5, P6)</td></tr>
+        <tr style="background:#fffaf5;"><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-weight:700; font-family:'Bricolage Grotesque',sans-serif;">Trasversale +1 · AI Literacy</td><td style="padding:10px 14px; border-bottom:1px solid var(--line);">Alfabetizzazione AI dell'organizzazione · prerequisito di tutti</td><td style="padding:10px 14px; border-bottom:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--terra);">F1 Conformità + T1 Cultura AI</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Sei principi di scrittura · lingua del CEO PMI 55 anni</h2>
+    <p>Ogni descrizione di prodotto Humai è scritta nella lingua del CEO PMI 55 anni che non è AI-native. I sei principi che governano la voce commerciale del catalogo.</p>
+
+    <ol style="font-size:14.5px; line-height:1.7; max-width:78ch; margin-left:24px;">
+      <li><strong>Verbi quotidiani, non concettuali.</strong> "Costruiamo", "mappiamo", "decidiamo". Mai "abilitiamo", "valorizziamo", "ottimizziamo".</li>
+      <li><strong>Max una sigla per descrizione.</strong> AI Act sì, GDPR sì. ICAM, GAIA, LLM no — se serve, si spiega nel corpo.</li>
+      <li><strong>Cosa entra · cosa esce · in quanto tempo.</strong> Ogni prodotto descritto in questi tre tagli prima di qualunque altra cosa.</li>
+      <li><strong>Niente "soluzioni".</strong> "Soluzione" è una parola morta. Dì cosa fai: agente, workshop, registro, manuale.</li>
+      <li><strong>Numeri quando ce ne sono.</strong> "90 giorni", "5 moduli", "60-300 partecipanti". Il numero è prova di chiarezza.</li>
+      <li><strong>Il problema prima del prodotto.</strong> Apri con il problema del cliente. Il nome del prodotto arriva alla seconda frase.</li>
+    </ol>
+
+    <h2>Documenti operativi collegati</h2>
+    <p>Il Sistema prodotto nel Brand Book è la versione brand-grade. I documenti operativi vivono in file separati:</p>
+
+    <div style="background:var(--latte); padding:24px 28px; border-radius:8px; border-left:5px solid var(--terra); margin-top:20px;">
+      <ul style="list-style:none; padding:0; margin:0;">
+        <li style="padding:14px 0; border-bottom:1px solid var(--line);"><strong style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--terra); display:block; margin-bottom:6px;">FOUNDATION_PRODOTTO_v1.0.html</strong>Il documento standalone "Brand Book grade" con la struttura completa del Sistema prodotto: 7 prodotti × scheda completa, mapping Multiplier 4+1, principi di scrittura. Sorgente di questa sezione del Brand Book. <a href="FOUNDATION_PRODOTTO_v1.0.html" style="color:var(--terra); font-weight:600;">↗ apri standalone</a></li>
+        <li style="padding:14px 0; border-bottom:1px solid var(--line);"><strong style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--terra); display:block; margin-bottom:6px;">OFFERING_v2_consolidato.html (v2.3 LOCKED)</strong>Documento di lavoro che traccia tutte le decisioni evolutive del catalogo: changelog v1.0 → v2.3, razionali di pricing tool-based, metodologie di delivery dettagliate per prodotto, tool tecnologici adottati (Luminos, ComplyAI, Replit, n8n, MiroFish, LangChain), persone coinvolte per ogni progetto, decisioni residue accettate il 18/06/2026. Per memoria istituzionale e onboarding nuovi team member. <a href="OFFERING_v2_consolidato.html" style="color:var(--terra); font-weight:600;">↗ apri archive</a></li>
+        <li style="padding:14px 0;"><strong style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--terra); display:block; margin-bottom:6px;">One-pager A4 commerciale</strong>Documento di vendita per outbound, da consegnare in prima call o spedire come allegato. Sintetizza il catalogo con prezzi indicativi e cifre operative. <em>In preparazione (task #123)</em>.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:24px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--grey); padding-top:18px; border-top:1px solid var(--line);">
+      Catalogo LOCKED il 18 giugno 2026 con tutte le 8 decisioni residue accettate. Andrea riceverà v2.3 per revisione finale (non più strutturale).
+    </p>
+  </section>
+
+  <!-- 14 DOWNLOAD INDEX -->
+  <section class="page" id="downloads">
+    <div class="page-num">14 · Indice download</div>
+    <h1>Indice <span class="accent">download</span></h1>
+    <p class="lead">Tutti i file in un colpo d'occhio. Documenti strategici Foundation · loghi in SVG + PNG · materiali stampabili · prompt per il sito web futuro.</p>
+
+    <h2>Documenti strategici · Foundation v1.0 e affini</h2>
+    <p>I documenti di riferimento per Vision/Mission, audit, roadmap e prompt sito futuro. Da consultare prima di qualsiasi nuova decisione brand.</p>
+    <table class="dl-table">
+      <tr><th>File</th><th>Contenuto</th><th></th></tr>
+      <tr><td class="file-name">FOUNDATION_v1.html</td><td>Documento Foundation completo · Vision · Mission canonica + asciutta · tagline · brand essence · positioning · boilerplate × 3 · persona × 3 · 3 pillar narrativi · vocabolario sì/no · 5 esempi LinkedIn · 3 esempi cold email · regola interna n° 1. <strong>Spina dorsale verbal-strategica.</strong></td><td><a href="FOUNDATION_v1.html" class="dl-btn">↗ apri</a></td></tr>
+      <tr><td class="file-name">PROMPT_CLAUDE_DESIGN_sito_web.md</td><td>Prompt completo per costruire il sito web humaistudio.it con Claude Design + Lovable. Palette · tipografia · struttura 7 sezioni · lessico sì/no · riferimenti visivi (linear/vercel/anthropic) · cosa NON fare. Pronto al copia-incolla.</td><td><a href="PROMPT_CLAUDE_DESIGN_sito_web.md" download class="dl-btn">↓ MD</a></td></tr>
+      <tr><td class="file-name">AUDIT_BRAND_BOOK.html</td><td>Audit strutturale Brand Book v1.0 vs benchmark professionali (Pentagram, IBM, Linear, Anthropic). 12 sezioni · gap analysis · roadmap consigliata.</td><td><a href="AUDIT_BRAND_BOOK.html" class="dl-btn">↗ apri</a></td></tr>
+      <tr><td class="file-name">PUNTI_IN_SOSPESO.html</td><td>Stato consolidato post-Foundation · cosa è chiuso · cosa resta aperto · 4 tappe roadmap consigliata · 4 decisioni operative pendenti.</td><td><a href="PUNTI_IN_SOSPESO.html" class="dl-btn">↗ apri</a></td></tr>
+      <tr><td class="file-name">CHANGELOG_PROPAGAZIONE.md</td><td>Log delle modifiche post-Foundation v1.0 · cosa è stato propagato · 5 brand check per ogni futuro materiale Humai.</td><td><a href="CHANGELOG_PROPAGAZIONE.md" download class="dl-btn">↓ MD</a></td></tr>
+      <tr><td class="file-name">COLOR_SPECS/HUMAI_STUDIO_COLOR_SPECS_per_stampatore.pdf</td><td><strong>NEW</strong> · Color specs A4 stampabile per stampatore · 5 token con CMYK + Pantone Coated/Uncoated + ICC profile + carta consigliata + procedura proof.</td><td><a href="COLOR_SPECS/HUMAI_STUDIO_COLOR_SPECS_per_stampatore.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">ICONS/ICON_INDEX.html</td><td><strong>NEW</strong> · Sistema icone v1.0 · 20 icone-chiave Humai in stile Phosphor Bold · 3 colori (Ink, Terracotta, Latte) · 60 SVG totali · navigabile con preview e download per icona.</td><td><a href="ICONS/ICON_INDEX.html" class="dl-btn">↗ apri</a></td></tr>
+      <tr><td class="file-name">FOUNDATION_PRODOTTO_v1.0.html</td><td><strong>NEW · 18/06</strong> · Foundation prodotto v1.0 · catalogo cristallizzato definitivo · 7 prodotti core + 2 trasversali + 1 add-on + Percorso Humai a 2 livelli · Multiplier 4+1 mapping · sei principi di scrittura · brand-grade senza prezzi puntuali.</td><td><a href="FOUNDATION_PRODOTTO_v1.0.html" class="dl-btn">↗ apri</a></td></tr>
+      <tr><td class="file-name">OFFERING_v2_consolidato.html</td><td><strong>NEW · 18/06</strong> · Offering v2.3 LOCKED · workshop archive con tutte le decisioni evolutive · pricing tool-based · metodologia di delivery dettagliata · tool tecnologici · persone coinvolte · changelog v1.0 → v2.3.</td><td><a href="OFFERING_v2_consolidato.html" class="dl-btn">↗ apri</a></td></tr>
+    </table>
+
+    <h2>Loghi · SVG (vettoriali, scalabili)</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Contenuto</th><th></th></tr>
+      <tr><td class="file-name">logo_orizzontale.svg</td><td>Positivo principale · humai Ink + studio Terracotta su Latte</td><td><a href="assets/logo_orizzontale.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">logo_negativo.svg</td><td>Negativo · humai Latte + studio Giallo su Ink</td><td><a href="assets/logo_negativo.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">logo_verticale.svg</td><td>Verticale (humai sopra, studio sotto)</td><td><a href="assets/logo_verticale.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">logo_mono_nero.svg</td><td>Monocromo · tutto Ink su Latte</td><td><a href="assets/logo_mono_nero.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">logo_mono_bianco.svg</td><td>Monocromo · tutto Latte su Ink</td><td><a href="assets/logo_mono_bianco.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">favicon.svg</td><td>Favicon · h + s</td><td><a href="assets/favicon.svg" download class="dl-btn">↓ SVG</a></td></tr>
+      <tr><td class="file-name">monogramma.svg</td><td>Monogramma avatar · h + s</td><td><a href="assets/monogramma.svg" download class="dl-btn">↓ SVG</a></td></tr>
+    </table>
+
+    <h2>Loghi · PNG (per chi non supporta SVG)</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Dimensione</th><th></th></tr>
+      <tr><td class="file-name">logo_orizzontale_2x.png</td><td>2400 × 1000 px · retina screen</td><td><a href="assets/logo_orizzontale_2x.png" download class="dl-btn">↓ PNG</a></td></tr>
+      <tr><td class="file-name">logo_orizzontale_4x.png</td><td>4800 × 2000 px · stampa 300 dpi</td><td><a href="assets/logo_orizzontale_4x.png" download class="dl-btn">↓ PNG</a></td></tr>
+      <tr><td class="file-name">logo_negativo_2x.png · _4x.png</td><td>Stesse dimensioni della variante orizzontale</td><td><a href="assets/logo_negativo_2x.png" download class="dl-btn">↓ 2x</a> <a href="assets/logo_negativo_4x.png" download class="dl-btn">↓ 4x</a></td></tr>
+      <tr><td class="file-name">logo_verticale_2x.png · _4x.png</td><td>1600 × 1600 / 3200 × 3200 px</td><td><a href="assets/logo_verticale_2x.png" download class="dl-btn">↓ 2x</a> <a href="assets/logo_verticale_4x.png" download class="dl-btn">↓ 4x</a></td></tr>
+      <tr><td class="file-name">logo_mono_nero_2x.png · _4x.png</td><td>2400 × 1000 / 4800 × 2000 px</td><td><a href="assets/logo_mono_nero_2x.png" download class="dl-btn">↓ 2x</a> <a href="assets/logo_mono_nero_4x.png" download class="dl-btn">↓ 4x</a></td></tr>
+      <tr><td class="file-name">logo_mono_bianco_2x.png · _4x.png</td><td>2400 × 1000 / 4800 × 2000 px</td><td><a href="assets/logo_mono_bianco_2x.png" download class="dl-btn">↓ 2x</a> <a href="assets/logo_mono_bianco_4x.png" download class="dl-btn">↓ 4x</a></td></tr>
+      <tr><td class="file-name">favicon_32 / 64 / 128 / 256.png</td><td>Browser tab, app icon</td><td><a href="assets/favicon_32.png" download class="dl-btn">↓ 32</a> <a href="assets/favicon_64.png" download class="dl-btn">↓ 64</a> <a href="assets/favicon_128.png" download class="dl-btn">↓ 128</a> <a href="assets/favicon_256.png" download class="dl-btn">↓ 256</a></td></tr>
+      <tr><td class="file-name">monogramma_256 / 512 / 1024.png</td><td>Avatar social</td><td><a href="assets/monogramma_256.png" download class="dl-btn">↓ 256</a> <a href="assets/monogramma_512.png" download class="dl-btn">↓ 512</a> <a href="assets/monogramma_1024.png" download class="dl-btn">↓ 1024</a></td></tr>
+    </table>
+
+    <h2>Templates · Biglietti da visita</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">BdV_FrontBack_PRINT.pdf</td><td>PDF print-ready · 2 pagine fronte+retro con bleed 3mm + crop marks</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_FrontBack_PRINT.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_Front_PRINT.pdf · BdV_Back_PRINT.pdf</td><td>PDF singoli fronte e retro</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Front_PRINT.pdf" download class="dl-btn">↓ Front</a> <a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Back_PRINT.pdf" download class="dl-btn">↓ Back</a></td></tr>
+      <tr><td class="file-name">BdV_A4_Imposition.pdf</td><td>A4 con 8 BdV per stampa duplex fai-da-te</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_A4_Imposition.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">BdV_Template_EDITABILE.docx</td><td>Word A4 · template editabile per modifica nome/ruolo</td><td><a href="TEMPLATES/01_BIGLIETTI_VISITA/BdV_Template_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+    </table>
+
+    <h2>Templates · Carta intestata</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">CartaIntestata_LETTERA_EDITABILE.docx</td><td>Word A4 · template lettera formale · header/footer brand</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_LETTERA_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_MEMO_EDITABILE.docx</td><td>Word A4 · template memo interno</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_MEMO_EDITABILE.docx" download class="dl-btn">↓ DOCX</a></td></tr>
+      <tr><td class="file-name">CartaIntestata_BLANK_PDF.pdf · _ESEMPIO_PDF.pdf · _MEMO_INTERNO_PDF.pdf</td><td>PDF render di riferimento (vuoto · esempio lettera · esempio memo)</td><td><a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_BLANK_PDF.pdf" download class="dl-btn">↓ Blank</a> <a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_ESEMPIO_PDF.pdf" download class="dl-btn">↓ Lettera</a> <a href="TEMPLATES/02_CARTA_INTESTATA/CartaIntestata_MEMO_INTERNO_PDF.pdf" download class="dl-btn">↓ Memo</a></td></tr>
+    </table>
+
+    <h2>Templates · Slide (PowerPoint + Google Slides)</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">Humai_Studio_Slide_Template_16x9.pptx</td><td>PowerPoint nativo · 12 layout pre-disegnati</td><td><a href="TEMPLATES/03_SLIDES/Humai_Studio_Slide_Template_16x9.pptx" download class="dl-btn">↓ PPTX</a></td></tr>
+      <tr><td class="file-name">Humai_Studio_Slide_Template_16x9.pdf</td><td>PDF preview di tutti i 12 layout</td><td><a href="TEMPLATES/03_SLIDES/Humai_Studio_Slide_Template_16x9.pdf" download class="dl-btn">↓ PDF</a></td></tr>
+      <tr><td class="file-name">README_Google_Slides.md</td><td>Istruzioni import in Google Slides + sostituzione font + brand rules</td><td><a href="TEMPLATES/03_SLIDES/README_Google_Slides.md" download class="dl-btn">↓ MD</a></td></tr>
+    </table>
+
+    <h2>Templates · Email signature</h2>
+    <table class="dl-table">
+      <tr><th>File</th><th>Uso</th><th></th></tr>
+      <tr><td class="file-name">signature.html</td><td>HTML completo con monogramma 56px (image hosting richiesto)</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature.html" download class="dl-btn">↓ HTML</a></td></tr>
+      <tr><td class="file-name">signature_compact.html</td><td>HTML tipografico puro · default raccomandato</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature_compact.html" download class="dl-btn">↓ HTML</a></td></tr>
+      <tr><td class="file-name">signature_plaintext.txt</td><td>Plain text per mobile e fallback</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/signature_plaintext.txt" download class="dl-btn">↓ TXT</a></td></tr>
+      <tr><td class="file-name">README_Email_Signature.md</td><td>Istruzioni Gmail web/mobile + Outlook desktop + Apple Mail</td><td><a href="TEMPLATES/04_EMAIL_SIGNATURE/README_Email_Signature.md" download class="dl-btn">↓ MD</a></td></tr>
+    </table>
+
+    <h2>Font system (per porting su altri computer)</h2>
+    <table class="dl-table">
+      <tr><th>Pacchetto</th><th>File</th><th></th></tr>
+      <tr><td class="file-name">fonts/README.md</td><td>Istruzioni installazione macOS · Windows · Linux + licenze SIL OFL 1.1</td><td><a href="fonts/README.md" download class="dl-btn">↓ MD</a></td></tr>
+      <tr><td class="file-name">fonts/BricolageGrotesque/</td><td>6 TTF · Light Regular Medium SemiBold Bold ExtraBold</td><td>vedi cartella</td></tr>
+      <tr><td class="file-name">fonts/SourceSerifPro/</td><td>6 TTF · Regular It SemiBold SemiBoldIt Bold BoldIt</td><td>vedi cartella</td></tr>
+      <tr><td class="file-name">fonts/JetBrainsMono/</td><td>3 TTF · Regular Medium Bold</td><td>vedi cartella</td></tr>
+    </table>
+
+    <h2>Struttura cartella</h2>
+    <pre style="background: var(--ink); color: var(--latte); padding: 18px 22px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7;">HUMAI_STUDIO_BRAND_BOOK_FINAL/
+├── HUMAI_STUDIO_BRAND_BOOK.html       ← questa pagina
+├── assets/
+│   ├── logo_orizzontale.svg · _2x.png · _4x.png
+│   ├── logo_negativo.svg · _2x.png · _4x.png
+│   ├── logo_verticale.svg · _2x.png · _4x.png
+│   ├── logo_mono_nero.svg · _2x.png · _4x.png
+│   ├── logo_mono_bianco.svg · _2x.png · _4x.png
+│   ├── favicon.svg · _16/32/48/64/128/256.png
+│   └── monogramma.svg · _256/512/1024.png
+├── fonts/
+│   ├── README.md
+│   ├── BricolageGrotesque/ (6 TTF)
+│   ├── SourceSerifPro/ (6 TTF)
+│   └── JetBrainsMono/ (3 TTF)
+└── TEMPLATES/
+    ├── 01_BIGLIETTI_VISITA/
+    │   ├── BdV_FrontBack_PRINT.pdf
+    │   ├── BdV_Front_PRINT.pdf · BdV_Back_PRINT.pdf
+    │   ├── BdV_A4_Imposition.pdf
+    │   └── BdV_Template_EDITABILE.docx
+    ├── 02_CARTA_INTESTATA/
+    │   ├── CartaIntestata_LETTERA_EDITABILE.docx
+    │   ├── CartaIntestata_MEMO_EDITABILE.docx
+    │   └── CartaIntestata_*_PDF.pdf (Blank, Esempio, Memo)
+    ├── 03_SLIDES/
+    │   ├── Humai_Studio_Slide_Template_16x9.pptx
+    │   ├── Humai_Studio_Slide_Template_16x9.pdf
+    │   └── README_Google_Slides.md
+    └── 04_EMAIL_SIGNATURE/
+        ├── signature.html · signature_compact.html
+        ├── signature_plaintext.txt
+        ├── monogramma_256.png · monogramma_512.png
+        └── README_Email_Signature.md</pre>
+
+    <p style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink40); padding-top: 18px; border-top: 1px solid var(--line);">
+      HUMAI STUDIO · BRAND BOOK v1.0 · giugno 2026 · 7 loghi SVG · 24 loghi PNG · 15 font TTF · 21 file template (PDF/DOCX/PPTX/HTML) · documento interno · confidenziale
+    </p>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.page;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+</script>
+
+<link rel="stylesheet" href="/assets/comments.css"><script src="/assets/comments.js" defer></script></body>
+</html>

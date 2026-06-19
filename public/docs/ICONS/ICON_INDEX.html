@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Sistema icone Humai · 20 icone Phosphor Bold · v1.0</title>
+<style>
+  :root { --ink: #1A1A1A; --latte: #F2EBE0; --terra: #A8412B; --giallo: #E8B53A; --grey: #5C5550; --line: #d8d2c5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--latte); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; line-height: 1.55; padding: 60px 80px; max-width: 1240px; margin: 0 auto; }
+  .eye { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 54px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 18px; }
+  h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 700; margin: 50px 0 18px 0; padding-top: 28px; border-top: 1px solid var(--line); }
+  .lead { font-size: 19px; color: var(--grey); margin-bottom: 28px; max-width: 70ch; }
+  .mark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 50px; font-size: 14px; }
+  .mark .terra { color: var(--terra); }
+
+  .specs-box { background: var(--ink); color: var(--latte); padding: 28px 32px; border-radius: 8px; margin: 22px 0 50px; }
+  .specs-box h3 { color: var(--giallo); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 16px 0; }
+  .specs-box .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 14px; }
+  .specs-box .specs-grid .lbl { color: var(--giallo); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+  .icon-card { background: white; padding: 22px 22px; border-radius: 8px; border: 1px solid var(--line); }
+  .icon-card .ico-wrap { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .icon-card .ico-label { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+  .icon-card .ico-name-mono { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--terra); margin-bottom: 10px; }
+  .icon-card .ico-desc { font-size: 12.5px; color: var(--grey); line-height: 1.5; margin-bottom: 14px; min-height: 36px; }
+  .icon-card .ico-dl { display: flex; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; }
+  .icon-card .ico-dl a { color: var(--terra); text-decoration: none; }
+  .icon-card .ico-dl a:hover { text-decoration: underline; }
+
+  .dark-section { background: var(--ink); color: var(--latte); padding: 36px 42px; border-radius: 8px; margin: 24px 0; }
+  .dark-section h2 { color: var(--latte); border-top: none; padding-top: 0; margin-top: 0; }
+  .grid-dark { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 22px; }
+  .icon-card-dark { display: flex; flex-direction: column; align-items: center; padding: 18px 12px; background: rgba(255,255,255,0.04); border-radius: 6px; }
+  .icon-card-dark .ico-label-d { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 600; color: var(--latte); margin-top: 12px; text-align: center; }
+
+  .footer { margin-top: 60px; padding-top: 30px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); }
+</style>
+</head>
+<body>
+
+<div class="mark">humai <span class="terra">studio</span></div>
+
+<div class="eye">Sistema icone · v1.0 · Phosphor Bold</div>
+<h1>20 icone-chiave.<br>Una grammatica visiva.</h1>
+<p class="lead">Set ufficiale di 20 icone-chiave Humai. Stile Phosphor Bold · open source MIT · stroke 2.5px su 24×24 viewBox · round join. Ogni icona disponibile in 3 varianti colore (Ink, Terracotta, Latte per sfondi scuri).</p>
+
+<div class="specs-box">
+  <h3>Specifiche tecniche</h3>
+  <div class="specs-grid">
+    <div class="lbl">Famiglia</div><div>Phosphor Bold (phosphoricons.com)</div>
+    <div class="lbl">Licenza</div><div>MIT · uso commerciale libero</div>
+    <div class="lbl">Stroke</div><div>2.5px su viewBox 24×24</div>
+    <div class="lbl">Cap / Join</div><div>Round / Round</div>
+    <div class="lbl">Dimensioni</div><div>16 · 20 · 24 · 32 · 40 · 48 px</div>
+    <div class="lbl">Colori</div><div>Ink #1A1A1A · Terracotta #A8412B · Latte #F2EBE0</div>
+    <div class="lbl">Formato</div><div>SVG vector · scalabile</div>
+    <div class="lbl">Copertura</div><div>20 icone-chiave + estensibile da phosphoricons.com</div>
+  </div>
+</div>
+
+<h2>Il set Humai · 20 icone</h2>
+<p>Ogni icona è disponibile in tre varianti colore. Click su ↓ per scaricare.</p>
+
+<div class="grid">
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/></svg>
+      </div>
+      <div class="ico-label">Sprint</div>
+      <div class="ico-name-mono">icon_sprint</div>
+      <div class="ico-desc">Sei settimane chirurgiche — velocità del nostro metodo</div>
+      <div class="ico-dl">
+        <a href="ink/icon_sprint_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_sprint_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_sprint_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+<line x1="10" y1="6.5" x2="14" y2="6.5"/>
+<line x1="10" y1="17.5" x2="14" y2="17.5"/>
+<line x1="6.5" y1="10" x2="6.5" y2="14"/>
+<line x1="17.5" y1="10" x2="17.5" y2="14"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+<line x1="10" y1="6.5" x2="14" y2="6.5"/>
+<line x1="10" y1="17.5" x2="14" y2="17.5"/>
+<line x1="6.5" y1="10" x2="6.5" y2="14"/>
+<line x1="17.5" y1="10" x2="17.5" y2="14"/></svg>
+      </div>
+      <div class="ico-label">Sistema</div>
+      <div class="ico-name-mono">icon_sistema</div>
+      <div class="ico-desc">Architettura tecnica · agenti AI nei processi</div>
+      <div class="ico-dl">
+        <a href="ink/icon_sistema_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_sistema_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_sistema_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/>
+<circle cx="17" cy="10" r="2.5"/>
+<path d="M3 21 c0-4 3-6 6-6 s6 2 6 6"/>
+<path d="M15 21 c0-2.5 2-4 4-4"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/>
+<circle cx="17" cy="10" r="2.5"/>
+<path d="M3 21 c0-4 3-6 6-6 s6 2 6 6"/>
+<path d="M15 21 c0-2.5 2-4 4-4"/></svg>
+      </div>
+      <div class="ico-label">Comunità</div>
+      <div class="ico-name-mono">icon_comunita</div>
+      <div class="ico-desc">Comunità interna formata · le persone che lavorano insieme</div>
+      <div class="ico-dl">
+        <a href="ink/icon_comunita_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_comunita_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_comunita_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 h9 l3 3 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-17 a1 1 0 0 1 1 -1 Z"/>
+<line x1="9" y1="10" x2="15" y2="10"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<path d="M9 18 l1.5 1.5 L14 16"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 h9 l3 3 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-17 a1 1 0 0 1 1 -1 Z"/>
+<line x1="9" y1="10" x2="15" y2="10"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<path d="M9 18 l1.5 1.5 L14 16"/></svg>
+      </div>
+      <div class="ico-label">Governance</div>
+      <div class="ico-name-mono">icon_governance</div>
+      <div class="ico-desc">Documento + check · chi decide cosa</div>
+      <div class="ico-dl">
+        <a href="ink/icon_governance_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_governance_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_governance_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L4 6 v6 c0 5 3.5 8 8 9 c4.5 -1 8 -4 8 -9 v-6 Z"/>
+<text x="12" y="14.5" font-family="-apple-system, sans-serif" font-weight="800" font-size="6" text-anchor="middle" fill="#1A1A1A" stroke="none">AI</text></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L4 6 v6 c0 5 3.5 8 8 9 c4.5 -1 8 -4 8 -9 v-6 Z"/>
+<text x="12" y="14.5" font-family="-apple-system, sans-serif" font-weight="800" font-size="6" text-anchor="middle" fill="#A8412B" stroke="none">AI</text></svg>
+      </div>
+      <div class="ico-label">AI Act</div>
+      <div class="ico-name-mono">icon_ai_act</div>
+      <div class="ico-desc">Scudo · presidio compliance · conformità regolamento UE</div>
+      <div class="ico-dl">
+        <a href="ink/icon_ai_act_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_ai_act_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_ai_act_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 l4 -4 l3 3 l-4 4"/>
+<path d="M14 6 L4 16 v4 h4 L18 10"/>
+<line x1="11" y1="9" x2="14" y2="6"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 l4 -4 l3 3 l-4 4"/>
+<path d="M14 6 L4 16 v4 h4 L18 10"/>
+<line x1="11" y1="9" x2="14" y2="6"/></svg>
+      </div>
+      <div class="ico-label">Mestiere</div>
+      <div class="ico-name-mono">icon_mestiere</div>
+      <div class="ico-desc">Strumento di lavoro · il mestiere di chi sa fare</div>
+      <div class="ico-dl">
+        <a href="ink/icon_mestiere_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_mestiere_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_mestiere_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/>
+<path d="M12 7 v6"/>
+<path d="M12 13 l-5 4"/>
+<path d="M12 13 l5 4"/>
+<circle cx="6" cy="19" r="2"/>
+<circle cx="18" cy="19" r="2"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/>
+<path d="M12 7 v6"/>
+<path d="M12 13 l-5 4"/>
+<path d="M12 13 l5 4"/>
+<circle cx="6" cy="19" r="2"/>
+<circle cx="18" cy="19" r="2"/></svg>
+      </div>
+      <div class="ico-label">Decisione</div>
+      <div class="ico-name-mono">icon_decisione</div>
+      <div class="ico-desc">Bivio · scelta di valore · decisione strategica</div>
+      <div class="ico-dl">
+        <a href="ink/icon_decisione_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_decisione_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_decisione_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="10" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="15" width="16" height="3.5" rx="0.5"/>
+<circle cx="7" cy="6.75" r="0.6" fill="#1A1A1A" stroke="none"/>
+<circle cx="7" cy="11.75" r="0.6" fill="#1A1A1A" stroke="none"/>
+<circle cx="7" cy="16.75" r="0.6" fill="#1A1A1A" stroke="none"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="10" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="15" width="16" height="3.5" rx="0.5"/>
+<circle cx="7" cy="6.75" r="0.6" fill="#A8412B" stroke="none"/>
+<circle cx="7" cy="11.75" r="0.6" fill="#A8412B" stroke="none"/>
+<circle cx="7" cy="16.75" r="0.6" fill="#A8412B" stroke="none"/></svg>
+      </div>
+      <div class="ico-label">Framework</div>
+      <div class="ico-name-mono">icon_framework</div>
+      <div class="ico-desc">Multiplier · tre strati · metodo proprietario depositato</div>
+      <div class="ico-dl">
+        <a href="ink/icon_framework_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_framework_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_framework_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 c0-3 2.7-5 6-5 s6 2 6 5 v6 c0 1 -1 2 -2 2 h-8 c-1 0 -2 -1 -2 -2 Z"/>
+<path d="M9 11 v-2 c0 -2 1.5 -3 3 -3 s3 1 3 3 v2"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 c0-3 2.7-5 6-5 s6 2 6 5 v6 c0 1 -1 2 -2 2 h-8 c-1 0 -2 -1 -2 -2 Z"/>
+<path d="M9 11 v-2 c0 -2 1.5 -3 3 -3 s3 1 3 3 v2"/></svg>
+      </div>
+      <div class="ico-label">Custodia</div>
+      <div class="ico-name-mono">icon_custodia</div>
+      <div class="ico-desc">Lucchetto · custodiamo il lavoro delle persone</div>
+      <div class="ico-dl">
+        <a href="ink/icon_custodia_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_custodia_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_custodia_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/>
+<path d="M4 21 c0-5 3.5-8 8-8 s8 3 8 8"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/>
+<path d="M4 21 c0-5 3.5-8 8-8 s8 3 8 8"/></svg>
+      </div>
+      <div class="ico-label">Persone</div>
+      <div class="ico-name-mono">icon_persone</div>
+      <div class="ico-desc">Una persona · il valore al centro · principio Humai</div>
+      <div class="ico-dl">
+        <a href="ink/icon_persone_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_persone_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_persone_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<path d="M7.5 12 l3 3 l6 -6"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<path d="M7.5 12 l3 3 l6 -6"/></svg>
+      </div>
+      <div class="ico-label">Compliance</div>
+      <div class="ico-name-mono">icon_compliance</div>
+      <div class="ico-desc">Conforme · check sigillato · sprint AI Act</div>
+      <div class="ico-dl">
+        <a href="ink/icon_compliance_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_compliance_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_compliance_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 v-9 l8 -6 l8 6 v9 Z"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<line x1="12" y1="14" x2="12" y2="21"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 v-9 l8 -6 l8 6 v9 Z"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<line x1="12" y1="14" x2="12" y2="21"/></svg>
+      </div>
+      <div class="ico-label">Build</div>
+      <div class="ico-name-mono">icon_build</div>
+      <div class="ico-desc">Costruzione · sprint agenti AI nei processi</div>
+      <div class="ico-dl">
+        <a href="ink/icon_build_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_build_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_build_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<circle cx="12" cy="12" r="5.5"/>
+<circle cx="12" cy="12" r="2" fill="#1A1A1A"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<circle cx="12" cy="12" r="5.5"/>
+<circle cx="12" cy="12" r="2" fill="#A8412B"/></svg>
+      </div>
+      <div class="ico-label">Strategy</div>
+      <div class="ico-name-mono">icon_strategy</div>
+      <div class="ico-desc">Bersaglio · sprint decisioni di valore</div>
+      <div class="ico-dl">
+        <a href="ink/icon_strategy_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_strategy_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_strategy_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 a1 1 0 0 1 1 -1 h6 a3 3 0 0 1 1 1 a3 3 0 0 1 1 -1 h6 a1 1 0 0 1 1 1 v15 a1 1 0 0 1 -1 1 h-7 a2 2 0 0 0 -2 -1 a2 2 0 0 0 -2 1 h-6 a1 1 0 0 1 -1 -1 Z"/>
+<line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 a1 1 0 0 1 1 -1 h6 a3 3 0 0 1 1 1 a3 3 0 0 1 1 -1 h6 a1 1 0 0 1 1 1 v15 a1 1 0 0 1 -1 1 h-7 a2 2 0 0 0 -2 -1 a2 2 0 0 0 -2 1 h-6 a1 1 0 0 1 -1 -1 Z"/>
+<line x1="12" y1="4" x2="12" y2="20"/></svg>
+      </div>
+      <div class="ico-label">Cultura</div>
+      <div class="ico-name-mono">icon_cultura</div>
+      <div class="ico-desc">Libro · cultura del lavoro · cifra Humai</div>
+      <div class="ico-dl">
+        <a href="ink/icon_cultura_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_cultura_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_cultura_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L9 11 L13 15 L21 7"/>
+<polyline points="15 7 21 7 21 13"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L9 11 L13 15 L21 7"/>
+<polyline points="15 7 21 7 21 13"/></svg>
+      </div>
+      <div class="ico-label">Misurabile</div>
+      <div class="ico-name-mono">icon_misurabile</div>
+      <div class="ico-desc">Trend · risultati misurabili · non promesse</div>
+      <div class="ico-dl">
+        <a href="ink/icon_misurabile_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_misurabile_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_misurabile_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/>
+<line x1="3" y1="10" x2="21" y2="10"/>
+<line x1="8" y1="3" x2="8" y2="7"/>
+<line x1="16" y1="3" x2="16" y2="7"/>
+<text x="12" y="18" font-family="-apple-system, sans-serif" font-weight="800" font-size="5.5" text-anchor="middle" fill="#1A1A1A" stroke="none">6w</text></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/>
+<line x1="3" y1="10" x2="21" y2="10"/>
+<line x1="8" y1="3" x2="8" y2="7"/>
+<line x1="16" y1="3" x2="16" y2="7"/>
+<text x="12" y="18" font-family="-apple-system, sans-serif" font-weight="800" font-size="5.5" text-anchor="middle" fill="#A8412B" stroke="none">6w</text></svg>
+      </div>
+      <div class="ico-label">Sei settimane</div>
+      <div class="ico-name-mono">icon_calendario</div>
+      <div class="ico-desc">Sei settimane · durata canonica dello Sprint</div>
+      <div class="ico-dl">
+        <a href="ink/icon_calendario_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_calendario_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_calendario_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 L8 5 L9 7 L10 9 L9 11 L11 13 L10 15 L11 17 L13 19 L12 21 L14 20 L13 17 L14 15 L13 12 L14 9 L13 7 L14 4 Z"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 L8 5 L9 7 L10 9 L9 11 L11 13 L10 15 L11 17 L13 19 L12 21 L14 20 L13 17 L14 15 L13 12 L14 9 L13 7 L14 4 Z"/></svg>
+      </div>
+      <div class="ico-label">Italia</div>
+      <div class="ico-name-mono">icon_italia</div>
+      <div class="ico-desc">Italia · sede legale · imprese italiane</div>
+      <div class="ico-dl">
+        <a href="ink/icon_italia_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_italia_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_italia_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 l4 -4 l3 3 l5 -5 l3 3 l-7 7 a2 2 0 0 1 -3 0 l-5 -4"/>
+<path d="M12 7 l3 -3 a2 2 0 0 1 3 0 l2 2"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 l4 -4 l3 3 l5 -5 l3 3 l-7 7 a2 2 0 0 1 -3 0 l-5 -4"/>
+<path d="M12 7 l3 -3 a2 2 0 0 1 3 0 l2 2"/></svg>
+      </div>
+      <div class="ico-label">Partner</div>
+      <div class="ico-name-mono">icon_partner</div>
+      <div class="ico-desc">Stretta di mano · partnership · enti certificatori</div>
+      <div class="ico-dl">
+        <a href="ink/icon_partner_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_partner_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_partner_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 h8 l4 4 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-18 a1 1 0 0 1 1 -1 Z"/>
+<polyline points="14 2 14 7 19 7"/>
+<line x1="9" y1="12" x2="16" y2="12"/>
+<line x1="9" y1="16" x2="16" y2="16"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 h8 l4 4 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-18 a1 1 0 0 1 1 -1 Z"/>
+<polyline points="14 2 14 7 19 7"/>
+<line x1="9" y1="12" x2="16" y2="12"/>
+<line x1="9" y1="16" x2="16" y2="16"/></svg>
+      </div>
+      <div class="ico-label">Documento</div>
+      <div class="ico-name-mono">icon_documento</div>
+      <div class="ico-desc">Documento · proposal · report · case study</div>
+      <div class="ico-dl">
+        <a href="ink/icon_documento_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_documento_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_documento_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+    <div class="icon-card">
+      <div class="ico-wrap">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/>
+<polyline points="3 7 12 14 21 7"/></svg>
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A8412B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/>
+<polyline points="3 7 12 14 21 7"/></svg>
+      </div>
+      <div class="ico-label">Contatto</div>
+      <div class="ico-name-mono">icon_contatto</div>
+      <div class="ico-desc">Busta · email · contatto diretto · senza intermediari</div>
+      <div class="ico-dl">
+        <a href="ink/icon_contatto_ink.svg" download>↓ Ink</a>
+        <a href="terra/icon_contatto_terra.svg" download>↓ Terra</a>
+        <a href="latte/icon_contatto_latte.svg" download>↓ Latte</a>
+      </div>
+    </div>
+</div>
+
+<div class="dark-section">
+  <h2>Le stesse icone su sfondo Ink (Latte)</h2>
+  <p style="color: #A89F95; font-style: italic; font-family: 'Source Serif 4', serif;">Tutte le icone funzionano in negativo color Latte sui materiali con sfondo nero (cover slide, manifesto, hero negativo).</p>
+  <div class="grid-dark">
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/></svg>
+      <div class="ico-label-d">Sprint</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+<line x1="10" y1="6.5" x2="14" y2="6.5"/>
+<line x1="10" y1="17.5" x2="14" y2="17.5"/>
+<line x1="6.5" y1="10" x2="6.5" y2="14"/>
+<line x1="17.5" y1="10" x2="17.5" y2="14"/></svg>
+      <div class="ico-label-d">Sistema</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/>
+<circle cx="17" cy="10" r="2.5"/>
+<path d="M3 21 c0-4 3-6 6-6 s6 2 6 6"/>
+<path d="M15 21 c0-2.5 2-4 4-4"/></svg>
+      <div class="ico-label-d">Comunità</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 h9 l3 3 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-17 a1 1 0 0 1 1 -1 Z"/>
+<line x1="9" y1="10" x2="15" y2="10"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<path d="M9 18 l1.5 1.5 L14 16"/></svg>
+      <div class="ico-label-d">Governance</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L4 6 v6 c0 5 3.5 8 8 9 c4.5 -1 8 -4 8 -9 v-6 Z"/>
+<text x="12" y="14.5" font-family="-apple-system, sans-serif" font-weight="800" font-size="6" text-anchor="middle" fill="#F2EBE0" stroke="none">AI</text></svg>
+      <div class="ico-label-d">AI Act</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 l4 -4 l3 3 l-4 4"/>
+<path d="M14 6 L4 16 v4 h4 L18 10"/>
+<line x1="11" y1="9" x2="14" y2="6"/></svg>
+      <div class="ico-label-d">Mestiere</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/>
+<path d="M12 7 v6"/>
+<path d="M12 13 l-5 4"/>
+<path d="M12 13 l5 4"/>
+<circle cx="6" cy="19" r="2"/>
+<circle cx="18" cy="19" r="2"/></svg>
+      <div class="ico-label-d">Decisione</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="10" width="16" height="3.5" rx="0.5"/>
+<rect x="4" y="15" width="16" height="3.5" rx="0.5"/>
+<circle cx="7" cy="6.75" r="0.6" fill="#F2EBE0" stroke="none"/>
+<circle cx="7" cy="11.75" r="0.6" fill="#F2EBE0" stroke="none"/>
+<circle cx="7" cy="16.75" r="0.6" fill="#F2EBE0" stroke="none"/></svg>
+      <div class="ico-label-d">Framework</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11 c0-3 2.7-5 6-5 s6 2 6 5 v6 c0 1 -1 2 -2 2 h-8 c-1 0 -2 -1 -2 -2 Z"/>
+<path d="M9 11 v-2 c0 -2 1.5 -3 3 -3 s3 1 3 3 v2"/></svg>
+      <div class="ico-label-d">Custodia</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/>
+<path d="M4 21 c0-5 3.5-8 8-8 s8 3 8 8"/></svg>
+      <div class="ico-label-d">Persone</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<path d="M7.5 12 l3 3 l6 -6"/></svg>
+      <div class="ico-label-d">Compliance</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 v-9 l8 -6 l8 6 v9 Z"/>
+<line x1="9" y1="14" x2="15" y2="14"/>
+<line x1="12" y1="14" x2="12" y2="21"/></svg>
+      <div class="ico-label-d">Build</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
+<circle cx="12" cy="12" r="5.5"/>
+<circle cx="12" cy="12" r="2" fill="#F2EBE0"/></svg>
+      <div class="ico-label-d">Strategy</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 a1 1 0 0 1 1 -1 h6 a3 3 0 0 1 1 1 a3 3 0 0 1 1 -1 h6 a1 1 0 0 1 1 1 v15 a1 1 0 0 1 -1 1 h-7 a2 2 0 0 0 -2 -1 a2 2 0 0 0 -2 1 h-6 a1 1 0 0 1 -1 -1 Z"/>
+<line x1="12" y1="4" x2="12" y2="20"/></svg>
+      <div class="ico-label-d">Cultura</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 L9 11 L13 15 L21 7"/>
+<polyline points="15 7 21 7 21 13"/></svg>
+      <div class="ico-label-d">Misurabile</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/>
+<line x1="3" y1="10" x2="21" y2="10"/>
+<line x1="8" y1="3" x2="8" y2="7"/>
+<line x1="16" y1="3" x2="16" y2="7"/>
+<text x="12" y="18" font-family="-apple-system, sans-serif" font-weight="800" font-size="5.5" text-anchor="middle" fill="#F2EBE0" stroke="none">6w</text></svg>
+      <div class="ico-label-d">Sei settimane</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 L8 5 L9 7 L10 9 L9 11 L11 13 L10 15 L11 17 L13 19 L12 21 L14 20 L13 17 L14 15 L13 12 L14 9 L13 7 L14 4 Z"/></svg>
+      <div class="ico-label-d">Italia</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 l4 -4 l3 3 l5 -5 l3 3 l-7 7 a2 2 0 0 1 -3 0 l-5 -4"/>
+<path d="M12 7 l3 -3 a2 2 0 0 1 3 0 l2 2"/></svg>
+      <div class="ico-label-d">Partner</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 h8 l4 4 v15 a1 1 0 0 1 -1 1 h-11 a1 1 0 0 1 -1 -1 v-18 a1 1 0 0 1 1 -1 Z"/>
+<polyline points="14 2 14 7 19 7"/>
+<line x1="9" y1="12" x2="16" y2="12"/>
+<line x1="9" y1="16" x2="16" y2="16"/></svg>
+      <div class="ico-label-d">Documento</div>
+    </div>
+    <div class="icon-card-dark">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#F2EBE0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/>
+<polyline points="3 7 12 14 21 7"/></svg>
+      <div class="ico-label-d">Contatto</div>
+    </div>
+  </div>
+</div>
+
+<h2>Regole d'uso</h2>
+<ul style="margin: 18px 0 18px 24px; font-size: 15px; line-height: 1.7;">
+  <li><strong>Una sola icona per concetto.</strong> Non rimpiazzare "Sprint" con un'icona simile · usa quella ufficiale</li>
+  <li><strong>Dimensione minima 16px.</strong> Sotto questa, lo stroke 2.5px diventa illeggibile</li>
+  <li><strong>Clear space pari a 1/4 della dimensione icona.</strong> Es. icona 24px → 6px di clear space su ogni lato</li>
+  <li><strong>Colore Terracotta solo come accento.</strong> Usalo per evidenziare 1-2 icone in una griglia, mai tutte</li>
+  <li><strong>Mai modificare stroke-width.</strong> Se serve un'icona più "leggera", scala la dimensione, non lo stroke</li>
+  <li><strong>Mai aggiungere ombre o effetti.</strong> Niente drop-shadow, glow, gradient — vive nel rispetto della tipografia</li>
+  <li><strong>Coppia con Bricolage Bold.</strong> Per badge/chip: icona + label in Bricolage Bold 12-14pt</li>
+  <li><strong>Per icone non in questo set,</strong> usa phosphoricons.com weight Bold · stesse regole</li>
+</ul>
+
+<div class="footer">
+  HUMAI STUDIO · SISTEMA ICONE v1.0 · giugno 2026 · 20 icone × 3 colori = 60 SVG · MIT license
+</div>
+
+</body>
+</html>

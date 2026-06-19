@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Foundation v1.0 · Humai Studio</title>
+<style>
+  :root {
+    --ink: #1A1A1A; --latte: #F2EBE0; --terra: #A8412B; --giallo: #E8B53A;
+    --grey: #5C5550; --grey-light: #A89F95; --line: #d8d2c5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--latte); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; line-height: 1.55; padding: 60px 80px; max-width: 1240px; margin: 0 auto; }
+  .eye { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 18px; }
+  h2 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.015em; margin: 64px 0 18px 0; padding-top: 36px; border-top: 1px solid var(--line); }
+  h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; margin: 30px 0 10px 0; letter-spacing: -0.01em; }
+  h4 { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin: 24px 0 8px 0; }
+  p { margin-bottom: 14px; max-width: 78ch; }
+  .lead { font-size: 21px; color: var(--grey); margin-bottom: 32px; max-width: 70ch; line-height: 1.45; }
+  .mark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 50px; font-size: 14px; }
+  .mark .terra { color: var(--terra); }
+
+  .canonical-box { background: var(--ink); color: var(--latte); padding: 48px 52px; border-radius: 8px; margin: 28px 0 56px; }
+  .canonical-box .lvl { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 14px; }
+  .canonical-box .text-c { font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.22; letter-spacing: -0.018em; color: var(--latte); max-width: 28ch; margin-bottom: 26px; }
+  .canonical-box .text-mission { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.35; letter-spacing: -0.008em; color: var(--latte); max-width: 60ch; margin-bottom: 18px; }
+  .canonical-box .text-mission strong { color: var(--giallo); font-weight: 700; }
+  .canonical-box .meta-c { font-family: 'Source Serif 4', serif; font-style: italic; color: var(--grey-light); font-size: 14px; max-width: 65ch; line-height: 1.55; margin-top: 14px; }
+  .canonical-box hr { border: 0; height: 1px; background: rgba(255,255,255,0.12); margin: 32px 0; }
+
+  .tagline-box { background: var(--terra); color: var(--latte); padding: 36px 42px; border-radius: 8px; margin: 24px 0 50px; text-align: center; }
+  .tagline-box .lvl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--giallo); margin-bottom: 16px; }
+  .tagline-box .tagline { font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; color: var(--latte); margin-bottom: 14px; }
+  .tagline-box .tagline .acc { color: var(--giallo); }
+  .tagline-box .meta-t { font-family: 'Source Serif 4', serif; font-style: italic; color: var(--latte); font-size: 14px; max-width: 60ch; margin: 0 auto; }
+
+  .essence-box { background: white; padding: 36px 42px; border-radius: 8px; border: 1px solid var(--line); margin: 24px 0; }
+  .essence-box h3 { margin-top: 0; }
+  .essence-box .e-text { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--ink); margin: 14px 0; padding-left: 18px; border-left: 4px solid var(--terra); max-width: 62ch; }
+  .essence-box .e-why { font-size: 14.5px; color: var(--grey); line-height: 1.6; max-width: 75ch; margin-top: 10px; }
+
+  .positioning { background: white; padding: 36px 42px; border-radius: 8px; border: 1px solid var(--line); margin: 24px 0; }
+  .positioning .row { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .positioning .row:last-child { border-bottom: none; }
+  .positioning .label-p { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); font-weight: 600; padding-top: 4px; }
+  .positioning .val-p { font-family: 'Source Serif 4', serif; font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .positioning .val-p strong { font-weight: 700; }
+
+  .boiler-block { background: white; padding: 28px 32px; border-radius: 8px; border: 1px solid var(--line); margin: 18px 0; }
+  .boiler-block .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .boiler-block .label-b { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; }
+  .boiler-block .count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--grey); }
+  .boiler-block .body-b { font-family: 'Source Serif 4', serif; font-size: 15.5px; line-height: 1.65; color: var(--ink); max-width: 80ch; }
+
+  .persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; }
+  .persona { background: white; padding: 26px 28px; border-radius: 8px; border: 1px solid var(--line); }
+  .persona .p-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 6px; }
+  .persona .p-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 10px; line-height: 1.25; }
+  .persona .p-body { font-size: 13.5px; color: var(--grey); line-height: 1.55; }
+  .persona .p-body strong { color: var(--ink); display: block; margin-top: 8px; margin-bottom: 2px; }
+
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; }
+  .pillar { background: var(--ink); color: var(--latte); padding: 28px 30px; border-radius: 8px; }
+  .pillar .p-num { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--giallo); margin-bottom: 8px; }
+  .pillar .p-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 700; color: var(--latte); margin-bottom: 10px; line-height: 1.25; }
+  .pillar .p-body { font-size: 13.5px; color: var(--grey-light); line-height: 1.55; }
+
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 22px 0; }
+  .vocab-col { padding: 24px 28px; border-radius: 8px; }
+  .vocab-col.si { background: #f0f6ed; border: 1px solid #cfe1c4; }
+  .vocab-col.no { background: #fbedeb; border: 1px solid #e4c3bd; }
+  .vocab-col h4 { color: inherit; margin-top: 0; }
+  .vocab-col.si h4 { color: #4a7a3d; }
+  .vocab-col.no h4 { color: var(--terra); }
+  .vocab-col ul { list-style: none; padding: 0; margin: 0; }
+  .vocab-col li { font-family: 'Source Serif 4', serif; font-size: 14.5px; padding: 5px 0; line-height: 1.45; }
+  .vocab-col li strong { font-weight: 700; }
+
+  .example { background: white; padding: 26px 30px; border-radius: 8px; border: 1px solid var(--line); margin: 16px 0; }
+  .example .ex-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin-bottom: 10px; }
+  .example .ex-body { font-family: 'Source Serif 4', serif; font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 78ch; white-space: pre-wrap; }
+  .example .ex-meta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--grey); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+
+  .toc { background: var(--ink); color: var(--latte); padding: 30px 38px; border-radius: 8px; margin: 22px 0 50px 0; }
+  .toc h3 { color: var(--latte); margin: 0 0 18px 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .toc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .toc-grid a { color: var(--latte); text-decoration: none; padding: 6px 0; border-bottom: 1px solid #2a2a2a; }
+  .toc-grid a:hover { color: var(--giallo); }
+  .toc-grid .num { color: var(--giallo); margin-right: 14px; font-weight: 600; }
+
+  .footer { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); }
+</style>
+</head>
+<body>
+
+<div class="mark">humai <span class="terra">studio</span></div>
+
+<div class="eye">Foundation · v1.0 · giugno 2026</div>
+<h1>Vision · Mission ·<br>tutto quello che<br>ne discende.</h1>
+<p class="lead">Documento di chiusura. Vision e Mission cristallizzate. Da loro discendono coerentemente tutti i derivati di brand: tagline, brand essence, positioning, boilerplate × 3, persona × 3, messaging framework × 3 pillar, vocabolario sì/no, esempi LinkedIn × 5, esempi cold email × 3. Questa è la spina dorsale verbale-strategica di Humai Studio.</p>
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Indice Foundation</h3>
+  <div class="toc-grid">
+    <a href="#vision"><span class="num">01</span>Vision · ufficiale</a>
+    <a href="#mission"><span class="num">02</span>Mission · canonica + asciutta</a>
+    <a href="#tagline"><span class="num">03</span>Tagline · ufficiale</a>
+    <a href="#essence"><span class="num">04</span>Brand essence · 1 frase</a>
+    <a href="#positioning"><span class="num">05</span>Positioning statement</a>
+    <a href="#boiler"><span class="num">06</span>Boilerplate × 3 lunghezze</a>
+    <a href="#persona"><span class="num">07</span>Persona · 3 target</a>
+    <a href="#pillar"><span class="num">08</span>Messaging framework · 3 pillar</a>
+    <a href="#vocab"><span class="num">09</span>Vocabolario brand · sì / no</a>
+    <a href="#linkedin"><span class="num">10</span>Esempi LinkedIn × 5</a>
+    <a href="#email"><span class="num">11</span>Esempi cold email × 3</a>
+    <a href="#regola"><span class="num">12</span>"Cosa NON facciamo" · regola interna</a>
+  </div>
+</div>
+
+<!-- ===== 01 VISION ===== -->
+<h2 id="vision">01 · Vision</h2>
+<div class="canonical-box">
+  <div class="lvl">Vision ufficiale · confermata 18/06/2026</div>
+  <div class="text-c">"Rendere ogni impresa al mondo capace di integrare l'intelligenza artificiale mantenendo il valore delle persone."</div>
+  <div class="meta-c">Strada 1 · Pattern Google (infrastrutturale). Verbo causativo + scope mondiale + outcome misurabile + promessa etica. Uso: homepage hero · pitch deck · board materials · manifesto · prefazione libro. <strong style="color: var(--giallo);">Non riscrivibile</strong> — la formula è quella scelta.</div>
+</div>
+
+<!-- ===== 02 MISSION ===== -->
+<h2 id="mission">02 · Mission · canonica + asciutta</h2>
+<div class="canonical-box">
+  <div class="lvl">Mission canonica · sito, deck, proposal, libro</div>
+  <div class="text-mission">"Custodiamo il lavoro delle persone nelle imprese italiane mentre l'AI entra nei processi. Lo facciamo con Sprint chirurgici di sei settimane sui tre pilastri del nostro framework — Compliance per l'AI Act, Build per gli agenti nei processi, Strategy per le decisioni di valore. Ogni Sprint produce tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. <strong>Passo dopo passo, nel rispetto dell'impresa e delle persone.</strong>"</div>
+
+  <hr>
+
+  <div class="lvl">Mission asciutta · BdV, cold email, slide cover, footer</div>
+  <div class="text-mission">"Portiamo l'AI dentro le PMI italiane con Sprint di sei settimane. Tre famiglie — Compliance, Build, Strategy. Ogni Sprint: sistema, comunità, governance. <strong>Passo dopo passo, nel rispetto dell'impresa e delle persone.</strong>"</div>
+
+  <div class="meta-c"><strong style="color: var(--giallo);">Regole lessicali confermate:</strong> "comunità" sempre minuscolo (no maiuscola gergale). Chiusura sempre "Passo dopo passo, nel rispetto dell'impresa e delle persone". La regola "Senza tutte e tre, non firmiamo" non appare nella Mission pubblica — sta nella sezione 12 di questo documento come <em>regola interna del mestiere</em>.</div>
+</div>
+
+<!-- ===== 03 TAGLINE ===== -->
+<h2 id="tagline">03 · Tagline ufficiale</h2>
+<div class="tagline-box">
+  <div class="lvl">Tagline brand · primaria</div>
+  <div class="tagline">AI <span class="acc">con cultura</span>.</div>
+  <div class="meta-t">Tre parole. Sintesi della Vision in registro epigrammatico. Uso: footer mail, header sito, retro biglietto da visita, copertina libro, hashtag. Sempre lowercase. <strong>Mai tradotta in inglese.</strong></div>
+</div>
+
+<!-- ===== 04 BRAND ESSENCE ===== -->
+<h2 id="essence">04 · Brand essence · una frase</h2>
+<div class="essence-box">
+  <h3>L'AI come un mestiere italiano.<br>Per custodire il lavoro delle persone.</h3>
+  <div class="e-text">Lo studio italiano che porta l'intelligenza artificiale nelle imprese come si porta un mestiere: con metodo, comunità, governance — e nel rispetto delle persone che il lavoro lo fanno.</div>
+  <div class="e-why">Questa è la formulazione narrativa per chi vuole capire <em>"chi siete in una frase"</em>: la versione che dichiara <strong>cosa siamo</strong> (uno studio italiano), <strong>cosa facciamo</strong> (portiamo l'AI come un mestiere), <strong>come</strong> (metodo · comunità · governance), e <strong>per chi</strong> (le persone che il lavoro lo fanno). Uso: chi-siamo del sito, prima riga di pitch, intervista in cui si chiede "raccontatemi Humai Studio in dieci secondi".</div>
+</div>
+
+<!-- ===== 05 POSITIONING ===== -->
+<h2 id="positioning">05 · Positioning statement</h2>
+<p>Formula McKenna classica · cinque clausole · usata internamente per ogni decisione brand, prodotto, sales.</p>
+
+<div class="positioning">
+  <div class="row">
+    <div class="label-p">Per</div>
+    <div class="val-p">le <strong>PMI italiane</strong> da 50 a 500 dipendenti e le <strong>imprese mid-market</strong> (manifattura, family business, banche/assicurazioni medie) che devono portare l'AI nei processi sotto pressione AI Act</div>
+  </div>
+  <div class="row">
+    <div class="label-p">Che</div>
+    <div class="val-p">non vogliono perdere <strong>il valore del lavoro delle persone</strong> dentro questa transizione, e non vogliono spendere centinaia di migliaia di euro in progetti annuali con consulenze lontane dal proprio mestiere</div>
+  </div>
+  <div class="row">
+    <div class="label-p">Noi</div>
+    <div class="val-p">siamo <strong>lo studio italiano</strong> che integra l'AI come un mestiere, con Sprint chirurgici di sei settimane sulle tre famiglie del nostro framework Multiplier (Compliance · Build · Strategy)</div>
+  </div>
+  <div class="row">
+    <div class="label-p">Diverso da</div>
+    <div class="val-p">le <strong>Big4 e grandi consulenze</strong> (progetti annuali, costosi, top-down, lontani dal mestiere reale) e dai <strong>tool-vendor</strong> (vendono software, non integrazione organizzativa). Diverso anche dai <strong>formatori standalone</strong> (formano senza costruire il sistema)</div>
+  </div>
+  <div class="row">
+    <div class="label-p">Perché</div>
+    <div class="val-p">ogni Sprint produce sempre <strong>tre cose insieme</strong> (un sistema tecnico, una comunità interna formata, una governance scritta), il framework è <strong>depositato SIAE</strong> e validato da partnership con enti di certificazione riconosciuti (RINA, Bureau Veritas), e si cresce <strong>passo dopo passo, nel rispetto dell'impresa</strong></div>
+  </div>
+</div>
+
+<!-- ===== 06 BOILERPLATE ===== -->
+<h2 id="boiler">06 · Boilerplate · tre lunghezze</h2>
+<p>Tre versioni per tre usi diversi. Sempre coerenti con Vision + Mission + tagline ufficiale. Da usare letteralmente in press release, profili partner, pagine "Chi siamo", footer documenti.</p>
+
+<div class="boiler-block">
+  <div class="top">
+    <div class="label-b">Boilerplate breve · 30 parole</div>
+    <div class="count">≈ 200 caratteri</div>
+  </div>
+  <div class="body-b">Humai Studio è lo studio italiano che porta l'AI dentro le PMI con Sprint di sei settimane: Compliance, Build, Strategy. AI con cultura — passo dopo passo, nel rispetto dell'impresa e delle persone.</div>
+</div>
+
+<div class="boiler-block">
+  <div class="top">
+    <div class="label-b">Boilerplate medio · 60 parole</div>
+    <div class="count">≈ 420 caratteri</div>
+  </div>
+  <div class="body-b">Humai Studio è lo studio italiano che integra l'intelligenza artificiale nelle PMI e nelle imprese mid-market con Sprint chirurgici di sei settimane su tre famiglie — Compliance (AI Act), Build (agenti AI nei processi), Strategy (decisioni di valore). Fondato da quattro partner con vent'anni di esperienza in tecnologia e impresa, applica il framework Multiplier depositato SIAE. Sede a Roma. AI con cultura.</div>
+</div>
+
+<div class="boiler-block">
+  <div class="top">
+    <div class="label-b">Boilerplate lungo · 150 parole</div>
+    <div class="count">≈ 1.000 caratteri</div>
+  </div>
+  <div class="body-b">Humai Studio è lo studio italiano che porta l'intelligenza artificiale nelle PMI e nelle imprese mid-market — manifattura, family business, banche e assicurazioni medie — mantenendo il valore del lavoro delle persone. Lavora con Sprint chirurgici di sei settimane su tre famiglie di intervento: Compliance Sprint per l'AI Act (in partnership con enti di certificazione riconosciuti), Build Sprint per gli agenti AI nei processi, Strategy Sprint per le decisioni di valore. Ogni Sprint produce sempre tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Il framework operativo — i quattro Pillar Multiplier — è depositato SIAE come asset di Startup Innovativa. Fondato a Roma nel 2026 da quattro partner provenienti da industria, tecnologia e ricerca, Humai Studio si ispira esplicitamente all'eredità Olivetti come modello italiano di tecnologia umanistica. AI con cultura — passo dopo passo, nel rispetto dell'impresa e delle persone.</div>
+</div>
+
+<!-- ===== 07 PERSONA ===== -->
+<h2 id="persona">07 · Persona · tre target</h2>
+<p>I tre archetipi di buyer e di organizzazione su cui andiamo Y1-Y2. Ognuno con cosa lo tiene sveglio, cosa cerca quando ci incontra, perché ci sceglie.</p>
+
+<div class="persona-grid">
+  <div class="persona">
+    <div class="p-num">Persona 1 · Imprenditore manifatturiero</div>
+    <div class="p-name">Marco, 58 anni · PMI manifatturiera 50-300 persone</div>
+    <div class="p-body">
+      AD/fondatore di una manifattura familiare di precisione (meccanica, automotive Tier-2/3, food). Fatturato €15-80M. Ha sentito parlare di AI ai convegni di Confindustria, ne ha paura e curiosità in parti uguali.
+      <strong>Cosa lo tiene sveglio:</strong> perdere il mestiere costruito in trent'anni. Sanzioni AI Act fino a €15M.
+      <strong>Cosa cerca:</strong> qualcuno che parli la sua lingua, non in inglese o in vendor-speak. Risultati concreti, non slide.
+      <strong>Perché ci sceglie:</strong> "non mi vendete una piattaforma, mi aiutate a fare meglio quello che già faccio."
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="p-num">Persona 2 · C-level family business</div>
+    <div class="p-name">Elena, 45 anni · CFO/COO di un gruppo familiare 200-2000 persone</div>
+    <div class="p-body">
+      Seconda generazione di un gruppo industriale o di servizi (food & beverage, fashion, retail mid-market, energia). Fatturato €80-400M. Ha già provato un PoC AI senza esito chiaro.
+      <strong>Cosa la tiene sveglia:</strong> giustificare AI a un board di familiari con orizzonti diversi. Non bruciare cultura aziendale.
+      <strong>Cosa cerca:</strong> ROI quantificabile + governance scritta che la copra. Un partner che capisca le dinamiche familiari.
+      <strong>Perché ci sceglie:</strong> "le tre cose insieme — sistema, comunità, governance — sono esattamente quello che il board mi chiede di mostrare."
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="p-num">Persona 3 · Direttore innovazione mid-cap</div>
+    <div class="p-name">Andrea, 38 anni · Direttore AI / Innovation / Digital di gruppo 2000+ persone</div>
+    <div class="p-body">
+      Mid-cap quotato o partecipato (banche regionali, assicurazioni medie, gruppi industriali quotati EXM). Ha budget AI ma deve dimostrare risultati senza disastri PR.
+      <strong>Cosa lo tiene sveglio:</strong> articoli "AI fail" sul Sole 24 Ore con il logo della sua azienda. Pressione regolatoria continua.
+      <strong>Cosa cerca:</strong> partner italiano con metodo proprietario, partnership con enti di certificazione, profondità tecnica vera (non slide).
+      <strong>Perché ci sceglie:</strong> "framework depositato + partnership RINA/Bureau Veritas + Sprint misurabili — posso difenderlo in audit committee."
+    </div>
+  </div>
+</div>
+
+<!-- ===== 08 PILLAR ===== -->
+<h2 id="pillar">08 · Messaging framework · tre pillar narrativi</h2>
+<p>Le tre idee chiave da cui discende ogni comunicazione Humai. Ogni post LinkedIn, ogni cold email, ogni slide, ogni articolo deve poter essere ricondotto a uno (o più) di questi tre pillar.</p>
+
+<div class="pillar-grid">
+  <div class="pillar">
+    <div class="p-num">Pillar 01</div>
+    <div class="p-title">L'AI è un mestiere,<br>non una piattaforma.</div>
+    <div class="p-body">Non vendiamo software. Non riconfiguriamo Salesforce. Portiamo l'AI dentro al <em>mestiere</em> dell'impresa — quel che fa, come lo fa, perché lo fa così. La differenza con le Big4 e con i tool-vendor: loro cambiano gli strumenti, noi accompagniamo il mestiere.</div>
+  </div>
+
+  <div class="pillar">
+    <div class="p-num">Pillar 02</div>
+    <div class="p-title">La comunità interna<br>è l'asset, non il software.</div>
+    <div class="p-body">Lo Sprint non finisce quando installiamo il sistema. Finisce quando la <em>comunità interna</em> è in grado di farlo evolvere da sola. Le persone sono il valore — la prima frase della Mission e l'ultima della Vision. Tutto il resto deriva da qui.</div>
+  </div>
+
+  <div class="pillar">
+    <div class="p-num">Pillar 03</div>
+    <div class="p-title">Governance scritta,<br>non promessa.</div>
+    <div class="p-body">Ogni Sprint si chiude con un documento di governance: chi decide cosa, in quali casi serve un umano nel loop, come si misura il rischio AI Act. Non è un PowerPoint motivazionale: è un atto che il board può difendere in audit committee. Il rigore Humai sta qui.</div>
+  </div>
+</div>
+
+<!-- ===== 09 VOCAB ===== -->
+<h2 id="vocab">09 · Vocabolario brand · sì / no</h2>
+<p>Le parole che usiamo sempre, e quelle che evitiamo. Non è una regola arbitraria — è il modo in cui il brand resta <em>se stesso</em> nei mille testi che produce ogni giorno.</p>
+
+<div class="vocab-grid">
+  <div class="vocab-col si">
+    <h4>↗ Parole che usiamo · SÌ</h4>
+    <ul>
+      <li><strong>custodire</strong> · custodiamo il lavoro</li>
+      <li><strong>mestiere</strong> · il mestiere dell'impresa</li>
+      <li><strong>lavoro</strong> (non "value", non "esperienze")</li>
+      <li><strong>persone</strong> (non "talenti", "risorse umane", "people")</li>
+      <li><strong>comunità</strong> · comunità interna formata</li>
+      <li><strong>cultura</strong> · AI con cultura</li>
+      <li><strong>presidio</strong> · presidio AI Act</li>
+      <li><strong>sistema</strong> · sistema tecnico</li>
+      <li><strong>governance</strong> · scritta, non promessa</li>
+      <li><strong>Sprint</strong> · sei settimane (non "engagement", "program")</li>
+      <li><strong>firma</strong> · "il board può difendere in audit committee"</li>
+      <li><strong>rispetto</strong> · nel rispetto dell'impresa</li>
+      <li><strong>passo dopo passo</strong> · incrementale</li>
+      <li><strong>framework</strong> · framework Multiplier depositato</li>
+      <li><strong>misurabile</strong> · risultati misurabili</li>
+    </ul>
+  </div>
+
+  <div class="vocab-col no">
+    <h4>↘ Parole che evitiamo · NO</h4>
+    <ul>
+      <li><strong>trasformazione digitale</strong> · buzzword Big4</li>
+      <li><strong>abilitare</strong> · "abilitare la trasformazione"</li>
+      <li><strong>innovare</strong> · verbo svuotato</li>
+      <li><strong>soluzioni</strong> · "soluzioni AI" generico</li>
+      <li><strong>paradigma</strong> · "nuovo paradigma"</li>
+      <li><strong>ecosistema</strong> · "ecosistema AI"</li>
+      <li><strong>esperienze</strong> · "customer experience" generico</li>
+      <li><strong>journey</strong> · "AI journey"</li>
+      <li><strong>ROI generico</strong> (senza numero o metodo)</li>
+      <li><strong>disruption</strong> (parola di Andrea, ma <em>nelle nostre comunicazioni</em> evitarla per coerenza italiana)</li>
+      <li><strong>seamless</strong> · "integrazione seamless"</li>
+      <li><strong>end-to-end</strong> · "consulenza end-to-end"</li>
+      <li><strong>scalabilità</strong> generica · sempre con numero o caso</li>
+      <li><strong>Olivetti dell'AI</strong> · vincolo: <em>mai</em> come slogan pubblico</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== 10 LINKEDIN ===== -->
+<h2 id="linkedin">10 · Esempi LinkedIn · cinque post pre-scritti</h2>
+<p>Cinque modelli pronti per i quattro founder. Ognuno dichiara almeno un pillar narrativo. Sostituire i [placeholder] con il caso reale al momento della pubblicazione.</p>
+
+<div class="example">
+  <div class="ex-label">L1 · Annuncio nuovo cliente / Sprint avviato</div>
+  <div class="ex-body">Oggi parte uno Sprint nuovo.
+
+Sei settimane, tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Per [tipo di azienda · es. "una manifattura familiare brianzola"] che deve portare l'AI dentro [processo specifico · es. "il controllo qualità"] senza perdere quello che le persone hanno costruito negli ultimi vent'anni.
+
+Cominciamo dal mestiere — non dal software.
+
+AI con cultura. Passo dopo passo.</div>
+  <div class="ex-meta">Pillar attivati: 01 (AI come mestiere) · 02 (comunità interna come asset)</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">L2 · Tesi posizionale (contro la corrente)</div>
+  <div class="ex-body">La maggior parte dei progetti AI nelle PMI italiane fallisce per la stessa ragione.
+
+Non per il modello sbagliato. Non per l'integrazione tecnica. Non per il budget.
+
+Falliscono perché nessuno scrive la governance. Chi decide cosa quando l'agente sbaglia? Quando serve un umano nel loop? Come si misura il rischio?
+
+Ogni nostro Sprint si chiude con un documento di governance. Non un PowerPoint motivazionale: un atto che il board può difendere in audit committee.
+
+È il rigore Humai. AI con cultura.</div>
+  <div class="ex-meta">Pillar attivato: 03 (governance scritta, non promessa)</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">L3 · Citazione Adriano Olivetti contestualizzata</div>
+  <div class="ex-body">"Penso la fabbrica per l'uomo, non l'uomo per la fabbrica."
+— Adriano Olivetti, 1955.
+
+Settant'anni dopo, la stessa frase regge esattamente — basta sostituire una parola.
+
+Pensiamo l'AI per le persone. Non le persone per l'AI.
+
+È il filo che teniamo in ogni Sprint Humai. Non un'aspirazione: una regola operativa. Ogni cosa che costruiamo passa per questo filtro.
+
+AI con cultura.</div>
+  <div class="ex-meta">Pillar attivato: 02 (comunità/persone come asset)</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">L4 · Big number / dato di mercato</div>
+  <div class="ex-body">Il 73% delle PMI italiane sotto i 250 dipendenti non ha ancora un protocollo formale per l'AI Act.
+
+La scadenza è il 2 agosto 2026. Per i sistemi ad alto rischio, le sanzioni arrivano fino a €15 milioni o il 3% del fatturato globale.
+
+Il nostro Compliance Sprint dura sei settimane. Voucher MIMIT copre fino a €40k. In partnership con enti di certificazione riconosciuti (RINA, Bureau Veritas).
+
+Sei settimane per essere a posto. Passo dopo passo.</div>
+  <div class="ex-meta">Pillar attivato: 03 (governance) · ancora commerciale AI Act</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">L5 · Dietro le quinte di uno Sprint</div>
+  <div class="ex-body">Quarta settimana di Sprint con [tipo di azienda · es. "un gruppo banking mid-market"].
+
+Quello che è successo oggi: la comunità interna ha discusso una decisione del sistema AI per quaranta minuti — e l'ha cambiata. Non perché il modello fosse sbagliato. Perché c'era un contesto che il modello non poteva vedere.
+
+Quel momento è il prodotto. Non il sistema, non la slide finale. Quel momento.
+
+È il motivo per cui ogni nostro Sprint forma una comunità interna prima ancora di consegnare il sistema. L'AI non sostituisce il giudizio. Lo rende più affilato.</div>
+  <div class="ex-meta">Pillar attivati: 01 (mestiere) + 02 (comunità interna)</div>
+</div>
+
+<!-- ===== 11 COLD EMAIL ===== -->
+<h2 id="email">11 · Esempi cold email · tre modelli</h2>
+<p>Tre cold email outbound pronte. Tutte aprono con un'osservazione concreta sul settore del destinatario, dichiarano la nostra cifra in una frase, propongono una call di 30 minuti. Mai pitch lungo.</p>
+
+<div class="example">
+  <div class="ex-label">E1 · AI Act anchor · per CFO / COO di mid-cap</div>
+  <div class="ex-body">Oggetto: AI Act · sei settimane, voucher MIMIT a copertura
+
+Gentile [Nome],
+
+scriviamo da Humai Studio. Siamo uno studio italiano che porta l'AI nelle PMI e mid-market con Sprint di sei settimane. Compliance, Build, Strategy.
+
+La scadenza AI Act per i sistemi ad alto rischio è il 2 agosto 2026. Per [settore destinatario · es. "le banche regionali"] vediamo che la maggior parte degli istituti non ha ancora chiuso il protocollo. Il voucher MIMIT copre fino a €40k del nostro Compliance Sprint.
+
+Ci sentiamo per trenta minuti la prossima settimana? Le mando due slot.
+
+[firma]
+AI con cultura.</div>
+  <div class="ex-meta">Apertura urgenza regolatoria · cifra Humai in 1 frase · proposta breve</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">E2 · Discovery call · per imprenditore manifatturiero</div>
+  <div class="ex-body">Oggetto: trent'anni di mestiere · sei settimane di Sprint
+
+Gentile [Nome],
+
+ho visto [riferimento specifico · es. "la vostra storia su Il Resto del Carlino del 12 giugno · l'annuncio del nuovo stabilimento di X"]. Mestiere costruito in trent'anni: è esattamente il tipo di impresa con cui Humai Studio lavora.
+
+Portiamo l'intelligenza artificiale dentro al mestiere, non al posto delle persone che lo fanno. Sprint chirurgici di sei settimane: un sistema tecnico, una comunità interna formata, una governance scritta. Passo dopo passo.
+
+Si sente per una chiacchierata di trenta minuti? Senza slide, senza vendor pitch. Solo per capire se ha senso.
+
+[firma]</div>
+  <div class="ex-meta">Apertura personalizzata · valorizza il mestiere del destinatario · "senza slide"</div>
+</div>
+
+<div class="example">
+  <div class="ex-label">E3 · Follow-up post-meeting · per chi ha mostrato interesse ma non si è committato</div>
+  <div class="ex-body">Oggetto: il documento di cui le parlavo
+
+Gentile [Nome],
+
+grazie per il tempo di [data]. Le mando qui il documento di cui le parlavo: una scheda di una pagina che descrive il nostro Compliance Sprint con i tre deliverable (sistema, comunità formata, governance scritta) e le tre fasi delle sei settimane.
+
+Non è un pitch. È quello che le persone della sua impresa avrebbero in mano se decidessero di partire. Lo legga con calma — passo dopo passo, come facciamo noi.
+
+Se le viene un'idea o una domanda, mi chiami direttamente. Senza intermediari.
+
+[firma]
+AI con cultura.</div>
+  <div class="ex-meta">No pressing · "passo dopo passo" come tono coerente · "chiami direttamente, senza intermediari"</div>
+</div>
+
+<!-- ===== 12 REGOLA INTERNA ===== -->
+<h2 id="regola">12 · "Senza tutte e tre, non firmiamo" · regola interna del mestiere</h2>
+<p>Questa frase non sparisce dal brand — cambia posto. Non appare nella Mission pubblica perché suonava come ultimatum al cliente. Appare invece qui, come <strong>regola interna del mestiere</strong> Humai. Da incorporare nella sezione 11 del Brand Book ("Cosa NON facciamo") al fianco delle altre regole.</p>
+
+<div class="essence-box">
+  <h4 style="color: var(--terra); margin: 0 0 16px 0;">Regola interna n° 1 · anatomia dello Sprint</h4>
+  <div class="e-text">Non vendiamo Sprint a metà. Ogni Sprint Humai produce sempre tre cose insieme: un sistema tecnico, una comunità interna formata, una governance scritta. Se il cliente vuole solo una delle tre, lo accompagniamo a capire perché ha bisogno di tutte e tre — oppure, se non c'è disponibilità a costruirle insieme dentro lo Sprint, non firmiamo lo Sprint.</div>
+  <div class="e-why"><strong>Il rigore è il nostro, il ritmo è del cliente.</strong> Il cliente non deve commitarsi a tutti gli Sprint del catalogo — può fare uno Sprint alla volta, e fra uno e l'altro passare mesi o trimestri. Ma <em>dentro</em> ogni singolo Sprint, le tre cose ci sono sempre — è il pacchetto Sprint che è non-negoziabile, non il rapporto totale col cliente.</div>
+</div>
+
+<!-- ===== CHIUSURA ===== -->
+<h2>Decisione finale · cosa fare con questo documento</h2>
+<p>Foundation v1.0 è la spina dorsale verbal-strategica di Humai Studio. Da qui in avanti:</p>
+
+<ul style="margin: 18px 0 18px 24px; font-size: 15.5px; line-height: 1.65;">
+  <li><strong>Incorporo questo documento nel Brand Book HTML come nuova sezione 13 "Foundation"</strong> — diventa parte integrante del brand book navigabile · confermi?</li>
+  <li><strong>Aggiorno la sezione 11 "Cosa NON facciamo"</strong> aggiungendo la "Regola interna n° 1 · anatomia dello Sprint" descritta sopra · confermi?</li>
+  <li><strong>Propago Vision + Mission negli altri materiali</strong>: sito interno HTML, deploy package, manifesto, catalogo prodotti, master presentation. La Vision e la Mission v6 finali devono apparire <em>uguali ovunque</em> · confermi?</li>
+  <li><strong>Procedo con Tappa 2 dell'audit</strong> (sito web style guide · proposal completo · one-pager A4 · case study template · social media template) ora che la spina dorsale è chiusa · confermi?</li>
+</ul>
+
+<div class="footer">
+  HUMAI STUDIO · FOUNDATION v1.0 · giugno 2026 · documento interno · confidenziale
+</div>
+
+<link rel="stylesheet" href="/assets/comments.css"><script src="/assets/comments.js" defer></script></body>
+</html>

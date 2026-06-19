@@ -1,7 +1,12 @@
 const express = require('express');
 const path = require('path');
 const basicAuth = require('basic-auth');
-const { initDb, addComment, listComments, listAllComments, listVotes, addVote } = require('./db');
+const {
+  initDb,
+  addComment, updateComment, deleteComment, getComment,
+  listComments, listAllComments,
+  listVotes, addVote
+} = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,7 +33,7 @@ const db = initDb();
 // Health (no auth)
 app.get('/health', (req, res) => res.json({ ok: true, ts: new Date().toISOString() }));
 
-// API · commenti
+// API · commenti · CRUD completo
 app.get('/api/comments', (req, res) => {
   const { page, anchor } = req.query;
   if (!page) return res.status(400).json({ error: 'page required' });
@@ -51,6 +56,38 @@ app.post('/api/comments', (req, res) => {
       text: String(text).slice(0, 4000)
     });
     res.json({ ok: true, id });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.put('/api/comments/:id', (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const { user, text } = req.body || {};
+  if (!id || !user || !text) return res.status(400).json({ error: 'id/user/text required' });
+  try {
+    const existing = getComment(db, id);
+    if (!existing) return res.status(404).json({ error: 'comment not found' });
+    if (existing.user !== user) return res.status(403).json({ error: 'only the author can edit' });
+    const result = updateComment(db, id, user, String(text).slice(0, 4000));
+    if (!result.changes) return res.status(404).json({ error: 'not updated' });
+    res.json({ ok: true });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.delete('/api/comments/:id', (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  const user = (req.body && req.body.user) || req.query.user;
+  if (!id || !user) return res.status(400).json({ error: 'id/user required' });
+  try {
+    const existing = getComment(db, id);
+    if (!existing) return res.status(404).json({ error: 'comment not found' });
+    if (existing.user !== user) return res.status(403).json({ error: 'only the author can delete' });
+    const result = deleteComment(db, id, user);
+    if (!result.changes) return res.status(404).json({ error: 'not deleted' });
+    res.json({ ok: true });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

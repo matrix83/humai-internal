@@ -1,25 +1,23 @@
-/* Humai Studio Internal · commenti sidebar
+/* Humai Studio Internal · commenti sidebar · CRUD completo
    - Detect pagina via window.location.pathname
-   - Detect sezione attiva via section.page.active (pattern usato in tutti gli HTML)
+   - Detect sezione attiva: section.page.active (SPA legacy) o div.section visibile (sito v3.x)
    - Persiste utente in localStorage
    - Sidebar destra (desktop) / bottom-sheet (mobile)
+   - CRUD: ogni autore può modificare/eliminare i propri commenti
 */
 
 (function () {
   const STORAGE_KEY_USER = 'humai_internal_user';
   const STORAGE_KEY_OPEN = 'humai_internal_sidebar_open';
   const USERS = ['Giorgio', 'Andrea', 'Diego', 'Alessandro', 'Altro'];
-  const VOTE_LABELS = {
-    approve: 'Approvo',
-    discuss: 'Discuti',
-    no: 'No'
-  };
+  const VOTE_LABELS = { approve: 'Approvo', discuss: 'Discuti', no: 'No' };
 
   let currentUser = localStorage.getItem(STORAGE_KEY_USER) || 'Giorgio';
   let currentAnchor = null;
   let currentAnchorLabel = null;
   let pollTimer = null;
   let lastVotes = [];
+  let editingId = null;
 
   const pagePath = window.location.pathname;
   const pageTitle = computePageTitle();
@@ -31,22 +29,41 @@
   }
 
   function getActiveSection() {
-    // Pattern 1 · section.page.active
+    // Pattern 1 · section.page.active (vecchio sito interno con nav SPA)
     let section = document.querySelector('section.page.active');
     if (!section) {
-      // Pattern 2 · qualsiasi section visibile
       section = document.querySelector('section.page:not([style*="display: none"])');
     }
-    if (!section) section = document.querySelector('section, main, body');
+    // Pattern 3 · sito v3.x · sezioni stacked (div.section)
+    if (!section) {
+      const sections = Array.from(document.querySelectorAll('div.section'));
+      if (sections.length) {
+        let best = sections[0];
+        let bestScore = -Infinity;
+        for (const s of sections) {
+          const rect = s.getBoundingClientRect();
+          // Sezione più vicina al top viewport (tra 0 e altezza viewport)
+          if (rect.top < window.innerHeight && rect.bottom > 100) {
+            const score = -Math.abs(rect.top - 120);
+            if (score > bestScore) { bestScore = score; best = s; }
+          }
+        }
+        section = best;
+      }
+    }
+    if (!section) section = document.querySelector('main, body');
     if (!section) return { anchor: 'root', label: pageTitle };
-    const anchor = section.id || 'root';
+    let anchor = section.id;
+    if (!anchor) {
+      // Cerca un id sul parent
+      let parent = section.parentElement;
+      while (parent && !parent.id && parent !== document.body) parent = parent.parentElement;
+      anchor = (parent && parent.id) ? parent.id : 'root';
+    }
     let label = '';
-    const h1 = section.querySelector('h1');
-    const h2 = section.querySelector('h2');
-    if (h1) label = h1.textContent.trim();
-    else if (h2) label = h2.textContent.trim();
+    const labelEl = section.querySelector('.section-title, h1, h2, h3');
+    if (labelEl) label = labelEl.textContent.trim();
     else label = anchor;
-    // Normalize whitespace
     label = label.replace(/\s+/g, ' ').slice(0, 200);
     return { anchor, label };
   }
@@ -81,8 +98,11 @@
         <div class="hc-empty">Caricamento...</div>
       </div>
       <form class="hc-new-comment" id="hc-new-comment-form">
-        <textarea placeholder="Scrivi un commento..." maxlength="4000" required></textarea>
-        <button type="submit">Aggiungi commento</button>
+        <textarea placeholder="Scrivi un commento sulla sezione corrente..." maxlength="4000" required></textarea>
+        <div class="hc-form-foot">
+          <button type="button" class="hc-cancel-edit" id="hc-cancel-edit" style="display:none;">Annulla</button>
+          <button type="submit" id="hc-submit-btn">Aggiungi commento</button>
+        </div>
       </form>
     `;
 
@@ -95,12 +115,8 @@
     document.body.appendChild(sidebar);
     document.body.appendChild(toggle);
 
-    // Open state
-    if (localStorage.getItem(STORAGE_KEY_OPEN) === '1') {
-      sidebar.classList.add('hc-open');
-    }
+    if (localStorage.getItem(STORAGE_KEY_OPEN) === '1') sidebar.classList.add('hc-open');
 
-    // Wire-up
     toggle.addEventListener('click', () => {
       sidebar.classList.toggle('hc-open');
       localStorage.setItem(STORAGE_KEY_OPEN, sidebar.classList.contains('hc-open') ? '1' : '0');
@@ -114,7 +130,9 @@
     sidebar.querySelector('#hc-user-select').addEventListener('change', (e) => {
       currentUser = e.target.value;
       localStorage.setItem(STORAGE_KEY_USER, currentUser);
+      cancelEdit();
       refreshVoteUI();
+      loadComments();
     });
 
     sidebar.querySelector('#hc-new-comment-form').addEventListener('submit', async (e) => {
@@ -122,28 +140,43 @@
       const ta = e.target.querySelector('textarea');
       const text = ta.value.trim();
       if (!text) return;
-      const btn = e.target.querySelector('button[type="submit"]');
+      const btn = sidebar.querySelector('#hc-submit-btn');
       btn.disabled = true;
       try {
-        await fetch('/api/comments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user: currentUser,
-            page: pagePath,
-            anchor: currentAnchor,
-            anchor_label: currentAnchorLabel,
-            text
-          })
-        });
+        if (editingId) {
+          const res = await fetch(`/api/comments/${editingId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user: currentUser, text })
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || 'errore');
+          }
+          cancelEdit();
+        } else {
+          await fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              user: currentUser,
+              page: pagePath,
+              anchor: currentAnchor,
+              anchor_label: currentAnchorLabel,
+              text
+            })
+          });
+        }
         ta.value = '';
         await loadComments();
       } catch (err) {
-        alert('Errore invio commento · ' + err.message);
+        alert('Errore · ' + err.message);
       } finally {
         btn.disabled = false;
       }
     });
+
+    sidebar.querySelector('#hc-cancel-edit').addEventListener('click', cancelEdit);
 
     sidebar.querySelectorAll('.hc-vote-btn').forEach(b => {
       b.addEventListener('click', async () => {
@@ -182,6 +215,45 @@
     return d.toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   }
 
+  function startEdit(id, text) {
+    editingId = id;
+    const ta = document.querySelector('#hc-new-comment-form textarea');
+    const btn = document.getElementById('hc-submit-btn');
+    const cancel = document.getElementById('hc-cancel-edit');
+    if (ta) { ta.value = text; ta.focus(); ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (btn) btn.textContent = 'Salva modifica';
+    if (cancel) cancel.style.display = 'inline-block';
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    const ta = document.querySelector('#hc-new-comment-form textarea');
+    const btn = document.getElementById('hc-submit-btn');
+    const cancel = document.getElementById('hc-cancel-edit');
+    if (ta) ta.value = '';
+    if (btn) btn.textContent = 'Aggiungi commento';
+    if (cancel) cancel.style.display = 'none';
+  }
+
+  async function deleteCommentById(id) {
+    if (!confirm('Eliminare questo commento? L\'operazione non è reversibile.')) return;
+    try {
+      const res = await fetch(`/api/comments/${id}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: currentUser })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'errore');
+      }
+      if (editingId === id) cancelEdit();
+      await loadComments();
+    } catch (err) {
+      alert('Errore eliminazione · ' + err.message);
+    }
+  }
+
   async function loadComments() {
     const list = document.getElementById('hc-comments-list');
     if (!list) return;
@@ -193,22 +265,39 @@
         updateBadge(0);
         return;
       }
-      // Sort: current anchor on top
       data.sort((a, b) => {
         if (a.anchor === currentAnchor && b.anchor !== currentAnchor) return -1;
         if (a.anchor !== currentAnchor && b.anchor === currentAnchor) return 1;
         return new Date(a.created_at) - new Date(b.created_at);
       });
-      list.innerHTML = data.map(c => `
-        <div class="hc-comment">
-          <div class="hc-comment-meta">
-            <span class="hc-comment-user">${escapeHtml(c.user)}</span>
-            <span>${escapeHtml(formatTime(c.created_at))}</span>
+      list.innerHTML = data.map(c => {
+        const isOwn = c.user === currentUser;
+        return `
+          <div class="hc-comment${isOwn ? ' hc-own' : ''}" data-id="${c.id}">
+            <div class="hc-comment-meta">
+              <span class="hc-comment-user">${escapeHtml(c.user)}</span>
+              <span>${escapeHtml(formatTime(c.created_at))}${c.updated_at ? ' · modif. ' + escapeHtml(formatTime(c.updated_at)) : ''}</span>
+            </div>
+            <div class="hc-comment-text">${escapeHtml(c.text)}</div>
+            ${c.anchor_label ? `<div class="hc-comment-anchor">&rarr; ${escapeHtml(c.anchor_label)}</div>` : ''}
+            ${isOwn ? `<div class="hc-comment-actions">
+              <button type="button" class="hc-edit-btn" data-id="${c.id}" data-text="${escapeHtml(c.text)}">Modifica</button>
+              <button type="button" class="hc-delete-btn" data-id="${c.id}">Elimina</button>
+            </div>` : ''}
           </div>
-          <div class="hc-comment-text">${escapeHtml(c.text)}</div>
-          ${c.anchor_label ? `<div class="hc-comment-anchor">&rarr; ${escapeHtml(c.anchor_label)}</div>` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
+      list.querySelectorAll('.hc-edit-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = parseInt(b.dataset.id, 10);
+          const tmp = document.createElement('div');
+          tmp.innerHTML = b.dataset.text;
+          startEdit(id, tmp.textContent);
+        });
+      });
+      list.querySelectorAll('.hc-delete-btn').forEach(b => {
+        b.addEventListener('click', () => deleteCommentById(parseInt(b.dataset.id, 10)));
+      });
       updateBadge(data.length);
     } catch (err) {
       list.innerHTML = `<div class="hc-empty">Errore caricamento &middot; ${escapeHtml(err.message)}</div>`;
@@ -220,9 +309,7 @@
       const res = await fetch('/api/votes');
       lastVotes = await res.json();
       refreshVoteUI();
-    } catch (err) {
-      // ignore
-    }
+    } catch (err) { /* ignore */ }
   }
 
   function refreshVoteUI() {
@@ -259,7 +346,7 @@
   }
 
   async function refresh() {
-    const changed = updateAnchor();
+    updateAnchor();
     await Promise.all([loadComments(), loadVotes()]);
   }
 
@@ -267,28 +354,30 @@
     buildSidebar();
     updateAnchor();
     refresh();
-    // Observe DOM mutations on section.page elements (class toggles)
     const observer = new MutationObserver(() => {
-      if (updateAnchor()) {
-        refresh();
-      }
+      if (updateAnchor()) refresh();
     });
-    document.querySelectorAll('section.page, section').forEach(s => {
+    document.querySelectorAll('section.page, section, div.section').forEach(s => {
       observer.observe(s, { attributes: true, attributeFilter: ['class', 'style'] });
     });
-    // Also hook into nav clicks
     document.querySelectorAll('.nav-item').forEach(nav => {
-      nav.addEventListener('click', () => {
-        setTimeout(() => {
-          if (updateAnchor()) refresh();
-        }, 100);
-      });
+      nav.addEventListener('click', () => setTimeout(() => { if (updateAnchor()) refresh(); }, 100));
     });
-    // Polling every 30s
+    // Scroll detection for stacked sections (sito v3.x)
+    let scrollTimer = null;
+    window.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (updateAnchor()) {
+          const sidebar = document.getElementById('humai-comments-sidebar');
+          if (sidebar && sidebar.classList.contains('hc-open')) refresh();
+          else { refreshVoteUI(); }
+        }
+      }, 200);
+    }, { passive: true });
     pollTimer = setInterval(() => {
-      if (document.getElementById('humai-comments-sidebar').classList.contains('hc-open')) {
-        refresh();
-      }
+      const sidebar = document.getElementById('humai-comments-sidebar');
+      if (sidebar && sidebar.classList.contains('hc-open')) refresh();
     }, 30000);
   }
 

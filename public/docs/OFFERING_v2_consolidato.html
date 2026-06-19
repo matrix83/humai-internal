@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Offering v2.3 · catalogo definitivo · Humai Studio</title>
+<style>
+  :root { --ink:#1A1A1A; --latte:#F2EBE0; --terra:#A8412B; --giallo:#E8B53A; --grey:#5C5550; --grey-light:#A89F95; --line:#d8d2c5; --verde:#5A8A4A; --blu:#2C5F7C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--latte); color:var(--ink); font-family:'Source Serif 4',Georgia,serif; line-height:1.55; padding:60px 80px; max-width:1280px; margin:0 auto; }
+  .eye { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--terra); font-weight:600; margin-bottom:14px; }
+  h1 { font-family:'Bricolage Grotesque',sans-serif; font-size:56px; font-weight:800; letter-spacing:-0.025em; line-height:1.05; margin-bottom:18px; }
+  h2 { font-family:'Bricolage Grotesque',sans-serif; font-size:30px; font-weight:700; margin:60px 0 18px; padding-top:28px; border-top:1px solid var(--line); letter-spacing:-0.015em; }
+  h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:700; margin:24px 0 8px; letter-spacing:-0.01em; }
+  h4 { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--terra); font-weight:600; margin:22px 0 8px; }
+  p { margin-bottom:14px; max-width:78ch; }
+  .lead { font-size:20px; color:var(--grey); margin-bottom:32px; max-width:72ch; line-height:1.45; }
+  .mark { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-0.04em; margin-bottom:50px; font-size:14px; }
+  .mark .terra { color:var(--terra); }
+
+  .toc { background:var(--ink); color:var(--latte); padding:30px 38px; border-radius:8px; margin:22px 0 50px; }
+  .toc h3 { color:var(--latte); margin:0 0 18px; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; }
+  .toc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 36px; font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  .toc-grid a { color:var(--latte); text-decoration:none; padding:6px 0; border-bottom:1px solid #2a2a2a; }
+  .toc-grid a:hover { color:var(--giallo); }
+  .toc-grid .num { color:var(--giallo); margin-right:14px; font-weight:600; }
+
+  /* Changelog box */
+  .changelog { background:#fffaf5; padding:30px 36px; border-radius:8px; margin:24px 0 50px; border-left:5px solid var(--terra); }
+  .changelog h3 { margin-top:0; font-size:18px; }
+  .changelog table { width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px; }
+  .changelog th, .changelog td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  .changelog th { background:var(--ink); color:var(--latte); font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; }
+  .changelog .from { color:var(--grey); font-style:italic; }
+  .changelog .to { font-weight:700; color:var(--terra); }
+  .changelog .why { color:var(--grey); font-size:12.5px; }
+
+  /* Multiplier box */
+  .multiplier-box { background:var(--ink); color:var(--latte); padding:36px 42px; border-radius:8px; margin:24px 0 50px; }
+  .multiplier-box h3 { color:var(--giallo); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; margin:0 0 18px; }
+  .pillars-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:18px; }
+  .pillar { background:rgba(255,255,255,0.05); padding:20px 24px; border-radius:6px; border-left:3px solid var(--giallo); }
+  .pillar .p-num { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.16em; color:var(--giallo); margin-bottom:6px; }
+  .pillar .p-name { font-family:'Bricolage Grotesque',sans-serif; font-size:17px; font-weight:700; color:var(--latte); margin-bottom:8px; }
+  .pillar .p-desc { font-size:13px; color:var(--grey-light); line-height:1.55; }
+  .pillar .p-map { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--giallo); margin-top:8px; }
+
+  /* Tabella maestra */
+  .master-table { background:white; padding:30px 36px; border-radius:8px; margin:24px 0 50px; border:1px solid var(--line); overflow-x:auto; }
+  .master-table table { width:100%; border-collapse:collapse; font-size:13px; }
+  .master-table th, .master-table td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  .master-table th { background:var(--ink); color:var(--latte); font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; }
+  .master-table td.code { font-family:'JetBrains Mono',monospace; color:var(--terra); font-weight:600; font-size:12px; }
+  .master-table td.name { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:14px; }
+  .master-table tr.fam-divider td { background:var(--latte); font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--terra); font-weight:700; padding:8px 14px; }
+  .master-table .anchor { background:var(--giallo); color:var(--ink); padding:2px 6px; border-radius:3px; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; }
+  .master-table td.price { font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); font-weight:600; white-space:nowrap; }
+  .master-table td.price .avg { color:var(--terra); font-weight:700; }
+  .master-table td.price .min { color:var(--grey); font-weight:400; font-size:11px; }
+
+  /* Pricing positioning */
+  .pricing-pos { background:white; padding:32px 38px; border-radius:8px; margin:24px 0 50px; border:1px solid var(--line); }
+  .pricing-pos h3 { margin-top:0; }
+  .pos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0; }
+  .pos-cell { padding:18px 20px; border-radius:6px; }
+  .pos-cell.low { background:#f5f5f5; }
+  .pos-cell.mid { background:#fffaf5; border:2px solid var(--terra); }
+  .pos-cell.high { background:var(--ink); color:var(--latte); }
+  .pos-cell .lbl { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:6px; opacity:0.8; }
+  .pos-cell .who { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:700; margin-bottom:8px; }
+  .pos-cell .range { font-family:'JetBrains Mono',monospace; font-size:13px; margin-bottom:8px; }
+  .pos-cell .note { font-size:12.5px; line-height:1.5; }
+  .pos-cell.mid .lbl { color:var(--terra); }
+  .pos-cell.high .lbl { color:var(--giallo); }
+  .pos-cell.high .who { color:var(--latte); }
+
+  /* Famiglia banner */
+  .famiglia-banner { padding:28px 36px; border-radius:8px; margin:60px 0 24px; color:var(--latte); }
+  .famiglia-banner h2 { color:var(--latte); border-top:none; padding-top:0; margin:0 0 8px; font-size:34px; }
+  .famiglia-banner .verbo { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em; opacity:0.85; }
+  .famiglia-banner .sub { font-family:'Source Serif 4',serif; font-style:italic; font-size:16px; opacity:0.9; margin-top:10px; max-width:60ch; }
+  .famiglia-1 { background:var(--blu); }
+  .famiglia-2 { background:#5A6B3D; }
+  .famiglia-3 { background:var(--terra); }
+  .famiglia-tras { background:#6B4C2E; }
+  .famiglia-addon { background:#7A6952; }
+  .famiglia-banner-y1 { background:var(--ink); }
+
+  /* Prodotto card */
+  .prodotto { background:white; padding:34px 38px; border-radius:8px; border:1px solid var(--line); margin:22px 0; }
+  .prodotto .top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; flex-wrap:wrap; gap:14px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+  .prodotto .name-block { flex:1; min-width:280px; }
+  .prodotto .name-final { font-family:'Bricolage Grotesque',sans-serif; font-size:30px; font-weight:800; letter-spacing:-0.015em; margin-bottom:4px; }
+  .prodotto .name-code { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--terra); font-weight:600; display:block; margin-bottom:6px; }
+  .prodotto .anchor-tag { display:inline-block; background:var(--giallo); color:var(--ink); padding:4px 10px; border-radius:3px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; margin-left:10px; vertical-align:middle; }
+
+  /* Pricing block enriched */
+  .pricing-block { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; min-width:340px; }
+  .pricing-block .pcell { background:var(--latte); padding:10px 14px; border-radius:4px; text-align:center; }
+  .pricing-block .pcell.target { background:var(--ink); color:var(--latte); }
+  .pricing-block .pcell .plbl { font-family:'JetBrains Mono',monospace; font-size:8.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--grey); margin-bottom:4px; font-weight:600; }
+  .pricing-block .pcell.target .plbl { color:var(--giallo); }
+  .pricing-block .pcell .pval { font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; color:var(--ink); }
+  .pricing-block .pcell.target .pval { color:var(--latte); }
+  .pricing-block .pcell .pdur { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--grey); margin-top:3px; }
+  .pricing-block .pcell.target .pdur { color:var(--grey-light); }
+
+  .prodotto .one-liner { font-family:'Source Serif 4',serif; font-size:18px; line-height:1.5; color:var(--ink); margin-bottom:24px; padding:16px 20px; background:#fffaf5; border-left:3px solid var(--terra); border-radius:0 4px 4px 0; font-weight:500; }
+  .prodotto .one-liner em { color:var(--grey); font-style:normal; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.16em; text-transform:uppercase; display:block; margin-bottom:6px; font-weight:600; }
+
+  .multi-map { display:inline-block; background:var(--ink); color:var(--giallo); padding:4px 10px; border-radius:3px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.14em; font-weight:600; margin-top:8px; }
+
+  /* Methodology section */
+  .meta-section { margin:18px 0; }
+  .meta-section .phase { margin-bottom:14px; padding:14px 18px; background:var(--latte); border-radius:4px; border-left:3px solid var(--blu); }
+  .meta-section .phase .phase-h { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--blu); font-weight:700; margin-bottom:5px; }
+  .meta-section .phase .phase-d { font-size:13.5px; line-height:1.55; color:var(--ink); }
+
+  /* People + tools side by side */
+  .people-tools { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0; }
+  .pt-cell { background:#fafafa; padding:18px 22px; border-radius:6px; border:1px solid var(--line); }
+  .pt-cell h4 { margin-top:0; }
+  .pt-cell .pt-line { font-size:13px; line-height:1.6; margin-bottom:8px; }
+  .pt-cell .pt-line strong { color:var(--terra); font-weight:700; }
+  .pt-cell .pt-line.last { margin-bottom:0; }
+  .pt-cell ul { margin:0; padding-left:18px; }
+  .pt-cell li { font-size:13px; line-height:1.6; margin-bottom:4px; }
+  .pt-cell li strong { color:var(--terra); }
+
+  .principi { background:white; padding:30px 36px; border-radius:8px; border:1px solid var(--line); margin:24px 0 50px; }
+  .principi h3 { margin-top:0; }
+  .principi ol { margin:14px 0 0 22px; }
+  .principi li { margin-bottom:10px; font-size:14.5px; line-height:1.55; max-width:75ch; }
+
+  .decisioni { background:var(--ink); color:var(--latte); padding:36px 42px; border-radius:8px; margin:30px 0; }
+  .decisioni h3 { color:var(--giallo); margin-top:0; }
+  .decisioni ol { margin:14px 0 0 22px; }
+  .decisioni li { margin-bottom:14px; line-height:1.55; }
+  .decisioni li strong { color:var(--giallo); }
+
+  .footer { margin-top:80px; padding-top:32px; border-top:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--grey); }
+
+  @media print {
+    body { padding:30px 40px; }
+    h2 { page-break-after:avoid; }
+    .prodotto, .famiglia-banner { page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mark">humai <span class="terra">studio</span></div>
+
+<div class="eye">Offering v2.3 · catalogo definitivo · 18 giugno 2026 · tutte le decisioni residue accettate · LOCKED</div>
+<h1>Sette prodotti.<br>Tre famiglie.<br>Catalogo definitivo.</h1>
+<p class="lead">Catalogo definitivo Humai Studio, con tutte le decisioni residue accettate da Giorgio il 18 giugno 2026. Pricing tool-based esteso a tutti i prodotti dove ha senso (P1, P3, P4, P6, P7). Percorso Humai in due livelli: Avvio (12 mesi di Comunità inclusi) e Standard. Da 13 prodotti a 7 core + 2 trasversali + 1 add-on + 1 programma bandiera (due livelli). Eredita il Modello di Offering di Andrea, integra il <strong>Multiplier 4+1</strong>, e adotta la <strong>lingua del CEO PMI 55 anni non AI-native</strong>. La parte SaaS è in roadmap interna Y2-Y3. <strong>Prossimo passo:</strong> generazione Foundation prodotto v1.0 standalone + integrazione Brand Book.</p>
+
+<!-- INDICE -->
+<div class="toc">
+  <h3>Indice</h3>
+  <div class="toc-grid">
+    <a href="#changelog"><span class="num">00</span>Cosa è cambiato dal v2.2 al v2.3 (LOCK)</a>
+    <a href="#multiplier"><span class="num">01</span>Multiplier 4+1 · backbone metodologico</a>
+    <a href="#posizionamento"><span class="num">02</span>Posizionamento prezzi · contro chi gareggiamo</a>
+    <a href="#master"><span class="num">03</span>Tabella maestra catalogo</a>
+    <a href="#anchor"><span class="num">04</span>Dual-anchor Y1</a>
+    <a href="#f1"><span class="num">05</span>Famiglia 1 · Conformità</a>
+    <a href="#f2"><span class="num">06</span>Famiglia 2 · Officina AI</a>
+    <a href="#f3"><span class="num">07</span>Famiglia 3 · Pensiero</a>
+    <a href="#trasversali"><span class="num">08</span>Trasversali</a>
+    <a href="#addon"><span class="num">09</span>Add-on Compagnia di Mestiere</a>
+    <a href="#percorso"><span class="num">10</span>Percorso Humai (bandiera)</a>
+    <a href="#principi"><span class="num">11</span>Sei principi di scrittura</a>
+    <a href="#decisioni"><span class="num">12</span>Decisioni residue per validazione team</a>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 00 CHANGELOG -->
+<!-- ============================================== -->
+<h2 id="changelog">00 · Cosa è cambiato dal v2.2 al v2.3 (LOCK)</h2>
+
+<div style="background:var(--ink); color:var(--giallo); padding:24px 30px; border-radius:8px; margin:22px 0; font-family:'JetBrains Mono',monospace; font-size:13px;">
+  <strong>STATO · CATALOGO LOCKED il 18 giugno 2026.</strong> Tutte le 8 decisioni residue sono state accettate da Giorgio. Andrea riceverà il catalogo bloccato per sua revisione finale, non più per discussione strutturale. Prossimo passo: generazione Foundation prodotto v1.0 standalone + integrazione Brand Book.
+</div>
+
+<div class="changelog">
+  <h3>Operazioni v2.2 → v2.3 (LOCK)</h3>
+  <table>
+    <tr>
+      <th>Operazione</th>
+      <th>Da (v2.2)</th>
+      <th>A (v2.3)</th>
+      <th>Motivazione</th>
+    </tr>
+    <tr>
+      <td><strong>Estensione pricing tool-based a P4 e P7</strong></td>
+      <td class="from">P4 €32-110k (medio €55k) · P7 €14-38k (medio €22k)</td>
+      <td class="to">P4 €28-100k (medio €48k, -13%) · P7 €11-32k (medio €18k, -18%)</td>
+      <td class="why">P4 sfrutta framework open-source (LangChain, LlamaIndex) + LLM ormai commodity + vector DB economici. P7 sfrutta sistemi RAG open-source + transcription automatica (MacWhisper, Otter) + knowledge graphs (Obsidian, LightRAG). Risparmio delivery 3-7 giornate per progetto.</td>
+    </tr>
+    <tr>
+      <td><strong>Percorso Avvio · 12 mesi Comunità invece di 6</strong></td>
+      <td class="from">€15-25k/anno (medio €18k) con 6 mesi Comunità</td>
+      <td class="to">€16-25k/anno (medio €20k) con 12 mesi Comunità piena</td>
+      <td class="why">Bundle più attraente con Comunità a 12 mesi (vs 6). Discount sul totale ~15-20%. Cliente entry resta nella Comunità tutto l'anno, più chance di upsell a Standard alla scadenza.</td>
+    </tr>
+    <tr>
+      <td colspan="4" style="background:#e8f5e8; font-size:13px; padding:14px;"><strong>✓ Tutte le decisioni residue (8) accettate.</strong> P2, T1, T2 restano al pricing v2.1 (cost di delivery prevalentemente umano, leva tool minima).</td>
+    </tr>
+  </table>
+</div>
+
+<h4>Versioni precedenti (storico)</h4>
+<div class="changelog" style="border-left-color:var(--grey); padding:22px 30px;">
+  <p style="font-size:13px; color:var(--grey); margin-bottom:8px;"><strong>v2.2 (17/06):</strong> Pricing tool-based su P1 (€30k→€22k medio), P3 (€14k→€10k medio), P6 (€16k→€12k medio); Percorso a due livelli Avvio + Standard; Add-on floor abbassato a €5k.</p>
+  <p style="font-size:13px; color:var(--grey); margin:0;"><strong>v2.1 (17/06):</strong> Rimozione SaaS dal catalogo commerciale (spostati a roadmap interna Y2-Y3); pricing aggressivo con tre valori per prodotto (soglia minima + ticket medio + tetto); struttura descrizione arricchita con metodologia + persone + strumenti.</p>
+</div>
+
+<div style="display:none;">
+<h3>Operazioni v2.1 → v2.2</h3>
+  <table>
+    <tr>
+      <th>Operazione</th>
+      <th>Da (v2.1)</th>
+      <th>A (v2.2)</th>
+      <th>Motivazione</th>
+    </tr>
+    <tr>
+      <td><strong>Pricing tool-based su P1, P3, P6</strong></td>
+      <td class="from">P1 €22-42k · P3 €9-20k · P6 €10-25k</td>
+      <td class="to">P1 €16-35k (medio €22k) · P3 €6,5-16k (medio €10k) · P6 €7-20k (medio €12k)</td>
+      <td class="why">Sfruttiamo piattaforme AI Act (Luminos, Holistic AI, ComplyAI) per P1, rapid proto no-code (Replit, n8n, Lovable, Bolt) per P3, e simulation engine (MiroFish) per P6. La leva dei tool taglia 4-12 giornate di delivery per progetto. Margine preservato, prezzo accessibile.</td>
+    </tr>
+    <tr>
+      <td><strong>Percorso Humai a due livelli</strong></td>
+      <td class="from">Singolo prodotto €38-70k/anno</td>
+      <td class="to">Percorso Avvio €15-25k/anno + Percorso Standard €30-60k/anno</td>
+      <td class="why">Apre una porta di ingresso accessibile per PMI 30-100 dipendenti senza diluire il flagship. Avvio = Diagnosi + Formazione + Comunità. Standard = Decisione Strategica + Formazione + Comunità + Compagnia di Mestiere.</td>
+    </tr>
+    <tr>
+      <td><strong>Add-on Compagnia di Mestiere · floor abbassato</strong></td>
+      <td class="from">5 giornate €5,5-9,5k · 10 giornate €10-18k</td>
+      <td class="to">5 giornate €5-9k · 10 giornate €9-17k</td>
+      <td class="why">Entry point a €5k per il pacchetto base. Volume discount preservato. Giornata singola invariata €1,2-2k.</td>
+    </tr>
+    <tr>
+      <td colspan="4" style="background:#fafafa; font-style:italic; font-size:12.5px; color:var(--grey); padding:14px;">v2.2 storico — vedi blocchi sopra.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ============================================== -->
+<!-- 01 MULTIPLIER -->
+<!-- ============================================== -->
+<h2 id="multiplier">01 · Multiplier 4+1 · backbone metodologico</h2>
+<p>Il framework Multiplier (Andrea, depositato SIAE) resta la grammatica interna del nostro lavoro. Non lo usiamo come slogan d'apertura — il cliente ce lo chiede quando vuole capire "ma qual è il vostro metodo?". A quel punto glielo raccontiamo. Sotto la mappa dei 4 pilastri + 1 trasversale e quale famiglia/prodotto li attiva.</p>
+
+<div class="multiplier-box">
+  <h3>I 4 pilastri + 1 trasversale</h3>
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="p-num">PILASTRO I</div>
+      <div class="p-name">Intelligent Laziness</div>
+      <div class="p-desc">Spostare la cognizione umana da Z1 (esecuzione automatizzabile) a Z2 (giudizio). Liberare tempo per le scelte che contano.</div>
+      <div class="p-map">→ Attivato da F2 Officina AI</div>
+    </div>
+    <div class="pillar">
+      <div class="p-num">PILASTRO II</div>
+      <div class="p-name">Intelligent Hill</div>
+      <div class="p-desc">Trovare la collina giusta da scalare. Two-Curve Analysis: dove l'AI vale, dove non vale, quale curva conviene.</div>
+      <div class="p-map">→ Attivato da F3 Pensiero (P5)</div>
+    </div>
+    <div class="pillar">
+      <div class="p-num">PILASTRO III</div>
+      <div class="p-name">Intelligent Gym</div>
+      <div class="p-desc">Allenare l'organizzazione al giudizio Z2. D.R.A.G. Engine: Decidere, Riallocare, Apprendere, Generare.</div>
+      <div class="p-map">→ Attivato da F3 Pensiero (P6, P7)</div>
+    </div>
+    <div class="pillar">
+      <div class="p-num">PILASTRO IV</div>
+      <div class="p-name">Intelligent Fool</div>
+      <div class="p-desc">Saper non sapere. A.I.M. Framework: mettere in dubbio le proprie certezze prima che lo facciano i fatti.</div>
+      <div class="p-map">→ Attivato da F3 Pensiero (P5, P6)</div>
+    </div>
+    <div class="pillar" style="grid-column:1 / -1;">
+      <div class="p-num">TRASVERSALE +1</div>
+      <div class="p-name">AI Literacy</div>
+      <div class="p-desc">Alfabetizzazione AI dell'intera organizzazione. Senza questa, i pilastri non si attivano. È il prerequisito e l'anello che li tiene insieme.</div>
+      <div class="p-map">→ Attivato da F1 Conformità + T1 Cultura AI · 5 Moduli</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 02 POSIZIONAMENTO PREZZI -->
+<!-- ============================================== -->
+<h2 id="posizionamento">02 · Posizionamento prezzi · contro chi gareggiamo</h2>
+<p>La calibratura del listino è figlia di una scelta strategica: <strong>vogliamo essere prima scelta delle PMI 50-300 dipendenti che oggi pagano €25-30k per soluzioni inferiori di Yellow Tech o Quadrivio, non concorrere coi Big 4 sui progetti €150k+</strong>. Le PMI che oggi spendono male, non quelle che non spendono. Sotto la mappa.</p>
+
+<div class="pricing-pos">
+  <h3>Mappa competitiva · 2026</h3>
+  <div class="pos-grid">
+    <div class="pos-cell low">
+      <div class="lbl">Formazione + commodity</div>
+      <div class="who">Yellow Tech<br>Quadrivio<br>Studi locali</div>
+      <div class="range">€5-30k</div>
+      <div class="note">Buon prezzo, qualità variabile, focus formativo o consulenza generica. Mancano framework proprietario, esperienza venture, profondità strategica.</div>
+    </div>
+    <div class="pos-cell mid">
+      <div class="lbl">★ Zona Humai Studio ★</div>
+      <div class="who">Boutique premium accessibile</div>
+      <div class="range">€8-65k</div>
+      <div class="note">Anchor sotto €30k per essere comprabili dal CdA senza approvazione strategica. Progetti core €20-55k. Programma bandiera Percorso Humai €38-65k/anno. Framework proprietario Multiplier, eredità Olivetti.</div>
+    </div>
+    <div class="pos-cell high">
+      <div class="lbl">Top-tier consulting</div>
+      <div class="who">Big 4 (PwC, Deloitte, EY, KPMG)<br>MBB (BCG, McKinsey, Bain)</div>
+      <div class="range">€150-500k+</div>
+      <div class="note">Brand, scala, copertura globale. Lentezza, costo proibitivo per PMI sotto €50M fatturato, sensibilità italiana zero. Vince enterprise, perde su PMI medie.</div>
+    </div>
+  </div>
+
+  <h4>Tre principi del nostro listino</h4>
+  <p style="font-size:14.5px; line-height:1.6;"><strong>1. Soglia minima è un confine di dignità.</strong> Sotto la soglia minima non vendiamo, anche se il cliente insiste. È il punto sotto il quale non riusciamo a fare bene il lavoro e perderemmo soldi e reputazione.</p>
+  <p style="font-size:14.5px; line-height:1.6;"><strong>2. Ticket medio è la nostra ipotesi di chiusura.</strong> È il valore che ci aspettiamo di concordare sull'80% dei clienti. La pricing strategy del team va costruita per far convergere lì.</p>
+  <p style="font-size:14.5px; line-height:1.6;"><strong>3. Tetto massimo è il limite della complessità che reggiamo.</strong> Oltre il tetto, o il progetto si sdoppia, o cambia natura, o passa a un partner più grande.</p>
+
+  <h4>La leva dei tool · principio aggiunto in v2.2</h4>
+  <p style="font-size:14.5px; line-height:1.6;"><strong>4. Dove esiste un tool che fa parte del lavoro al posto nostro, lo usiamo e il listino lo riflette.</strong> Su P1 Sprint Conformità AI Act sfruttiamo piattaforme di compliance automation (Luminos AI Act, Holistic AI Governance, ComplyAI) che tagliano 8-12 giornate di consulente. Su P3 Studio di Fattibilità AI usiamo rapid proto no-code (Replit, n8n, Make, Lovable, Bolt) per testare in giorni quello che richiederebbe settimane. Su P6 Sala Macchine integriamo MiroFish e simulation engine commerciali. Il margine resta, il prezzo scende, il cliente sente la differenza. <em>Non è scontistica — è efficienza operativa che condividiamo.</em></p>
+</div>
+
+<!-- ============================================== -->
+<!-- 03 TABELLA MAESTRA -->
+<!-- ============================================== -->
+<h2 id="master">03 · Tabella maestra catalogo</h2>
+<p>Vista d'insieme di tutto ciò che vendiamo, con i tre valori di pricing per ogni prodotto.</p>
+
+<div class="master-table">
+  <table>
+    <tr>
+      <th>Cod</th>
+      <th>Nome</th>
+      <th>Soglia minima</th>
+      <th>Ticket medio</th>
+      <th>Tetto</th>
+      <th>Tempi</th>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">F1 · Conformità — proteggere</td></tr>
+    <tr>
+      <td class="code">P1</td>
+      <td class="name">Sprint Conformità AI Act <span class="anchor">⚓ Anchor</span></td>
+      <td class="price"><span class="min">€16.000</span></td>
+      <td class="price"><span class="avg">€22.000</span></td>
+      <td class="price">€35.000</td>
+      <td class="price">90 giorni</td>
+    </tr>
+    <tr>
+      <td class="code">P2</td>
+      <td class="name">Diagnosi AI</td>
+      <td class="price"><span class="min">€6.000</span></td>
+      <td class="price"><span class="avg">€9.500</span></td>
+      <td class="price">€14.000</td>
+      <td class="price">3-4 settimane</td>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">F2 · Officina AI — costruire</td></tr>
+    <tr>
+      <td class="code">P3</td>
+      <td class="name">Studio di Fattibilità AI</td>
+      <td class="price"><span class="min">€6.500</span></td>
+      <td class="price"><span class="avg">€10.000</span></td>
+      <td class="price">€16.000</td>
+      <td class="price">4-6 settimane</td>
+    </tr>
+    <tr>
+      <td class="code">P4</td>
+      <td class="name">Fucina Agenti AI</td>
+      <td class="price"><span class="min">€28.000</span></td>
+      <td class="price"><span class="avg">€48.000</span></td>
+      <td class="price">€100.000</td>
+      <td class="price">8-16 settimane</td>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">F3 · Pensiero — scegliere</td></tr>
+    <tr>
+      <td class="code">P5</td>
+      <td class="name">Decisione Strategica <span class="anchor">⚓ Anchor</span></td>
+      <td class="price"><span class="min">€18.000</span></td>
+      <td class="price"><span class="avg">€28.000</span></td>
+      <td class="price">€42.000</td>
+      <td class="price">6-8 settimane</td>
+    </tr>
+    <tr>
+      <td class="code">P6</td>
+      <td class="name">Sala Macchine</td>
+      <td class="price"><span class="min">€7.000</span></td>
+      <td class="price"><span class="avg">€12.000</span></td>
+      <td class="price">€20.000</td>
+      <td class="price">4-6 settimane</td>
+    </tr>
+    <tr>
+      <td class="code">P7</td>
+      <td class="name">Trasferimento del Mestiere</td>
+      <td class="price"><span class="min">€11.000</span></td>
+      <td class="price"><span class="avg">€18.000</span></td>
+      <td class="price">€32.000</td>
+      <td class="price">4-6 mesi</td>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">Trasversali — continuare</td></tr>
+    <tr>
+      <td class="code">T1</td>
+      <td class="name">Cultura AI · 5 Moduli</td>
+      <td class="price"><span class="min">€5.500</span></td>
+      <td class="price"><span class="avg">€8.500</span></td>
+      <td class="price">€13.000</td>
+      <td class="price">4-6 settimane</td>
+    </tr>
+    <tr>
+      <td class="code">T2</td>
+      <td class="name">Comunità Continua AI</td>
+      <td class="price"><span class="min">€3.500/anno</span></td>
+      <td class="price"><span class="avg">€5.500/anno</span></td>
+      <td class="price">€9.000/anno</td>
+      <td class="price">annuale</td>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">Add-on — opzionale su qualunque progetto</td></tr>
+    <tr>
+      <td class="code">+</td>
+      <td class="name">Compagnia di Mestiere · 5 giornate</td>
+      <td class="price"><span class="min">€5.000</span></td>
+      <td class="price"><span class="avg">€7.000</span></td>
+      <td class="price">€9.000</td>
+      <td class="price">6-12 mesi</td>
+    </tr>
+    <tr>
+      <td class="code">+</td>
+      <td class="name">Compagnia di Mestiere · 10 giornate</td>
+      <td class="price"><span class="min">€9.000</span></td>
+      <td class="price"><span class="avg">€13.000</span></td>
+      <td class="price">€17.000</td>
+      <td class="price">6-12 mesi</td>
+    </tr>
+    <tr>
+      <td class="code">+</td>
+      <td class="name">Compagnia di Mestiere · giornata singola</td>
+      <td class="price"><span class="min">€1.200</span></td>
+      <td class="price"><span class="avg">€1.500</span></td>
+      <td class="price">€2.000</td>
+      <td class="price">on demand</td>
+    </tr>
+    <tr class="fam-divider"><td colspan="6">Programma bandiera · due livelli</td></tr>
+    <tr>
+      <td class="code">A1a</td>
+      <td class="name">Percorso Humai · Avvio</td>
+      <td class="price"><span class="min">€16.000/anno</span></td>
+      <td class="price"><span class="avg">€20.000/anno</span></td>
+      <td class="price">€25.000/anno</td>
+      <td class="price">12 mesi</td>
+    </tr>
+    <tr>
+      <td class="code">A1b</td>
+      <td class="name">Percorso Humai · Standard</td>
+      <td class="price"><span class="min">€30.000/anno</span></td>
+      <td class="price"><span class="avg">€42.000/anno</span></td>
+      <td class="price">€60.000/anno</td>
+      <td class="price">12 mesi</td>
+    </tr>
+  </table>
+</div>
+
+<p style="font-style:italic; color:var(--grey); font-size:13.5px;">Per i SaaS Y2-Y3 vedi documento separato "Roadmap SaaS interna" (non pubblico). Non figura nel catalogo commerciale fino a che non avremo i casi reali su cui poggiare la narrativa.</p>
+
+<!-- ============================================== -->
+<!-- 04 ANCHOR Y1 -->
+<!-- ============================================== -->
+<h2 id="anchor">04 · Dual-anchor Y1</h2>
+<p>I due prodotti su cui investiamo focus commerciale nei primi 12 mesi. Ogni outbound, ogni materiale di vendita, ogni demo parte da uno di questi due. Entrambi calibrati per essere comprabili dal CdA senza giro di approvazione strategica.</p>
+
+<div class="famiglia-banner famiglia-banner-y1">
+  <div class="verbo">DUAL-ANCHOR · 12 MESI</div>
+  <h2>P1 + P5</h2>
+  <div class="sub">Conformità che protegge oggi · Decisione che orienta domani. Due porte d'ingresso al portafoglio Humai. Ticket medio sotto €30k entrambi: la soglia psicologica del "lo posso autorizzare io" per il CdA di una PMI media.</div>
+</div>
+
+<!-- ============================================== -->
+<!-- 05 FAMIGLIA 1 -->
+<!-- ============================================== -->
+<h2 id="f1">05 · Famiglia 1 · Conformità</h2>
+<div class="famiglia-banner famiglia-1">
+  <div class="verbo">VERBO · PROTEGGERE</div>
+  <h2>Conformità</h2>
+  <div class="sub">Mettiamo in regola gli usi AI dell'impresa con l'AI Act e con la prudenza che ogni imprenditore italiano già conosce. Senza spaventare, senza burocratizzare.</div>
+</div>
+
+<!-- P1 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P1 · Famiglia 1 · Conformità</span>
+      <div class="name-final">Sprint Conformità AI Act<span class="anchor-tag">⚓ Anchor Y1</span></div>
+      <span class="multi-map">Multiplier · attiva Trasversale AI Literacy</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€16.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€22.000</div><div class="pdur">90 giorni</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€35.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Ti portiamo in regola con l'AI Act in 90 giorni: policy, registro degli usi AI, formazione minima del team. Una sola interlocuzione, una sola firma.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 4 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Mappatura · settimane 1-2</div>
+      <div class="phase-d">Kickoff con CdA + HR + IT. Mappatura degli usi AI esistenti in azienda (anche quelli sotto traccia, tipo ChatGPT usato dai team in autonomia). Interviste con 5-8 stakeholder chiave. Audit dei tool aziendali con interfacce o integrazioni AI.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Classificazione e policy · settimane 3-6</div>
+      <div class="phase-d">Classificazione di ogni uso AI per livello di rischio secondo i 4 livelli dell'AI Act (proibito, alto, limitato, minimo). Drafting della policy AI aziendale su misura. Definizione di ruoli e responsabilità (DPO, referente AI, ownership funzionale).</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Registro e formazione · settimane 7-10</div>
+      <div class="phase-d">Costruzione del registro definitivo degli usi AI, classificato e firmato. Erogazione dei 5 moduli formativi di alfabetizzazione AI al team operativo (soddisfa l'art. 4 dell'AI Act sulla formazione).</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 4 · Consegna · settimane 11-12</div>
+      <div class="phase-d">Readout finale con il CdA. Consegna del pacchetto: policy firmata, registro consultabile, attestati nominali del team, attestato di conformità da mostrare a clienti enterprise.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior responsabile (Giorgio o Andrea), 1 junior consulente, 1 consulente legale partner per validazione policy.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 referente unico (in genere HR Director, Legal Counsel o CIO), 5-8 stakeholder per interviste (1-2 ore ciascuno), tutto il team operativo per i 5 moduli formativi.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Piattaforme AI Act compliance</strong> · Luminos AI Act, Holistic AI Governance Platform, ComplyAI (riducono 8-12 giornate di classificazione manuale)</li>
+        <li><strong>Template policy AI Humai</strong> (proprietario, conforme AI Act)</li>
+        <li><strong>Registro usi AI</strong> (Excel strutturato + export piattaforma)</li>
+        <li><strong>5 Moduli AI Literacy</strong> (curriculum proprietario)</li>
+        <li>Piattaforma e-learning (Teachable o sistema cliente)</li>
+        <li>Sondaggio interno (Typeform o Microsoft Forms)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P2 · Famiglia 1 · Conformità</span>
+      <div class="name-final">Diagnosi AI</div>
+      <span class="multi-map">Multiplier · prerequisito per tutti i pilastri</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€6.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€9.500</div><div class="pdur">3-4 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€14.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Mappiamo tutti gli usi AI già in azienda (oggi) e ti diciamo quanto sei pronto per il prossimo passo (domani). Una scorecard + lista azioni prioritarie.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 3 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Discovery · settimana 1</div>
+      <div class="phase-d">Interviste 1-a-1 con 8-12 stakeholder (CIO, capi funzione, qualche utente operativo). Sondaggio anonimo digitale a tutto il team operativo per scoprire gli usi AI "sotto traccia" — quelli che il management non sa di avere. Audit dei tool aziendali con feature AI integrate.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Analisi · settimana 2</div>
+      <div class="phase-d">Classificazione di tutti gli usi AI scoperti. Applicazione della scorecard di maturità Humai su 5 dimensioni: cultura · processi · dati · governance · tecnologia. Identificazione dei gap critici.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Sintesi e raccomandazioni · settimana 3-4</div>
+      <div class="phase-d">Costruzione della scorecard finale. Lista delle 7-10 azioni prioritarie per i prossimi 12 mesi, ordinate per impatto e fattibilità. Readout con il management — 90 minuti, tutti seduti allo stesso tavolo.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior consulente + 1 junior.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 referente di progetto, 8-12 stakeholder per interviste (15-30 minuti ciascuno), tutto il team operativo per sondaggio anonimo.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Framework Multiplier Diagnosi</strong> (proprietario)</li>
+        <li><strong>Scorecard Maturità AI · 5 dimensioni</strong> (proprietario)</li>
+        <li>Sondaggio digitale anonimo (Typeform/Tally)</li>
+        <li>Protocollo di intervista strutturata</li>
+        <li>Template di readout (Keynote/PowerPoint)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 06 FAMIGLIA 2 -->
+<!-- ============================================== -->
+<h2 id="f2">06 · Famiglia 2 · Officina AI</h2>
+<div class="famiglia-banner famiglia-2">
+  <div class="verbo">VERBO · COSTRUIRE</div>
+  <h2>Officina AI</h2>
+  <div class="sub">Quando l'AI deve fare qualcosa di concreto — un agente, un'automazione, un sistema — la portiamo in fucina. Italiano artigiano, non Silicon Valley.</div>
+</div>
+
+<!-- P3 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P3 · Famiglia 2 · Officina AI</span>
+      <div class="name-final">Studio di Fattibilità AI</div>
+      <span class="multi-map">Multiplier · attiva Pilastro I Intelligent Laziness</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€6.500</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€10.000</div><div class="pdur">4-6 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€16.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Prima di costruire qualunque agente o automazione, verifichiamo se ha senso davvero: tempi, costi, ROI, rischi. Se non vale, te lo diciamo.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 3 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Capire il processo · settimane 1-2</div>
+      <div class="phase-d">Osservazione sul campo del processo candidato all'automazione AI. Interviste con chi lo svolge oggi (in genere 3-5 persone). Mappatura input/output, frequenze, eccezioni. Individuazione dei punti di fatica e dei tempi morti.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Valutare la fattibilità tecnica · settimane 3-4</div>
+      <div class="phase-d">Costruzione di un prototipo rapido con LLM commerciali (OpenAI, Anthropic, Google) o agenti specializzati. Test su dati reali del cliente (sotto NDA). Validazione della qualità degli output con il team. Stima dell'accuratezza realistica del sistema.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Business case · settimane 5-6</div>
+      <div class="phase-d">Documento finale di fattibilità: vai/non vai. Se vai: costo di costruzione (P4 Fucina), costo di esercizio annuale, ROI 12-24 mesi, rischi noti, alternative considerate. Se non vai: spiegazione del perché e suggerimenti su come affrontare il problema in altro modo.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior responsabile + 1 ingegnere AI (Alessandro o consulente partner).</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 referente di processo (capo funzione), 2-3 persone operative coinvolte nel processo, IT per accesso a dati e ambienti di test.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Rapid proto no-code</strong> · Replit, n8n, Make, Lovable, Bolt (testano la fattibilità in giorni invece di settimane — 4-6 giornate risparmiate per progetto)</li>
+        <li><strong>Framework Valutazione Fattibilità Humai</strong> (proprietario)</li>
+        <li>LLM commerciali per prototipazione (OpenAI GPT-5, Anthropic Claude, Google Gemini)</li>
+        <li>Dataset di test creato ad hoc sotto NDA</li>
+        <li>Template di business case (Excel)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- P4 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P4 · Famiglia 2 · Officina AI</span>
+      <div class="name-final">Fucina Agenti AI</div>
+      <span class="multi-map">Multiplier · attiva Pilastro I Intelligent Laziness</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€28.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€48.000</div><div class="pdur">8-16 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€100.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Costruiamo l'agente AI specifico per il tuo processo, con documentazione di conformità inclusa. Un artigianato moderno, non un prodotto a scaffale.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 4 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Design · settimane 1-2</div>
+      <div class="phase-d">Disegno dell'architettura dell'agente. Definizione delle interazioni con utenti e sistemi aziendali. Scelta dello stack tecnologico (LLM, vector database, orchestratore). Validazione del design con il product owner cliente prima di iniziare la costruzione.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Costruzione iterativa · settimane 3-12</div>
+      <div class="phase-d">Sprint di 2 settimane. Demo intermedie ogni sprint con il cliente, raccolta feedback, raffino dei prompt e della logica. Integrazione progressiva con i sistemi del cliente (CRM, ERP, knowledge base). Test continui sulle interazioni reali.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Test e conformità · settimane 13-14</div>
+      <div class="phase-d">Test approfonditi su scenari reali con un campione di utenti finali. Costruzione della documentazione di conformità AI Act (registro, valutazione rischio, tracciamento decisioni). Audit interno qualità.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 4 · Handover · settimana 15-16</div>
+      <div class="phase-d">Training del team del cliente che userà l'agente in autonomia. Consegna del manuale operativo, della documentazione tecnica, e del piano di manutenzione. <strong>3 mesi di manutenzione inclusi</strong> nel ticket (fix, refinement, monitoraggio).</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior architect (Alessandro), 1-2 ingegneri AI, 1 product owner (Diego), 1 designer di interazione per gli scenari ad alto contatto utente.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 product owner dedicato (lato cliente), 2-4 utenti pilota per test, IT per integrazioni con i sistemi aziendali.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Framework agenti open-source</strong> · LangChain, LlamaIndex, AutoGen (riducono 3-5 giornate di architettura per progetto)</li>
+        <li><strong>Stack LLM</strong>: OpenAI GPT-5, Anthropic Claude, Mistral o modelli locali secondo caso d'uso (costi LLM ormai commodity)</li>
+        <li><strong>Vector database</strong>: Pinecone, Weaviate, o pgvector (€20-60/mese)</li>
+        <li><strong>Osservabilità</strong>: Langfuse open-source (zero costo licenza)</li>
+        <li>GitHub privato per il codice</li>
+        <li><strong>Documentazione AI Act</strong> (template proprietario Humai)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 07 FAMIGLIA 3 -->
+<!-- ============================================== -->
+<h2 id="f3">07 · Famiglia 3 · Pensiero</h2>
+<div class="famiglia-banner famiglia-3">
+  <div class="verbo">VERBO · SCEGLIERE</div>
+  <h2>Pensiero</h2>
+  <div class="sub">L'AI non sostituisce le decisioni: le mette in questione. Questa famiglia è dove portiamo board, CdA e top management a scegliere con lucidità invece che con paura o entusiasmo.</div>
+</div>
+
+<!-- P5 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P5 · Famiglia 3 · Pensiero</span>
+      <div class="name-final">Decisione Strategica<span class="anchor-tag">⚓ Anchor Y1</span></div>
+      <span class="multi-map">Multiplier · attiva Pilastri II + IV</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€18.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€28.000</div><div class="pdur">6-8 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€42.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Workshop di 2-3 giorni con il CdA per decidere dove l'AI fa davvero la differenza nella tua azienda. Output: una decisione presa, scritta, firmata.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 3 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Preparazione · settimane 1-5</div>
+      <div class="phase-d">Interviste 1-a-1 con 4-6 C-level del cliente. Analisi del contesto competitivo del settore. Mappatura dei segnali AI in arrivo che possono cambiare la curva del business. Identificazione delle 3 vere alternative strategiche (non più, non meno). Costruzione del materiale del workshop.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Workshop intensivo · 2-3 giorni</div>
+      <div class="phase-d">Facilitazione strutturata del workshop con il board completo, in residenziale o presso la sede cliente. Applicazione del Two-Curve Analysis (Pilastro II Intelligent Hill) per scegliere su quale curva investire. Applicazione del A.I.M. Framework (Pilastro IV Intelligent Fool) per mettere in dubbio le assunzioni. Convergenza collettiva su una decisione condivisa.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Sintesi e piano · settimane 6-8</div>
+      <div class="phase-d">Documento di decisione massimo 6 pagine, scritto in linguaggio asciutto. Piano operativo 12 mesi con responsabilità e milestone. Presentazione finale al CdA per ratifica formale. Consegna del materiale al management per esecuzione.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 2 senior in coppia stretta (Andrea + Diego), occasionalmente Giorgio per la prospettiva venture/investor durante il workshop.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · CdA al completo per il workshop residenziale (2-3 giorni), C-level individuali per interviste preparatorie, segreteria di direzione per logistica.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Framework Multiplier 4+1</strong> (proprietario, depositato SIAE)</li>
+        <li><strong>Two-Curve Analysis canvas</strong> (proprietario)</li>
+        <li><strong>A.I.M. Framework</strong> (proprietario)</li>
+        <li><strong>Protocollo workshop intensivo Humai</strong> (proprietario)</li>
+        <li>MiroFish per simulation engine (in valutazione adozione)</li>
+        <li>Sale residenziali partner (location selezionate)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- P6 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P6 · Famiglia 3 · Pensiero</span>
+      <div class="name-final">Sala Macchine</div>
+      <span class="multi-map">Multiplier · attiva Pilastri III + IV</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€7.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€12.000</div><div class="pdur">4-6 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€20.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Prima di una scelta grossa, mettiamo la decisione sotto stress in una simulazione. Vedi cosa rompe, prima che si rompa davvero.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 4 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Comprendere la decisione · settimana 1</div>
+      <div class="phase-d">Briefing intensivo con il decision-maker primario. Ricostruzione delle opzioni in considerazione. Identificazione delle assunzioni nascoste (le cose date per scontate che potrebbero non esserlo).</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Costruzione dei 3 scenari · settimane 2-3</div>
+      <div class="phase-d">Scenario base (come pensiamo andrà), scenario stress (cosa succede se le condizioni peggiorano), scenario rottura (cosa potrebbe far saltare tutto). Interviste con executors per realismo: chi dovrà eseguire la decisione, cosa teme.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Simulazione strutturata · settimana 4-5</div>
+      <div class="phase-d">Wargame con 3-5 stakeholder chiave del cliente. Gli scenari vengono giocati uno per volta, le persone interpretano ruoli, raccogliamo dove la decisione regge e dove si rompe.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 4 · Sintesi · settimana 6</div>
+      <div class="phase-d">Documento delle vulnerabilità trovate, mitigazioni proposte, conferma o ripensamento della decisione iniziale. Massimo 8 pagine, presentato al decision-maker e al board ristretto.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior responsabile (Andrea o Diego), 1 facilitatore esperto di wargaming, 1 analista per documentazione.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 decision-maker primario (CEO/CdA), 3-5 stakeholder chiave per le simulazioni (in genere mix di C-level e capi funzione coinvolti nell'esecuzione).</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Simulation engine</strong> · MiroFish + tool commerciali di scenario planning (riducono 3-5 giornate di facilitazione strutturata)</li>
+        <li><strong>D.R.A.G. Engine</strong> (framework proprietario di scenario testing)</li>
+        <li>Materiali di wargaming customizzati (carte ruolo, schede scenario)</li>
+        <li>Sale workshop con whiteboard fisica</li>
+        <li>Registrazione video delle simulazioni per analisi successiva</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- P7 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">P7 · Famiglia 3 · Pensiero</span>
+      <div class="name-final">Trasferimento del Mestiere</div>
+      <span class="multi-map">Multiplier · attiva Pilastro III Intelligent Gym</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€11.000</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€18.000</div><div class="pdur">4-6 mesi</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€32.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Prendiamo il sapere che vive nella testa di 3-4 persone chiave e lo trasformiamo in qualcosa che resta in azienda anche se loro escono.
+  </div>
+
+  <h4>Come lavoriamo · due livelli che lavorano insieme</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Livello 1 · Coppie mentor-junior · 4-6 mesi</div>
+      <div class="phase-d">Identifichiamo 3-4 coppie strategiche (mentor con sapere critico + junior con potenziale e tempo). Definiamo un percorso strutturato di affiancamento. Costruiamo casi di studio reali tratti dal lavoro quotidiano da risolvere insieme. Valutazione dell'avanzamento ogni 6 settimane con HR.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Livello 2 · Manuale vivo del mestiere · 3-4 mesi</div>
+      <div class="phase-d">Interviste strutturate con i depositari del sapere (in genere 6-10 sessioni di 90 minuti per persona). Ricostruzione dei processi taciti (le cose che fanno senza accorgersene). Codifica in artefatti consultabili: testi sintetici, video brevi, schemi visuali. Indicizzazione con strumenti AI di ricerca interna (RAG) per consultazione rapida dal team.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Integrazione</div>
+      <div class="phase-d">I due livelli si rinforzano: il manuale alimenta i percorsi mentor-junior con materiali condivisi, le coppie mentor-junior validano e arricchiscono il manuale con casi nuovi. A 6 mesi il sapere è strutturato, accessibile, e parzialmente trasferito alle persone che lo erediteranno.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior facilitatore (Andrea), 1 architetto della conoscenza per la strutturazione, 1 ingegnere AI per l'indicizzazione e il RAG.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 3-4 persone chiave (mentor), 3-4 persone in formazione (junior), 1 referente HR per supervisione del percorso, occasionalmente CEO per la visione di lungo termine.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Sistemi RAG open-source</strong> · LightRAG, LlamaIndex, sistema custom Humai (3-5 giornate risparmiate per indicizzazione)</li>
+        <li><strong>Transcription automatica</strong> · MacWhisper, Otter (riducono ore di trascrizione manuale)</li>
+        <li><strong>Protocollo intervista al mestiere</strong> (proprietario Humai)</li>
+        <li><strong>Struttura manuale vivo</strong> (template proprietario)</li>
+        <li>Piattaforma di accesso (Notion, SharePoint, o sistema custom)</li>
+        <li>Tool di knowledge mapping (Obsidian o Logseq)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 08 TRASVERSALI -->
+<!-- ============================================== -->
+<h2 id="trasversali">08 · Trasversali</h2>
+<div class="famiglia-banner famiglia-tras">
+  <div class="verbo">VERBO · CONTINUARE</div>
+  <h2>Trasversali</h2>
+  <div class="sub">Due prodotti orizzontali che si vendono accanto a tutto il resto. Uno fa scuola, l'altro tiene legati i clienti tra loro e con noi.</div>
+</div>
+
+<!-- T1 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">T1 · Trasversale</span>
+      <div class="name-final">Cultura AI · 5 Moduli</div>
+      <span class="multi-map">Multiplier · attiva Trasversale AI Literacy</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€5.500</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€8.500</div><div class="pdur">4-6 settimane</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€13.000</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Cinque mezze giornate di formazione AI literacy per il team. Non tecnica: linguaggio, rischi, opportunità, casi pratici per il loro lavoro.
+  </div>
+
+  <h4>Come lavoriamo · metodologia in 3 fasi</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Fase 1 · Personalizzazione · settimana 1</div>
+      <div class="phase-d">Sondaggio breve sul livello di partenza del team. Raccolta di casi pratici reali del settore cliente per calibrare gli esempi. Allineamento con HR sui ritmi di erogazione e sulla distribuzione dei gruppi.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 2 · Erogazione · settimane 2-5</div>
+      <div class="phase-d">5 sessioni live di mezza giornata ciascuna, in presenza o remoto secondo necessità. Modulo 1: cosa è l'AI in concreto. Modulo 2: cosa cambia nel lavoro di ciascuno. Modulo 3: rischi e prudenza. Modulo 4: casi pratici del settore cliente. Modulo 5: cosa decide chi (responsabilità e governance).</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Fase 3 · Consolidamento · settimana 6</div>
+      <div class="phase-d">Attestati nominali per ogni partecipante (soddisfa requisiti art. 4 AI Act sulla formazione). Materiali consultabili post-corso (slide, registrazioni, link a risorse). Sondaggio di efficacia 30 giorni dopo per misurare la retention.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior formatore (Giorgio in genere) + 1 junior assistente per Q&amp;A e logistica.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 60-300 partecipanti distribuiti in gruppi da max 30-40 per sessione, 1 referente HR per organizzazione.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Curriculum AI Literacy Humai</strong> (proprietario, modulare)</li>
+        <li><strong>Casi pratici per settore</strong> (libreria interna, customizzati di volta in volta)</li>
+        <li>Piattaforma live (Zoom o Microsoft Teams)</li>
+        <li>Slide brandizzate Humai</li>
+        <li>Sistema di attestazione conforme AI Act</li>
+        <li>Sondaggio di efficacia post-corso</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- T2 -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">T2 · Trasversale</span>
+      <div class="name-final">Comunità Continua AI</div>
+      <span class="multi-map">Multiplier · sostiene tutti i pilastri nel tempo</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€3.500/anno</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€5.500/anno</div><div class="pdur">annuale</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€9.000/anno</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Membership annuale di pratica AI tra clienti Humai: eventi peer trimestrali, digest mensile, check-up annuale, biblioteca casi anonimi.
+  </div>
+
+  <h4>Come lavoriamo · 4 componenti continui</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Componente 1 · Momenti di interscambio · 4/anno</div>
+      <div class="phase-d">Workshop tematici di mezza giornata tra dirigenti italiani su problemi reali. Format chiuso ai membri. Ogni evento ha un tema specifico (es: "AI Act 12 mesi dopo", "Costruire un caso d'uso interno") e un guest expert oltre al team Humai.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Componente 2 · Digest mensile · 12/anno</div>
+      <div class="phase-d">Documento di 4-6 pagine inviato il primo lunedì del mese. Contiene: come stanno cambiando i sistemi AI (cosa è uscito e perché conta), opportunità di innovazione per le PMI italiane, segnali deboli da monitorare. Tono asciutto, niente buzzword.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Componente 3 · Check-up annuale · 1/anno</div>
+      <div class="phase-d">Mezza giornata dedicata col team Humai presso la sede del cliente. Revisione di come stanno andando le iniziative AI, identificazione di nuove opportunità, allineamento del CdA.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Componente 4 · Biblioteca casi anonimi</div>
+      <div class="phase-d">Accesso a una libreria interna dei casi (anonimi) lavorati con gli altri clienti Humai. Consultabile in qualunque momento dai dirigenti della membership.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 community manager dedicato (Diego inizialmente), contributi rotativi di Andrea / Alessandro / Giorgio per eventi e digest.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1-2 dirigenti per organizzazione iscritti alla membership (in genere CEO + COO o CEO + CIO).</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>Piattaforma community</strong>: Circle.so o equivalente</li>
+        <li>Newsletter (template proprietario, distribuzione via Substack o Beehiiv)</li>
+        <li>Repository casi anonimi (Notion privato)</li>
+        <li>Calendario eventi (Luma o Eventbrite)</li>
+        <li>Spazi fisici per eventi (sale partner)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- 09 ADD-ON -->
+<!-- ============================================== -->
+<h2 id="addon">09 · Add-on · Compagnia di Mestiere</h2>
+<div class="famiglia-banner famiglia-addon">
+  <div class="verbo">ADD-ON · OPZIONALE SU OGNI PROGETTO</div>
+  <h2>Compagnia di Mestiere</h2>
+  <div class="sub">Per chi vuole tenerci accanto dopo che il progetto chiude. Pacchetti di giornate, non abbonamenti. Si attiva su qualunque progetto core. Anchor restano leggeri, l'add-on cresce nel tempo.</div>
+</div>
+
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">+ Add-on opzionale</span>
+      <div class="name-final">Compagnia di Mestiere</div>
+      <span class="multi-map">Multiplier · sostiene il pilastro attivato dal progetto base</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">5 giornate</div><div class="pval">€7.000</div><div class="pdur">medio · floor €5k</div></div>
+      <div class="pcell target"><div class="plbl">10 giornate</div><div class="pval">€13.000</div><div class="pdur">medio · floor €9k</div></div>
+      <div class="pcell"><div class="plbl">Singola</div><div class="pval">€1.500</div><div class="pdur">on-demand</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Un pacchetto di giornate di affiancamento dopo la consegna del progetto. Per chi vuole tenerci accanto durante l'implementazione, senza un abbonamento fisso.
+  </div>
+
+  <h4>Come lavoriamo</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Attivazione · a chiusura progetto base</div>
+      <div class="phase-d">Insieme al cliente definiamo l'obiettivo del follow-up (es: "accompagnare l'implementazione dell'agente"), il referente unico lato cliente, e il piano di consumo iniziale delle giornate.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Consumo flessibile · 6-12 mesi</div>
+      <div class="phase-d">Le giornate si attivano on-demand con preavviso di 5 giorni lavorativi. Uso tipico: review documenti, sessioni di lavoro con il team del cliente, partecipazione a riunioni chiave, sblocco di situazioni operative bloccate.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Review trimestrale</div>
+      <div class="phase-d">Ogni 3 mesi incontro di 60 minuti con il referente per allineare l'uso del pacchetto residuo e identificare nuove esigenze. Quando il pacchetto finisce, il cliente decide se rinnovarlo o chiuderlo.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · Il senior che ha guidato il progetto base (Andrea / Diego / Alessandro / Giorgio a seconda del progetto), con contributi specialistici occasionali.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 referente unico per il consumo delle giornate (in genere il product owner del progetto base).</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li>Sistema di prenotazione interno Humai</li>
+        <li>Tracker delle giornate consumate (Notion)</li>
+        <li>Gli strumenti del progetto base (continuità di stack)</li>
+        <li>Calendario condiviso col cliente</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Quando proporlo</h4>
+  <p style="font-size:14px; line-height:1.55;">Su qualunque progetto core (P1, P3, P4, P5, P6, P7). Specialmente raccomandato dopo <strong>P5 Decisione Strategica</strong> (per accompagnare l'esecuzione della decisione presa) e dopo <strong>P4 Fucina Agenti AI</strong> (per accompagnare l'implementazione operativa dell'agente).</p>
+</div>
+
+<!-- ============================================== -->
+<!-- 10 PERCORSO HUMAI -->
+<!-- ============================================== -->
+<h2 id="percorso">10 · Percorso Humai · programma bandiera · due livelli</h2>
+<div class="famiglia-banner famiglia-banner-y1">
+  <div class="verbo">PROGRAMMA BANDIERA · DUE LIVELLI</div>
+  <h2>Percorso Humai</h2>
+  <div class="sub">Il pacchetto che racconta meglio cosa siamo. Due livelli per due tipologie di PMI: <strong>Avvio</strong> per chi inizia (30-100 dipendenti), <strong>Standard</strong> per chi vuole un programma annuale completo (100-500 dipendenti). Non un corso, un percorso.</div>
+</div>
+
+<!-- A1a Percorso Avvio -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">A1a · Programma flagship · livello Avvio</span>
+      <div class="name-final">Percorso Humai · Avvio</div>
+      <span class="multi-map">Multiplier · attiva Trasversale AI Literacy + Pilastri I-II</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€16.000/a</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€20.000/a</div><div class="pdur">12 mesi</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€25.000/a</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Un anno di percorso strutturato per PMI che vogliono partire bene con l'AI. Pacchetto integrato: Diagnosi AI + Cultura AI · 5 Moduli + 12 mesi di Comunità Continua AI piena, con sconto 15-20%.
+  </div>
+
+  <h4>Come lavoriamo · 12 mesi · livello Avvio</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Mese 1 · P2 Diagnosi AI</div>
+      <div class="phase-d">Mappiamo tutti gli usi AI in azienda oggi e ti diciamo quanto sei pronto per il prossimo passo. Scorecard di maturità su 5 dimensioni, lista di 7-10 azioni prioritarie per i prossimi 12 mesi.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Mese 2-4 · T1 Cultura AI · 5 Moduli</div>
+      <div class="phase-d">5 mezze giornate di formazione AI literacy per il team. Linguaggio, rischi, opportunità, casi pratici. Attestati nominali conformi AI Act art. 4.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Mese 1-12 · T2 Comunità Continua AI · 12 mesi (membership piena)</div>
+      <div class="phase-d">Membership annuale completa: 4 eventi peer trimestrali, 12 digest mensili, check-up annuale, accesso alla biblioteca casi anonimi. Per restare aggiornati e legati a Humai durante tutto l'anno.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Milestone</div>
+      <div class="phase-d">Check-up a metà percorso (mese 6) e a chiusura (mese 12). Alla chiusura: opzione di upgrade a Percorso Standard al prezzo della differenza, oppure rinnovo Avvio per un secondo anno.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · 1 senior responsabile (Giorgio in genere) + 1 junior consulente per Diagnosi e Cultura, Diego per la Comunità.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · 1 referente unico (CEO / HR Director), team operativo per Cultura AI, 1-2 dirigenti per Comunità.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li>Stack dei tre prodotti che compongono il percorso (P2, T1, T2 piena 12 mesi)</li>
+        <li>Tracker dedicato del percorso (Notion + dashboard cliente)</li>
+        <li>Report di chiusura brandizzato</li>
+        <li>Sconto 15-20% rispetto agli elementi venduti separati</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- A1b Percorso Standard -->
+<div class="prodotto">
+  <div class="top">
+    <div class="name-block">
+      <span class="name-code">A1b · Programma flagship · livello Standard</span>
+      <div class="name-final">Percorso Humai · Standard</div>
+      <span class="multi-map">Multiplier · attiva 4 pilastri + Trasversale</span>
+    </div>
+    <div class="pricing-block">
+      <div class="pcell"><div class="plbl">Soglia minima</div><div class="pval">€30.000/a</div></div>
+      <div class="pcell target"><div class="plbl">Ticket medio</div><div class="pval">€42.000/a</div><div class="pdur">12 mesi</div></div>
+      <div class="pcell"><div class="plbl">Tetto</div><div class="pval">€60.000/a</div></div>
+    </div>
+  </div>
+
+  <div class="one-liner">
+    <em>Una riga</em>
+    Un anno di percorso strutturato per board e top management. Pacchetto integrato completo: Decisione Strategica + Cultura AI · 5 Moduli + Comunità Continua AI 12 mesi + Compagnia di Mestiere 10 giornate, con sconto 15-20%.
+  </div>
+
+  <h4>Come lavoriamo · 12 mesi orchestrati · livello Standard</h4>
+  <div class="meta-section">
+    <div class="phase">
+      <div class="phase-h">Mese 1-2 · P5 Decisione Strategica</div>
+      <div class="phase-d">Preparazione del workshop strategico col CdA. Interviste preparatorie, contesto competitivo, identificazione delle 3 alternative. Workshop residenziale di 2-3 giorni. Documento di decisione e piano 12 mesi.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Mese 2-4 · T1 Cultura AI · 5 Moduli</div>
+      <div class="phase-d">Erogazione a cascata dei 5 moduli formativi sull'intera organizzazione. Attestati nominali. Conformità ai requisiti AI Act sulla formazione.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Mese 1-12 · T2 Comunità Continua AI</div>
+      <div class="phase-d">Membership piena: 4 eventi peer (uno al trimestre), digest mensile, accesso alla biblioteca casi, check-up annuale a metà percorso.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Mese 4-12 · Compagnia di Mestiere · 10 giornate</div>
+      <div class="phase-d">10 giornate Humai a disposizione per accompagnare l'esecuzione della decisione strategica. Consumate on-demand in base alle esigenze. Review trimestrali con il referente.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-h">Milestone</div>
+      <div class="phase-d">Trimestrali col CdA per il punto sull'avanzamento. Annuale per rinnovo o evoluzione del percorso.</div>
+    </div>
+  </div>
+
+  <div class="people-tools">
+    <div class="pt-cell">
+      <h4>Chi è coinvolto</h4>
+      <p class="pt-line"><strong>Humai</strong> · Team completo a rotazione: Andrea + Diego per la Decisione Strategica e gli eventi, Alessandro per supporto tecnico e moduli Officina, Giorgio per prospettiva venture e formazione di alto livello.</p>
+      <p class="pt-line last"><strong>Cliente</strong> · CdA al completo (Decisione + milestone), C-level per Compagnia di Mestiere, intero team aziendale per Cultura AI, 1-2 dirigenti chiave per Comunità Continua.</p>
+    </div>
+    <div class="pt-cell">
+      <h4>Strumenti che usiamo</h4>
+      <ul>
+        <li><strong>L'intero stack dei prodotti che lo compongono</strong></li>
+        <li>Tracker dedicato del percorso (Notion + dashboard cliente)</li>
+        <li>Report trimestrali brandizzati</li>
+        <li>Accesso prioritario alla comunità</li>
+        <li>Sconto 15-20% rispetto alla somma degli elementi separati</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Confronto Avvio vs Standard -->
+<div style="background:#fffaf5; padding:24px 30px; border-radius:8px; margin:30px 0; border-left:4px solid var(--terra);">
+  <h4 style="margin-top:0;">Quale dei due livelli proporre · linea guida commerciale</h4>
+  <p style="font-size:14px; line-height:1.6; margin-bottom:8px;"><strong>Avvio</strong> · per CEO di PMI 30-100 dipendenti, fatturato €5-25M, prima esplorazione AI seria. Il referente è il CEO stesso o l'HR Director. Decisione in 2-3 settimane senza CdA.</p>
+  <p style="font-size:14px; line-height:1.6; margin-bottom:0;"><strong>Standard</strong> · per board di PMI 100-500 dipendenti, fatturato €25-150M, AI come questione strategica del CdA. Il referente è il CEO + CdA. Decisione in 4-8 settimane con presentazione formale al board. Upgrade da Avvio a Standard possibile in qualunque momento al prezzo della differenza.</p>
+</div>
+
+<!-- ============================================== -->
+<!-- 11 PRINCIPI -->
+<!-- ============================================== -->
+<h2 id="principi">11 · Sei principi di scrittura</h2>
+<p>Tutte le descrizioni di questo catalogo sono scritte nella lingua del <em>CEO PMI 55 anni che non è AI-native</em> — feedback Diego e Andrea della call precedente. I sei principi che abbiamo seguito, da rispettare in ogni nuovo testo commerciale del catalogo.</p>
+
+<div class="principi">
+  <h3>Lingua del CEO PMI 55 anni · non AI-native</h3>
+  <ol>
+    <li><strong>Verbi quotidiani, non concettuali.</strong> "Costruiamo", "mappiamo", "decidiamo". Mai "abilitiamo", "valorizziamo", "ottimizziamo".</li>
+    <li><strong>Max una sigla per descrizione.</strong> AI Act sì, GDPR sì. ICAM, GAIA, LLM no — se serve, si spiega nel corpo.</li>
+    <li><strong>Cosa entra · cosa esce · in quanto tempo.</strong> Ogni prodotto descritto in questi tre tagli prima di qualunque altra cosa. Se non lo sai, non sai cosa vendi.</li>
+    <li><strong>Niente "soluzioni".</strong> "Soluzione" è una parola morta. Dì cosa fai: agente, workshop, registro, manuale.</li>
+    <li><strong>Numeri quando ce ne sono.</strong> "90 giorni", "5 moduli", "60-300 partecipanti". Il numero è prova di chiarezza.</li>
+    <li><strong>Il problema prima del prodotto.</strong> Apri con il problema del cliente. Il nome del prodotto arriva alla seconda frase.</li>
+  </ol>
+</div>
+
+<!-- ============================================== -->
+<!-- 12 DECISIONI -->
+<!-- ============================================== -->
+<h2 id="decisioni">12 · Decisioni residue per validazione team</h2>
+
+<div style="background:#e8f5e8; padding:24px 30px; border-radius:8px; margin:22px 0; border-left:5px solid #5A8A4A;">
+  <h3 style="margin-top:0; color:#2C5F2C;">✓ Tutte le decisioni residue accettate · 18 giugno 2026</h3>
+  <p style="margin-bottom:0; font-size:14.5px; line-height:1.6;">Giorgio ha accettato in blocco tutte e 8 le decisioni residue. Il catalogo è <strong>LOCKED in v2.3</strong>. Andrea riceverà il catalogo bloccato per revisione finale (non più per discussione strutturale). Prossimo passo operativo: generazione Foundation prodotto v1.0 standalone + integrazione Brand Book.</p>
+</div>
+
+<div class="decisioni">
+  <h3>Decisioni accettate · stato finale</h3>
+  <ol>
+    <li><strong>✓ Consolidamento 13 → 7 confermato</strong> — fusioni applicate (P2 Diagnosi AI, P7 Trasferimento del Mestiere, T2 Comunità Continua AI assorbe ex T3 + Mattino AI, Compagnia di Mestiere come add-on, Cultura AI in Trasversali, Percorso Humai in due livelli Avvio + Standard). Andrea riceverà per revisione finale.</li>
+    <li><strong>✓ Pricing tool-based v2.2 confermato</strong> — riduzioni P1 (€22k medio), P3 (€10k medio), P6 (€12k medio) confermate. Adottiamo i tool: Luminos / Holistic AI / ComplyAI per P1; Replit / n8n / Lovable / Bolt per P3; MiroFish per P6. <strong>Costo licenze annuali stimato €8-15k/anno totali</strong>, imputato a costo strutturale Y1.</li>
+    <li><strong>✓ Estensione tool-based a P4 e P7 applicata in v2.3</strong> — P4 Fucina Agenti AI: €48k medio (era €55k), framework open-source LangChain/LlamaIndex/AutoGen + commodity LLM. P7 Trasferimento del Mestiere: €18k medio (era €22k), sistemi RAG open-source (LightRAG, LlamaIndex) + transcription automatica (MacWhisper, Otter). P2, P5, T1, T2 restano al pricing v2.1 (delivery prevalentemente umano).</li>
+    <li><strong>✓ Percorso Avvio con 12 mesi Comunità (non 6) applicato in v2.3</strong> — Avvio passa da medio €18k a medio €20k con Comunità Continua AI piena per tutti i 12 mesi. Bundle più attraente, cliente legato a Humai tutto l'anno, più chance di upsell a Standard alla scadenza. Meccanismo upgrade Avvio → Standard al prezzo della differenza in qualunque momento.</li>
+    <li><strong>✓ Rimozione SaaS dal catalogo commerciale confermata</strong> — la roadmap SaaS Y2-Y3 vive in documento separato interno. Riapertura solo quando avremo casi reali su cui poggiare la narrativa SaaS.</li>
+    <li><strong>✓ Allocazione capacity confermata dal Kickoff Sprint</strong> — Andrea + Diego → F3 Pensiero, Alessandro → F2 Officina AI, Giorgio + junior → F1 Conformità, Diego → community manager per T2 inizialmente.</li>
+    <li><strong>✓ Ricalibratura ARR Y1 → modellazione con Diego</strong> — il forecast Andrea era €1,5-1,8M ARR Y1 con vecchio pricing. Con i nuovi ticket medi v2.3: stima preliminare €0,9-1,2M con volumetria Andrea, oppure target €1,5M con volume +40-50%. <strong>Il Percorso Avvio dovrebbe alzare i clienti entry-level</strong>: numero target da definire con Diego sulla base della pipeline ottenibile. Task separato.</li>
+    <li><strong>✓ Foundation prodotto v1.0 · prossimo step operativo</strong> — procedo a generare il documento Foundation prodotto definitivo (standalone HTML + integrazione Brand Book come nuova sezione "Sistema prodotto") + one-pager A4 per outbound. Catalogo v2.3 è la sorgente unica.</li>
+  </ol>
+</div>
+
+<div class="footer">
+  Offering v2.3 · catalogo definitivo · 18 giugno 2026 · tutte le decisioni residue accettate · LOCKED<br>
+  humai studio · Giorgio Sadolfo, Alessandro Iori, Andrea Denaro, Diego Chiavarelli<br>
+  Documento interno di lavoro. Non distribuire.
+</div>
+
+<link rel="stylesheet" href="/assets/comments.css"><script src="/assets/comments.js" defer></script></body>
+</html>

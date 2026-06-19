@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Humai Studio · Template Biglietto da Visita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Source+Serif+Pro:ital,wght@0,400;0,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --latte: #F2EBE0; --ink: #1A1A1A; --terra: #A8412B; --ink60: #5c5852; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e0d8c8; padding: 28px; font-family: 'Source Serif Pro', serif; min-height: 100vh; }
+  .header { max-width: 720px; margin: 0 auto 28px; font-family: 'Bricolage Grotesque', sans-serif; }
+  .header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .header p { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink60); margin-top: 4px; }
+  .stage { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { width: 340px; height: 216px; background: var(--latte); border-radius: 4px; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 24px rgba(0,0,0,0.08); page-break-inside: avoid; }
+  .card.dark { background: var(--ink); color: var(--latte); }
+  .card .top { display: flex; flex-direction: column; }
+  .nm { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .role { font-size: 12px; color: var(--ink60); margin-top: 2px; }
+  .card.dark .role { color: #b8b2a8; }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .contact { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink60); line-height: 1.7; }
+  .card.dark .contact { color: #cfc8b9; }
+  .logo { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.04em; }
+  .logo .terra { color: var(--terra); }
+  .footnote { max-width: 720px; margin: 28px auto 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink60); line-height: 1.6; }
+  .footnote strong { color: var(--ink); }
+  @page { size: 240mm 130mm; margin: 10mm; }
+  @media print { body { background: #fff; padding: 0; } .header, .footnote { display: none; } }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Biglietto da visita · Humai Studio</h1>
+    <p>Formato 85 × 54 mm · stampa 2 facciate · 350 gsm</p>
+  </div>
+
+  <div class="stage">
+    <!-- Fronte chiaro -->
+    <div class="card">
+      <div class="top">
+        <div class="nm">Andrea Denaro</div>
+        <div class="role">co-founder · Strategic Lead</div>
+      </div>
+      <div class="bottom">
+        <div class="contact">
+          andrea@humaistudio.it<br>
+          +39 348 ··· ····<br>
+          humaistudio.it
+        </div>
+        <div class="logo">humai <span class="terra">studio</span></div>
+      </div>
+    </div>
+
+    <!-- Retro scuro -->
+    <div class="card dark">
+      <div class="top">
+        <div class="nm" style="color: var(--latte);">AI con cultura.</div>
+        <div class="role">Sede legale · Roma</div>
+      </div>
+      <div class="bottom">
+        <div class="contact">humai studio s.r.l.<br>P.IVA in costituzione</div>
+        <div class="logo">humai <span style="color: var(--terra);">studio</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <p><strong>Come stampare</strong> · Aprire questo file nel browser → File → Stampa → Margini: nessuno → Layout: orizzontale → PDF o stampante.</p>
+    <p><strong>Come duplicare</strong> · Copia il blocco <code>&lt;div class="card"&gt;</code>, sostituisci <em>Andrea Denaro</em>, <em>co-founder · Strategic Lead</em> e <em>andrea@humaistudio.it</em> coi dati nuovi.</p>
+    <p><strong>Stampa professionale</strong> · Invia il file PDF a una tipografia chiedendo 350 gsm avorio fronte/retro · taglio 85 × 54 mm con bordo smussato 2 mm.</p>
+  </div>
+</body>
+</html>
